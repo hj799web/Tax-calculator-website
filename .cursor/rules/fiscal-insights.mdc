@@ -1,0 +1,13 @@
+---
+description: Fiscal Insights agent guidance for fiscal data, simulator changes, and verification
+alwaysApply: true
+---
+
+# Fiscal Insights
+
+Follow the repository's [agent instructions](../../AGENTS.md).
+
+- Use the assigned topic branch. Reserve merges, deployment, and changes to `main` for explicit maintainer approval. Keep the diff within the assignment.
+- Trace the live Vue/Pinia simulator through `FinanceMinisterSimulator.vue`, `src/features.js`, and the budget store before editing alternate implementations.
+- Keep existing fiscal assumptions unless the task authorizes a sourced update. Preserve CAD billions, the surplus and deficit sign conventions, and valid zero values. A `0` spending factor stays at 0%.
+- Verify behavior through the active route, use the available regression checks, and run `npm run lint -- --no-fix` and `npm run build` for code changes. Report checks you could not run.
