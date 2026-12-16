@@ -1,4 +1,9 @@
 {
+  "taxYear": {
+    "incomeAndFiling": "{incomeYear} income · file in {filingYear}",
+    "provisional": "2026 estimate using published annual rules. Some return details are not yet final.",
+    "budgetFiscalYear": "The spending illustration uses the {fiscalYear} federal fiscal-year data, separate from your income year."
+  },
   "quiz": {
     "title": "Set Your Budget Priorities",
     "subtitle": "Tell us what matters most and we'll recommend a starting budget you can fine tune.",
@@ -87,7 +92,7 @@
       "subtitle": "Get an accurate breakdown of your taxes and see where your money goes with our free calculator."
     },
     "year": {
-      "title": "Select Filing Year",
+      "title": "Select Income Year",
       "note": {
         "uniform": "Uses {rateYear} federal and provincial tax rates (income earned in {rateYear})"
       }

@@ -1,4 +1,5 @@
 import { handleError } from '@/utils/errorHandler.js';
+import { SUPPORTED_TAX_YEARS } from '../domains/calculator/constants/annualParameters.js';
 
 // Validation schemas for different store actions
 export const validationSchemas = {
@@ -165,7 +166,7 @@ export const validationSchemas = {
   year: {
     selectedTaxYear: {
       type: 'string',
-      allowedValues: ['2023', '2024', '2025'],
+      allowedValues: SUPPORTED_TAX_YEARS,
       required: true
     }
   },

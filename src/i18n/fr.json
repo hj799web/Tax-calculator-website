@@ -1,4 +1,9 @@
 {
+  "taxYear": {
+    "incomeAndFiling": "Revenus de {incomeYear} · déclaration en {filingYear}",
+    "provisional": "Estimation pour 2026 selon les règles annuelles publiées. Certains détails de la déclaration ne sont pas encore définitifs.",
+    "budgetFiscalYear": "La répartition des dépenses utilise les données de l’exercice fédéral {fiscalYear}, distinct de votre année d’imposition."
+  },
   "quiz": {
     "title": "Définissez vos priorités budgétaires",
     "subtitle": "Dites-nous ce qui compte le plus et nous vous proposerons un budget de départ à personnaliser.",
@@ -87,7 +92,7 @@
       "subtitle": "Obtenez un portrait précis de vos impôts et découvrez où vont vos dollars grâce à notre calculateur gratuit."
     },
     "year": {
-      "title": "Choisissez l'année de déclaration",
+      "title": "Choisissez l’année d’imposition",
       "note": {
         "uniform": "Utilise les taux d'imposition fédéraux et provinciaux de {rateYear} (revenus gagnés en {rateYear})"
       }

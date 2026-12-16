@@ -124,7 +124,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const currentTaxParams = computed(() => getTaxParams(yearStore.selectedTaxYear));
   if (process.env.NODE_ENV !== 'production' && !didBpaSanityCheck) {
     didBpaSanityCheck = true;
-    ['2023', '2024', '2025'].forEach((yearKey) => {
+    Object.keys(TAX_PARAMS_BY_YEAR).forEach((yearKey) => {
       const params = TAX_PARAMS_BY_YEAR[yearKey];
       if (!params || !params.bpaPhaseOut) {
         warnOnce(`bpa-missing-${yearKey}`, `Missing BPA phase-out params for ${yearKey}`);
@@ -230,6 +230,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
 
   // CPP/QPP (year-aware)
   const pensionPlanContributionAnnual = computed(() => {
+    if (!selectedRegion.value) return 0;
     const baseIncome = annualRegularIncome.value;
     const isSelfEmployed = (selfEmploymentIncome.value || 0) > 0;
     const provinceCode = provinceCodeMap[selectedRegion.value];
@@ -242,7 +243,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
 
   // EI (year-aware)
   const eiPremiumAnnual = computed(() => {
-    const provinceCode = selectedRegion.value === 'Quebec' ? 'QC' : null;
+    if (!selectedRegion.value) return 0;
+    const provinceCode = provinceCodeMap[selectedRegion.value];
     const contrib = getContributionsForProvince(yearStore.selectedTaxYear, provinceCode);
     // Prefer explicit EI params; fallback to province code
     return calculateEiPremiumYearAware(annualRegularIncome.value, contrib.ei || provinceCode, yearStore.selectedTaxYear);
