@@ -177,7 +177,7 @@
           >
             <div
               class="h-2 rounded-full" 
-              :style="{ width: `${Math.min(100, Math.abs((currentDeficit / (Math.abs(localGoals.targetDeficit) || 1)) * 100))}%`, backgroundColor: deficitStatusColor }"
+              :style="{ width: `${Math.min(100, deficitPercentOfGoal)}%`, backgroundColor: deficitStatusColor }"
             />
           </div>
         </div>
@@ -234,11 +234,7 @@ const i18nText = (key, fallback = '') => {
 };
 
 // Local state
-const localGoals = ref({
-  enabled: props.initialGoals.enabled ?? false,
-  targetRevenue: props.initialGoals.targetRevenue ?? null,
-  targetDeficit: props.initialGoals.targetDeficit ?? null
-});
+const localGoals = ref(readGoalValues(props.initialGoals));
 
 // Auto-balance feature
 const budgetStore = useBudgetSimulatorStore();
@@ -334,126 +330,92 @@ const revenueGapMessage = computed(() => {
 });
 
 // Deficit/Surplus goal status
-const balancedBudgetOnTarget = computed(() => Math.abs(currentDeficit.value) < 2);
+const deficitGap = computed(() => currentDeficit.value - localGoals.value.targetDeficit);
 
 const deficitPercentOfGoal = computed(() => {
-  if (!localGoals.value.targetDeficit) return 100;
-  // Compare current deficit with absolute target (prevent division by zero)
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  return (currentDeficitValue / Math.abs(localGoals.value.targetDeficit)) * 100;
+  const target = localGoals.value.targetDeficit;
+  if (target === null || target === 0) return 100;
+  // Compare magnitudes for progress; an opposite sign still misses the goal.
+  return Math.abs(currentDeficit.value / target) * 100;
 });
 
-const deficitStatusIcon = computed(() => {
-  if (localGoals.value.targetDeficit === null) return '';
-  if (localGoals.value.targetDeficit === 0) return balancedBudgetOnTarget.value ? '✅' : '❌';
-  
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
-  
-  if (!signsMatch) {
-    return '❌';
-  }
-  
-  if (Math.abs(deficitPercentOfGoal.value - 100) <= 5) {
-    return '✅';
-  } else if (Math.abs(deficitPercentOfGoal.value - 100) <= 15) {
-    return '⚠️';
-  } else {
-    return '❌';
-  }
+const deficitWrongSign = computed(() => {
+  const target = localGoals.value.targetDeficit;
+  return (target < 0 && currentDeficit.value > 0) ||
+    (target > 0 && currentDeficit.value < 0);
 });
 
-const deficitStatusClass = computed(() => {
-  if (localGoals.value.targetDeficit === null) return '';
-  if (localGoals.value.targetDeficit === 0) return balancedBudgetOnTarget.value ? 'text-green-600' : 'text-red-600';
-  
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
-  
-  if (!signsMatch) {
-    return 'text-red-600';
-  }
-  
-  if (Math.abs(deficitPercentOfGoal.value - 100) <= 5) {
-    return 'text-green-600';
-  } else if (Math.abs(deficitPercentOfGoal.value - 100) <= 15) {
-    return 'text-yellow-600';
-  } else {
-    return 'text-red-600';
-  }
+const deficitStatusLevel = computed(() => {
+  const target = localGoals.value.targetDeficit;
+  if (target === null) return 'unset';
+  if (target === 0) return Math.abs(deficitGap.value) < 2 ? 'onTarget' : 'offTarget';
+  if (deficitWrongSign.value) return 'offTarget';
+
+  const percentGap = Math.abs(deficitPercentOfGoal.value - 100);
+  if (percentGap <= 5) return 'onTarget';
+  if (percentGap <= 15) return 'nearTarget';
+  return 'offTarget';
 });
 
-const deficitStatusColor = computed(() => {
-  if (!localGoals.value.targetDeficit) return '#CBD5E0'; // gray-400
-  
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit) ||
-                    localGoals.value.targetDeficit === 0;
-  
-  if (!signsMatch) {
-    return '#EF4444'; // red-500
-  }
-  
-  if (Math.abs(deficitPercentOfGoal.value - 100) <= 5) {
-    return '#10B981'; // green-500
-  } else if (Math.abs(deficitPercentOfGoal.value - 100) <= 15) {
-    return '#F59E0B'; // amber-500
-  } else {
-    return '#EF4444'; // red-500
-  }
-});
+const deficitStatusStyles = {
+  unset: { icon: '', className: '', color: '#CBD5E0' },
+  onTarget: { icon: '✅', className: 'text-green-600', color: '#10B981' },
+  nearTarget: { icon: '⚠️', className: 'text-yellow-600', color: '#F59E0B' },
+  offTarget: { icon: '❌', className: 'text-red-600', color: '#EF4444' }
+};
+const deficitStatusIcon = computed(() => deficitStatusStyles[deficitStatusLevel.value].icon);
+const deficitStatusClass = computed(() => deficitStatusStyles[deficitStatusLevel.value].className);
+const deficitStatusColor = computed(() => deficitStatusStyles[deficitStatusLevel.value].color);
 
 const deficitStatusText = computed(() => {
-  if (localGoals.value.targetDeficit === null) return '';
-  if (localGoals.value.targetDeficit === 0) {
-    if (balancedBudgetOnTarget.value) return i18nText('simulator.goals.status.onTarget', 'On Target');
-    return currentDeficit.value > 0
-      ? i18nText('simulator.goals.status.deficitTooLarge', 'Deficit is too large')
-      : i18nText('simulator.goals.status.surplusTooLarge', 'Surplus is too large');
+  const target = localGoals.value.targetDeficit;
+  if (target === null) return '';
+  if (deficitStatusLevel.value === 'onTarget') {
+    return i18nText('simulator.goals.status.onTarget', 'On Target');
   }
-  
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
-  
-  if (!signsMatch) {
-    return localGoals.value.targetDeficit >= 0 
+  if (deficitWrongSign.value) {
+    return target > 0
       ? i18nText('simulator.goals.status.surplusInsteadOfDeficit', 'You have a surplus instead of a deficit')
       : i18nText('simulator.goals.status.deficitInsteadOfSurplus', 'You have a deficit instead of a surplus');
   }
-  
-  if (Math.abs(deficitPercentOfGoal.value - 100) <= 5) {
-    return i18nText('simulator.goals.status.onTarget', 'On Target');
-  } else if (deficitPercentOfGoal.value < 95) {
-    return localGoals.value.targetDeficit >= 0 
-      ? i18nText('simulator.goals.status.deficitTooSmall', 'Deficit is too small')
-      : i18nText('simulator.goals.status.surplusTooLarge', 'Surplus is too large');
-  } else {
-    return localGoals.value.targetDeficit >= 0 
-      ? i18nText('simulator.goals.status.deficitTooLarge', 'Deficit is too large')
+
+  const isSurplusGoal = target < 0 || (target === 0 && deficitGap.value < 0);
+  if (isSurplusGoal) {
+    return deficitGap.value < 0
+      ? i18nText('simulator.goals.status.surplusTooLarge', 'Surplus is too large')
       : i18nText('simulator.goals.status.surplusTooSmall', 'Surplus is too small');
   }
+  return deficitGap.value > 0
+    ? i18nText('simulator.goals.status.deficitTooLarge', 'Deficit is too large')
+    : i18nText('simulator.goals.status.deficitTooSmall', 'Deficit is too small');
 });
 
 const deficitGapMessage = computed(() => {
-  if (localGoals.value.targetDeficit === null) return '';
-  
-  const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const gap = currentDeficitValue - localGoals.value.targetDeficit;
-  
-  if (Math.abs(gap) < 2) {
+  const target = localGoals.value.targetDeficit;
+  if (target === null) return '';
+
+  const gap = deficitGap.value;
+  const amount = Math.abs(gap);
+  if (amount < 2 && deficitStatusLevel.value === 'onTarget') {
     return i18nText('simulator.goals.messages.budgetOnTarget', 'Your budget is right on target!');
-  } else if (gap > 0) {
-    return localGoals.value.targetDeficit >= 0
-      ? t('simulator.goals.messages.deficitHigher', { amount: gap.toFixed(1) })
-      : t('simulator.goals.messages.surplusLower', { amount: Math.abs(gap).toFixed(1) });
-  } else {
-    return localGoals.value.targetDeficit >= 0
-      ? t('simulator.goals.messages.deficitLower', { amount: Math.abs(gap).toFixed(1) })
-      : t('simulator.goals.messages.surplusHigher', { amount: gap.toFixed(1) });
   }
+
+  const isSurplusGoal = target < 0 || (target === 0 && gap < 0);
+  const message = isSurplusGoal
+    ? (gap < 0 ? 'surplusHigher' : 'surplusLower')
+    : (gap > 0 ? 'deficitHigher' : 'deficitLower');
+  return t(`simulator.goals.messages.${message}`, { amount: amount.toFixed(1) });
 });
 
 // Methods
+function readGoalValues(goals) {
+  return {
+    enabled: goals.enabled ?? false,
+    targetRevenue: normalizeGoalValue(goals.targetRevenue === undefined ? goals.revenueTarget : goals.targetRevenue),
+    targetDeficit: normalizeGoalValue(goals.targetDeficit === undefined ? goals.deficitTarget : goals.targetDeficit)
+  };
+}
+
 function normalizeGoalValue(value) {
   return Number.isFinite(value) ? value : null;
 }
@@ -606,11 +568,7 @@ function loadFromUrlParams() {
 // Watchers
 watch(() => props.initialGoals, (newGoals) => {
   if (newGoals) {
-    localGoals.value = {
-      enabled: newGoals.enabled ?? false,
-      targetRevenue: newGoals.targetRevenue ?? null,
-      targetDeficit: newGoals.targetDeficit ?? null
-    };
+    localGoals.value = readGoalValues(newGoals);
   }
 }, { deep: true });
 
