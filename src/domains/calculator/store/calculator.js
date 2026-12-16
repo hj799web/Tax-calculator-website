@@ -6,14 +6,6 @@ import { useConfigStore } from "@/domains/calculator/store/config.js";
 import { createValidatedAction } from '@/utils/storeActionWrapper.js';
 import { useI18n } from '@/i18n';
 import {
-  calculateBracketTax,
-  calculateDividendTaxCredit,
-  calculateEffectiveBPA,
-  calculateQuebecAbatement,
-  computeFederalBPAForIncome,
-  computeMedicalExpensesThreshold,
-} from '../utils/taxCalculations.js';
-import {
   getTaxParams,
   getProvincialBrackets,
   getContributionsForProvince,
@@ -22,6 +14,8 @@ import {
 } from "../constants/taxData.js";
 
 import { calculateAnnualIncome } from '../utils/annualIncome.js';
+import { calculateFederalTax, calculateQuebecTax } from '../utils/federalQuebecTax.js';
+import { calculateRegionalTax } from '../utils/regionalTax.js';
 
 // Province name to code mapping
 const provinceCodeMap = {
@@ -104,37 +98,57 @@ export const useCalculatorStore = defineStore('calculator', () => {
   });
   const annualField = name => computed(() => annualIncome.value?.[name] ?? 0);
   const grossCashAnnual = annualField('grossCash');
-  const netIncomeAnnual = annualField('netIncome');
-  const taxableIncomeAnnual = annualField('taxableIncome');
   const pensionPlanContributionAnnual = annualField('pension');
   const eiPremiumAnnual = annualField('ei');
   const qpipContributionAnnual = annualField('qpip');
 
-  const medicalExpensesCreditAnnual = computed(() => {
-    const { credits } = currentTaxParams.value;
-    const threshold = computeMedicalExpensesThreshold(netIncomeAnnual.value, credits.medicalExpensesThreshold);
-    return Math.max((medicalExpenses.value ?? 0) - threshold, 0) * 0.15;
+  const returnInputs = computed(() => annualIncome.value && ({
+    ...annualIncome.value,
+    year: yearStore.selectedTaxYear,
+    region: provinceCode.value,
+    params: currentTaxParams.value,
+    medicalExpenses: medicalExpenses.value ?? 0,
+    maritalStatus: maritalStatus.value,
+  }));
+  const federalReturn = computed(() => returnInputs.value && calculateFederalTax(returnInputs.value));
+  const regionalReturn = computed(() => {
+    const inputs = returnInputs.value;
+    if (!inputs) return null;
+    const { year, region, params } = inputs;
+    const brackets = getProvincialBrackets(year, region);
+    if (region !== 'QC') {
+      return calculateRegionalTax({
+        ...inputs,
+        brackets,
+        params: {
+          personalAmountMax: params.provincialBasicPersonalAmounts[region],
+          phaseOut: params.bpaPhaseOut,
+          employmentCap: params.credits.employmentAmount,
+        },
+      });
+    }
+
+    const { employee } = inputs.pensionBreakdown;
+    return calculateQuebecTax({
+      ...inputs,
+      brackets,
+      bpa: params.provincialBasicPersonalAmounts.QC,
+      // Schedule F line 43.1 excludes the employee enhanced QPP deduction.
+      healthServicesFundDeduction: inputs.pensionDeduction + inputs.qpipDeduction
+        - employee.firstAdditional - employee.secondAdditional,
+    });
   });
-  const netFederalTaxAnnual = computed(() => {
-    if (!annualIncome.value) return 0;
-    const { federalBrackets, federalBasicPersonalAmount, bpaPhaseOut, credits } = currentTaxParams.value;
-    const taxBeforeCredits = calculateBracketTax(taxableIncomeAnnual.value, federalBrackets);
-    const bpa = computeFederalBPAForIncome(federalBasicPersonalAmount, bpaPhaseOut, netIncomeAnnual.value);
-    const employment = Math.min(credits.employmentAmount, annualIncome.value.employmentIncome);
-    const dividendCredit = calculateDividendTaxCredit(eligibleDividends.value ?? 0, ineligibleDividends.value ?? 0);
-    const tax = Math.max(0, taxBeforeCredits - 0.15 * (bpa + employment) - dividendCredit - medicalExpensesCreditAnnual.value);
-    return provinceCode.value === 'QC' ? tax - calculateQuebecAbatement(tax) : tax;
-  });
-  const netProvincialTaxAnnual = computed(() => {
-    if (!annualIncome.value) return 0;
-    const brackets = getProvincialBrackets(yearStore.selectedTaxYear, provinceCode.value);
-    const bpa = calculateEffectiveBPA(currentTaxParams.value.provincialBasicPersonalAmounts[provinceCode.value]);
-    return calculateBracketTax(taxableIncomeAnnual.value - bpa, brackets);
-  });
+  const netFederalTaxAnnual = computed(() => federalReturn.value?.tax ?? 0);
+  const healthServicesFundContributionAnnual = computed(() => regionalReturn.value?.healthServicesFund ?? 0);
+  const netProvincialTaxAnnual = computed(() => provinceCode.value === 'QC'
+    ? regionalReturn.value.base
+    : (regionalReturn.value?.tax ?? 0)
+  );
 
   const incomeTaxAnnual = computed(() => netFederalTaxAnnual.value + netProvincialTaxAnnual.value);
   const totalContributionsAnnual = computed(() =>
     pensionPlanContributionAnnual.value + eiPremiumAnnual.value + qpipContributionAnnual.value
+    + healthServicesFundContributionAnnual.value
   );
   const totalDeductionsAnnual = computed(() => incomeTaxAnnual.value + totalContributionsAnnual.value);
   const netIncomeAfterCreditsAnnual = computed(() => grossCashAnnual.value - totalDeductionsAnnual.value);
@@ -146,6 +160,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const pensionPlanContributionPerPeriod = perPeriod(pensionPlanContributionAnnual);
   const eiPremiumPerPeriod = perPeriod(eiPremiumAnnual);
   const qpipContributionPerPeriod = perPeriod(qpipContributionAnnual);
+  const healthServicesFundContributionPerPeriod = perPeriod(healthServicesFundContributionAnnual);
   const incomeTaxPerPeriod = perPeriod(incomeTaxAnnual);
   const totalContributionsPerPeriod = perPeriod(totalContributionsAnnual);
   const totalTaxPerPeriod = perPeriod(totalDeductionsAnnual);
@@ -159,6 +174,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const cppTaxPercentage = shareOfGross(pensionPlanContributionAnnual);
   const eiTaxPercentage = shareOfGross(eiPremiumAnnual);
   const qpipTaxPercentage = shareOfGross(qpipContributionAnnual);
+  const healthServicesFundPercentage = shareOfGross(healthServicesFundContributionAnnual);
 
   // Spending source & derived shares (federal-only allocation)
   const spendingSource = computed(() => getSpendingSource(yearStore.budgetYear));
@@ -346,6 +362,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
     
     // Computed values
     annualIncome,
+    federalReturn,
+    regionalReturn,
     grossCashPerPeriod,
     incomeTaxPerPeriod,
     totalContributionsPerPeriod,
@@ -360,6 +378,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
     eiTaxPercentage,
     qpipContributionPerPeriod,
     qpipTaxPercentage,
+    healthServicesFundContributionPerPeriod,
+    healthServicesFundPercentage,
     totalTaxPerPeriod,
     netIncomeAfterCreditsPerPeriod,
     federalBudgetData,

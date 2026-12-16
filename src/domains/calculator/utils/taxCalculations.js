@@ -37,25 +37,6 @@ export function calculateDividendTaxCredit(eligibleDividends, ineligibleDividend
   return fedEligibleCredit + fedIneligibleCredit;
 }
 
-/**
- * Calculate effective basic personal amount based on marital status
- * @param {number} baseAmount - Base basic personal amount
- * @param {string} maritalStatus - Marital status
- * @returns {number} Effective basic personal amount
- */
-export function calculateEffectiveBPA(baseAmount) {
-  return baseAmount;
-}
-
-/**
- * Calculate Quebec abatement (reduces federal tax)
- * @param {number} federalBasicTax - Federal basic tax before credits
- * @returns {number} Quebec abatement amount
- */
-export function calculateQuebecAbatement(federalBasicTax) {
-  return federalBasicTax * 0.165; // 16.5% reduction
-}
-
 // These wrappers preserve the public helper contracts for the companion checker.
 // All year lookups use the same validated annual parameters as the calculator.
 function calculatePension(income, isSelfEmployed, { pensionPlan: { base, add } }) {
