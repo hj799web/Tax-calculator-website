@@ -17,20 +17,23 @@
         :class="{ 'input-error-field': v$.rrspDeduction.$invalid }"
         :placeholder="t('calculator.inputs.deductions.rrsp.placeholder')"
         :aria-label="t('calculator.inputs.deductions.rrsp.aria')"
+        aria-describedby="rrsp-deduction-help"
         autocomplete="off"
         @input="setRrspDeduction"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
+      <p
+        id="rrsp-deduction-help"
+        class="input-note"
+      >
+        {{ t('calculator.inputs.deductions.rrsp.help') }}
+      </p>
       <div
         v-if="v$.rrspDeduction.$invalid"
         class="input-error"
       >
         <template v-if="v$.rrspDeduction.minValue.$invalid">
           {{ t('calculator.validation.minValue') }}
-        </template>
-        <template v-else-if="v$.rrspDeduction.maxValue.$invalid">
-          {{ t('calculator.validation.rrspLimit') }}
         </template>
         <template v-else-if="v$.rrspDeduction.maxDecimalPlaces.$invalid">
           {{ t('calculator.validation.maxDecimal') }}
@@ -44,6 +47,59 @@
     <div class="input-subgroup">
       <label
         class="input-label"
+        for="medicalExpenses"
+      >
+        {{ t('calculator.inputs.deductions.medical.label') }}
+      </label>
+      <input
+        id="medicalExpenses"
+        :value="medicalExpenses"
+        type="text"
+        inputmode="decimal"
+        pattern="[0-9]*\.?[0-9]*"
+        class="input-field"
+        :class="{ 'input-error-field': v$.medicalExpenses.$invalid }"
+        :placeholder="t('calculator.inputs.deductions.medical.placeholder')"
+        :aria-label="t('calculator.inputs.deductions.medical.aria')"
+        aria-describedby="medical-expenses-help"
+        autocomplete="off"
+        @input="setMedicalExpenses"
+        @keypress="preventInvalidInput"
+      >
+      <p
+        id="medical-expenses-help"
+        class="input-note"
+      >
+        {{ t('calculator.inputs.deductions.medical.help') }}
+      </p>
+      <div
+        v-if="v$.medicalExpenses.$invalid"
+        class="input-error"
+      >
+        <template v-if="v$.medicalExpenses.minValue.$invalid">
+          {{ t('calculator.validation.minValue') }}
+        </template>
+        <template v-else-if="v$.medicalExpenses.maxValue.$invalid">
+          {{ t('calculator.validation.maxBillion') }}
+        </template>
+        <template v-else-if="v$.medicalExpenses.maxDecimalPlaces.$invalid">
+          {{ t('calculator.validation.maxDecimal') }}
+        </template>
+        <template v-else>
+          {{ t('calculator.validation.validNumber') }}
+        </template>
+      </div>
+    </div>
+
+    <p
+      id="family-inputs-help"
+      class="input-note family-inputs-help"
+    >
+      {{ t('calculator.inputs.deductions.familyHelp') }}
+    </p>
+    <div class="input-subgroup">
+      <label
+        class="input-label"
         for="maritalStatus"
       >
         {{ t('calculator.inputs.deductions.maritalStatus.label') }}
@@ -53,6 +109,7 @@
         v-model="maritalStatus"
         class="input-field"
         :aria-label="t('calculator.inputs.deductions.maritalStatus.aria')"
+        aria-describedby="family-inputs-help"
       >
         <option
           disabled
@@ -96,10 +153,10 @@
         :class="{ 'input-error-field': v$.numberOfDependents.$invalid }"
         :placeholder="t('calculator.inputs.deductions.dependents.placeholder')"
         :aria-label="t('calculator.inputs.deductions.dependents.aria')"
+        aria-describedby="family-inputs-help"
         autocomplete="off"
         @input="setNumberOfDependents"
         @keypress="preventWholeNumberInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.numberOfDependents.$invalid"
@@ -137,10 +194,10 @@
         :class="{ 'input-error-field': v$.numberOfChildrenUnder18.$invalid }"
         :placeholder="t('calculator.inputs.deductions.children.placeholder')"
         :aria-label="t('calculator.inputs.deductions.children.aria')"
+        aria-describedby="family-inputs-help"
         autocomplete="off"
         @input="setNumberOfChildrenUnder18"
         @keypress="preventWholeNumberInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.numberOfChildrenUnder18.$invalid"
@@ -178,10 +235,10 @@
         :class="{ 'input-error-field': v$.numberOfDependentsWithDisabilities.$invalid }"
         :placeholder="t('calculator.inputs.deductions.dependentsDisability.placeholder')"
         :aria-label="t('calculator.inputs.deductions.dependentsDisability.aria')"
+        aria-describedby="family-inputs-help"
         autocomplete="off"
         @input="setNumberOfDependentsWithDisabilities"
         @keypress="preventWholeNumberInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.numberOfDependentsWithDisabilities.$invalid"
@@ -218,6 +275,7 @@ const { t } = useI18n()
 const {
   maritalStatus,
   rrspDeduction,
+  medicalExpenses,
   numberOfDependents,
   numberOfChildrenUnder18,
   numberOfDependentsWithDisabilities
@@ -243,15 +301,6 @@ const preventWholeNumberInput = (event) => {
   }
 }
 
-const handlePaste = (event, target) => {
-  event.preventDefault();
-  const pastedText = event.clipboardData.getData('text');
-  const sanitizedValue = sanitizeNumericInput(pastedText);
-  if (sanitizedValue !== undefined) {
-    target.value = sanitizedValue;
-  }
-}
-
 const setRrspDeduction = ($event) => {
   const sanitizedValue = sanitizeNumericInput($event.target.value);
   if (sanitizedValue !== undefined) {
@@ -259,6 +308,10 @@ const setRrspDeduction = ($event) => {
   } else {
     calculatorStore.setRrspDeduction(undefined);
   }
+}
+
+const setMedicalExpenses = (event) => {
+  calculatorStore.setMedicalExpenses(sanitizeNumericInput(event.target.value))
 }
 
 const setNumberOfDependents = ($event) => {
@@ -301,6 +354,17 @@ const setNumberOfDependentsWithDisabilities = ($event) => {
 .input-subgroup {
   margin-bottom: 1.5rem;
   animation: fadeIn 0.6s ease-out forwards;
+}
+
+.input-note {
+  color: #475569;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.family-inputs-help {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 .input-label {

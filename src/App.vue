@@ -1827,6 +1827,7 @@ button::before, .button::before {
 
 .year-selector {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1rem;

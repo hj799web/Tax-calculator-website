@@ -361,6 +361,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
     numberOfDependentsWithDisabilities,
     
     // Computed values
+    provinceCode,
     annualIncome,
     federalReturn,
     regionalReturn,

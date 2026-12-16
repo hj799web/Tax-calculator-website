@@ -34,8 +34,8 @@ const overrides =
               'items': {
                 'rrsp': 'RRSP deductions',
                 'bpa': 'Basic personal amounts',
-                'dependents': 'Dependent credits',
-                'childCredits': 'Child credits',
+                'dependents': 'Deductions for enhanced CPP or QPP contributions',
+                'childCredits': 'Credit for eligible medical expenses',
                 'dividendCredits': 'Dividend tax credits'
               }
             },
@@ -54,13 +54,13 @@ const overrides =
             },
             'payroll': {
               'items': {
-                'cppqpp': 'CPP or QPP: 5.7% (11.4% self employed) up to the maximum',
-                'ei': 'EI: 1.63% of employment income up to the maximum'
+                'cppqpp': 'CPP or QPP: apply the annual exemption, rates and ceilings to eligible earnings',
+                'ei': 'EI and, in Québec, QPIP: apply the annual rates and insurable earnings ceilings'
               }
             },
             'net': {
               'items': {
-                'subtractTotal': 'Subtract total tax (federal + provincial + CPP or QPP + EI) from gross income'
+                'subtractTotal': 'Subtract estimated income taxes and mandatory contributions from gross cash income'
               }
             }
           }
@@ -83,7 +83,7 @@ const overrides =
           'gains': {
             'items': {
               'halfTaxable': '50% of capital gains are taxable',
-              'dateTreatment': 'Different treatment before and after June 25 2024'
+              'dateTreatment': 'The calculator uses the same inclusion rate for ordinary gains regardless of sale date'
             }
           },
           'dividends': {
@@ -94,7 +94,7 @@ const overrides =
           },
           'rrsp': {
             'items': {
-              'reduces': 'RRSP contributions reduce taxable income'
+              'reduces': 'Claimed RRSP deductions reduce net income, subject to your available deduction room'
             }
           }
         },

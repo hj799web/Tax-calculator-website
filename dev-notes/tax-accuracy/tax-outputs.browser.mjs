@@ -1,0 +1,184 @@
+// Start the app, then run: node dev-notes/tax-accuracy/tax-outputs.browser.mjs
+// Optional environment: CHROME=/path/to/chrome APP_URL=http://localhost:3001/
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const appUrl = process.env.APP_URL ?? 'http://localhost:3001/'
+const dir = await mkdtemp(join(tmpdir(), 'tax-output-smoke-'))
+const chrome = spawn(process.env.CHROME ?? 'google-chrome', [
+  '--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+  '--remote-debugging-port=0', `--user-data-dir=${dir}`,
+  ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
+], { stdio: ['ignore', 'ignore', 'pipe'] })
+
+async function eventually(fn, description) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const result = await fn()
+    if (result) return result
+    await delay(100)
+  }
+  throw new Error(`Timed out: ${description}`)
+}
+
+let stderr = ''
+chrome.stderr.on('data', (data) => { stderr += data })
+let launchError
+chrome.on('error', (err) => { launchError = err })
+let socket
+
+try {
+  const port = await eventually(() => {
+    if (launchError) throw launchError
+    if (chrome.exitCode !== null) throw new Error(stderr)
+    return stderr.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1]
+  }, 'start headless Chrome')
+  const target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' }).then((res) => res.json())
+  socket = new WebSocket(target.webSocketDebuggerUrl)
+  await new Promise((resolve, reject) => {
+    socket.addEventListener('open', resolve, { once: true })
+    socket.addEventListener('error', reject, { once: true })
+  })
+
+  let nextId = 0
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++nextId
+    const timeout = setTimeout(() => {
+      socket.removeEventListener('message', receive)
+      reject(new Error(`Chrome did not respond to ${method}`))
+    }, 10_000)
+    const receive = (message) => {
+      const { id: reply, result, error } = JSON.parse(message.data)
+      if (id !== reply) return
+      clearTimeout(timeout)
+      socket.removeEventListener('message', receive)
+      if (error) reject(new Error(error.message))
+      else resolve(result)
+    }
+    socket.addEventListener('message', receive)
+    socket.send(JSON.stringify({ id, method, params }))
+  })
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true })
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
+    return result.value
+  }
+
+  const text = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)})?.textContent.trim()`)
+  const waitFor = (selector) => eventually(
+    () => evaluate(`!!document.querySelector(${JSON.stringify(selector)})`),
+    `render ${selector}`,
+  )
+  const click = async (selector) => {
+    await waitFor(selector)
+    return evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`)
+  }
+  const pick = (selector, index) => click(`${selector}:nth-of-type(${index})`)
+  const input = async (selector, value, event = 'input') => {
+    await waitFor(selector)
+    return evaluate(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)})
+      el.value = ${JSON.stringify(value)}
+      el.dispatchEvent(new Event(${JSON.stringify(event)}, { bubbles: true }))
+    })()`)
+  }
+  const amountText = (key) => text(`[data-result="${key}"] dd`)
+  const amount = async (key) => Number((await amountText(key)).split('(')[0].replace(/[^\d.-]/g, ''))
+  const download = async (name) => {
+    await click('.result-box .export-button')
+    await eventually(async () => (await readdir(dir)).includes(name), `download ${name}`)
+    return new TextDecoder('windows-1252').decode(await readFile(join(dir, name)))
+  }
+
+  await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir })
+  await send('Page.navigate', { url: appUrl })
+  await eventually(() => text('.year-button'), 'load real calculator route')
+  await pick('.language-button', 1)
+  assert.equal(await evaluate('document.querySelectorAll(".year-button").length'), 4)
+  await pick('.year-button', 3)
+  assert.match(await text('.year-button.active'), /2025.*2026/)
+  await input('.select-region', 'Ontario', 'change')
+  await input('#employmentIncome', '0')
+  await waitFor('[data-result="grossCash"] dd')
+  assert.equal(await amount('grossCash'), 0)
+  assert.match(await amountText('totalDeductions'), /0\.00%/)
+  assert.equal(await evaluate('!!document.querySelector(".result-box .pie-chart-inner-container canvas")'), false)
+
+  await input('#employmentIncome', '80000')
+  assert.equal(await amount('takeHome'), 60047.94)
+  await input('#employmentIncome', '78000')
+  const annualTakeHome = await amount('takeHome')
+  await pick('.salary-option', 2)
+  await input('#employmentIncome', '6500')
+  const monthlyTakeHome = await amount('takeHome')
+  assert.ok(Math.abs(annualTakeHome - 12 * monthlyTakeHome) <= 0.066)
+  await input('#otherIncome', '1200')
+  assert.equal(await amount('grossCash'), 6600)
+  const federalBeforeMedical = await amount('federalTax')
+  await input('#medicalExpenses', '6000')
+  assert.ok(await amount('federalTax') < federalBeforeMedical)
+  assert.equal(await amount('grossCash'), 6600)
+  await input('#medicalExpenses', '')
+  assert.equal(await amount('federalTax'), federalBeforeMedical)
+  assert.ok(Math.abs(await amount('grossCash') - await amount('takeHome') - await amount('totalDeductions')) <= 0.011)
+  await eventually(() => evaluate('document.querySelector(".result-box .pie-chart-inner-container canvas")?.width > 0'), 'render tax chart')
+  const ontario = await download('Income-tax-estimate-2025.pdf')
+  assert.match(ontario, /Budget 2025, fiscal year 2025–26/)
+  assert.match(ontario, /CPP contributions/)
+  assert.ok(ontario.includes((await amountText('takeHome')).split(' (')[0]))
+
+  await input('.select-region', 'Quebec', 'change')
+  assert.ok(await amount('qpipContribution') > 0)
+  assert.equal(await amountText('cppContribution'), undefined)
+  await pick('.year-button', 4)
+  const qcTax2026 = await amount('federalTax')
+  await pick('.year-button', 3)
+  assert.notEqual(await amount('federalTax'), qcTax2026)
+  await pick('.year-button', 4)
+  const previousNavigation = await evaluate('performance.timeOrigin')
+  await send('Page.reload')
+  await eventually(async () => {
+    try {
+      return await evaluate('performance.timeOrigin') !== previousNavigation
+        && /2026.*2027/.test(await text('.year-button.active') ?? '')
+    } catch (error) {
+      if (!/context|navigat/i.test(error.message)) throw error
+      return false
+    }
+  }, 'reload and restore the 2026 income year')
+  await pick('.language-button', 2)
+  await input('.select-region', 'Quebec', 'change')
+  await pick('.salary-option', 2)
+  await input('#employmentIncome', '6500')
+  await input('#otherIncome', '')
+  assert.equal(await amountText('healthServicesFundContribution'), undefined)
+  await input('#otherIncome', '24000')
+  assert.match(await amountText('healthServicesFundContribution'), /4,58\s\$/)
+  assert.match(await text('label[for="rrspDeduction"]'), /annuelle/)
+  assert.match(await text('label[for="medicalExpenses"]'), /annuels/)
+  assert.match(await text('.tax-legend'), /RRQ/)
+  assert.match(await text('.tax-legend'), /RQAP/)
+  assert.match(await text('.tax-legend'), /Fonds des services de santé/)
+  assert.match(await amountText('takeHome'), /,\d{2}\s\$/)
+  const quebec = await download('Estimation-impot-revenu-2026.pdf')
+  assert.match(quebec, /2026.{0,50}2027/)
+  assert.match(quebec, /Estimation pour 2026/)
+  assert.match(quebec, /Budget de 2025, exercice 2025–26/)
+  assert.match(quebec, /Régime québécois/)
+  assert.match(quebec, /RQAP/)
+  assert.match(quebec, /Fonds des services de santé/)
+  assert.ok(quebec.includes((await amountText('takeHome')).split(' (')[0].replace(/\u202f/g, '\u00a0')))
+  console.log('Passed: year switching and persistence, zero, annual versus monthly, annual other income and medical, Ontario and Québec (including Schedule F), chart and bilingual PDF.')
+} finally {
+  socket?.close()
+  if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {
+    await new Promise((resolve) => {
+      chrome.once('exit', resolve)
+      chrome.kill()
+    })
+  }
+  await rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+}

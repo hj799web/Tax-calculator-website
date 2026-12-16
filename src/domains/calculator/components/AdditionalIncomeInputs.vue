@@ -1,5 +1,11 @@
 <template>
   <div class="input-group additional-income">
+    <p
+      id="additional-income-period"
+      class="input-note"
+    >
+      {{ t('calculator.inputs.additionalIncome.annualHelp') }}
+    </p>
     <div class="input-subgroup">
       <label
         class="input-label"
@@ -17,10 +23,10 @@
         :class="{ 'input-error-field': v$.selfEmploymentIncome.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.selfEmployment.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.selfEmployment.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setSelfEmploymentIncome"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.selfEmploymentIncome.$invalid"
@@ -58,10 +64,10 @@
         :class="{ 'input-error-field': v$.capitalGainsBeforeJune25.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.capitalGainsBefore.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.capitalGainsBefore.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setCapitalGainsBeforeJune25"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.capitalGainsBeforeJune25.$invalid"
@@ -99,10 +105,10 @@
         :class="{ 'input-error-field': v$.capitalGainsAfterJune25.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.capitalGainsAfter.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.capitalGainsAfter.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setCapitalGainsAfterJune25"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.capitalGainsAfterJune25.$invalid"
@@ -140,10 +146,10 @@
         :class="{ 'input-error-field': v$.eligibleDividends.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.eligibleDividends.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.eligibleDividends.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setEligibleDividends"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.eligibleDividends.$invalid"
@@ -181,10 +187,10 @@
         :class="{ 'input-error-field': v$.ineligibleDividends.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.ineligibleDividends.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.ineligibleDividends.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setIneligibleDividends"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.ineligibleDividends.$invalid"
@@ -222,10 +228,10 @@
         :class="{ 'input-error-field': v$.otherIncome.$invalid }"
         :placeholder="t('calculator.inputs.additionalIncome.otherIncome.placeholder')"
         :aria-label="t('calculator.inputs.additionalIncome.otherIncome.aria')"
+        aria-describedby="additional-income-period"
         autocomplete="off"
         @input="setOtherIncome"
         @keypress="preventInvalidInput"
-        @paste="handlePaste"
       >
       <div
         v-if="v$.otherIncome.$invalid"
@@ -278,15 +284,6 @@ const preventInvalidInput = (event) => {
   // Prevent multiple decimal points
   if (char === '.' && event.target.value.includes('.')) {
     event.preventDefault();
-  }
-}
-
-const handlePaste = (event, target) => {
-  event.preventDefault();
-  const pastedText = event.clipboardData.getData('text');
-  const sanitizedValue = sanitizeNumericInput(pastedText);
-  if (sanitizedValue !== undefined) {
-    target.value = sanitizedValue;
   }
 }
 
@@ -357,6 +354,13 @@ const setOtherIncome = ($event) => {
 .input-subgroup {
   margin-bottom: 1.5rem;
   animation: fadeIn 0.6s ease-out forwards;
+}
+
+.input-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #475569;
+  font-size: 0.9rem;
 }
 
 .input-label {

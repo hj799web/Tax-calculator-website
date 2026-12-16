@@ -1,67 +1,38 @@
 import { handleError } from './errorHandler.js';
 import { SUPPORTED_TAX_YEARS } from '../domains/calculator/constants/annualParameters.js';
 
+const optionalCalculatorAmount = {
+  type: 'number',
+  validate(value) {
+    if (value === undefined) return { valid: true };
+    if (!Number.isFinite(value) || value < 0 || value > 1000000000) {
+      return { valid: false, error: 'Amount must be finite and between 0 and 1,000,000,000' };
+    }
+    return { valid: true };
+  }
+};
+
 // Validation schemas for different store actions
 export const validationSchemas = {
   calculator: {
-    income: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
+    income: optionalCalculatorAmount,
     selectedRegion: {
       type: 'string',
       allowedValues: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Northwest Territories', 'Nunavut', 'Yukon'],
       required: true
     },
-    selfEmploymentIncome: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    capitalGainsBeforeJune25: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    capitalGainsAfterJune25: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    eligibleDividends: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    ineligibleDividends: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    otherIncome: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
+    selfEmploymentIncome: optionalCalculatorAmount,
+    capitalGainsBeforeJune25: optionalCalculatorAmount,
+    capitalGainsAfterJune25: optionalCalculatorAmount,
+    eligibleDividends: optionalCalculatorAmount,
+    ineligibleDividends: optionalCalculatorAmount,
+    otherIncome: optionalCalculatorAmount,
     rrspDeduction: {
       type: 'number',
       required: false,
       validate: validateClaimedRrspDeduction
     },
-    medicalExpenses: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
+    medicalExpenses: optionalCalculatorAmount,
     maritalStatus: {
       type: 'string',
       allowedValues: ['Single', 'Married or Common-Law', 'Separated', 'Divorced', 'Widowed'],

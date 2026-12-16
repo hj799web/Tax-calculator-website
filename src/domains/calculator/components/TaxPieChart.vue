@@ -1,134 +1,76 @@
 <template>
-  <div
-    v-if="canCalculate"
-    class="pie-chart-container"
-  >
-    <div class="pie-chart-inner-container">
+  <div class="pie-chart-container">
+    <h3>{{ t('result.chartTitle') }}</h3>
+    <div
+      v-if="hasSlices"
+      class="pie-chart-inner-container"
+      aria-hidden="true"
+    >
       <Pie
         :data="chartData"
         :options="chartOptions"
-        :plugins="[htmlLegendPlugin]"
       />
     </div>
-    <div id="taxlegend" />
+    <p v-else>
+      {{ t('result.chartUnavailable') }}
+    </p>
+    <ul class="tax-legend">
+      <li
+        v-for="row in slices"
+        :key="row.key"
+      >
+        <span
+          class="tax-legend-swatch"
+          :style="{ backgroundColor: row.color }"
+          aria-hidden="true"
+        />
+        {{ sliceText(row) }}
+      </li>
+    </ul>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
-import { Pie } from 'vue-chartjs';
-import { storeToRefs } from 'pinia'
-import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
-import { htmlLegendPlugin } from '@/domains/calculator/utils/htmlLegendPlugin.js'
-import { useCalculator } from '@/domains/calculator/composables/calculator.js'
+import { Chart, ArcElement, Tooltip } from 'chart.js'
+import { Pie } from 'vue-chartjs'
 import { useI18n } from '@/i18n'
 
+Chart.register(ArcElement, Tooltip)
+
+const props = defineProps({
+  rows: { type: Array, required: true },
+})
 const { t } = useI18n()
-const translate = (key, fallback = '', params) => {
-  const value = t(key, params)
-  return value === key ? fallback : value
-}
 
-ChartJS.register(ArcElement, Tooltip, Legend)
-
-const {
-  netFederalTaxPerPeriod,
-  netProvincialTaxPerPeriod,
-  pensionPlanContributionPerPeriod,
-  eiPremiumPerPeriod,
-  netIncomeAfterCreditsPerPeriod
-} = storeToRefs(useCalculatorStore())
-
-const {
-  canCalculate
-} = useCalculator()
-
-const chartData = computed(() => {
-  if (!canCalculate.value) {
-    return { labels: [], datasets: [] };
-  }
-  return {
-    labels: [
-      translate('result.federalTax', 'Federal Tax'),
-      translate('result.provincialTax', 'Provincial Tax'),
-      translate('result.cppQpp', 'CPP/QPP'),
-      translate('result.ei', 'EI'),
-      translate('result.netIncome', 'Net Income'),
-    ],
-    datasets: [
-      {
-        label: translate('result.taxBreakdown', 'Tax Breakdown'),
-        data: [
-          netFederalTaxPerPeriod.value,
-          netProvincialTaxPerPeriod.value,
-          pensionPlanContributionPerPeriod.value,
-          eiPremiumPerPeriod.value,
-          netIncomeAfterCreditsPerPeriod.value,
-        ],
-        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'],
-        borderWidth: 1,
-      },
-    ],
-  };
-});
-
-const chartOptions = computed(() => {
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      htmlLegend: {
-        containerID: 'taxlegend'
-      },
-      legend: {
-        display: false,
-        position: 'bottom',
-        labels: {
-          generateLabels: (chart) => {
-            const data = chart.data;
-            if (!data || !data.datasets.length) return [];
-            const dataset = data.datasets[0];
-            const total = dataset.data.reduce((a, b) => a + b, 0);
-            return data.labels.map((label, i) => {
-              const val = dataset.data[i];
-              const perc = total ? ((val / total) * 100).toFixed(2) : '0.00';
-              return {
-                text: `${label}: $${val.toLocaleString('en-CA', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })} (${perc}%)`,
-                fillStyle: dataset.backgroundColor[i],
-                hidden: false,
-                index: i,
-              };
-            });
-          },
-        },
-      },
-      title: {
-        display: true,
-        text: 'Tax Breakdown',
-      },
-      tooltip: {
-        callbacks: {
-          label: (ctx) => {
-            const val = ctx.parsed;
-            const ds = ctx.dataset.data;
-            const total = ds.reduce((a, b) => a + b, 0);
-            const perc = total ? ((val / total) * 100).toFixed(2) : '0.00';
-            const formattedVal = val.toLocaleString('en-CA', {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2
-            });
-
-            return `${ctx.label}: $${formattedVal} (${perc}%)`;
-          },
-        },
+const slices = computed(() => props.rows.filter((row) => row.color))
+const hasSlices = computed(() => slices.value.every(({ amount }) => amount >= 0)
+  && slices.value.some(({ amount }) => amount > 0))
+const sliceText = (row) => t('result.chartSlice', {
+  label: row.label,
+  amount: row.formattedAmount,
+  share: row.formattedShare,
+})
+const chartData = computed(() => ({
+  labels: slices.value.map((row) => row.label),
+  datasets: [{
+    data: slices.value.map((row) => row.amount),
+    backgroundColor: slices.value.map((row) => row.color),
+    borderWidth: 1,
+  }],
+}))
+const chartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: ({ dataIndex }) => sliceText(slices.value[dataIndex]),
       },
     },
-  };
-})
+  },
+}
 </script>
 
 <style scoped>
@@ -148,21 +90,20 @@ const chartOptions = computed(() => {
   margin: 0 auto 16px;
 }
 
-#taxlegend {
+.tax-legend {
   max-width: 420px;
   font-size: clamp(12px, 0.6vw + 10px, 14px);
   line-height: 1.4;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-/* Optional: Styling for no data message */
-.no-data {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #7f8c8d;
-  font-size: 18px;
-  text-align: center;
+.tax-legend-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-end: 0.35em;
 }
 
 /* Responsive adjustments */
