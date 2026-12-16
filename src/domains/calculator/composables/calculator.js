@@ -3,6 +3,7 @@ import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
 import { storeToRefs } from 'pinia';
 import { useVuelidate } from '@vuelidate/core'
 import { numeric, minValue, maxValue, helpers } from '@vuelidate/validators'
+import { validateStoreAction } from '@/utils/storeValidation.js'
 
 export const useCalculator = () => {
 
@@ -18,6 +19,7 @@ export const useCalculator = () => {
     ineligibleDividends,
     otherIncome,
     rrspDeduction,
+    medicalExpenses,
     maritalStatus,
     numberOfDependents,
     numberOfChildrenUnder18,
@@ -52,7 +54,6 @@ export const useCalculator = () => {
   // Maximum values for different inputs
   const MAX_INCOME = 1000000000; // $1 billion
   const MAX_DEPENDENTS = 20;
-  const MAX_RRSP = 29210; // 2024 RRSP limit
 
   const rules = computed(() => ({
     income: {
@@ -126,14 +127,19 @@ export const useCalculator = () => {
       )
     },
     rrspDeduction: {
-      numeric,
-      checkCorrectType,
+      validClaim: value => validateStoreAction('calculator', 'rrspDeduction', value).valid,
       minValue: minValue(0),
-      maxValue: maxValue(MAX_RRSP),
       maxDecimalPlaces: helpers.withMessage(
         'Maximum 2 decimal places allowed',
         maxDecimalPlaces(2)
       )
+    },
+    medicalExpenses: {
+      numeric,
+      checkCorrectType,
+      minValue: minValue(0),
+      maxValue: maxValue(MAX_INCOME),
+      maxDecimalPlaces: maxDecimalPlaces(2)
     },
     numberOfDependents: {
       numeric,
@@ -176,6 +182,7 @@ export const useCalculator = () => {
     ineligibleDividends,
     otherIncome,
     rrspDeduction,
+    medicalExpenses,
     maritalStatus,
     numberOfDependents,
     numberOfChildrenUnder18,
@@ -183,16 +190,8 @@ export const useCalculator = () => {
   })
 
   const canCalculate = computed(() => {
-    return !!selectedRegion.value && !v$.value.$invalid && !v$.value.$error
-      /*(
-        (income.value && income.value > 0) ||
-        (selfEmploymentIncome.value && selfEmploymentIncome.value > 0) ||
-        (capitalGainsBeforeJune25.value && capitalGainsBeforeJune25.value > 0) ||
-        (capitalGainsAfterJune25.value && capitalGainsAfterJune25.value > 0) ||
-        (eligibleDividends.value && eligibleDividends.value > 0) ||
-        (ineligibleDividends.value && ineligibleDividends.value > 0) ||
-        (otherIncome.value && otherIncome.value > 0)
-      )*/
+    return validateStoreAction('calculator', 'selectedRegion', selectedRegion.value).valid
+      && !v$.value.$invalid && !v$.value.$error
   });
 
   return {

@@ -1,4 +1,4 @@
-import { handleError } from '@/utils/errorHandler.js';
+import { handleError } from './errorHandler.js';
 import { SUPPORTED_TAX_YEARS } from '../domains/calculator/constants/annualParameters.js';
 
 // Validation schemas for different store actions
@@ -53,8 +53,13 @@ export const validationSchemas = {
     },
     rrspDeduction: {
       type: 'number',
+      required: false,
+      validate: validateClaimedRrspDeduction
+    },
+    medicalExpenses: {
+      type: 'number',
       min: 0,
-      max: 29210,
+      max: 1000000000,
       required: false
     },
     maritalStatus: {
@@ -314,8 +319,22 @@ export const budgetValidationSchemas = {
 };
 
 // Validation functions
+function validateClaimedRrspDeduction(value) {
+  // The taxpayer supplies a deduction within their own available room.
+  if (value === undefined) return { valid: true };
+  if (!Number.isFinite(value) || value < 0) {
+    return { valid: false, error: 'RRSP deduction must be a finite, non-negative number' };
+  }
+  if (Number(value.toFixed(2)) !== value) {
+    return { valid: false, error: 'RRSP deduction must have at most two decimal places' };
+  }
+  return { valid: true };
+}
+
 export function validateValue(value, schema) {
   try {
+    if (schema.validate) return schema.validate(value);
+
     // Type validation
     if (schema.type && typeof value !== schema.type) {
       return { valid: false, error: `Expected ${schema.type}, got ${typeof value}` };
