@@ -11,6 +11,7 @@
       <KeepAlive>
         <component
           :is="currentComp"
+          v-bind="panelBindings[panel]"
           @open-plan="openPlan"
         />
       </KeepAlive>
@@ -35,6 +36,10 @@ import PanelBanner from '@/domains/budget/components/PanelBanner.vue';
 import MultiYearItemPlanModal from '@/domains/budget/components/MultiYearItemPlanModal.vue';
 import { useMultiYearSettingsStore } from '@/domains/budget/store/multiYearSettings.js';
 import { FEATURES } from '@/features.js';
+
+defineProps({
+  panelBindings: { type: Object, default: () => ({}) },
+});
 
 // Pinned tabs and compact mode
 const planningStore = useMultiYearSettingsStore();

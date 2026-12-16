@@ -235,9 +235,9 @@ const i18nText = (key, fallback = '') => {
 
 // Local state
 const localGoals = ref({
-  enabled: props.initialGoals.enabled || false,
-  targetRevenue: props.initialGoals.targetRevenue || null,
-  targetDeficit: props.initialGoals.targetDeficit || null
+  enabled: props.initialGoals.enabled ?? false,
+  targetRevenue: props.initialGoals.targetRevenue ?? null,
+  targetDeficit: props.initialGoals.targetDeficit ?? null
 });
 
 // Auto-balance feature
@@ -334,19 +334,21 @@ const revenueGapMessage = computed(() => {
 });
 
 // Deficit/Surplus goal status
+const balancedBudgetOnTarget = computed(() => Math.abs(currentDeficit.value) < 2);
+
 const deficitPercentOfGoal = computed(() => {
-  if (!localGoals.value.targetDeficit || localGoals.value.targetDeficit === 0) return 100;
+  if (!localGoals.value.targetDeficit) return 100;
   // Compare current deficit with absolute target (prevent division by zero)
   const currentDeficitValue = props.currentSpending - props.currentRevenue;
   return (currentDeficitValue / Math.abs(localGoals.value.targetDeficit)) * 100;
 });
 
 const deficitStatusIcon = computed(() => {
-  if (!localGoals.value.targetDeficit) return '';
+  if (localGoals.value.targetDeficit === null) return '';
+  if (localGoals.value.targetDeficit === 0) return balancedBudgetOnTarget.value ? '✅' : '❌';
   
   const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit) ||
-                    localGoals.value.targetDeficit === 0;
+  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
   
   if (!signsMatch) {
     return '❌';
@@ -362,11 +364,11 @@ const deficitStatusIcon = computed(() => {
 });
 
 const deficitStatusClass = computed(() => {
-  if (!localGoals.value.targetDeficit) return '';
+  if (localGoals.value.targetDeficit === null) return '';
+  if (localGoals.value.targetDeficit === 0) return balancedBudgetOnTarget.value ? 'text-green-600' : 'text-red-600';
   
   const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit) ||
-                    localGoals.value.targetDeficit === 0;
+  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
   
   if (!signsMatch) {
     return 'text-red-600';
@@ -402,11 +404,16 @@ const deficitStatusColor = computed(() => {
 });
 
 const deficitStatusText = computed(() => {
-  if (!localGoals.value.targetDeficit) return '';
+  if (localGoals.value.targetDeficit === null) return '';
+  if (localGoals.value.targetDeficit === 0) {
+    if (balancedBudgetOnTarget.value) return i18nText('simulator.goals.status.onTarget', 'On Target');
+    return currentDeficit.value > 0
+      ? i18nText('simulator.goals.status.deficitTooLarge', 'Deficit is too large')
+      : i18nText('simulator.goals.status.surplusTooLarge', 'Surplus is too large');
+  }
   
   const currentDeficitValue = props.currentSpending - props.currentRevenue;
-  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit) ||
-                    localGoals.value.targetDeficit === 0;
+  const signsMatch = Math.sign(currentDeficitValue) === Math.sign(localGoals.value.targetDeficit);
   
   if (!signsMatch) {
     return localGoals.value.targetDeficit >= 0 
@@ -428,7 +435,7 @@ const deficitStatusText = computed(() => {
 });
 
 const deficitGapMessage = computed(() => {
-  if (!localGoals.value.targetDeficit) return '';
+  if (localGoals.value.targetDeficit === null) return '';
   
   const currentDeficitValue = props.currentSpending - props.currentRevenue;
   const gap = currentDeficitValue - localGoals.value.targetDeficit;
@@ -448,21 +455,25 @@ const deficitGapMessage = computed(() => {
 
 // Methods
 function normalizeGoalValue(value) {
-  return typeof value === 'number' && !Number.isNaN(value) ? value : null;
+  return Number.isFinite(value) ? value : null;
 }
 
 function syncGoalsToStore() {
-  const normalizedRevenue = normalizeGoalValue(localGoals.value.targetRevenue);
-  const normalizedDeficit = normalizeGoalValue(localGoals.value.targetDeficit);
-
-  budgetStore.budgetGoals = {
-    ...budgetStore.budgetGoals,
-    enabled: !!localGoals.value.enabled,
-    targetRevenue: normalizedRevenue,
-    revenueTarget: normalizedRevenue,
-    targetDeficit: normalizedDeficit,
-    deficitTarget: normalizedDeficit
+  const targetRevenue = normalizeGoalValue(localGoals.value.targetRevenue);
+  const targetDeficit = normalizeGoalValue(localGoals.value.targetDeficit);
+  localGoals.value.targetRevenue = targetRevenue;
+  localGoals.value.targetDeficit = targetDeficit;
+  const goals = {
+    enabled: localGoals.value.enabled,
+    targetRevenue,
+    revenueTarget: targetRevenue,
+    targetDeficit,
+    deficitTarget: targetDeficit
   };
+
+  if (Object.keys(goals).some(key => goals[key] !== budgetStore.budgetGoals[key])) {
+    budgetStore.budgetGoals = { ...budgetStore.budgetGoals, ...goals };
+  }
 }
 
 function updateGoals() {
@@ -575,13 +586,18 @@ function loadFromUrlParams() {
     const updatedGoals = { ...localGoals.value, enabled: true };
     
     if (revenueGoal !== undefined) {
-      updatedGoals.targetRevenue = parseFloat(revenueGoal);
+      updatedGoals.targetRevenue = normalizeGoalValue(parseFloat(revenueGoal));
     }
     
     if (deficitGoal !== undefined) {
-      updatedGoals.targetDeficit = parseFloat(deficitGoal);
+      updatedGoals.targetDeficit = normalizeGoalValue(parseFloat(deficitGoal));
     }
-    
+
+    // Ignore the URL update we just made for a local edit.
+    if (localGoals.value.enabled &&
+        updatedGoals.targetRevenue === localGoals.value.targetRevenue &&
+        updatedGoals.targetDeficit === localGoals.value.targetDeficit) return;
+
     localGoals.value = updatedGoals;
     updateGoals();
   }
@@ -590,15 +606,15 @@ function loadFromUrlParams() {
 // Watchers
 watch(() => props.initialGoals, (newGoals) => {
   if (newGoals) {
-    localGoals.value = { ...newGoals };
+    localGoals.value = {
+      enabled: newGoals.enabled ?? false,
+      targetRevenue: newGoals.targetRevenue ?? null,
+      targetDeficit: newGoals.targetDeficit ?? null
+    };
   }
 }, { deep: true });
 
-watch(() => route.query, (newQuery) => {
-  if (newQuery.revenueGoal !== undefined || newQuery.deficitGoal !== undefined) {
-    loadFromUrlParams();
-  }
-}, { deep: true });
+watch([() => route.query.revenueGoal, () => route.query.deficitGoal], loadFromUrlParams);
 
 // Initialize from URL params on mount
 onMounted(() => {

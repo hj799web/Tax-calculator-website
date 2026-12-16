@@ -941,7 +941,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         (cat) => !cat.isGroup
       );
       return mains.reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
+        (total, cat) => total + cat.baseAmount * (cat.adjustmentFactor ?? 1),
         0
       );
     },
@@ -949,7 +949,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     loansInvestmentsSpending() {
       const children = this.spendingCategories.loansInvestments.children;
       return Object.values(children).reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
+        (total, cat) => total + cat.baseAmount * (cat.adjustmentFactor ?? 1),
         0
       );
     },
@@ -957,7 +957,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     governmentOperationsSpending() {
       const children = this.spendingCategories.governmentOperations.children;
       return Object.values(children).reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
+        (total, cat) => total + cat.baseAmount * (cat.adjustmentFactor ?? 1),
         0
       );
     },
@@ -1017,7 +1017,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return (groupId) => {
         const children = this.getGroupChildren(groupId);
         return children.reduce(
-          (total, child) => total + child.baseAmount * child.adjustmentFactor,
+          (total, child) => total + child.baseAmount * (child.adjustmentFactor ?? 1),
           0
         );
       };
@@ -1035,7 +1035,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         const children = this.getGroupChildren(groupId);
         if (children.length === 0) return 1;
         const totalAmount = children.reduce((sum, child) => sum + child.baseAmount, 0);
-        const weightedFactor = children.reduce((sum, child) => sum + child.baseAmount * child.adjustmentFactor, 0);
+        const weightedFactor = children.reduce((sum, child) => sum + child.baseAmount * (child.adjustmentFactor ?? 1), 0);
         return totalAmount > 0 ? weightedFactor / totalAmount : 1;
       };
     },
@@ -2090,7 +2090,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         
         // Calculate and apply changes for each category
         adjustableCategories.forEach(item => {
-          const oldFactor = item.category.adjustmentFactor || 1;
+          const oldFactor = item.category.adjustmentFactor ?? 1;
           const baseAmount = item.category.baseAmount;
           
           // Calculate proportional adjustment

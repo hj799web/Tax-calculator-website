@@ -141,7 +141,7 @@
         v-if="FEATURES.PANEL_NAV"
         class="mb-4"
       >
-        <PanelHost />
+        <PanelHost :panel-bindings="panelBindings" />
       </div>
 
       <!-- Sub Navigation Bar -->
@@ -773,11 +773,11 @@ const sortedGovOpsChildren = computed(() => {
 function initializeLocalValues() {
   Object.values(budgetStore.spendingCategories).forEach(category => {
     if (!category.isGroup) {
-      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor || 1) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor ?? 1) * 100);
     } else if (category.children) {
-      spendingFactors.value[category.id] = Math.round(budgetStore.getGroupFactor(category.id) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round(budgetStore.getGroupFactor(category.id) * 100);
       Object.values(category.children).forEach(child => {
-        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor || 1) * 100) || 100;
+        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor ?? 1) * 100);
       });
     }
   });
@@ -864,26 +864,28 @@ function updateGoalStatus(statusData) {
   budgetStore.updateGoalStatus(statusData);
 }
 
-function updateBudgetGoals(goals) {
-  const normalize = (value) => (typeof value === 'number' && !Number.isNaN(value) ? value : null);
-  const normalizedRevenue = normalize(goals && goals.targetRevenue);
-  const normalizedDeficit = normalize(goals && goals.targetDeficit);
-
-  budgetStore.budgetGoals = {
-    ...budgetStore.budgetGoals,
-    enabled: typeof (goals && goals.enabled) === 'boolean' ? goals.enabled : budgetStore.budgetGoals.enabled,
-    targetRevenue: normalizedRevenue,
-    revenueTarget: normalizedRevenue,
-    targetDeficit: normalizedDeficit,
-    deficitTarget: normalizedDeficit
-  };
-
-  if (!budgetStore.budgetGoals.enabled && budgetStore.autoBalanceActive) {
-    budgetStore.toggleAutoBalance(false);
-  } else if (budgetStore.autoBalanceActive) {
+function updateBudgetGoals({ enabled }) {
+  // GoalTracker has already synced the values to Pinia and emits a separate
+  // auto-balance toggle when goals are disabled.
+  if (enabled && budgetStore.autoBalanceActive) {
     budgetStore.toggleAutoBalance(true);
   }
 }
+
+const panelBindings = computed(() => ({
+  results: {
+    simpleAutoBalanceActive: budgetStore.simpleAutoBalanceActive,
+    onResetBudget: resetBudget,
+    onSaveBudget: saveBudget,
+    onShareBudget: openSocialShareModal,
+    onToggleSimpleAutoBalance: toggleSimpleAutoBalance,
+  },
+  goals: {
+    'onUpdate:goals': updateBudgetGoals,
+    onGoalStatusChanged: updateGoalStatus,
+    onAutoBalanceToggled: toggleAutoBalance,
+  },
+}));
 
 function resetGovOpsSubcategories() {
   const govOps = budgetStore.spendingCategories.governmentOperations;
