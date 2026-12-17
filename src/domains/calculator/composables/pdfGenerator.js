@@ -1,146 +1,96 @@
-import { formatCurrency } from '../utils/chartUtils.js'
-import { storeToRefs } from 'pinia'
-import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
-import { handleError } from '@/utils/errorHandler.js';
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
+import { useCalculatorStore } from '../store/calculator.js'
+import { useYearStore } from '../store/year.js'
+import { useTaxResults } from './taxResults.js'
+import { useI18n } from '@/i18n'
 
-export const usePdfGenerator = () => {
-  const {
-    netFederalTaxPerPeriod,
-    netProvincialTaxPerPeriod,
-    pensionPlanContributionPerPeriod,
-    eiPremiumPerPeriod,
-    netIncomeAfterCreditsPerPeriod,
-    sortedBudgetCategories
-  } = storeToRefs(useCalculatorStore())
+// Standard PDF Helvetica supports French accents but not Intl's narrow no-break space.
+const pdfText = (text) => text.replace(/\u202f/g, '\u00a0')
+const sourceUrl = 'https://hj799web.github.io/Tax-calculator-website/'
+
+const budgetSources = {
+  '2022-2023': { label: 'publicAccounts2022', categoryYear: '2022' },
+  '2023-2024': { label: 'budget2023', categoryYear: '2024' },
+  '2025-26': { label: 'budget2025', categoryYear: '2025' },
+}
+
+export function usePdfGenerator(results = useTaxResults()) {
+  const calculator = useCalculatorStore()
+  const year = useYearStore()
+  const { t } = useI18n()
+  const { rows, incomeAndFiling, region, period, notes, formatCurrency, formatPercent } = results
 
   const exportToPDF = async () => {
+    if (!calculator.provinceCode || calculator.hasInvalidAmounts) return false
     try {
-      const doc = new jsPDF('p', 'mm', 'a4');
-      const pageWidth = doc.internal.pageSize.getWidth();
-      const margin = 20;
-      let currentHeight = margin;
-
-      try {
-        // Header
-        doc.setFontSize(6)
-        doc.setFont('helvetica', 200);
-        doc.text(
-          'Exported from: Canada Income Tax Calculator - https://hj799web.github.io/Tax-calculator-website/',
-          pageWidth - 4,
-          4,
-          { align: 'right' }
-        )
-
-        // Title
-        doc.setFontSize(20);
-        doc.setFont('helvetica', 'bold');
-        doc.text(
-          'Canada Income Tax',
-          pageWidth / 2,
-          currentHeight,
-          { align: 'center' }
-        );
-        currentHeight += 6;
-        doc.setFontSize(14);
-        doc.text(
-          '&',
-          pageWidth / 2,
-          currentHeight,
-          { align: 'center' }
-        );
-        currentHeight += 6;
-        doc.setFontSize(20);
-        doc.text(
-          'Federal Budget Breakdown',
-          pageWidth / 2,
-          currentHeight,
-          { align: 'center' }
-        );
-        currentHeight += 10;
-
-        // Date
-        doc.setFontSize(14);
-        doc.setFont('helvetica', 'normal');
-        const exportDate = new Date().toLocaleDateString('en-CA');
-        doc.text(`${exportDate}`, pageWidth / 2, currentHeight, { align: 'center' });
-        currentHeight += 10;
-
-        // Tax Calculations Table
-        doc.setFontSize(14);
-        doc.setFont('helvetica', 'bold');
-        doc.text('Tax Calculations', margin, currentHeight);
-        currentHeight += 8;
-
-        const taxCalcData = [
-          ['Federal Tax Per Period', formatCurrency(netFederalTaxPerPeriod.value)],
-          ['Provincial Tax Per Period', formatCurrency(netProvincialTaxPerPeriod.value)],
-          ['CPP/QPP Per Period', formatCurrency(pensionPlanContributionPerPeriod.value)],
-          ['EI Premium Per Period', formatCurrency(eiPremiumPerPeriod.value)],
-          ['Net Income Per Period', formatCurrency(netIncomeAfterCreditsPerPeriod.value)],
-        ];
-
-        autoTable(doc, {
-          startY: currentHeight,
-          head: [['Description', 'Amount']],
-          body: taxCalcData,
-          theme: 'grid',
-          styles: { fontSize: 12, cellPadding: 3 },
-          headStyles: { fillColor: [41, 128, 185] },
-          margin: { left: margin, right: margin },
-        });
-        currentHeight = doc.previousAutoTable.finalY + 10;
-
-        // Federal Budget Allocation for Budget Categories
-        doc.setFontSize(14);
-        doc.setFont('helvetica', 'bold');
-        doc.text('Total Federal Tax Allocated', margin, currentHeight);
-        currentHeight += 8;
-
-        // We pull from sortedBudgetCategories, which has allocatedAmount & percentage
-        const allocatedRows = sortedBudgetCategories.value.map(cat => [
-          cat.name,
-          formatCurrency(cat.allocatedAmount),
-          cat.percentage.toFixed(2) + '%',
-        ]);
-
-        autoTable(doc, {
-          startY: currentHeight,
-          head: [['Category', 'Allocated Amount', 'Percentage']],
-          body: allocatedRows,
-          theme: 'grid',
-          styles: { fontSize: 12, cellPadding: 3 },
-          headStyles: { fillColor: [41, 128, 185] },
-          margin: { left: margin, right: margin },
-        });
-        currentHeight = doc.previousAutoTable.finalY + 10;
-
-        doc.setFontSize(8)
-        doc.setFont('helvetica', 'italic')
-        doc.text('All values presented in this document are approximations', margin, currentHeight)
-
-        // Footer
-        doc.setFontSize(6)
-        doc.setFont('helvetica', 200);
-        doc.text(
-          'Exported from: Canada Income Tax Calculator - https://hj799web.github.io/Tax-calculator-website/',
-          pageWidth - 4,
-          doc.internal.pageSize.getHeight() - 4,
-          { align: 'right' }
-        )
-        doc.save('Tax_and_Budget_Breakdown_Approx.pdf');
-        return true;
-      } catch (pdfError) {
-        throw new Error(`Failed to generate PDF content: ${pdfError.message}`);
+      const doc = new jsPDF({ format: 'a4' })
+      const margin = 16
+      const width = doc.internal.pageSize.getWidth() - 2 * margin
+      let y = margin
+      const write = (text, size = 10, style = 'normal') => {
+        doc.setFont('helvetica', style)
+        doc.setFontSize(size)
+        const lines = doc.splitTextToSize(pdfText(text), width)
+        doc.text(lines, margin, y)
+        y += lines.length * size * 0.41 + 2
       }
+
+      write(t('result.pdf.title'), 18, 'bold')
+      write(`${incomeAndFiling.value} · ${region.value} · ${period.value}`)
+      for (const note of notes.value) write(note, 9)
+
+      const tableOptions = {
+        theme: 'grid',
+        styles: { fontSize: 10, cellPadding: 2 },
+        headStyles: { fillColor: [41, 128, 185] },
+        margin: { top: margin, left: margin, right: margin, bottom: margin },
+      }
+      const description = t('result.pdf.description')
+      const amount = t('federalBudget.table.amount')
+      autoTable(doc, {
+        ...tableOptions,
+        startY: y + 2,
+        head: [[description, t('result.pdf.amountCad', { amount }), t('result.pdf.shareOfGross')]],
+        body: rows.value.map((row) => [row.label, row.formattedAmount, row.formattedShare].map(pdfText)),
+      })
+
+      // This dataset is independent of the selected income year and may be reused across tax years.
+      const source = budgetSources[year.budgetYear]
+      if (source) {
+        const allocatedRows = calculator.sortedBudgetCategories.map((cat) => {
+          const key = `federalBudget.categories.y${source.categoryYear}.${cat.key}`
+          const name = t(key)
+          return [
+            name === key ? cat.name : name,
+            formatCurrency(cat.allocatedAmount),
+            formatPercent(cat.percentage / 100),
+          ].map(pdfText)
+        })
+        autoTable(doc, {
+          ...tableOptions,
+          startY: doc.lastAutoTable.finalY + 8,
+          head: [
+            [{ content: t(`result.pdf.${source.label}`), colSpan: 3 }],
+            [t('federalBudget.table.category'), t('result.pdf.amountCad', { amount }), t('result.pdf.shareOfAllocation')],
+          ],
+          body: allocatedRows,
+        })
+      }
+
+      for (let page = 1; page <= doc.getNumberOfPages(); page += 1) {
+        doc.setPage(page)
+        doc.setFont('helvetica', 'normal')
+        doc.setFontSize(7)
+        doc.text(t('result.pdf.source', { url: sourceUrl }), margin, doc.internal.pageSize.getHeight() - 7)
+      }
+      doc.save(t('result.pdf.fileName', { incomeYear: year.selectedTaxYear }))
+      return true
     } catch (err) {
-      handleError(err, (msg) => {
-        console.error('Error generating PDF:', msg);
-      });
-      return false;
+      console.error('Error generating calculator PDF:', err)
+      return false
     }
   }
 
   return { exportToPDF }
-} 
+}

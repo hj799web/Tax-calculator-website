@@ -1,61 +1,33 @@
-import { handleError } from '@/utils/errorHandler.js';
+import { handleError } from './errorHandler.js';
+import { SUPPORTED_TAX_YEARS } from '../domains/calculator/constants/annualParameters.js';
+import { monetaryAmountError } from '../domains/calculator/utils/monetaryInput.js';
+
+const optionalCalculatorAmount = {
+  type: 'number',
+  validate(value) {
+    const error = monetaryAmountError(value);
+    return error ? { valid: false, error } : { valid: true };
+  }
+};
 
 // Validation schemas for different store actions
 export const validationSchemas = {
   calculator: {
-    income: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
+    income: optionalCalculatorAmount,
     selectedRegion: {
       type: 'string',
       allowedValues: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Northwest Territories', 'Nunavut', 'Yukon'],
       required: true
     },
-    selfEmploymentIncome: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    capitalGainsBeforeJune25: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    capitalGainsAfterJune25: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    eligibleDividends: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    ineligibleDividends: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    otherIncome: {
-      type: 'number',
-      min: 0,
-      max: 1000000000,
-      required: false
-    },
-    rrspDeduction: {
-      type: 'number',
-      min: 0,
-      max: 29210,
-      required: false
-    },
+    selfEmploymentIncome: optionalCalculatorAmount,
+    capitalGainsBeforeJune25: optionalCalculatorAmount,
+    capitalGainsAfterJune25: optionalCalculatorAmount,
+    eligibleDividends: optionalCalculatorAmount,
+    ineligibleDividends: optionalCalculatorAmount,
+    otherIncome: optionalCalculatorAmount,
+    rrspDeduction: optionalCalculatorAmount,
+    medicalExpenses: optionalCalculatorAmount,
+    quebecSpouseNetIncome: optionalCalculatorAmount,
     maritalStatus: {
       type: 'string',
       allowedValues: ['Single', 'Married or Common-Law', 'Separated', 'Divorced', 'Widowed'],
@@ -165,7 +137,7 @@ export const validationSchemas = {
   year: {
     selectedTaxYear: {
       type: 'string',
-      allowedValues: ['2023', '2024', '2025'],
+      allowedValues: SUPPORTED_TAX_YEARS,
       required: true
     }
   },
@@ -312,9 +284,10 @@ export const budgetValidationSchemas = {
   }
 };
 
-// Validation functions
 export function validateValue(value, schema) {
   try {
+    if (schema.validate) return schema.validate(value);
+
     // Type validation
     if (schema.type && typeof value !== schema.type) {
       return { valid: false, error: `Expected ${schema.type}, got ${typeof value}` };

@@ -1,24 +1,12 @@
 import { defineStore, storeToRefs } from "pinia";
-import { ref, computed } from "vue";
+import { ref, computed, reactive, watch } from "vue";
 import { useSalaryStore } from '@/domains/calculator/store/salary.js'
 import { useYearStore } from '@/domains/calculator/store/year.js'
 import { useConfigStore } from "@/domains/calculator/store/config.js";
 import { createValidatedAction } from '@/utils/storeActionWrapper.js';
+import { validateStoreAction } from '@/utils/storeValidation.js';
 import { useI18n } from '@/i18n';
 import {
-  calculateBracketTax,
-  calculateDividendTaxCredit,
-  calculateEffectiveBPA,
-  calculateQuebecAbatement,
-  calculateEiPremiumYearAware,
-  calculateCppContributions,
-  calculateQppContributions,
-  calculateQpipContributionYearAware,
-  computeFederalBPAForIncome,
-  computeMedicalExpensesThreshold,
-} from '../utils/taxCalculations.js';
-import {
-  TAX_PARAMS_BY_YEAR,
   getTaxParams,
   getProvincialBrackets,
   getContributionsForProvince,
@@ -26,19 +14,10 @@ import {
   deriveSharesFromBudgetCategories,
 } from "../constants/taxData.js";
 
-let didBpaSanityCheck = false;
-
-const warnOnce = (() => {
-  const seen = new Set();
-  return (key, message, meta) => {
-    if (process.env.NODE_ENV !== 'production' && !seen.has(key)) {
-      seen.add(key);
-      console.warn(message, meta || '');
-    }
-  };
-})();
-
-const safeNumber = (value) => (Number.isFinite(value) ? value : 0);
+import { calculateAnnualIncome } from '../utils/annualIncome.js';
+import { calculateFederalTax, calculateQuebecTax, resolveQuebecMedicalSpouseStatus } from '../utils/federalQuebecTax.js';
+import { calculateRegionalTax } from '../utils/regionalTax.js';
+import { parseMonetaryInput } from '../utils/monetaryInput.js';
 
 // Province name to code mapping
 const provinceCodeMap = {
@@ -87,250 +66,158 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const rrspDeduction = ref(undefined)
   const medicalExpenses = ref(undefined)
   const maritalStatus = ref('')
+  const quebecHadSpouse = ref(undefined)
+  const quebecSpouseNetIncome = ref(undefined)
   const numberOfDependents = ref(undefined)
   const numberOfChildrenUnder18 = ref(undefined)
   const numberOfDependentsWithDisabilities = ref(undefined)
 
-  const federalDividendTaxCredit = computed(() => {
-    return calculateDividendTaxCredit(
-      grossedUpEligibleDividends.value,
-      grossedUpIneligibleDividends.value
-    );
-  });
+  const monetaryFields = {
+    income, selfEmploymentIncome, capitalGainsBeforeJune25, capitalGainsAfterJune25,
+    eligibleDividends, ineligibleDividends, otherIncome, rrspDeduction, medicalExpenses,
+    quebecSpouseNetIncome,
+  };
+  const monetaryDrafts = reactive({});
+  const hasInvalidAmounts = computed(() => Object.entries(monetaryDrafts).some(([field, draft]) =>
+    !!draft.error && (field !== 'quebecSpouseNetIncome' || requiresQuebecSpouseNetIncome.value)
+  ));
 
-  const regularIncome = computed(() =>
-    (income.value || 0) +
-    (selfEmploymentIncome.value || 0) +
-    (otherIncome.value || 0)
-  );
-
-  const totalCapitalGains = computed(() =>
-    (capitalGainsBeforeJune25.value || 0) + (capitalGainsAfterJune25.value || 0)
-  );
-
-  const grossedUpEligibleDividends = computed(() =>
-    (eligibleDividends.value || 0) * 1.38
-  );
-  const grossedUpIneligibleDividends = computed(() =>
-    (ineligibleDividends.value || 0) * 1.15
-  );
-
-  const taxableCapitalGains = computed(() => 0.5 * totalCapitalGains.value);
-
-  const annualRegularIncome = computed(() => regularIncome.value * periodMultiplier.value);
-  const annualTaxableCapitalGains = computed(() => taxableCapitalGains.value * periodMultiplier.value);
-  const annualRrspDeduction = computed(() => (rrspDeduction.value || 0) * periodMultiplier.value);
-
-  const currentTaxParams = computed(() => getTaxParams(yearStore.selectedTaxYear));
-  if (process.env.NODE_ENV !== 'production' && !didBpaSanityCheck) {
-    didBpaSanityCheck = true;
-    ['2023', '2024', '2025'].forEach((yearKey) => {
-      const params = TAX_PARAMS_BY_YEAR[yearKey];
-      if (!params || !params.bpaPhaseOut) {
-        warnOnce(`bpa-missing-${yearKey}`, `Missing BPA phase-out params for ${yearKey}`);
-        return;
-      }
-      const base = params.federalBasicPersonalAmount;
-      const { start, end } = params.bpaPhaseOut;
-      const samples = [0, start, (start + end) / 2, end + 1000].filter(Number.isFinite);
-      samples.forEach((income) => {
-        const val = computeFederalBPAForIncome(base, params.bpaPhaseOut, income);
-        if (!Number.isFinite(val)) {
-          warnOnce(`bpa-nan-${yearKey}`, `BPA calculation produced NaN for ${yearKey}`, { income, val });
-        }
-      });
-    });
+  function setMonetaryInput(field, text, locale) {
+    if (!Object.hasOwn(monetaryFields, field)) throw new RangeError(`Unknown monetary field: ${field}`);
+    const { error, value } = parseMonetaryInput(text, locale);
+    monetaryDrafts[field] = { text, locale, error };
+    monetaryFields[field].value = value;
   }
 
-  const currentFederalTaxBrackets = computed(() => currentTaxParams.value.federalBrackets);
+  const setAmount = field => value => {
+    const { valid, error } = validateStoreAction('calculator', field, value);
+    if (valid) delete monetaryDrafts[field];
+    else monetaryDrafts[field] = { text: String(value), error };
+    monetaryFields[field].value = valid ? value : undefined;
+    return valid;
+  };
 
-  const currentFederalBasicPersonalAmount = computed(() => currentTaxParams.value.federalBasicPersonalAmount);
-
-  const currentProvincialBasicPersonalAmounts = computed(() => currentTaxParams.value.provincialBasicPersonalAmounts);
-
-  // Provincial BPA (no marital status adjustment)
-  const effectiveProvincialBPA = computed(() => {
-    if (!selectedRegion.value) return 0;
-    const provinceCode = provinceCodeMap[selectedRegion.value];
-    if (!provinceCode) return 0;
-    const basePA = currentProvincialBasicPersonalAmounts.value[provinceCode] || 0;
-    return calculateEffectiveBPA(basePA);
-  });
-
-  // Full Fed Taxable
-  const totalFederalTaxableIncome = computed(() => {
-    let base = annualRegularIncome.value +
-      annualTaxableCapitalGains.value +
-      (grossedUpEligibleDividends.value * periodMultiplier.value) +
-      (grossedUpIneligibleDividends.value * periodMultiplier.value);
-    base -= annualRrspDeduction.value;
-    return Math.max(0, base);
-  });
-
-  // Get current year tax credits
-  const currentTaxCredits = computed(() => currentTaxParams.value.credits || {});
-
-  // Federal BPA with phase-out for high income
-  const federalBpaCreditAnnual = computed(() => {
-    const baseEnhanced = currentFederalBasicPersonalAmount.value;
-    const phaseOut = currentTaxParams.value?.bpaPhaseOut;
-    const incomeForPhase = totalFederalTaxableIncome.value; // proxy; ideally net income
-    const bpa = computeFederalBPAForIncome(baseEnhanced, phaseOut, incomeForPhase);
-    if (!Number.isFinite(bpa)) {
-      warnOnce('bpa-credit-nan', 'BPA credit computed NaN; defaulting to 0', { bpa, phaseOut });
-      return 0;
+  const provinceCode = computed(() => {
+    if (!selectedRegion.value) return null;
+    if (!Object.hasOwn(provinceCodeMap, selectedRegion.value)) {
+      throw new RangeError(`Unsupported province or territory: ${selectedRegion.value}`);
     }
-    return bpa * 0.15; // Apply at lowest federal rate
+    return provinceCodeMap[selectedRegion.value];
   });
-
-  // Canada Employment Amount credit (non-refundable) for employment income
-  const ceaCreditAnnual = computed(() => {
-    const cea = currentTaxCredits.value.employmentAmount || 0;
-    return (annualRegularIncome.value > 0) ? cea * 0.15 : 0;
-  });
-
-  // Dividend credit already computed as a tax credit amount
-  const federalDividendTaxCreditAnnual = computed(() => federalDividendTaxCredit.value * periodMultiplier.value);
-
-  // Basic federal tax before credits
-  const basicFederalTaxBeforeCreditsAnnual = computed(() => {
-    return calculateBracketTax(totalFederalTaxableIncome.value, currentFederalTaxBrackets.value);
-  });
-
-  // Basic federal tax after credits
-  const basicFederalTaxAfterCreditsAnnual = computed(() => {
-    const credits = safeNumber(federalBpaCreditAnnual.value)
-      + safeNumber(ceaCreditAnnual.value)
-      + safeNumber(federalDividendTaxCreditAnnual.value)
-      + safeNumber(medicalExpensesCreditAnnual.value);
-    return Math.max(basicFederalTaxBeforeCreditsAnnual.value - credits, 0);
-  });
-
-  // Fed Tax (with Quebec abatement applied after credits)
-  const netFederalTaxAnnual = computed(() => {
-    let tax = basicFederalTaxAfterCreditsAnnual.value;
-    if (selectedRegion.value === 'Quebec') {
-      tax -= calculateQuebecAbatement(tax); // 16.5% of basic federal tax after credits
-    }
-    return Math.max(tax, 0);
-  });
-
-  // Provincial
-  const netProvincialTaxAnnual = computed(() => {
-    if (!selectedRegion.value || totalFederalTaxableIncome.value <= 0) return 0;
-    const provinceCode = provinceCodeMap[selectedRegion.value];
-    if (!provinceCode) return 0;
-    const brackets = getProvincialBrackets(yearStore.selectedTaxYear, provinceCode);
-    if (!brackets) return 0;
-    let provTaxable = totalFederalTaxableIncome.value - effectiveProvincialBPA.value;
-    provTaxable = Math.max(provTaxable, 0);
-    let provTax = calculateBracketTax(provTaxable, brackets);
-    return Math.max(provTax, 0);
-  });
-
-  // CPP/QPP (year-aware)
-  const pensionPlanContributionAnnual = computed(() => {
-    const baseIncome = annualRegularIncome.value;
-    const isSelfEmployed = (selfEmploymentIncome.value || 0) > 0;
-    const provinceCode = provinceCodeMap[selectedRegion.value];
-    const contrib = getContributionsForProvince(yearStore.selectedTaxYear, provinceCode);
-    const isQc = provinceCode === 'QC';
-    return isQc
-      ? calculateQppContributions(baseIncome, isSelfEmployed, contrib)
-      : calculateCppContributions(baseIncome, isSelfEmployed, contrib);
-  });
-
-  // EI (year-aware)
-  const eiPremiumAnnual = computed(() => {
-    const provinceCode = selectedRegion.value === 'Quebec' ? 'QC' : null;
-    const contrib = getContributionsForProvince(yearStore.selectedTaxYear, provinceCode);
-    // Prefer explicit EI params; fallback to province code
-    return calculateEiPremiumYearAware(annualRegularIncome.value, contrib.ei || provinceCode, yearStore.selectedTaxYear);
-  });
-
-  // QPIP (Quebec only, year-aware)
-  const qpipContributionAnnual = computed(() => {
-    if (selectedRegion.value === 'Quebec') {
-      const contrib = getContributionsForProvince(yearStore.selectedTaxYear, 'QC');
-      return calculateQpipContributionYearAware(annualRegularIncome.value, contrib.qpip || yearStore.selectedTaxYear);
-    }
-    return 0;
-  });
-
-  // Medical expenses credit (non-refundable)
-  const medicalExpensesCreditAnnual = computed(() => {
-    const fixed = currentTaxCredits.value.medicalExpensesThreshold || 0;
-    const threshold = computeMedicalExpensesThreshold(totalFederalTaxableIncome.value, fixed);
-    const claimed = Math.max(((medicalExpenses.value || 0) * periodMultiplier.value) - threshold, 0);
-    return claimed * 0.15;
-  });
-
-  // UI gating for Digital News Subscription Credit (allowed only up to 2024)
-  const digitalNewsAllowed = computed(() => Number(yearStore.selectedTaxYear) <= 2024);
-
-  // Net Income
-  const netIncomeAfterCreditsAnnual = computed(() => {
-    const totalTax = netFederalTaxAnnual.value + netProvincialTaxAnnual.value
-      + pensionPlanContributionAnnual.value + eiPremiumAnnual.value + qpipContributionAnnual.value;
-    // For net, approximate using the sum of actual (non-grossed) dividends + half CG + T4.
-    const totalGrossAnnual =
-      annualRegularIncome.value +
-      annualTaxableCapitalGains.value +
-      (eligibleDividends.value || 0) * periodMultiplier.value +
-      (ineligibleDividends.value || 0) * periodMultiplier.value;
-    const net = totalGrossAnnual - totalTax;
-    return Math.max(net, 0);
-  });
-
-  // Per-period
-  const netFederalTaxPerPeriod = computed(() => netFederalTaxAnnual.value / periodMultiplier.value);
-  const netProvincialTaxPerPeriod = computed(() => netProvincialTaxAnnual.value / periodMultiplier.value);
-  const pensionPlanContributionPerPeriod = computed(() =>
-    pensionPlanContributionAnnual.value / periodMultiplier.value
+  const quebecMedicalSpouseStatus = computed(() =>
+    resolveQuebecMedicalSpouseStatus(maritalStatus.value, quebecHadSpouse.value)
   );
-  const eiPremiumPerPeriod = computed(() => eiPremiumAnnual.value / periodMultiplier.value);
-  const qpipContributionPerPeriod = computed(() => qpipContributionAnnual.value / periodMultiplier.value);
-  const netIncomeAfterCreditsPerPeriod = computed(() =>
-    netIncomeAfterCreditsAnnual.value / periodMultiplier.value
+  const needsQuebecMedicalSpouseConfirmation = computed(() =>
+    resolveQuebecMedicalSpouseStatus(maritalStatus.value) === 'unknown'
+  );
+  const requiresQuebecSpouseNetIncome = computed(() =>
+    provinceCode.value === 'QC' && medicalExpenses.value > 0 && quebecMedicalSpouseStatus.value === 'spouse'
+  );
+  // An answer to line 12 should not be carried over to a different marital status.
+  watch(maritalStatus, () => { quebecHadSpouse.value = undefined; }, { flush: 'sync' });
+
+  const totalCapitalGains = computed(() =>
+    (capitalGainsBeforeJune25.value ?? 0) + (capitalGainsAfterJune25.value ?? 0)
+  );
+  const currentTaxParams = computed(() => getTaxParams(yearStore.selectedTaxYear));
+  const annualIncome = computed(() => {
+    if (!provinceCode.value || hasInvalidAmounts.value) return null;
+    const year = yearStore.selectedTaxYear;
+    return calculateAnnualIncome({
+      year,
+      region: provinceCode.value,
+      contributions: getContributionsForProvince(year, provinceCode.value),
+      salary: income.value ?? 0,
+      periodMultiplier: periodMultiplier.value,
+      selfEmploymentIncome: selfEmploymentIncome.value ?? 0,
+      otherIncome: otherIncome.value ?? 0,
+      eligibleDividends: eligibleDividends.value ?? 0,
+      ineligibleDividends: ineligibleDividends.value ?? 0,
+      capitalGains: totalCapitalGains.value,
+      rrspDeduction: rrspDeduction.value ?? 0,
+    });
+  });
+  const annualField = name => computed(() => annualIncome.value?.[name] ?? 0);
+  const grossCashAnnual = annualField('grossCash');
+  const pensionPlanContributionAnnual = annualField('pension');
+  const eiPremiumAnnual = annualField('ei');
+  const qpipContributionAnnual = annualField('qpip');
+
+  const returnInputs = computed(() => annualIncome.value && ({
+    ...annualIncome.value,
+    year: yearStore.selectedTaxYear,
+    region: provinceCode.value,
+    params: currentTaxParams.value,
+    medicalExpenses: medicalExpenses.value ?? 0,
+    maritalStatus: maritalStatus.value,
+  }));
+  const federalReturn = computed(() => returnInputs.value && calculateFederalTax(returnInputs.value));
+  const regionalReturn = computed(() => {
+    const inputs = returnInputs.value;
+    if (!inputs) return null;
+    const { year, region, params } = inputs;
+    const brackets = getProvincialBrackets(year, region);
+    if (region !== 'QC') {
+      return calculateRegionalTax({
+        ...inputs,
+        brackets,
+        params: {
+          personalAmountMax: params.provincialBasicPersonalAmounts[region],
+          phaseOut: params.bpaPhaseOut,
+          employmentCap: params.credits.employmentAmount,
+        },
+      });
+    }
+
+    const { employee } = inputs.pensionBreakdown;
+    return calculateQuebecTax({
+      ...inputs,
+      brackets,
+      bpa: params.provincialBasicPersonalAmounts.QC,
+      hadSpouse: quebecHadSpouse.value,
+      spouseNetIncome: quebecSpouseNetIncome.value,
+      // Schedule F line 43.1 excludes the employee enhanced QPP deduction.
+      healthServicesFundDeduction: inputs.pensionDeduction + inputs.qpipDeduction
+        - employee.firstAdditional - employee.secondAdditional,
+    });
+  });
+  const netFederalTaxAnnual = computed(() => federalReturn.value?.tax ?? 0);
+  const healthServicesFundContributionAnnual = computed(() => regionalReturn.value?.healthServicesFund ?? 0);
+  const netProvincialTaxAnnual = computed(() => provinceCode.value === 'QC'
+    ? (regionalReturn.value?.base ?? 0)
+    : (regionalReturn.value?.tax ?? 0)
   );
 
-  const totalTaxPerPeriod = computed(() =>
-    netFederalTaxPerPeriod.value +
-    netProvincialTaxPerPeriod.value +
-    pensionPlanContributionPerPeriod.value +
-    eiPremiumPerPeriod.value +
-    qpipContributionPerPeriod.value
+  const incomeTaxAnnual = computed(() => netFederalTaxAnnual.value + netProvincialTaxAnnual.value);
+  const totalContributionsAnnual = computed(() =>
+    pensionPlanContributionAnnual.value + eiPremiumAnnual.value + qpipContributionAnnual.value
+    + healthServicesFundContributionAnnual.value
   );
+  const totalDeductionsAnnual = computed(() => incomeTaxAnnual.value + totalContributionsAnnual.value);
+  const netIncomeAfterCreditsAnnual = computed(() => grossCashAnnual.value - totalDeductionsAnnual.value);
 
-  // % breakdown
-  const baseForPercent = computed(() => {
-    return (
-      annualRegularIncome.value +
-      annualTaxableCapitalGains.value +
-      (eligibleDividends.value || 0) * periodMultiplier.value +
-      (ineligibleDividends.value || 0) * periodMultiplier.value
-    );
-  });
-  const federalTaxPercentage = computed(() => {
-    if (baseForPercent.value <= 0) return '0.0';
-    return ((netFederalTaxAnnual.value / baseForPercent.value) * 100).toFixed(1);
-  });
-  const provincialTaxPercentage = computed(() => {
-    if (baseForPercent.value <= 0) return '0.0';
-    return ((netProvincialTaxAnnual.value / baseForPercent.value) * 100).toFixed(1);
-  });
-  const cppTaxPercentage = computed(() => {
-    if (baseForPercent.value <= 0) return '0.0';
-    return ((pensionPlanContributionAnnual.value / baseForPercent.value) * 100).toFixed(1);
-  });
-  const eiTaxPercentage = computed(() => {
-    if (baseForPercent.value <= 0) return '0.0';
-    return ((eiPremiumAnnual.value / baseForPercent.value) * 100).toFixed(1);
-  });
-  const qpipTaxPercentage = computed(() => {
-    if (baseForPercent.value <= 0) return '0.0';
-    return ((qpipContributionAnnual.value / baseForPercent.value) * 100).toFixed(1);
-  });
+  const perPeriod = amount => computed(() => amount.value / periodMultiplier.value);
+  const grossCashPerPeriod = perPeriod(grossCashAnnual);
+  const netFederalTaxPerPeriod = perPeriod(netFederalTaxAnnual);
+  const netProvincialTaxPerPeriod = perPeriod(netProvincialTaxAnnual);
+  const pensionPlanContributionPerPeriod = perPeriod(pensionPlanContributionAnnual);
+  const eiPremiumPerPeriod = perPeriod(eiPremiumAnnual);
+  const qpipContributionPerPeriod = perPeriod(qpipContributionAnnual);
+  const healthServicesFundContributionPerPeriod = perPeriod(healthServicesFundContributionAnnual);
+  const incomeTaxPerPeriod = perPeriod(incomeTaxAnnual);
+  const totalContributionsPerPeriod = perPeriod(totalContributionsAnnual);
+  const totalTaxPerPeriod = perPeriod(totalDeductionsAnnual);
+  const netIncomeAfterCreditsPerPeriod = perPeriod(netIncomeAfterCreditsAnnual);
+
+  const shareOfGross = amount => computed(() =>
+    grossCashAnnual.value > 0 ? ((amount.value / grossCashAnnual.value) * 100).toFixed(1) : '0.0'
+  );
+  const federalTaxPercentage = shareOfGross(netFederalTaxAnnual);
+  const provincialTaxPercentage = shareOfGross(netProvincialTaxAnnual);
+  const cppTaxPercentage = shareOfGross(pensionPlanContributionAnnual);
+  const eiTaxPercentage = shareOfGross(eiPremiumAnnual);
+  const qpipTaxPercentage = shareOfGross(qpipContributionAnnual);
+  const healthServicesFundPercentage = shareOfGross(healthServicesFundContributionAnnual);
 
   // Spending source & derived shares (federal-only allocation)
   const spendingSource = computed(() => getSpendingSource(yearStore.budgetYear));
@@ -424,45 +311,27 @@ export const useCalculatorStore = defineStore('calculator', () => {
 
   // Validated actions
   const actions = {
-    setIncome: createValidatedAction('calculator', 'income', function(value) {
-      income.value = value;
-    }),
+    setIncome: setAmount('income'),
 
     setSelectedRegion: createValidatedAction('calculator', 'selectedRegion', function(region) {
       selectedRegion.value = region;
     }),
 
-    setSelfEmploymentIncome: createValidatedAction('calculator', 'selfEmploymentIncome', function(value) {
-      selfEmploymentIncome.value = value;
-    }),
+    setSelfEmploymentIncome: setAmount('selfEmploymentIncome'),
+    setCapitalGainsBeforeJune25: setAmount('capitalGainsBeforeJune25'),
+    setCapitalGainsAfterJune25: setAmount('capitalGainsAfterJune25'),
+    setEligibleDividends: setAmount('eligibleDividends'),
+    setIneligibleDividends: setAmount('ineligibleDividends'),
+    setOtherIncome: setAmount('otherIncome'),
+    setRrspDeduction: setAmount('rrspDeduction'),
+    setMedicalExpenses: setAmount('medicalExpenses'),
 
-    setCapitalGainsBeforeJune25: createValidatedAction('calculator', 'capitalGainsBeforeJune25', function(value) {
-      capitalGainsBeforeJune25.value = value;
-    }),
+    setQuebecHadSpouse: function(value) {
+      if (value !== undefined && typeof value !== 'boolean') return false;
+      quebecHadSpouse.value = value;
+    },
 
-    setCapitalGainsAfterJune25: createValidatedAction('calculator', 'capitalGainsAfterJune25', function(value) {
-      capitalGainsAfterJune25.value = value;
-    }),
-
-    setEligibleDividends: createValidatedAction('calculator', 'eligibleDividends', function(value) {
-      eligibleDividends.value = value;
-    }),
-
-    setIneligibleDividends: createValidatedAction('calculator', 'ineligibleDividends', function(value) {
-      ineligibleDividends.value = value;
-    }),
-
-    setOtherIncome: createValidatedAction('calculator', 'otherIncome', function(value) {
-      otherIncome.value = value;
-    }),
-
-    setRrspDeduction: createValidatedAction('calculator', 'rrspDeduction', function(value) {
-      rrspDeduction.value = value;
-    }),
-
-    setMedicalExpenses: createValidatedAction('calculator', 'medicalExpenses', function(value) {
-      medicalExpenses.value = value;
-    }),
+    setQuebecSpouseNetIncome: setAmount('quebecSpouseNetIncome'),
 
     setMaritalStatus: createValidatedAction('calculator', 'maritalStatus', function(status) {
       maritalStatus.value = status;
@@ -483,15 +352,9 @@ export const useCalculatorStore = defineStore('calculator', () => {
     // Reset all calculator data
     resetCalculator: function() {
       selectedRegion.value = '';
-      income.value = undefined;
-      selfEmploymentIncome.value = undefined;
-      capitalGainsBeforeJune25.value = undefined;
-      capitalGainsAfterJune25.value = undefined;
-      eligibleDividends.value = undefined;
-      ineligibleDividends.value = undefined;
-      otherIncome.value = undefined;
-      rrspDeduction.value = undefined;
+      for (const field of Object.keys(monetaryFields)) setAmount(field)(undefined);
       maritalStatus.value = '';
+      quebecHadSpouse.value = undefined;
       numberOfDependents.value = undefined;
       numberOfChildrenUnder18.value = undefined;
       numberOfDependentsWithDisabilities.value = undefined;
@@ -509,16 +372,27 @@ export const useCalculatorStore = defineStore('calculator', () => {
     ineligibleDividends,
     otherIncome,
     rrspDeduction,
+    medicalExpenses,
+    monetaryDrafts,
+    hasInvalidAmounts,
     maritalStatus,
+    quebecHadSpouse,
+    quebecSpouseNetIncome,
     numberOfDependents,
     numberOfChildrenUnder18,
     numberOfDependentsWithDisabilities,
     
     // Computed values
-    regularIncome,
-    totalCapitalGains,
-    grossedUpEligibleDividends,
-    grossedUpIneligibleDividends,
+    provinceCode,
+    quebecMedicalSpouseStatus,
+    needsQuebecMedicalSpouseConfirmation,
+    requiresQuebecSpouseNetIncome,
+    annualIncome,
+    federalReturn,
+    regionalReturn,
+    grossCashPerPeriod,
+    incomeTaxPerPeriod,
+    totalContributionsPerPeriod,
     netFederalTaxAnnual,
     netFederalTaxPerPeriod,
     federalTaxPercentage,
@@ -530,15 +404,16 @@ export const useCalculatorStore = defineStore('calculator', () => {
     eiTaxPercentage,
     qpipContributionPerPeriod,
     qpipTaxPercentage,
+    healthServicesFundContributionPerPeriod,
+    healthServicesFundPercentage,
     totalTaxPerPeriod,
     netIncomeAfterCreditsPerPeriod,
     federalBudgetData,
     sortedBudgetData,
     sortedBudgetCategories,
-    medicalExpensesCreditAnnual,
-    digitalNewsAllowed,
     
     // Actions
+    setMonetaryInput,
     ...actions
   }
 })

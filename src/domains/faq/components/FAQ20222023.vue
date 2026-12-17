@@ -6,13 +6,13 @@
     <h2>FAQ - 2022-2023 Budget</h2>
     
     <h3>How accurate is the calculator?</h3>
-    <p>The calculator provides a close estimate based on the information you provide and the latest tax rates. However, it's a simplified model and doesn't account for all possible deductions, credits, or special situations.</p>
+    <p>The calculator estimates your income tax using the information you provide and the rules for the selected income year. It does not account for every deduction, credit, or special situation.</p>
     
     <h3>Does the calculator store my data?</h3>
     <p>No, all calculations are performed in your browser. No personal or financial information is stored on our servers.</p>
     
-    <h3>How often is the calculator updated?</h3>
-    <p>We update the calculator annually to reflect changes in tax rates, brackets, and government spending allocations. The current version uses 2022-2023 tax rates.</p>
+    <h3>Which income years does the calculator support?</h3>
+    <p>The calculator uses the rules for the selected income year, from 2023 to 2026. The 2026 estimate uses published annual rules; some return details are not yet final.</p>
     
     <h3>Can I use the calculator for business taxes?</h3>
     <p>The calculator is designed for personal income taxes. Business taxes involve different rules and considerations.</p>

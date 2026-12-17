@@ -76,13 +76,15 @@
                 {{ t('home.year.title') }}
               </h3>
               <div class="year-selector">
-                <button 
-                  v-for="year in yearStore.taxYears" 
+                <button
+                  v-for="year in yearStore.taxYears"
                   :key="year.id"
+                  type="button"
+                  :aria-pressed="yearStore.selectedTaxYear === year.id"
                   :class="['year-button', { active: yearStore.selectedTaxYear === year.id }]"
                   @click="yearStore.setSelectedTaxYear(year.id)"
                 >
-                  {{ year.label }}
+                  {{ t('taxYear.incomeAndFiling', year) }}
                 </button>
               </div>
               <p class="year-selector-note">
@@ -153,18 +155,7 @@
                 <transition name="fade">
                   <div v-if="showBudgetCategories">
                     <p class="section-description">
-                      <template v-if="yearStore.selectedTaxYear === '2023'">
-                        {{ t('home.sections.categories.description.2023') }}
-                      </template>
-                      <template v-else-if="yearStore.selectedTaxYear === '2024'">
-                        {{ t('home.sections.categories.description.2024') }}
-                      </template>
-                      <template v-else-if="yearStore.selectedTaxYear === '2025'">
-                        {{ t('home.sections.categories.description.2025') }}
-                      </template>
-                      <template v-else>
-                        {{ t('home.sections.categories.description.fallback') }}
-                      </template>
+                      {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
                     </p>
                     <ErrorBoundary component-name="BudgetCategoriesView">
                       <BudgetCategoriesView />
@@ -437,6 +428,7 @@ export default {
     }
 
     const yearSelectorNote = computed(() => {
+      if (yearStore.provisional) return t('taxYear.provisional');
       return t('home.year.note.uniform', {
         rateYear: yearStore.rateYear
       })
@@ -1835,6 +1827,7 @@ button::before, .button::before {
 
 .year-selector {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1rem;

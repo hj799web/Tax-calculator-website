@@ -10,7 +10,7 @@
         {{ translate('faq.q1', 'How does the tax breakdown work?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a1', 'Our calculator uses the latest {year} tax rates and brackets to estimate your income tax. We break down federal and provincial taxes, showing exactly how much you\'ll pay at each level. The calculator also shows you how your tax dollars are allocated across different government spending categories, giving you a clear picture of where your money goes.', { year: selectedYear }) }}
+        {{ translate('faq.a1', 'The calculator uses {year} income-year rules to estimate annual federal and provincial or territorial tax and contributions. The federal spending illustration uses separate fiscal-year data.', { year: selectedYear }) }}
       </p>
     </div>
       
@@ -19,7 +19,7 @@
         {{ translate('faq.q2', 'Is this calculator accurate?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a2', 'Our calculator provides a reliable estimate based on the latest available tax rates and government spending data. While it accounts for standard deductions and credits, your actual tax situation may vary depending on specific circumstances like additional deductions, investments, or business income. For personalized tax advice, we recommend consulting with a tax professional.') }}
+        {{ translate('faq.a2', 'The calculator uses the rules for the selected income year and covers standard deductions and credits, but your actual tax may differ. The 2026 estimate uses published annual rules; some return details are not yet final.') }}
       </p>
     </div>
       

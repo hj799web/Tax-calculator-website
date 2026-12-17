@@ -1,0 +1,503 @@
+{
+  "baseline": {
+    "repository": "hj799web/Tax-calculator-website",
+    "branch": "fix/tax-accuracy-2023-2026",
+    "setupCommit": "2f743f3e4c0050df78e6d3772acb6ad4e14a9cbc",
+    "mainAtReview": "6804c2c69834ec85054f1cca267240fb8e7aa48c",
+    "checkedOn": "2026-12-15",
+    "bracketMismatchesOnSetup": {
+      "2023": [
+        "FED",
+        "AB",
+        "MB",
+        "NL",
+        "NT",
+        "NU",
+        "ON",
+        "QC",
+        "SK",
+        "YT"
+      ],
+      "2024": [
+        "BC",
+        "MB",
+        "NB",
+        "NL",
+        "NT",
+        "NU",
+        "ON",
+        "PE",
+        "QC",
+        "SK",
+        "YT"
+      ],
+      "2025": [
+        "MB"
+      ]
+    },
+    "missingIncomeYear": 2026,
+    "method": "Follow the active year store and getTaxParams in src/domains/calculator/constants/taxData.js. Check all marginal rates and upper bounds. Count each affected year and jurisdiction once. The 2023 entry uses the 2022 tables and 2024 contributions. Do not assume an exported constant is being used."
+  },
+  "workOrder": {
+    "goal": "Correct annual Canadian personal income tax estimates for 2023, 2024 and 2025, then add 2026 income. Include federal tax, every province and territory, Québec's separate return, mandatory employee contributions and the inputs the calculator already offers.",
+    "safety": [
+      "Use the existing remote tax branch in baseline. Read AGENTS.md and .cursor/rules/fiscal-insights.mdc. Check the remote, status and history first. Start from the approved setup commit or a verified continuation of this task. Preserve local work. Do not pull in the simulator branch, overwrite changes, force-push or change main.",
+      "Only change calculator code, its validation, localized labels, directly affected outputs, source notes and focused tests. Leave budgets, allocation data, simulator, hosting, workflows, dependencies and unrelated lint issues alone. No PR, merge or deployment.",
+      "Use the official sources below as a starting point. Check the year printed in each document, including rolling links. Add a dated source, tax year, units and formula or form line for each changed rule. Prefer enacted annual return rules. Never use temporary payroll catch-up rates for annual tax. Record any conflict or missing rule and keep working on verified items."
+    ],
+    "beforeChanges": [
+      "With Node 22 and the existing dependencies, reproduce the issues on the target branch. Capture a clean baseline for the build, lint without fixes and any configured tests. Check existing package scripts first.",
+      "From the repository root with Node 22.14+ run node dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs --self-check, then node dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs. The checker reads the adjacent JSON. Keep both files together. The self-check should pass. The full run should exit 1 on the uncorrected baseline. Record the report before editing and rerun after corrections. Use independent expectations for regression tests without any machine-specific path.",
+      "Trace src/App.vue through src/domains/calculator/store/year.js, store/calculator.js, constants/taxData.js and utils/taxCalculations.js. Review src/utils/storeValidation.js, the active inputs, composables and outputs. Confirm the live code before editing."
+    ],
+    "stages": [
+      {
+        "id": "TAX-01",
+        "title": "Select the correct year and parameters",
+        "tasks": [
+          "Keep internal income-year identifiers 2023 through 2026. Keep saved selections valid. Show each as income year plus following filing year in English and French, including 2025 income filed in 2026 and 2026 income filed in 2027. Preserve the current default unless expressly asked to change it. Treat 2026 as an estimate where return rules remain provisional.",
+          "Fix the 2023 rateYear and incorrect bindings. Correct active tables, basic personal amounts, phase-outs, credit limits and payroll parameters for all years. Consolidate stale fallbacks in the calculator. Reject invalid selections clearly. Never silently substitute another year or jurisdiction, or give an invalid region zero tax.",
+          "Update year validation, derived state, persistence, explanatory copy and exports. Keep budget fiscal years distinct from income years. Identify any existing allocation dataset by its real fiscal year. Do not make up 2026 allocations or repurpose simulator data."
+        ]
+      },
+      {
+        "id": "TAX-02",
+        "title": "Calculate annual income and contributions",
+        "tasks": [
+          "Trace every amount's stated period. Annualize salary once. Label annual inputs, including RRSP deductions, medical expenses and one-off gains, consistently. Do not multiply annual amounts by pay frequency. Preserve the meaning of existing saved inputs. Convert annual results to the requested display period once.",
+          "Keep employment, net self-employment earnings, other income, cash dividends and realized gains separate. Model cash, total income, net income for benefit and credit calculations, taxable income and after-tax cash distinctly. Replace the fixed $29,210 RRSP validation in both composables/calculator.js and src/utils/storeValidation.js with a valid claimed-deduction contract subject to the user's available room. No guessed personal deduction limits.",
+          "Apply ordinary capital-gain inclusion once under section 38(a). Retain the full realized gain for the economic-income breakdown. Preserve old before/after June 25 values without double counting or implying a general change in rate. Gross up cash dividends once. Check the store call into calculateDividendTaxCredit. Apply the correct federal and regional dividend credits, including any ordering rules.",
+          "Use the right earning base for each contribution. Split base and enhanced CPP/QPP, apply one annual exemption, both earnings ceilings from 2024 and annual caps. Apply employee EI rates by region and QPIP where applicable. Use Schedule 8 for combined employee and self-employed earnings. Avoid charging both shares on wages, automatic EI on self-employment, or premiums on investments. Check low-income exemptions, premium refunds and Québec self-employed QPIP rules separately.",
+          "Apply eligible base CPP/QPP, EI and QPIP credits and enhanced deductions at the correct steps of the return. Deduct the cash outlay once. Explain assumptions for missing information such as age, mixed employment, voluntary EI and family eligibility. Do not invent credits from a headcount."
+        ]
+      },
+      {
+        "id": "TAX-03",
+        "title": "Apply federal and regional tax rules in the correct order",
+        "tasks": [
+          "Follow the applicable T1, schedules and worksheets. Use net income for federal BPA phase-out and the medical threshold where required. Cap the Canada employment amount at qualifying employment earnings. Replace blanket 15% credits with year-specific rates and check line 34990, including its eligibility limits. Cap non-refundable amounts at the applicable tax.",
+          "Compute progressive tax on the appropriate taxable base, then apply each jurisdiction's own credits and reductions. The current store subtracts the provincial BPA from income before brackets. Check each 428 and worksheet, including local credit rates, regional employment amounts, low-income reductions, surtaxes and premiums. Cover Ontario tax reduction, LIFT, both surtaxes, health premium, Alberta supplemental credit, PEI changes, BC tax reduction, MB and NS BPA rules and Yukon.",
+          "Calculate Québec tax using TP-1 and its schedules. Check the deduction for workers, local taxable income, enhanced contributions, included credits and any applicable premiums. Account for federal line 44000 once for qualifying Québec residents. A Québec BPA already reflects certain contributions. Avoid duplicate relief. Document any limited coverage.",
+          "Verify all remaining required annual parameters with the official regional authorities. Do not infer the credit rate from the first bracket in every region. Where final 2026 forms are unavailable use published annual rules only, flag estimates and identify each unresolved item explicitly."
+        ]
+      },
+      {
+        "id": "TAX-04",
+        "title": "Reconcile the outputs and prove coverage",
+        "tasks": [
+          "Show the same amounts in src/views/ResultView.vue, the calculator's TaxPieChart.vue and composables/pdfGenerator.js. Include QPIP in the Québec breakdown and label QPP accurately. Distinguish income taxes from contributions. Reconcile gross cash, all deductions, take-home and percentages. Preserve zero, avoid negative tax from non-refundable credits, invalid division and stale output after changing year or region.",
+          "Add deterministic checks with existing tooling or dependency-free Node tests. Avoid new test infrastructure. Validate 56 schedules, each finite threshold just below, at and just above, zero, high income, BPA phase-outs, contribution thresholds, dividend cases, RRSP, medical, gains, other income, mixed work and equivalent pay periods. Check the actual store and rendered UI in addition to helpers.",
+          "Compare both Ontario cases below line by line. Supply at least one independently calculated ordinary employee case per region and income year, citing the relevant annual return or published 2026 rules. Include a detailed Québec example. Check low and high incomes and special regional thresholds. Never derive expected outputs with the production calculator. Show expected, actual and difference. If a specific comparison cannot be verified, list it as open.",
+          "Exercise the real year switch and persistence, pay frequencies, region switching, zero inputs, charts and PDF in English and French. Run the companion checker again, focused tests, targeted ESLint, npm run lint -- --no-fix, npm run build and git diff --check. Compare against a fresh baseline. Report warnings, skipped checks and new failures accurately."
+        ]
+      }
+    ],
+    "finish": "Make small reviewable commits. Check the diff and remote first. Push only verified, scoped work to the assigned branch, using [skip netlify] on every pushed commit. Keep incomplete calculations clearly flagged. Do not publish or deploy. Report the branch, full commit SHA, changed files, source matrix, remaining assumptions, verification results and reproducible checks. No PR or merge."
+  },
+  "guidance": {
+    "units": "Income year keys. Amounts are annual CAD unless explicitly in cents. Bracket pairs are [upper taxable income in CAD, marginal rate in basis points]. Divide the rate by 10000. The final null upper bound is unlimited. Other rate fields are decimal fractions. FED means federal.",
+    "scope": "Annual estimates for a full-year resident earning income in their home jurisdiction. These fixtures check brackets, selected parameters and examples. They do not implement every provincial credit, personal situation or 2026 return. Check each applicable form separately.",
+    "rates": "CRA annual brackets and Québec chart 401 or Revenu Québec rates are listed under sources.annualRates. For 2025 and 2026 use the annual first federal rate of 14.5% and 14% respectively. Manitoba's enacted annual thresholds remain $47,000 and $100,000 in 2025 and 2026, as confirmed by 2025 Form MB428 and the provincial indexation freeze. BC 2026 uses 5.60% annually. Use NL's annual 2026 BPA of $13,094. Check rules against the form for the income year, even when the URL says current or last year.",
+    "personalAmounts": "Use the maximum as the starting amount only. Federal and Yukon BPA fall linearly between phaseStart and phaseEnd to bpaMin. Manitoba's $15,780 phases out from $200,000 to $400,000 net income in 2025 and 2026. Nova Scotia 2023 and 2024 use $8,481 plus up to $3,000 reduced by 6% of net income over $25,000. Check eligibility on the annual forms. The federal medical threshold for ordinary personal claims is the lesser of 3% of net income and medicalCeiling.",
+    "employee": "Full-year standard employee. cppRate and qppRate include the first additional 1%. MaxFirst includes base and first additional contributions only. The 4% second contribution applies to earnings above firstCeiling through secondCeiling from 2024. EI uses a different ceiling. QPIP amounts here cover employees. Apply annual minimums, exceptions, refunds and self-employment rules from the relevant returns.",
+    "rounding": "Keep full precision through marginal slices. Follow published form-line rounding for final tax. The companion checker uses unrounded slices and absolute one-cent tolerance for rounded dollar outputs. Explain any difference from printed form bases."
+  },
+  "examples": {
+    "dividends": {
+      "note": "Federal credit before tax limits, from cash Canadian taxable dividends. No second gross-up. Check the integrated store as well as the helper.",
+      "cases": [
+        {
+          "eligibleCash": 1000,
+          "otherThanEligibleCash": 0,
+          "taxable": 1380,
+          "credit": 207.27
+        },
+        {
+          "eligibleCash": 0,
+          "otherThanEligibleCash": 1000,
+          "taxable": 1150,
+          "credit": 103.85
+        }
+      ]
+    },
+    "ontario2025": {
+      "assumptions": "Single Ontario resident aged 35, full year, one regular Ontario T4. All salary pensionable and insurable up to the limits. No other income, deductions, dependants, benefits or special credits. Annual tax liability before withholdings. LIFT and Ontario tax reduction are zero in these examples.",
+      "method": [
+        "Use sources.returnsAndForms for the 2025 T1, Schedule 8, ON428 and LIFT. Amounts below are independently derived checks. Round form lines to cents.",
+        "Deduct $678 plus CPP2 for taxable income. For these two federal bands use the printed bases $8,319.38 above $57,375 at 20.5%, or $20,081.25 above $114,750 at 26%. Subtract 14.5% of ($16,129 + $1,471 + base CPP + EI).",
+        "For these Ontario bands use $2,670.74 above $52,886 at 9.15%, or $7,510.09 above $105,775 at 11.16%. Subtract 5.05% of ($12,747 + base CPP + EI). Add 20% of the positive excess over $5,710 and 36% of the positive excess over $7,307, both on the same pre-surtax base. Add the $750 health premium for these incomes.",
+        "Take-home equals salary less federal and Ontario tax, total employee CPP including CPP2, and EI. The enhanced deduction affects taxable income and must not become another cash outflow."
+      ],
+      "cases": [
+        {
+          "salaryCAD": 80000,
+          "expectedCents": {
+            "cppBase": 335610,
+            "cppFirstAdditional": 67800,
+            "cpp2": 34800,
+            "cppTotal": 438210,
+            "ei": 107748,
+            "enhancedDeduction": 102600,
+            "taxableIncome": 7897400,
+            "federalTaxGross": 1274718,
+            "federalTaxCredits": 319487,
+            "federalTax": 955231,
+            "ontarioTaxGross": 505779,
+            "ontarioTaxCredits": 86762,
+            "ontarioBase": 419017,
+            "ontarioSurtaxTier1": 0,
+            "ontarioSurtaxTier2": 0,
+            "ontarioHealthPremium": 75000,
+            "ontarioTax": 494017,
+            "combinedDeductions": 1995206,
+            "takeHome": 6004794
+          }
+        },
+        {
+          "salaryCAD": 120000,
+          "expectedCents": {
+            "cppBase": 335610,
+            "cppFirstAdditional": 67800,
+            "cpp2": 39600,
+            "cppTotal": 443010,
+            "ei": 107748,
+            "enhancedDeduction": 107400,
+            "taxableIncome": 11892600,
+            "federalTaxGross": 2116701,
+            "federalTaxCredits": 319487,
+            "federalTax": 1797214,
+            "ontarioTaxGross": 897774,
+            "ontarioTaxCredits": 86762,
+            "ontarioBase": 811012,
+            "ontarioSurtaxTier1": 48002,
+            "ontarioSurtaxTier2": 28912,
+            "ontarioHealthPremium": 75000,
+            "ontarioTax": 962926,
+            "combinedDeductions": 3310898,
+            "takeHome": 8689102
+          }
+        }
+      ]
+    }
+  },
+  "parameters": {
+    "2023": {
+      "filingYear": 2024,
+      "federal": {
+        "firstRate": 0.15,
+        "bpaMax": 15000,
+        "bpaMin": 13520,
+        "phaseStart": 165430,
+        "phaseEnd": 235675,
+        "employmentCap": 1368,
+        "medicalCeiling": 2635
+      },
+      "regionalBpaMax": {
+        "AB": 21003,
+        "BC": 11981,
+        "MB": 15000,
+        "NB": 12458,
+        "NL": 10382,
+        "NS": 11481,
+        "NT": 16593,
+        "NU": 17925,
+        "ON": 11865,
+        "PE": 12750,
+        "QC": 17183,
+        "SK": 17661,
+        "YT": 15000
+      },
+      "employee": {
+        "exemption": 3500,
+        "firstCeiling": 66600,
+        "cppRate": 0.0595,
+        "cppMaxFirst": 3754.45,
+        "qppRate": 0.064,
+        "qppMaxFirst": 4038.4,
+        "includedFirstEnhancedRate": 0.01,
+        "secondCeiling": null,
+        "secondRate": 0,
+        "secondMax": 0,
+        "eiCeiling": 61500,
+        "eiRate": 0.0163,
+        "eiMax": 1002.45,
+        "qcEiRate": 0.0127,
+        "qcEiMax": 781.05,
+        "qpipCeiling": 91000,
+        "qpipRate": 0.00494,
+        "qpipMax": 449.54
+      }
+    },
+    "2024": {
+      "filingYear": 2025,
+      "federal": {
+        "firstRate": 0.15,
+        "bpaMax": 15705,
+        "bpaMin": 14156,
+        "phaseStart": 173205,
+        "phaseEnd": 246752,
+        "employmentCap": 1433,
+        "medicalCeiling": 2759
+      },
+      "regionalBpaMax": {
+        "AB": 21885,
+        "BC": 12580,
+        "MB": 15780,
+        "NB": 13044,
+        "NL": 10818,
+        "NS": 11481,
+        "NT": 17373,
+        "NU": 18767,
+        "ON": 12399,
+        "PE": 13500,
+        "QC": 18056,
+        "SK": 18491,
+        "YT": 15705
+      },
+      "employee": {
+        "exemption": 3500,
+        "firstCeiling": 68500,
+        "cppRate": 0.0595,
+        "cppMaxFirst": 3867.5,
+        "qppRate": 0.064,
+        "qppMaxFirst": 4160,
+        "includedFirstEnhancedRate": 0.01,
+        "secondCeiling": 73200,
+        "secondRate": 0.04,
+        "secondMax": 188,
+        "eiCeiling": 63200,
+        "eiRate": 0.0166,
+        "eiMax": 1049.12,
+        "qcEiRate": 0.0132,
+        "qcEiMax": 834.24,
+        "qpipCeiling": 94000,
+        "qpipRate": 0.00494,
+        "qpipMax": 464.36
+      }
+    },
+    "2025": {
+      "filingYear": 2026,
+      "federal": {
+        "firstRate": 0.145,
+        "bpaMax": 16129,
+        "bpaMin": 14538,
+        "phaseStart": 177882,
+        "phaseEnd": 253414,
+        "employmentCap": 1471,
+        "medicalCeiling": 2834
+      },
+      "regionalBpaMax": {
+        "AB": 22323,
+        "BC": 12932,
+        "MB": 15780,
+        "NB": 13396,
+        "NL": 11067,
+        "NS": 11744,
+        "NT": 17842,
+        "NU": 19274,
+        "ON": 12747,
+        "PE": 14650,
+        "QC": 18571,
+        "SK": 19491,
+        "YT": 16129
+      },
+      "employee": {
+        "exemption": 3500,
+        "firstCeiling": 71300,
+        "cppRate": 0.0595,
+        "cppMaxFirst": 4034.1,
+        "qppRate": 0.064,
+        "qppMaxFirst": 4339.2,
+        "includedFirstEnhancedRate": 0.01,
+        "secondCeiling": 81200,
+        "secondRate": 0.04,
+        "secondMax": 396,
+        "eiCeiling": 65700,
+        "eiRate": 0.0164,
+        "eiMax": 1077.48,
+        "qcEiRate": 0.0131,
+        "qcEiMax": 860.67,
+        "qpipCeiling": 98000,
+        "qpipRate": 0.00494,
+        "qpipMax": 484.12
+      }
+    },
+    "2026": {
+      "filingYear": 2027,
+      "federal": {
+        "firstRate": 0.14,
+        "bpaMax": 16452,
+        "bpaMin": 14829,
+        "phaseStart": 181440,
+        "phaseEnd": 258482,
+        "employmentCap": 1501,
+        "medicalCeiling": 2890
+      },
+      "regionalBpaMax": {
+        "AB": 22769,
+        "BC": 13216,
+        "MB": 15780,
+        "NB": 13664,
+        "NL": 13094,
+        "NS": 11932,
+        "NT": 18198,
+        "NU": 19659,
+        "ON": 12989,
+        "PE": 15000,
+        "QC": 18952,
+        "SK": 20381,
+        "YT": 16452
+      },
+      "employee": {
+        "exemption": 3500,
+        "firstCeiling": 74600,
+        "cppRate": 0.0595,
+        "cppMaxFirst": 4230.45,
+        "qppRate": 0.063,
+        "qppMaxFirst": 4479.3,
+        "includedFirstEnhancedRate": 0.01,
+        "secondCeiling": 85000,
+        "secondRate": 0.04,
+        "secondMax": 416,
+        "eiCeiling": 68900,
+        "eiRate": 0.0163,
+        "eiMax": 1123.07,
+        "qcEiRate": 0.013,
+        "qcEiMax": 895.7,
+        "qpipCeiling": 103000,
+        "qpipRate": 0.0043,
+        "qpipMax": 442.9
+      }
+    }
+  },
+  "brackets": {
+    "2023": {
+      "FED": [[53359,1500],[106717,2050],[165430,2600],[235675,2900],[null,3300]],
+      "AB": [[142292,1000],[170751,1200],[227668,1300],[341502,1400],[null,1500]],
+      "BC": [[45654,506],[91310,770],[104835,1050],[127299,1229],[172602,1470],[240716,1680],[null,2050]],
+      "MB": [[36842,1080],[79625,1275],[null,1740]],
+      "NB": [[47715,940],[95431,1400],[176756,1600],[null,1950]],
+      "NL": [[41457,870],[82913,1450],[148027,1580],[207239,1780],[264750,1980],[529500,2080],[1059000,2130],[null,2180]],
+      "NT": [[48326,590],[96655,860],[157139,1220],[null,1405]],
+      "NS": [[29590,879],[59180,1495],[93000,1667],[150000,1750],[null,2100]],
+      "NU": [[50877,400],[101754,700],[165429,900],[null,1150]],
+      "ON": [[49231,505],[98463,915],[150000,1116],[220000,1216],[null,1316]],
+      "PE": [[31984,980],[63969,1380],[null,1670]],
+      "QC": [[49275,1400],[98540,1900],[119910,2400],[null,2575]],
+      "SK": [[49720,1050],[142058,1250],[null,1450]],
+      "YT": [[53359,640],[106717,900],[165430,1090],[500000,1280],[null,1500]]
+    },
+    "2024": {
+      "FED": [[55867,1500],[111733,2050],[173205,2600],[246752,2900],[null,3300]],
+      "AB": [[148269,1000],[177922,1200],[237230,1300],[355845,1400],[null,1500]],
+      "BC": [[47937,506],[95875,770],[110076,1050],[133664,1229],[181232,1470],[252752,1680],[null,2050]],
+      "MB": [[47000,1080],[100000,1275],[null,1740]],
+      "NB": [[49958,940],[99916,1400],[185064,1600],[null,1950]],
+      "NL": [[43198,870],[86395,1450],[154244,1580],[215943,1780],[275870,1980],[551739,2080],[1103478,2130],[null,2180]],
+      "NT": [[50597,590],[101198,860],[164525,1220],[null,1405]],
+      "NS": [[29590,879],[59180,1495],[93000,1667],[150000,1750],[null,2100]],
+      "NU": [[53268,400],[106537,700],[173205,900],[null,1150]],
+      "ON": [[51446,505],[102894,915],[150000,1116],[220000,1216],[null,1316]],
+      "PE": [[32656,965],[64313,1363],[105000,1665],[140000,1800],[null,1875]],
+      "QC": [[51780,1400],[103545,1900],[126000,2400],[null,2575]],
+      "SK": [[52057,1050],[148734,1250],[null,1450]],
+      "YT": [[55867,640],[111733,900],[173205,1090],[500000,1280],[null,1500]]
+    },
+    "2025": {
+      "FED": [[57375,1450],[114750,2050],[177882,2600],[253414,2900],[null,3300]],
+      "AB": [[60000,800],[151234,1000],[181481,1200],[241974,1300],[362961,1400],[null,1500]],
+      "BC": [[49279,506],[98560,770],[113158,1050],[137407,1229],[186306,1470],[259829,1680],[null,2050]],
+      "MB": [[47000,1080],[100000,1275],[null,1740]],
+      "NB": [[51306,940],[102614,1400],[190060,1600],[null,1950]],
+      "NL": [[44192,870],[88382,1450],[157792,1580],[220910,1780],[282214,1980],[564429,2080],[1128858,2130],[null,2180]],
+      "NT": [[51964,590],[103930,860],[168967,1220],[null,1405]],
+      "NS": [[30507,879],[61015,1495],[95883,1667],[154650,1750],[null,2100]],
+      "NU": [[54707,400],[109413,700],[177881,900],[null,1150]],
+      "ON": [[52886,505],[105775,915],[150000,1116],[220000,1216],[null,1316]],
+      "PE": [[33328,950],[64656,1347],[105000,1660],[140000,1762],[null,1900]],
+      "QC": [[53255,1400],[106495,1900],[129590,2400],[null,2575]],
+      "SK": [[53463,1050],[152750,1250],[null,1450]],
+      "YT": [[57375,640],[114750,900],[177882,1090],[500000,1280],[null,1500]]
+    },
+    "2026": {
+      "FED": [[58523,1400],[117045,2050],[181440,2600],[258482,2900],[null,3300]],
+      "AB": [[61200,800],[154259,1000],[185111,1200],[246813,1300],[370220,1400],[null,1500]],
+      "BC": [[50363,560],[100728,770],[115648,1050],[140430,1229],[190405,1470],[265545,1680],[null,2050]],
+      "MB": [[47000,1080],[100000,1275],[null,1740]],
+      "NB": [[52333,940],[104666,1400],[193861,1600],[null,1950]],
+      "NL": [[44678,870],[89354,1450],[159528,1580],[223340,1780],[285319,1980],[570638,2080],[1141275,2130],[null,2180]],
+      "NT": [[53003,590],[106009,860],[172346,1220],[null,1405]],
+      "NS": [[30995,879],[61991,1495],[97417,1667],[157124,1750],[null,2100]],
+      "NU": [[55801,400],[111602,700],[181439,900],[null,1150]],
+      "ON": [[53891,505],[107785,915],[150000,1116],[220000,1216],[null,1316]],
+      "PE": [[33928,950],[65820,1347],[106890,1660],[142520,1762],[200000,1900],[null,2000]],
+      "QC": [[54345,1400],[108680,1900],[132245,2400],[null,2575]],
+      "SK": [[54532,1050],[155805,1250],[null,1450]],
+      "YT": [[58523,640],[117045,900],[181440,1090],[500000,1280],[null,1500]]
+    }
+  },
+  "sources": {
+    "annualRates": {
+      "CRA_2023_2024": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/all-years.html",
+      "CRA_2025": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html",
+      "CRA_2026": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html",
+      "MB_2025_2026_indexation_freeze": "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2025budget.pdf",
+      "QC_2023_chart401": "https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.GR-V%282023-12%29.pdf",
+      "QC_2024_chart401": "https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.GR-V%282024-12%29.pdf",
+      "QC_2025_2026": "https://www.revenuquebec.ca/en/citizens/your-situation/new-residents/the-quebec-tax-system/income-tax-rates/"
+    },
+    "returnsAndForms": {
+      "CRA_2023_T1_and_428s": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023.html",
+      "CRA_2024_T1_and_428s": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024.html",
+      "CRA_2025_T1_and_428s": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html",
+      "QC_TP1_and_archives": "https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-1-v/",
+      "Ontario_2025_T1": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf",
+      "Ontario_2025_ON428": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf",
+      "Ontario_2025_LIFT": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25e.pdf",
+      "Alberta_2025_AB428": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-c/5009-c-25e.pdf",
+      "Manitoba_2025_MB428": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-c/5007-c-25e.pdf",
+      "PEI_2025_PE428": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.pdf",
+      "CPP_2025_schedule8": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.pdf",
+      "QPP_2025_schedule8": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25e.pdf",
+      "CPP_schedule8_and_archives": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html",
+      "QPP_schedule8_and_archives": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5005-s8.html"
+    },
+    "personalAmounts": {
+      "Finance_2023_BPA": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2024/part-4.html",
+      "CRA_2023_medical": "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/disability-advisory-committee/2024-full-report.html",
+      "CRA_2024_2026_indexation": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "CRA_employment_amount": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31260-canada-employment-amount.html",
+      "CRA_2025_federal_and_regional": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30000-basic-personal-amount.html",
+      "CRA_annual_parameters_2023_2024_T4127_119_tables_8_23_and_8_2": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-119th-edition-effective-january-1-2024/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "CRA_annual_parameters_2025_2026_T4127_122_tables_8_23_and_8_2": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "CRA_2026_July_changes_T4127_123": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html",
+      "NL_2026_annual_override": "https://www.gov.nl.ca/fin/tax-programs-incentives/personal/personalincometax/",
+      "NS_indexation": "https://www.novascotia.ca/personal-income-tax-rates-and-indexation",
+      "MB_reduction": "https://gov.mb.ca/finance/personal/pcredits.html",
+      "PE_2023_2024": "https://www.princeedwardisland.ca/en/news/government-introduces-changes-to-income-tax",
+      "QC_2023_2024": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2024.pdf#page=13",
+      "QC_2025": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/350-to-398-1-non-refundable-tax-credits/line-350/",
+      "QC_2026": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/employers-principal-changes-for-2026-1/"
+    },
+    "contributions": {
+      "CPP": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+      "CPP2": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html",
+      "QPP_and_QPP2": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/work-contributions/pensionable-earnings-contributions",
+      "EI_both": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+      "QPIP": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/",
+      "base_contribution_credit": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30800-cpp-qpp-contributions-through-employment.html",
+      "enhanced_deduction": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22215-deduction-for-cpp-or-qpp-enhanced-contributions-on-employment-income.html",
+      "EI_self_employed": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-42120-employment-insurance-premiums-payable-on-self-employment-other-eligible-earnings.html",
+      "QC_QPIP_return": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/400-to-447-income-tax-and-contributions/line-439/"
+    },
+    "calculationRules": {
+      "dividends_T5_boxes_10_12_24_26": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4015/t5-guide-return-investment-income.html",
+      "capital_gains_ITA_38a": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-38.html/page-32.html",
+      "RRSP_limit": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/where-you-find-your-rrsp-prpp-deduction-limit.html",
+      "federal_credit_top_up_34990": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34990-top-up-tax-credit.html",
+      "QC_abatement_44000": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-44000-refundable-quebec-abatement.html",
+      "QC_worker_deduction": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/201-to-260-net-income/line-201/",
+      "QC_enhanced_deduction": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/201-to-260-net-income/line-248/point-1/"
+    }
+  }
+}

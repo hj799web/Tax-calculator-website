@@ -1,4 +1,9 @@
 {
+  "taxYear": {
+    "incomeAndFiling": "{incomeYear} income · file in {filingYear}",
+    "provisional": "2026 estimate using published annual rules. Some return details are not yet final.",
+    "budgetFiscalYear": "The spending illustration uses the {fiscalYear} federal fiscal-year data, separate from your income year."
+  },
   "quiz": {
     "title": "Set Your Budget Priorities",
     "subtitle": "Tell us what matters most and we'll recommend a starting budget you can fine tune.",
@@ -87,7 +92,7 @@
       "subtitle": "Get an accurate breakdown of your taxes and see where your money goes with our free calculator."
     },
     "year": {
-      "title": "Select Filing Year",
+      "title": "Select Income Year",
       "note": {
         "uniform": "Uses {rateYear} federal and provincial tax rates (income earned in {rateYear})"
       }
@@ -160,12 +165,12 @@
   },
   "welcome": {
     "meta": {
-      "title": "Canada Tax Calculator 2025 | See Your Taxes & Government Spending",
-      "description": "Use our free Canada Tax Calculator to get an accurate breakdown of your 2025 taxes and see how the Canadian government spends your tax dollars across different categories."
+      "title": "Canada Tax Calculator 2023–2026 | See Where Your Taxes Go",
+      "description": "Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized."
     },
     "header": {
       "title": "Canada Tax Calculator",
-      "subtitle": "Get an accurate breakdown of your 2024 taxes and see how your money is spent by the Canadian government with our free, easy-to-use calculator.",
+      "subtitle": "Estimate your Canadian income tax for 2023–2026 and see how federal spending is allocated. The 2026 estimate uses published annual rules; some return details are not yet final.",
       "cta": "Start Calculating Now"
     },
     "nav": {
@@ -175,7 +180,7 @@
     "features": {
       "accurate": {
         "title": "Accurate Tax Breakdown",
-        "description": "Get a detailed breakdown of federal and provincial taxes based on your income and province of residence, using the latest 2024 tax rates."
+        "description": "Get a breakdown of federal and provincial or territorial income tax based on your income, where you live, and the income year you select."
       },
       "spending": {
         "title": "Government Spending Visualization",
@@ -187,10 +192,10 @@
       }
     },
     "about": {
-      "title": "Understanding Canadian Taxes in 2025",
+      "title": "Understanding Canadian Income Tax",
       "intro": "The Canadian tax system is based on a progressive tax structure, where higher income levels are taxed at higher rates. Both the federal government and provincial/territorial governments collect income taxes from individuals.",
       "federal": {
-        "title": "Federal Tax Brackets (2024)",
+        "title": "Federal Tax Brackets (2023 Example)",
         "brackets": [
           "15% on the first $53,359 of taxable income",
           "20.5% on taxable income over $53,359 up to $106,717",
@@ -202,9 +207,9 @@
       "credits": {
         "title": "Key Tax Credits & Deductions",
         "items": [
-          "Basic Personal Amount: $15,000 (2024)",
+          "Federal Basic Personal Amount: up to $15,000 in 2023",
           "RRSP Contributions: Up to 18% of previous year's income",
-          "Medical Expenses: Eligible expenses exceeding lesser of $2,635 or 3% of net income",
+          "Federal Medical Expense Threshold: the lesser of $2,635 or 3% of net income in 2023",
           "Charitable Donations: Tax credits for donations to registered charities"
         ]
       },
@@ -215,7 +220,7 @@
       "items": [
         {
           "question": "How much tax do I pay in Canada?",
-          "answer": "The amount of tax you pay in Canada depends on your income level, province of residence, and eligible deductions. Canada uses a progressive tax system where higher income levels are taxed at higher rates. Our calculator helps you estimate both federal and provincial taxes based on your specific situation, giving you a clear picture of your total tax obligation for 2024."
+          "answer": "Your income tax depends on how much you earn, where you live, and the deductions and credits you can claim. The calculator estimates federal and provincial or territorial income tax for the income year you select."
         },
         {
           "question": "How does the Canadian government spend my taxes?",
@@ -226,8 +231,8 @@
           "answer": "Yes! All calculations are performed in your browser. We don't store any of your personal or financial information on our servers. Your privacy and data security are our top priorities."
         },
         {
-          "question": "How often is the calculator updated?",
-          "answer": "We update the calculator annually to reflect changes in tax rates, brackets, and government spending allocations. The current version uses 2024 tax rates and the latest available government spending data."
+          "question": "Which income years does the calculator support?",
+          "answer": "Choose an income year from 2023 to 2026. The filing year is the following year: for example, 2026 income is generally reported in 2027. The 2026 estimate uses published annual rules; some return details are not yet final."
         },
         {
           "question": "Can I use the calculator for business taxes?",
@@ -291,7 +296,7 @@
         "NS": "Nova Scotia",
         "ON": "Ontario",
         "PE": "Prince Edward Island",
-        "QC": "Quebec",
+        "QC": "Québec",
         "SK": "Saskatchewan",
         "NT": "Northwest Territories",
         "NU": "Nunavut",
@@ -316,12 +321,13 @@
       "placeholder": "Enter your {rate} employment income"
     },
     "validation": {
-      "minValue": "Value must be greater than 0",
+      "minValue": "Value must be at least 0",
       "maxBillion": "Value cannot exceed $1 billion",
       "maxDecimal": "Maximum 2 decimal places allowed",
       "validNumber": "Please enter a valid number",
+      "monetaryFormat": "Enter a dollar amount like 1,234.56.",
+      "resultsUnavailable": "Correct the highlighted amounts to see your estimate and export a PDF.",
       "wholeNumber": "Must be a whole number",
-      "rrspLimit": "Value cannot exceed the RRSP annual limit",
       "dependentsLimit": "Value cannot exceed 20"
     },
     "inputs": {
@@ -331,43 +337,61 @@
         "placeholder": "Enter your {rate} employment income"
       },
       "additionalIncome": {
+        "annualHelp": "Enter annual amounts in Canadian dollars, regardless of salary frequency. Enter realized capital gains in either field or split them between the two without counting any amount twice. Both fields receive the same tax treatment.",
         "selfEmployment": {
-          "label": "Self-Employment Income",
-          "placeholder": "Enter your self-employment income",
-          "aria": "Self-employment income"
+          "label": "Annual net self-employment income",
+          "placeholder": "Income after business expenses",
+          "aria": "Annual net self-employment income"
         },
         "capitalGainsBefore": {
-          "label": "Capital Gains Before June 25, 2024",
-          "placeholder": "Enter your capital gains before June 25, 2024",
-          "aria": "Capital gains before June 25, 2024"
+          "label": "Annual realized capital gains",
+          "placeholder": "Full gain before the inclusion rate",
+          "aria": "Annual realized capital gains"
         },
         "capitalGainsAfter": {
-          "label": "Capital Gains On/After June 25, 2024",
-          "placeholder": "Enter your capital gains on/after June 25, 2024",
-          "aria": "Capital gains on or after June 25, 2024"
+          "label": "Additional annual realized capital gains",
+          "placeholder": "Other gains not entered above",
+          "aria": "Additional annual realized capital gains"
         },
         "eligibleDividends": {
-          "label": "Eligible Dividends",
-          "placeholder": "Enter your eligible dividends",
-          "aria": "Eligible dividends"
+          "label": "Annual eligible dividends",
+          "placeholder": "Cash amount before gross-up",
+          "aria": "Annual eligible Canadian dividends before gross-up"
         },
         "ineligibleDividends": {
-          "label": "Ineligible Dividends",
-          "placeholder": "Enter your ineligible dividends",
-          "aria": "Ineligible dividends"
+          "label": "Annual non-eligible dividends",
+          "placeholder": "Cash amount before gross-up",
+          "aria": "Annual non-eligible Canadian dividends before gross-up"
         },
         "otherIncome": {
-          "label": "Other Income",
-          "placeholder": "Enter other taxable income",
-          "aria": "Other income"
+          "label": "Other annual taxable income",
+          "placeholder": "Taxable income not entered above",
+          "aria": "Other annual taxable income"
         }
       },
       "deductions": {
         "rrsp": {
-          "label": "RRSP Deduction",
-          "placeholder": "Enter your RRSP deduction",
-          "aria": "RRSP deduction"
+          "label": "Annual RRSP deduction claimed",
+          "placeholder": "Enter the amount you are claiming",
+          "aria": "Annual RRSP deduction claimed",
+          "help": "Enter only the amount you intend to deduct for this income year, up to your available RRSP deduction limit."
         },
+        "medical": {
+          "label": "Annual eligible medical expenses",
+          "placeholder": "Enter eligible, unreimbursed expenses",
+          "aria": "Annual eligible medical expenses",
+          "help": "Enter your own eligible expenses for the claim period before subtracting any income-based threshold. Family claims and refundable medical supplements are not included."
+        },
+        "quebecMedicalSpouse": {
+          "label": "Spouse for Québec tax purposes (TP-1, line 12)",
+          "placeholder": "Select an answer",
+          "yes": "I had a spouse for Québec tax purposes",
+          "no": "I did not have a spouse for Québec tax purposes",
+          "help": "Use the definition for December 31 on your Québec return. It can include a spouse who died during the year or a short separation. Leave blank if you are unsure; the Québec medical credit will be omitted.",
+          "incomeLabel": "Spouse’s annual Québec net income (line 275)",
+          "incomeHelp": "Enter your spouse’s net income, not gross pay. Enter 0 only if their net income was zero. If left blank, the Québec medical credit is omitted."
+        },
+        "familyHelp": "Marital status can affect some provincial calculations. Family benefits and other family claims are not estimated.",
         "maritalStatus": {
           "label": "Marital Status",
           "aria": "Select marital status",
@@ -1286,8 +1310,8 @@
           "items": {
             "federal": "Federal Basic Personal Amount",
             "provincial": "Provincial/Territorial Basic Personal Amounts",
-            "quebec": "Quebec Basic Personal Amount: $18,000 (higher than most provinces)",
-            "marital": "Adjusted BPA may apply based on marital status"
+            "quebec": "Québec has its own basic personal amount on the separate provincial return",
+            "marital": "Income-tested basic personal amounts use net income; family credits are not inferred"
           }
         }
       },
@@ -1300,7 +1324,7 @@
             "items": {
               "employment": "Employment income",
               "self": "Self-employment income",
-              "gains": "Capital gains (before/after June 25, 2024)",
+              "gains": "Annual realized capital gains before applying the inclusion rate",
               "dividends": "Eligible and ineligible dividends",
               "other": "Other income sources"
             }
@@ -1315,10 +1339,10 @@
             "title": "4. Calculate Provincial/Territorial Tax"
           },
           "payroll": {
-            "title": "5. Calculate CPP/QPP and EI Contributions"
+            "title": "5. Calculate Mandatory Contributions"
           },
           "net": {
-            "title": "6. Determine Net Income"
+            "title": "6. Estimate Take-Home Cash"
           }
         }
       },
@@ -1345,51 +1369,51 @@
         "body": "Quebec has unique tax rules that differ from other Canadian provinces. The calculator accounts for these Quebec-specific considerations:",
         "abatement": {
           "title": "Quebec Abatement",
-          "body": "Quebec residents receive a 16.5% reduction on their federal basic tax. This is because Quebec administers its own tax system and collects federal taxes on behalf of the federal government."
+          "body": "Eligible Québec residents receive an abatement equal to 16.5% of basic federal tax. They file a separate Québec income tax return."
         },
         "brackets": {
           "title": "Quebec Tax Brackets (2024)",
           "items": {
-            "bracket1": "15% on income up to $51,780",
-            "bracket2": "20% on income from $51,780 to $103,545",
+            "bracket1": "14% on taxable income up to $51,780",
+            "bracket2": "19% on the portion above $51,780 up to $103,545",
             "bracket3": "24% on income from $103,545 to $126,000",
             "bracket4": "25.75% on income above $126,000"
           }
         },
         "qpp": {
-          "title": "Quebec Pension Plan (QPP)",
+          "title": "Quebec Pension Plan (QPP), 2024 example",
           "body": "Quebec uses its own pension plan instead of the federal CPP:",
           "items": {
-            "rate": "Rate: 6.4% (vs 5.7% for CPP)",
+            "rate": "First-tier employee rate: 6.4% (5.95% for CPP)",
             "exemption": "Basic exemption: $3,500",
             "maxEarnings": "Maximum pensionable earnings: $68,500",
-            "maxContribution": "Maximum annual contribution: $4,160"
+            "maxContribution": "Employee maximum: $4,160 in the first tier plus $188 in the second"
           }
         },
         "ei": {
-          "title": "Quebec Employment Insurance (EI)",
+          "title": "Quebec Employment Insurance (EI), 2024 example",
           "body": "Quebec has a lower EI rate than other provinces:",
           "items": {
-            "rate": "Rate: 1.32% (vs 1.63% federal rate)",
+            "rate": "Rate: 1.32% (1.66% outside Québec)",
             "maxEarnings": "Maximum insurable earnings: $63,200",
-            "maxContribution": "Maximum annual contribution: $834"
+            "maxContribution": "Maximum annual employee premium: $834.24"
           }
         },
         "qpip": {
-          "title": "Quebec Parental Insurance Plan (QPIP)",
+          "title": "Quebec Parental Insurance Plan (QPIP), 2024 example",
           "body": "Quebec has its own parental insurance system:",
           "items": {
             "rate": "Rate: 0.494%",
-            "maxEarnings": "Maximum insurable earnings: $91,000",
-            "maxContribution": "Maximum annual contribution: $449",
-            "mandatory": "This is mandatory for all Quebec residents with employment income"
+            "maxEarnings": "Maximum insurable earnings: $94,000",
+            "maxContribution": "Maximum annual employee premium: $464.36",
+            "mandatory": "Applies to eligible employment and self-employment income"
           }
         },
         "bpa": {
           "title": "Quebec Basic Personal Amount",
           "body": "Quebec offers a higher basic personal amount than most provinces:",
           "items": {
-            "amount": "2024 amount: $18,000 (vs $15,705 federal)",
+            "amount": "2024 amount: $18,056 ($15,705 federal maximum)",
             "benefit": "This provides additional tax relief for Quebec residents"
           }
         }
@@ -1457,16 +1481,27 @@
       "faq": {
         "title": "FAQ",
         "q1": "How accurate is the calculator?",
+        "a1": "It estimates annual tax and contributions from your inputs. It does not prepare a tax return, calculate payroll withholding, or cover every tax situation.",
         "q2": "Does the calculator store my data?",
-        "q3": "How often is the calculator updated?",
+        "a2": "Your tax amounts are calculated in your browser and are not saved for your next visit. The browser remembers preferences such as your selected income year and language.",
+        "q3": "Which income years does the calculator support?",
+        "a3": "Choose an income year from 2023 to 2026. Returns are generally filed the following year, so 2026 income is reported in 2027. The 2026 estimate uses published annual rules; some return details are not yet final.",
         "q4": "Can I use the calculator for business taxes?",
+        "a4": "It estimates personal income tax, including on net self-employment income. It does not calculate corporate taxes or prepare business filings.",
         "q5": "How are the government spending allocations determined?",
+        "a5": "The charts illustrate federal spending shares using separate fiscal-year data, including the Public Accounts and federal budget plans. They do not track where your individual tax payment went.",
         "q6": "Does the calculator account for all possible tax credits?",
+        "a6": "No. It applies supported credits such as basic personal amounts, dividend credits, and eligible medical expenses. It does not estimate child or dependant credits, family benefits, or refundable medical supplements.",
         "q7": "How does the Budget Simulator work?",
+        "a7": "It shows how changes to spending and revenue assumptions affect the projected deficit, surplus, and debt-to-GDP ratio.",
         "q8": "What is the auto-balance feature?",
+        "a8": "It adjusts available revenue settings to try to reach the selected budget target. It may fall short if the sliders reach their limits.",
         "q9": "Can I save my budget simulations?",
+        "a9": "You can export a PDF report of your budget simulation.",
         "q10": "How accurate are the budget impact calculations?",
+        "a10": "They are estimates from a simplified model that does not capture every economic interaction.",
         "q11": "What do the tooltips show?",
+        "a11": "They explain the simulator controls and give context about the categories they affect.",
         "q12": "How are tax rates and revenue calculated in the Budget Simulator?",
         "a12": "The simulator uses simplified effective rates rather than detailed brackets. PIT uses a base effective rate with revenue per point; CIT uses a base rate with revenue per point. Credits/adjustments can be toggled to see impact. The goal is to show overall revenue effects, not individual filing results."
       }
@@ -1622,19 +1657,19 @@
       "y2024": "Budget 2023–2024",
       "y2024Comprehensive": "Budget 2023–2024 — Comprehensive Breakdown",
       "y2024Proposed": "Budget 2023–2024 — Proposed Allocations",
-      "y2025": "Federal Main Estimates 2025–2026"
+      "y2025": "Budget 2025 · Fiscal year 2025–26"
     },
     "title": "Federal Budget Allocation",
     "descriptions": {
       "budget2024": "This chart summarizes the 2023–2024 comprehensive federal budget allocation.",
-      "estimates2025": "The 2025–26 Budget chart shows where your federal tax dollars go based on Budget 2025 priorities. Total federal spending: ~$586 billion. About 45% is locked in (seniors, health transfers, debt, EI), while 40% sits in Other Operations where governments make discretionary choices.",
+      "estimates2025": "This illustrative allocation uses Budget 2025 spending priorities for the 2025–26 federal fiscal year (about $586 billion in the dataset). The fiscal year is separate from the income year used to estimate your tax.",
       "historic": "The 2022–2023 chart shows how funds were allocated in the Public Accounts of Canada."
     },
     "chartTitles": {
       "y2022": "2022–2023 Canada's Federal Budget Allocation Chart",
       "y2024Comprehensive": "2023–2024 Canada Federal Budget Allocation Chart",
       "y2024Proposed": "Budget 2023–2024",
-      "y2025": "2025–2026 Budget"
+      "y2025": "Budget 2025 · Fiscal year 2025–26"
     },
     "explanations": {
       "budget2024": "Two views: ‘2023–2024 Canada Federal Budget Allocation Chart’ (comprehensive) and ‘Budget 2023–2024’ (proposed)."
@@ -1970,27 +2005,60 @@
     }
   },
   "result": {
-    "title": "Your Tax Breakdown",
-    "federalTax": "Federal Tax:",
-    "provincialTax": "Provincial Tax:",
-    "cppQppContribution": "CPP/QPP Contribution:",
-    "cppQpp": "CPP/QPP",
-    "eiPremium": "EI Premium:",
-    "ei": "EI",
-    "totalTax": "Total Tax:",
-    "netIncomeAfterCredits": "Net Income After Credits:",
-    "netIncome": "Net Income",
-    "taxBreakdown": "Tax Breakdown",
+    "title": "Income tax and contributions",
+    "grossCash": "Gross cash income",
+    "federalTax": "Federal income tax",
+    "provincialTax": "Provincial or territorial income tax",
+    "incomeTax": "Total income tax",
+    "cppContribution": "CPP contributions",
+    "qppContribution": "QPP contributions",
+    "eiPremium": "Employment Insurance (EI) premiums",
+    "qpipContribution": "Québec Parental Insurance Plan (QPIP) premiums",
+    "healthServicesFundContribution": "Québec Health Services Fund contribution",
+    "totalContributions": "Total contributions and premiums",
+    "totalDeductions": "Total tax and contributions",
+    "takeHome": "Take-home after tax and contributions",
+    "period": {
+      "annual": "Per year",
+      "monthly": "Per month",
+      "biweekly": "Every two weeks",
+      "weekly": "Per week",
+      "daily": "Per workday",
+      "hourly": "Per work hour"
+    },
+    "shareOfGross": "Percentages are shares of gross cash income. Amounts are rounded independently.",
+    "chartTitle": "Where your gross income goes",
+    "chartUnavailable": "No income shares to chart.",
+    "chartSlice": "{label}: {amount} ({share})",
+    "notes": {
+      "scope": "Annual tax estimate, not payroll withholding. Assumes full-year residence in one province or territory and, for wages, one ordinary employer and standard contribution eligibility.",
+      "exclusions": "The estimate excludes family benefits and family-based credits, age-related exceptions, voluntary self-employed EI and the separate Northwest Territories and Nunavut payroll taxes.",
+      "quebec": "Québec prescription drug coverage and health or drug premium exemptions cannot be determined from these inputs; applicable amounts may be missing.",
+      "quebecMedicalOmitted": "Québec medical expense credit omitted: spouse status or the applicable spouse’s net income is missing."
+    },
     "exportPdf": "Export as PDF",
-    "exportPdfAria": "Export tax breakdown as PDF",
-    "placeholder": "Please enter your income and select your province or territory to see the tax breakdown."
+    "exportPdfAria": "Export income tax and contributions as PDF",
+    "placeholder": "Select your province or territory and enter valid amounts to see your estimate.",
+    "pdf": {
+      "title": "Canadian income tax estimate",
+      "description": "Description",
+      "amountCad": "{amount} (CAD)",
+      "shareOfGross": "Share of gross cash income",
+      "shareOfAllocation": "Share of federal allocation",
+      "publicAccounts2022": "Federal tax allocation · Public Accounts, fiscal year 2022–2023",
+      "budget2023": "Illustrative federal tax allocation · Fiscal year 2023–2024",
+      "budget2025": "Illustrative federal tax allocation · Budget 2025, fiscal year 2025–26",
+      "source": "Exported from Fiscal Insights: {url}",
+      "fileName": "Income-tax-estimate-{incomeYear}.pdf",
+      "error": "The PDF could not be exported. Please try again."
+    }
   },
   "faq": {
     "title": "Taxpayer FAQs",
     "q1": "How does the tax breakdown work?",
-    "a1": "Our calculator uses the latest {year} tax rates and brackets to estimate your income tax. We break down federal and provincial taxes, showing exactly how much you'll pay at each level. The calculator also shows you how your tax dollars are allocated across different government spending categories, giving you a clear picture of where your money goes.",
+    "a1": "The calculator uses {year} income-year rules to estimate annual federal and provincial or territorial tax and contributions. The federal spending illustration uses separate fiscal-year data.",
     "q2": "Is this calculator accurate?",
-    "a2": "Our calculator provides a reliable estimate based on the latest available tax rates and government spending data. While it accounts for standard deductions and credits, your actual tax situation may vary depending on specific circumstances like additional deductions, investments, or business income. For personalized tax advice, we recommend consulting with a tax professional.",
+    "a2": "The calculator uses the rules for the selected income year and covers standard deductions and credits, but your actual tax may differ. The 2026 estimate uses published annual rules; some return details are not yet final.",
     "q3": "What sources are used for tax calculations?",
     "a3": "We use official data from the Canada Revenue Agency (CRA) and Department of Finance Canada. Our tax brackets and rates are updated to reflect the {year} tax year, and our government spending breakdown is based on the most recent federal budget reports. We regularly review and update our calculator to ensure accuracy as new information becomes available.",
     "q4": "How much tax do I pay in Canada?",

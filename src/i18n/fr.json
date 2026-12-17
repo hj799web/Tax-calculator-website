@@ -1,4 +1,9 @@
 {
+  "taxYear": {
+    "incomeAndFiling": "Revenus de {incomeYear} · déclaration en {filingYear}",
+    "provisional": "Estimation pour 2026 selon les règles annuelles publiées. Certains détails de la déclaration ne sont pas encore définitifs.",
+    "budgetFiscalYear": "La répartition des dépenses utilise les données de l’exercice fédéral {fiscalYear}, distinct de votre année d’imposition."
+  },
   "quiz": {
     "title": "Définissez vos priorités budgétaires",
     "subtitle": "Dites-nous ce qui compte le plus et nous vous proposerons un budget de départ à personnaliser.",
@@ -87,7 +92,7 @@
       "subtitle": "Obtenez un portrait précis de vos impôts et découvrez où vont vos dollars grâce à notre calculateur gratuit."
     },
     "year": {
-      "title": "Choisissez l'année de déclaration",
+      "title": "Choisissez l’année d’imposition",
       "note": {
         "uniform": "Utilise les taux d'imposition fédéraux et provinciaux de {rateYear} (revenus gagnés en {rateYear})"
       }
@@ -160,12 +165,12 @@
   },
   "welcome": {
     "meta": {
-      "title": "Calculateur d'impôt du Canada 2025 | Voyez vos impôts et les dépenses gouvernementales",
-      "description": "Utilisez notre calculateur d'impôt du Canada gratuit pour obtenir une répartition précise de vos impôts 2025 et voir comment le gouvernement canadien dépense vos dollars d'impôt dans différentes catégories."
+      "title": "Calculateur d’impôt du Canada 2023–2026 | Voyez où vont vos impôts",
+      "description": "Estimez votre impôt sur le revenu au Canada de 2023 à 2026. L’estimation pour 2026 repose sur les règles annuelles publiées et pourrait changer lorsque les détails de la déclaration seront définitifs."
     },
     "header": {
       "title": "Calculateur d'impôt du Canada",
-      "subtitle": "Obtenez une répartition précise de vos impôts 2024 et découvrez comment votre argent est dépensé par le gouvernement canadien grâce à notre calculateur gratuit et facile à utiliser.",
+      "subtitle": "Estimez votre impôt sur le revenu au Canada de 2023 à 2026 et découvrez la répartition des dépenses fédérales. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
       "cta": "Commencer le calcul maintenant"
     },
     "nav": {
@@ -175,7 +180,7 @@
     "features": {
       "accurate": {
         "title": "Répartition précise des impôts",
-        "description": "Obtenez une répartition détaillée des impôts fédéraux et provinciaux basée sur votre revenu et votre province de résidence, en utilisant les derniers taux d'imposition 2024."
+        "description": "Voyez le détail de votre impôt fédéral, provincial ou territorial selon votre revenu, votre lieu de résidence et l’année d’imposition choisie."
       },
       "spending": {
         "title": "Visualisation des dépenses gouvernementales",
@@ -187,10 +192,10 @@
       }
     },
     "about": {
-      "title": "Comprendre les impôts canadiens en 2025",
+      "title": "Comprendre l’impôt sur le revenu au Canada",
       "intro": "Le système fiscal canadien est basé sur une structure d'impôt progressive, où les niveaux de revenus plus élevés sont imposés à des taux plus élevés. Les gouvernements fédéral et provinciaux/territoriaux perçoivent des impôts sur le revenu des particuliers.",
       "federal": {
-        "title": "Tranches d'imposition fédérales (2024)",
+        "title": "Tranches d’imposition fédérales (exemple de 2023)",
         "brackets": [
           "15 % sur les premiers 53 359 $ de revenu imposable",
           "20,5 % sur le revenu imposable de plus de 53 359 $ jusqu'à 106 717 $",
@@ -202,9 +207,9 @@
       "credits": {
         "title": "Principaux crédits d'impôt et déductions",
         "items": [
-          "Montant personnel de base : 15 000 $ (2024)",
+          "Montant personnel de base fédéral : jusqu’à 15 000 $ en 2023",
           "Cotisations REER : Jusqu'à 18 % du revenu de l'année précédente",
-          "Frais médicaux : Dépenses admissibles dépassant le moindre de 2 635 $ ou 3 % du revenu net",
+          "Seuil fédéral pour frais médicaux : le moins élevé de 2 635 $ et de 3 % du revenu net en 2023",
           "Dons de charité : Crédits d'impôt pour les dons aux organismes de bienfaisance enregistrés"
         ]
       },
@@ -215,7 +220,7 @@
       "items": [
         {
           "question": "Combien d'impôt je paie au Canada ?",
-          "answer": "Le montant d'impôt que vous payez au Canada dépend de votre niveau de revenu, de votre province de résidence et des déductions admissibles. Le Canada utilise un système d'imposition progressive où les niveaux de revenus plus élevés sont imposés à des taux plus élevés. Notre calculateur vous aide à estimer les impôts fédéraux et provinciaux basés sur votre situation spécifique, vous donnant une image claire de votre obligation fiscale totale pour 2024."
+          "answer": "Votre impôt dépend de votre revenu, de votre lieu de résidence et des déductions et crédits auxquels vous avez droit. Le calculateur estime votre impôt fédéral, provincial ou territorial pour l’année d’imposition choisie."
         },
         {
           "question": "Comment le gouvernement canadien dépense-t-il mes impôts ?",
@@ -226,8 +231,8 @@
           "answer": "Oui ! Tous les calculs sont effectués dans votre navigateur. Nous ne stockons aucune de vos informations personnelles ou financières sur nos serveurs. Votre confidentialité et la sécurité de vos données sont nos priorités absolues."
         },
         {
-          "question": "À quelle fréquence le calculateur est-il mis à jour ?",
-          "answer": "Nous mettons à jour le calculateur annuellement pour refléter les changements dans les taux d'imposition, les tranches et les allocations de dépenses gouvernementales. La version actuelle utilise les taux d'imposition 2024 et les dernières données de dépenses gouvernementales disponibles."
+          "question": "Quelles années d’imposition le calculateur prend-il en charge ?",
+          "answer": "Choisissez une année d’imposition de 2023 à 2026. La déclaration se fait l’année suivante : par exemple, les revenus de 2026 sont généralement déclarés en 2027. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs."
         },
         {
           "question": "Puis-je utiliser le calculateur pour les impôts d'entreprise ?",
@@ -296,43 +301,61 @@
         "placeholder": "Indiquez votre revenu d’emploi {rate}"
       },
       "additionalIncome": {
+        "annualHelp": "Saisissez les montants annuels en dollars canadiens, quelle que soit la fréquence de paie. Vous pouvez saisir les gains en capital réalisés dans un seul champ ou les répartir entre les deux sans compter un montant deux fois. Les deux champs sont traités de la même façon.",
         "selfEmployment": {
-          "label": "Revenu de travail autonome",
-          "placeholder": "Indiquez votre revenu de travail autonome",
-          "aria": "Revenu de travail autonome"
+          "label": "Revenu net annuel de travail autonome",
+          "placeholder": "Revenu après les dépenses d’entreprise",
+          "aria": "Revenu net annuel de travail autonome"
         },
         "capitalGainsBefore": {
-          "label": "Gains en capital avant le 25 juin 2024",
-          "placeholder": "Indiquez vos gains en capital avant le 25 juin 2024",
-          "aria": "Gains en capital avant le 25 juin 2024"
+          "label": "Gains en capital annuels réalisés",
+          "placeholder": "Gain intégral avant le taux d’inclusion",
+          "aria": "Gains en capital annuels réalisés"
         },
         "capitalGainsAfter": {
-          "label": "Gains en capital à partir du 25 juin 2024",
-          "placeholder": "Indiquez vos gains en capital à partir du 25 juin 2024",
-          "aria": "Gains en capital le ou après le 25 juin 2024"
+          "label": "Autres gains en capital annuels réalisés",
+          "placeholder": "Autres gains non saisis ci-dessus",
+          "aria": "Autres gains en capital annuels réalisés"
         },
         "eligibleDividends": {
-          "label": "Dividendes déterminés",
-          "placeholder": "Indiquez vos dividendes déterminés",
-          "aria": "Dividendes déterminés"
+          "label": "Dividendes déterminés annuels",
+          "placeholder": "Montant reçu avant majoration",
+          "aria": "Dividendes canadiens déterminés annuels avant majoration"
         },
         "ineligibleDividends": {
-          "label": "Dividendes ordinaires",
-          "placeholder": "Indiquez vos dividendes ordinaires",
-          "aria": "Dividendes ordinaires"
+          "label": "Dividendes non déterminés annuels",
+          "placeholder": "Montant reçu avant majoration",
+          "aria": "Dividendes canadiens non déterminés annuels avant majoration"
         },
         "otherIncome": {
-          "label": "Autres revenus",
-          "placeholder": "Indiquez les autres revenus imposables",
-          "aria": "Autres revenus"
+          "label": "Autres revenus annuels imposables",
+          "placeholder": "Revenus imposables non saisis ci-dessus",
+          "aria": "Autres revenus annuels imposables"
         }
       },
       "deductions": {
         "rrsp": {
-          "label": "Déduction REER",
-          "placeholder": "Indiquez votre déduction REER",
-          "aria": "Déduction REER"
+          "label": "Déduction annuelle demandée pour les REER",
+          "placeholder": "Saisissez le montant demandé",
+          "aria": "Déduction annuelle demandée pour les REER",
+          "help": "Saisissez seulement le montant que vous comptez déduire pour cette année d’imposition, sans dépasser votre maximum déductible au titre des REER."
         },
+        "medical": {
+          "label": "Frais médicaux annuels admissibles",
+          "placeholder": "Saisissez les frais admissibles non remboursés",
+          "aria": "Frais médicaux annuels admissibles",
+          "help": "Saisissez vos propres frais admissibles pour la période de demande avant de soustraire le seuil lié au revenu. Les demandes pour des membres de la famille et les suppléments médicaux remboursables ne sont pas inclus."
+        },
+        "quebecMedicalSpouse": {
+          "label": "Conjoint ou conjointe aux fins de l’impôt du Québec (TP-1, ligne 12)",
+          "placeholder": "Sélectionnez une réponse",
+          "yes": "J’avais un conjoint ou une conjointe aux fins de l’impôt du Québec",
+          "no": "Je n’avais pas de conjoint ou de conjointe aux fins de l’impôt du Québec",
+          "help": "Utilisez la définition applicable au 31 décembre dans votre déclaration du Québec. Elle peut tenir compte d’un décès ou d’une courte séparation. En cas de doute, laissez le champ vide; le crédit québécois pour frais médicaux ne sera pas calculé.",
+          "incomeLabel": "Revenu net annuel de votre conjoint ou conjointe au Québec (ligne 275)",
+          "incomeHelp": "Saisissez son revenu net, et non son salaire brut. Saisissez 0 seulement si son revenu net était nul. Si ce champ reste vide, le crédit québécois pour frais médicaux ne sera pas calculé."
+        },
+        "familyHelp": "L’état civil peut influer sur certains calculs provinciaux. Les prestations et autres demandes familiales ne sont pas estimées.",
         "maritalStatus": {
           "label": "État civil",
           "aria": "Sélectionnez l’état civil",
@@ -363,12 +386,13 @@
       }
     },
     "validation": {
-      "minValue": "La valeur doit être supérieure à 0",
+      "minValue": "La valeur doit être d’au moins 0",
       "maxBillion": "La valeur ne peut pas dépasser 1 milliard $",
       "maxDecimal": "Maximum de 2 décimales autorisées",
       "validNumber": "Veuillez saisir un nombre valide",
+      "monetaryFormat": "Saisissez un montant comme 1 234,56.",
+      "resultsUnavailable": "Corrigez les montants signalés pour voir votre estimation et exporter un PDF.",
       "wholeNumber": "Doit être un nombre entier",
-      "rrspLimit": "La valeur ne peut pas dépasser la limite annuelle du REER",
       "dependentsLimit": "La valeur ne peut pas dépasser 20"
     }
   },
@@ -409,8 +433,8 @@
           "items": {
             "federal": "Montant personnel de base fédéral",
             "provincial": "Montants personnels provinciaux/territoriaux",
-            "quebec": "Montant personnel de base du Québec : 18 000 $ (plus élevé que la plupart des provinces)",
-            "marital": "Ajustements possibles selon la situation familiale"
+            "quebec": "Le Québec fixe son propre montant personnel de base dans sa déclaration provinciale distincte",
+            "marital": "Les montants modulés selon le revenu utilisent le revenu net; les crédits familiaux ne sont pas présumés"
           }
         }
       },
@@ -423,7 +447,7 @@
             "items": {
               "employment": "Revenu d’emploi",
               "self": "Revenu de travail autonome",
-              "gains": "Gains en capital (avant/après le 25 juin 2024)",
+              "gains": "Gains en capital réalisés dans l’année, avant l’application du taux d’inclusion",
               "dividends": "Dividendes déterminés et ordinaires",
               "other": "Autres sources de revenus"
             }
@@ -433,8 +457,8 @@
             "items": {
               "rrsp": "Déductions REER",
               "bpa": "Montants personnels de base",
-              "dependents": "Crédits pour personnes à charge",
-              "childCredits": "Crédits pour enfants",
+              "dependents": "Déductions pour les cotisations bonifiées au RPC ou au RRQ",
+              "childCredits": "Crédit pour frais médicaux admissibles",
               "dividendCredits": "Crédits d’impôt pour dividendes"
             }
           },
@@ -454,16 +478,16 @@
             }
           },
           "payroll": {
-            "title": "5. Ajouter les cotisations liées à la paie",
+            "title": "5. Calculer les cotisations obligatoires",
             "items": {
-              "cppqpp": "RPC ou RRQ : 5,7 % (11,4 % pour les travailleurs autonomes) jusqu’au maximum",
-              "ei": "Assurance-emploi : 1,63 % du revenu d’emploi jusqu’au maximum"
+              "cppqpp": "RPC ou RRQ : appliquer l’exemption, les taux et les plafonds de l’année aux gains admissibles",
+              "ei": "AE et, au Québec, RQAP : appliquer les taux et les plafonds annuels des gains assurables"
             }
           },
           "net": {
-            "title": "6. Calculer le revenu net",
+            "title": "6. Estimer le revenu disponible",
             "items": {
-              "subtractTotal": "Soustraire l’impôt total (fédéral + provincial + RPC/RRQ + AE) du revenu brut"
+              "subtractTotal": "Soustraire les impôts et les cotisations obligatoires estimés du revenu brut encaissé"
             }
           }
         }
@@ -473,51 +497,51 @@
         "body": "Le Québec a des règles fiscales uniques qui diffèrent des autres provinces canadiennes. Le calculateur tient compte de ces considérations spécifiques au Québec :",
         "abatement": {
           "title": "Abattement du Québec",
-          "body": "Les résidents du Québec reçoivent une réduction de 16,5 % sur leur impôt fédéral de base. C'est parce que le Québec administre son propre système fiscal et perçoit les impôts fédéraux au nom du gouvernement fédéral."
+          "body": "Les résidents admissibles du Québec bénéficient d’un abattement de 16,5 % de leur impôt fédéral de base. Ils produisent une déclaration de revenus distincte au Québec."
         },
         "brackets": {
           "title": "Paliers d'impôt du Québec (2024)",
           "items": {
-            "bracket1": "15 % sur le revenu jusqu'à 51 780 $",
-            "bracket2": "20 % sur le revenu de 51 780 $ à 103 545 $",
+            "bracket1": "14 % sur le revenu imposable jusqu’à 51 780 $",
+            "bracket2": "19 % sur la portion au-delà de 51 780 $ jusqu’à 103 545 $",
             "bracket3": "24 % sur le revenu de 103 545 $ à 126 000 $",
             "bracket4": "25,75 % sur le revenu au-dessus de 126 000 $"
           }
         },
         "qpp": {
-          "title": "Régime de rentes du Québec (RRQ)",
+          "title": "Régime de rentes du Québec (RRQ), exemple de 2024",
           "body": "Le Québec utilise son propre régime de retraite au lieu du RPC fédéral :",
           "items": {
-            "rate": "Taux : 6,4 % (vs 5,7 % pour le RPC)",
+            "rate": "Taux salarié du premier volet : 6,4 % (5,95 % pour le RPC)",
             "exemption": "Exemption de base : 3 500 $",
             "maxEarnings": "Gains maximums admissibles : 68 500 $",
-            "maxContribution": "Cotisation annuelle maximale : 4 160 $"
+            "maxContribution": "Maximum salarié : 4 160 $ au premier volet et 188 $ au deuxième"
           }
         },
         "ei": {
-          "title": "Assurance-emploi du Québec (AE)",
+          "title": "Assurance-emploi du Québec (AE), exemple de 2024",
           "body": "Le Québec a un taux d'AE plus bas que les autres provinces :",
           "items": {
-            "rate": "Taux : 1,32 % (vs 1,63 % fédéral)",
+            "rate": "Taux : 1,32 % (1,66 % hors Québec)",
             "maxEarnings": "Gains maximums assurables : 63 200 $",
-            "maxContribution": "Cotisation annuelle maximale : 834 $"
+            "maxContribution": "Prime annuelle maximale des salariés : 834,24 $"
           }
         },
         "qpip": {
-          "title": "Régime québécois d'assurance parentale (RQAP)",
+          "title": "Régime québécois d’assurance parentale (RQAP), exemple de 2024",
           "body": "Le Québec a son propre système d'assurance parentale :",
           "items": {
             "rate": "Taux : 0,494 %",
-            "maxEarnings": "Gains maximums assurables : 91 000 $",
-            "maxContribution": "Cotisation annuelle maximale : 449 $",
-            "mandatory": "Ceci est obligatoire pour tous les résidents du Québec ayant un revenu d'emploi"
+            "maxEarnings": "Gains maximums assurables : 94 000 $",
+            "maxContribution": "Prime annuelle maximale des salariés : 464,36 $",
+            "mandatory": "S’applique aux revenus admissibles d’emploi et de travail autonome"
           }
         },
         "bpa": {
           "title": "Montant personnel de base du Québec",
           "body": "Le Québec offre un montant personnel de base plus élevé que la plupart des provinces :",
           "items": {
-            "amount": "Montant 2024 : 18 000 $ (vs 15 705 $ fédéral)",
+            "amount": "Montant 2024 : 18 056 $ (maximum fédéral de 15 705 $)",
             "benefit": "Ceci procure un allégement fiscal supplémentaire aux résidents du Québec"
           }
         }
@@ -544,7 +568,7 @@
           "title": "Gains en capital",
           "items": {
             "halfTaxable": "50 % des gains en capital sont imposables",
-            "dateTreatment": "Traitement différent avant et après le 25 juin 2024"
+            "dateTreatment": "Le calculateur applique le même taux d’inclusion aux gains en capital ordinaires, peu importe la date de disposition"
           }
         },
         "dividends": {
@@ -769,19 +793,19 @@
         "q1": "Quelle est la précision du calculateur ?",
         "a1": "Les résultats sont des estimations simplifiées basées sur vos données.",
         "q2": "Mes données sont-elles enregistrées ?",
-        "a2": "Non. Les calculs se font localement dans votre navigateur et ne sont pas stockés.",
-        "q3": "À quelle fréquence le calculateur est-il mis à jour ?",
-        "a3": "Le contenu est mis à jour chaque année selon les nouveaux taux.",
+        "a2": "Les montants sont calculés dans votre navigateur et ne sont pas conservés pour votre prochaine visite. Le navigateur mémorise des préférences comme l’année d’imposition choisie et la langue.",
+        "q3": "Quelles années d’imposition le calculateur prend-il en charge ?",
+        "a3": "Le calculateur utilise les règles de l’année choisie, de 2023 à 2026. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
         "q4": "Puis-je utiliser ce calculateur pour les impôts des entreprises ?",
         "a4": "Le calculateur cible l’impôt des particuliers, pas celui des entreprises.",
         "q5": "Comment les allocations de dépenses sont-elles déterminées ?",
-        "a5": "Les allocations proviennent des Comptes publics du Canada et du Budget 2024.",
+        "a5": "Les graphiques illustrent la répartition des dépenses fédérales à partir de données d’exercices distincts, notamment les Comptes publics du Canada et les plans budgétaires fédéraux. Ils ne retracent pas l’utilisation de votre paiement d’impôt.",
         "q6": "Tous les crédits d’impôt sont-ils inclus ?",
         "a6": "Les principaux crédits sont inclus, mais pas toutes les situations possibles.",
         "q7": "Comment fonctionne le simulateur budgétaire ?",
         "a7": "Il montre l’effet de vos choix sur le déficit, l’excédent et la dette/PIB.",
         "q8": "Qu’est-ce que la fonction d’équilibrage automatique ?",
-        "a8": "Elle ajuste automatiquement les recettes pour stabiliser le budget.",
+        "a8": "Elle ajuste les paramètres de recettes disponibles pour tenter d’atteindre la cible budgétaire choisie. Les limites des curseurs peuvent empêcher d’atteindre cette cible.",
         "q9": "Puis-je sauvegarder mes simulations ?",
         "a9": "Oui, exportez vos plans budgétaires en PDF.",
         "q10": "Quelle est la précision des projections budgétaires ?",
@@ -980,19 +1004,19 @@
       "y2024": "Budget 2023–2024",
       "y2024Comprehensive": "Budget 2023–2024 — Répartition complète",
       "y2024Proposed": "Budget 2023–2024 — Allocations proposées",
-      "y2025": "Prévisions fédérales 2025–2026"
+      "y2025": "Budget de 2025 · Exercice 2025–26"
     },
     "title": "Répartition du budget fédéral",
     "descriptions": {
       "budget2024": "Ce graphique résume la répartition complète du budget fédéral 2023–2024.",
-      "estimates2025": "Le graphique du budget 2025–26 montre où vont vos impôts fédéraux selon les priorités du Budget 2025. Dépenses fédérales totales : ~586 milliards $. Environ 45 % sont fixes (aînés, transferts santé, dette, AE), tandis que 40 % sont dans Autres Opérations où les gouvernements font des choix discrétionnaires.",
+      "estimates2025": "Cette répartition indicative repose sur les priorités de dépenses du budget de 2025 pour l’exercice fédéral 2025–26 (environ 586 milliards de dollars dans les données). L’exercice est distinct de l’année d’imposition utilisée pour estimer votre impôt.",
       "historic": "Le graphique 2022–2023 montre la répartition des fonds selon les Comptes publics du Canada."
     },
     "chartTitles": {
       "y2022": "Graphique de la répartition du budget fédéral 2022–2023 du Canada",
       "y2024Comprehensive": "Répartition du budget fédéral 2023–2024 du Canada",
       "y2024Proposed": "Budget 2023–2024",
-      "y2025": "Budget 2025–2026"
+      "y2025": "Budget de 2025 · Exercice 2025–26"
     },
     "explanations": {
       "budget2024": "Deux vues : « Répartition du budget fédéral 2023–2024 du Canada » (complète) et « Budget 2023–2024 » (proposé)."
@@ -1328,27 +1352,60 @@
     }
   },
   "result": {
-    "title": "Votre répartition des impôts",
-    "federalTax": "Impôt fédéral :",
-    "provincialTax": "Impôt provincial :",
-    "cppQppContribution": "Cotisation RPC/RRQ :",
-    "cppQpp": "RPC/RRQ",
-    "eiPremium": "Prime d'assurance-emploi :",
-    "ei": "AE",
-    "totalTax": "Total des impôts :",
-    "netIncomeAfterCredits": "Revenu net après crédits :",
-    "netIncome": "Revenu net",
-    "taxBreakdown": "Répartition des impôts",
+    "title": "Impôt sur le revenu et cotisations",
+    "grossCash": "Revenu brut en espèces",
+    "federalTax": "Impôt fédéral sur le revenu",
+    "provincialTax": "Impôt provincial ou territorial sur le revenu",
+    "incomeTax": "Total de l’impôt sur le revenu",
+    "cppContribution": "Cotisations au RPC",
+    "qppContribution": "Cotisations au RRQ",
+    "eiPremium": "Cotisations à l’assurance-emploi (AE)",
+    "qpipContribution": "Cotisations au Régime québécois d’assurance parentale (RQAP)",
+    "healthServicesFundContribution": "Cotisation au Fonds des services de santé du Québec",
+    "totalContributions": "Total des cotisations",
+    "totalDeductions": "Total de l’impôt et des cotisations",
+    "takeHome": "Revenu disponible après impôt et cotisations",
+    "period": {
+      "annual": "Par année",
+      "monthly": "Par mois",
+      "biweekly": "Toutes les deux semaines",
+      "weekly": "Par semaine",
+      "daily": "Par jour de travail",
+      "hourly": "Par heure de travail"
+    },
+    "shareOfGross": "Les pourcentages représentent des parts du revenu brut en espèces. Les montants sont arrondis séparément.",
+    "chartTitle": "Répartition du revenu brut",
+    "chartUnavailable": "Aucune part du revenu à illustrer.",
+    "chartSlice": "{label} : {amount} ({share})",
+    "notes": {
+      "scope": "Estimation de l’impôt annuel, et non des retenues à la source. On suppose une résidence toute l’année dans une seule province ou un seul territoire et, pour les salaires, un seul employeur et l’assujettissement aux cotisations habituelles.",
+      "exclusions": "L’estimation exclut les prestations et crédits familiaux, les exceptions liées à l’âge, l’AE volontaire pour le travail autonome et les impôts sur la masse salariale des Territoires du Nord-Ouest et du Nunavut.",
+      "quebec": "Ces données ne permettent pas de déterminer la couverture d’assurance médicaments au Québec ni les exemptions liées aux cotisations de santé ou d’assurance médicaments; certains montants peuvent manquer.",
+      "quebecMedicalOmitted": "Crédit québécois pour frais médicaux non calculé : il manque le statut conjugal ou, s’il y a lieu, le revenu net du conjoint ou de la conjointe."
+    },
     "exportPdf": "Exporter en PDF",
-    "exportPdfAria": "Exporter la répartition des impôts en PDF",
-    "placeholder": "Veuillez entrer votre revenu et sélectionner votre province ou territoire pour voir la répartition des impôts."
+    "exportPdfAria": "Exporter l’impôt sur le revenu et les cotisations en PDF",
+    "placeholder": "Sélectionnez votre province ou territoire et saisissez des montants valides pour obtenir une estimation.",
+    "pdf": {
+      "title": "Estimation de l’impôt canadien sur le revenu",
+      "description": "Description",
+      "amountCad": "{amount} (CAD)",
+      "shareOfGross": "Part du revenu brut en espèces",
+      "shareOfAllocation": "Part de la répartition fédérale",
+      "publicAccounts2022": "Répartition de l’impôt fédéral · Comptes publics, exercice 2022–2023",
+      "budget2023": "Répartition indicative de l’impôt fédéral · Exercice 2023–2024",
+      "budget2025": "Répartition indicative de l’impôt fédéral · Budget de 2025, exercice 2025–26",
+      "source": "Exporté de Fiscal Insights : {url}",
+      "fileName": "Estimation-impot-revenu-{incomeYear}.pdf",
+      "error": "Impossible d’exporter le PDF. Veuillez réessayer."
+    }
   },
   "faq": {
     "title": "FAQ des contribuables",
     "q1": "Comment fonctionne la répartition des impôts ?",
-    "a1": "Notre calculateur utilise les derniers taux d'imposition et tranches de {year} pour estimer votre impôt sur le revenu. Nous décomposons les impôts fédéraux et provinciaux, montrant exactement combien vous paierez à chaque niveau. Le calculateur vous montre également comment vos dollars d'impôt sont alloués à différentes catégories de dépenses gouvernementales, vous donnant une image claire de l'utilisation de votre argent.",
+    "a1": "Le calculateur applique les règles de l’année d’imposition {year} pour estimer l’impôt fédéral, provincial ou territorial et les cotisations. La répartition des dépenses fédérales utilise des données d’un exercice distinct.",
     "q2": "Ce calculateur est-il précis ?",
-    "a2": "Notre calculateur fournit une estimation fiable basée sur les derniers taux d'imposition et données de dépenses gouvernementales disponibles. Bien qu'il tienne compte des déductions et crédits standard, votre situation fiscale réelle peut varier selon des circonstances spécifiques comme des déductions supplémentaires, des investissements ou des revenus d'entreprise. Pour des conseils fiscaux personnalisés, nous recommandons de consulter un professionnel fiscal.",
+    "a2": "Le calculateur applique les règles de l’année d’imposition choisie et tient compte des déductions et crédits courants, mais votre impôt réel peut différer. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
     "q3": "Quelles sources sont utilisées pour les calculs d'impôt ?",
     "a3": "Nous utilisons des données officielles de l'Agence du revenu du Canada (ARC) et du ministère des Finances du Canada. Nos tranches et taux d'imposition sont mis à jour pour refléter l'année d'imposition {year}, et notre répartition des dépenses gouvernementales est basée sur les plus récents rapports budgétaires fédéraux. Nous révisons et mettons à jour régulièrement notre calculateur pour assurer la précision au fur et à mesure que de nouvelles informations deviennent disponibles.",
     "q4": "Combien d'impôt je paie au Canada ?",

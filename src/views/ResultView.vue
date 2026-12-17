@@ -4,128 +4,88 @@
       v-if="canCalculate"
       class="result-title"
     >
-      {{ translate('result.title', 'Your Tax Breakdown') }}
+      {{ t('result.title') }}
     </h2>
     <div v-if="canCalculate">
-      <div class="result-item">
-        <span>{{ translate('result.federalTax', 'Federal Tax:') }}</span>
-        <span>
-          {{ formatCurrency(netFederalTaxPerPeriod) }}
-          ({{ federalTaxPercentage }}%)
-        </span>
-      </div>
-      <div class="result-item">
-        <span>{{ translate('result.provincialTax', 'Provincial Tax:') }}</span>
-        <span>
-          {{ formatCurrency(netProvincialTaxPerPeriod) }}
-          ({{ provincialTaxPercentage }}%)
-        </span>
-      </div>
-      <div class="result-item">
-        <span>{{ translate('result.cppQppContribution', 'CPP/QPP Contribution:') }}</span>
-        <span>
-          {{ formatCurrency(pensionPlanContributionPerPeriod) }}
-          ({{ cppTaxPercentage }}%)
-        </span>
-      </div>
-      <div class="result-item">
-        <span>{{ translate('result.eiPremium', 'EI Premium:') }}</span>
-        <span>
-          {{ formatCurrency(eiPremiumPerPeriod) }}
-          ({{ eiTaxPercentage }}%)
-        </span>
-      </div>
-      <div class="result-item total-tax">
-        <span>{{ translate('result.totalTax', 'Total Tax:') }}</span>
-        <span>
-          {{ formatCurrency(totalTaxPerPeriod) }}
-        </span>
-      </div>
-      <div class="result-item net-income">
-        <span>{{ translate('result.netIncomeAfterCredits', 'Net Income After Credits:') }}</span>
-        <span>
-          {{ formatCurrency(netIncomeAfterCreditsPerPeriod) }}
-        </span>
-      </div>
+      <p class="result-context">
+        {{ incomeAndFiling }} · {{ period }}
+      </p>
+      <p class="result-context">
+        {{ t('result.shareOfGross') }}
+      </p>
+      <dl>
+        <div
+          v-for="row in rows"
+          :key="row.key"
+          class="result-item"
+          :class="{
+            'total-tax': row.key === 'totalDeductions',
+            'net-income': row.key === 'takeHome',
+          }"
+          :data-result="row.key"
+        >
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.formattedAmount }} ({{ row.formattedShare }})</dd>
+        </div>
+      </dl>
 
-      <!-- Export to PDF Button -->
+      <div class="result-notes">
+        <p
+          v-for="note in notes"
+          :key="note"
+        >
+          {{ note }}
+        </p>
+      </div>
       <button
+        type="button"
         class="export-button"
-        :aria-label="translate('result.exportPdfAria', 'Export tax breakdown as PDF')"
+        :aria-label="t('result.exportPdfAria')"
         @click="throttledExportToPDF"
       >
-        {{ translate('result.exportPdf', 'Export as PDF') }}
+        {{ t('result.exportPdf') }}
       </button>
 
-      <TaxPieChart />
+      <TaxPieChart :rows="rows" />
     </div>
     <div
       v-else
       class="placeholder-text"
     >
       <p>
-        {{ translate('result.placeholder', 'Please enter your income and select your province or territory to see the tax breakdown.') }}
+        {{ t(hasInvalidAmounts ? 'calculator.validation.resultsUnavailable' : 'result.placeholder') }}
       </p>
     </div>
     <div
-      v-if="errorMessage"
+      v-if="canCalculate && exportFailed"
       class="error-message"
+      role="alert"
     >
-      {{ errorMessage }}
+      {{ t('result.pdf.error') }}
     </div>
   </div>
   <!-- End of result-box -->
 </template>
 
 <script setup>
-import { formatCurrency } from '@/domains/calculator/utils/chartUtils.js'
-import { storeToRefs } from 'pinia'
-import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
 import { usePdfGenerator } from '@/domains/calculator/composables/pdfGenerator.js'
+import { useTaxResults } from '@/domains/calculator/composables/taxResults.js'
 import TaxPieChart from '@/domains/calculator/components/TaxPieChart.vue'
 import throttle from 'lodash.throttle'
-import { handleError } from '@/utils/errorHandler.js'
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import { useI18n } from '@/i18n'
 
 const { t } = useI18n()
-const translate = (key, fallback = '', params) => {
-  const value = t(key, params)
-  return value === key ? fallback : value
-}
-
-const {
-  netFederalTaxPerPeriod,
-  federalTaxPercentage,
-  netProvincialTaxPerPeriod,
-  provincialTaxPercentage,
-  pensionPlanContributionPerPeriod,
-  cppTaxPercentage,
-  eiPremiumPerPeriod,
-  eiTaxPercentage,
-  totalTaxPerPeriod,
-  netIncomeAfterCreditsPerPeriod
-} = storeToRefs(useCalculatorStore())
-
-const {
-  canCalculate
-} = useCalculator()
-
-const {
-  exportToPDF
-} = usePdfGenerator()
-
-const errorMessage = ref('')
-
-// Throttle the exportToPDF function
+const { canCalculate, hasInvalidAmounts } = useCalculator()
+const results = useTaxResults()
+const { rows, incomeAndFiling, period, notes } = results
+const { exportToPDF } = usePdfGenerator(results)
+const exportFailed = ref(false)
 const throttledExportToPDF = throttle(async () => {
-  try {
-    await exportToPDF()
-  } catch (err) {
-    handleError(err, (msg) => errorMessage.value = msg)
-  }
-}, 2000)
+  exportFailed.value = !(await exportToPDF())
+}, 2000, { trailing: false })
+onBeforeUnmount(() => throttledExportToPDF.cancel())
 </script>
 
 <style scoped>
@@ -133,7 +93,10 @@ const throttledExportToPDF = throttle(async () => {
 .result-title { font-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.75rem); text-align: center; margin-bottom: 1rem; }
 .result-box { background: rgba(255,255,255,0.75); border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
 .result-item { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
-.result-item span { word-break: break-word; }
+.result-item dd { margin: 0; text-align: right; }
+.result-context, .result-notes { color: #475569; font-size: 0.9rem; }
+.result-notes { margin: 1rem 0; }
+.result-notes p { margin: 0.5rem 0; }
 
 @media (max-width: 600px) {
   .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
@@ -146,5 +109,6 @@ const throttledExportToPDF = throttle(async () => {
   }
   .result-box { padding: 1rem; }
   .result-item { flex-direction: column; align-items: flex-start; }
+  .result-item dd { text-align: left; }
 }
 </style>
