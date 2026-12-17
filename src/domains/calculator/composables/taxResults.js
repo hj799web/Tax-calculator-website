@@ -33,10 +33,13 @@ export function useTaxResults() {
     const key = salary.selectedSalaryRate.toLowerCase().replace('-', '')
     return t(`result.period.${key}`)
   })
+  const quebecMedicalOmitted = computed(() => isQuebec.value && calculator.medicalExpenses > 0
+    && calculator.regionalReturn?.medicalThreshold === null)
   const notes = computed(() => [
     t('result.notes.scope'),
     t('result.notes.exclusions'),
     ...(isQuebec.value ? [t('result.notes.quebec')] : []),
+    ...(quebecMedicalOmitted.value ? [t('result.notes.quebecMedicalOmitted')] : []),
     ...(year.provisional ? [t('taxYear.provisional')] : []),
   ])
 

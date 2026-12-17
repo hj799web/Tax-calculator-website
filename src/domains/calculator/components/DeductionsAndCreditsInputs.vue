@@ -30,6 +30,21 @@
       </p>
     </MonetaryInput>
 
+    <QuebecMedicalSpouseStatus />
+    <MonetaryInput
+      v-if="calculatorStore.requiresQuebecSpouseNetIncome"
+      field="quebecSpouseNetIncome"
+      :label="t('calculator.inputs.deductions.quebecMedicalSpouse.incomeLabel')"
+      described-by="quebec-spouse-income-help"
+    >
+      <p
+        id="quebec-spouse-income-help"
+        class="input-note"
+      >
+        {{ t('calculator.inputs.deductions.quebecMedicalSpouse.incomeHelp') }}
+      </p>
+    </MonetaryInput>
+
     <p
       id="family-inputs-help"
       class="input-note family-inputs-help"
@@ -207,6 +222,7 @@ import { storeToRefs } from 'pinia'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
 import { useI18n } from '@/i18n'
 import MonetaryInput from './MonetaryInput.vue'
+import QuebecMedicalSpouseStatus from './QuebecMedicalSpouseStatus.vue'
 
 const calculatorStore = useCalculatorStore()
 const { v$, sanitizeNumericInput } = useCalculator()

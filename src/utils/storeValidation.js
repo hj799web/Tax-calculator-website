@@ -27,6 +27,7 @@ export const validationSchemas = {
     otherIncome: optionalCalculatorAmount,
     rrspDeduction: optionalCalculatorAmount,
     medicalExpenses: optionalCalculatorAmount,
+    quebecSpouseNetIncome: optionalCalculatorAmount,
     maritalStatus: {
       type: 'string',
       allowedValues: ['Single', 'Married or Common-Law', 'Separated', 'Divorced', 'Widowed'],

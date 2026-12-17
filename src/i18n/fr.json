@@ -346,7 +346,16 @@
           "aria": "Frais médicaux annuels admissibles",
           "help": "Saisissez vos propres frais admissibles pour la période de demande avant de soustraire le seuil lié au revenu. Les demandes pour des membres de la famille et les suppléments médicaux remboursables ne sont pas inclus."
         },
-        "familyHelp": "Ces renseignements sont conservés avec vos données, mais ils ne servent pas à déterminer les prestations ou les crédits familiaux dans cette estimation.",
+        "quebecMedicalSpouse": {
+          "label": "Conjoint ou conjointe aux fins de l’impôt du Québec (TP-1, ligne 12)",
+          "placeholder": "Sélectionnez une réponse",
+          "yes": "J’avais un conjoint ou une conjointe aux fins de l’impôt du Québec",
+          "no": "Je n’avais pas de conjoint ou de conjointe aux fins de l’impôt du Québec",
+          "help": "Utilisez la définition applicable au 31 décembre dans votre déclaration du Québec. Elle peut tenir compte d’un décès ou d’une courte séparation. En cas de doute, laissez le champ vide; le crédit québécois pour frais médicaux ne sera pas calculé.",
+          "incomeLabel": "Revenu net annuel de votre conjoint ou conjointe au Québec (ligne 275)",
+          "incomeHelp": "Saisissez son revenu net, et non son salaire brut. Saisissez 0 seulement si son revenu net était nul. Si ce champ reste vide, le crédit québécois pour frais médicaux ne sera pas calculé."
+        },
+        "familyHelp": "L’état civil peut influer sur certains calculs provinciaux. Les prestations et autres demandes familiales ne sont pas estimées.",
         "maritalStatus": {
           "label": "État civil",
           "aria": "Sélectionnez l’état civil",
@@ -1371,7 +1380,8 @@
     "notes": {
       "scope": "Estimation de l’impôt annuel, et non des retenues à la source. On suppose une résidence toute l’année dans une seule province ou un seul territoire et, pour les salaires, un seul employeur et l’assujettissement aux cotisations habituelles.",
       "exclusions": "L’estimation exclut les prestations et crédits familiaux, les exceptions liées à l’âge, l’AE volontaire pour le travail autonome et les impôts sur la masse salariale des Territoires du Nord-Ouest et du Nunavut.",
-      "quebec": "Ces données ne permettent pas de déterminer la couverture d’assurance médicaments au Québec ni les exemptions liées aux cotisations de santé ou d’assurance médicaments; certains montants peuvent manquer."
+      "quebec": "Ces données ne permettent pas de déterminer la couverture d’assurance médicaments au Québec ni les exemptions liées aux cotisations de santé ou d’assurance médicaments; certains montants peuvent manquer.",
+      "quebecMedicalOmitted": "Crédit québécois pour frais médicaux non calculé : il manque le statut conjugal ou, s’il y a lieu, le revenu net du conjoint ou de la conjointe."
     },
     "exportPdf": "Exporter en PDF",
     "exportPdfAria": "Exporter l’impôt sur le revenu et les cotisations en PDF",

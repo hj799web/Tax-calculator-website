@@ -122,6 +122,17 @@ export function calculateFederalTax({
   };
 }
 
+// Generic separated/widowed statuses do not determine Québec TP-1 line 12.
+// In those cases (or if no general status was selected), use a direct answer.
+export function resolveQuebecMedicalSpouseStatus(maritalStatus, hadSpouse) {
+  const status = String(maritalStatus ?? '').trim().toLowerCase();
+  if (status === 'married' || status === 'married or common-law') return 'spouse';
+  if (status === 'single' || status === 'divorced') return 'no-spouse';
+  if (hadSpouse === true) return 'spouse';
+  if (hadSpouse === false) return 'no-spouse';
+  return 'unknown';
+}
+
 /**
  * Québec TP-1 liability, excluding EI, QPP and QPIP accounted for separately.
  * Input net and taxable incomes include common deductions and gross-ups but not
@@ -129,6 +140,8 @@ export function calculateFederalTax({
  * applied to both bases (e.g. an RL-1 taxable benefit not present on the T4).
  * Dividends are actual cash Canadian dividends. Other Schedule F income must
  * qualify for that schedule; pass line 70 directly for cases with other adjustments.
+ * hadSpouse answers TP-1 line 12 when maritalStatus alone cannot determine it.
+ * spouseNetIncome is the annual line 275 amount, not the spouse's gross pay.
  */
 export function calculateQuebecTax({
   year,
@@ -141,7 +154,9 @@ export function calculateQuebecTax({
   eligibleDividends = 0,
   ineligibleDividends = 0,
   medicalExpenses = 0,
-  spouseNetIncome = 0,
+  maritalStatus,
+  hadSpouse,
+  spouseNetIncome,
   quebecIncomeAdjustment = 0,
   healthServicesFundIncome,
   healthServicesFundDeduction = 0,
@@ -159,8 +174,13 @@ export function calculateQuebecTax({
   const basicPersonalAmount = amount(bpa, 'Québec basic personal amount');
 
   const bpaCredit = cents(basicPersonalAmount * 0.14); // Lines 350 and 377.1
-  const medicalThreshold = cents((net + positive(spouseNetIncome)) * 0.03);
-  const medicalAmount = cents(positive(medicalExpenses - medicalThreshold));
+  const spouseStatus = resolveQuebecMedicalSpouseStatus(maritalStatus, hadSpouse);
+  const spouseIncomeKnown = Number.isFinite(spouseNetIncome) && spouseNetIncome >= 0;
+  const familyNetIncome = spouseStatus === 'no-spouse' ? net
+    : spouseStatus === 'spouse' && spouseIncomeKnown ? net + spouseNetIncome : null;
+  // Schedule B parts A and C: a missing line 275 is not a reported zero.
+  const medicalThreshold = familyNetIncome === null ? null : cents(familyNetIncome * 0.03);
+  const medicalAmount = medicalThreshold === null ? 0 : cents(positive(medicalExpenses - medicalThreshold));
   const medicalCredit = cents(medicalAmount * 0.20); // Lines 381 and 389
   const nonRefundableCredits = cents(bpaCredit + medicalCredit); // Line 399
   const eligibleCash = positive(eligibleDividends);

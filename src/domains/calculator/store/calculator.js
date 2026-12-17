@@ -1,5 +1,5 @@
 import { defineStore, storeToRefs } from "pinia";
-import { ref, computed, reactive } from "vue";
+import { ref, computed, reactive, watch } from "vue";
 import { useSalaryStore } from '@/domains/calculator/store/salary.js'
 import { useYearStore } from '@/domains/calculator/store/year.js'
 import { useConfigStore } from "@/domains/calculator/store/config.js";
@@ -15,7 +15,7 @@ import {
 } from "../constants/taxData.js";
 
 import { calculateAnnualIncome } from '../utils/annualIncome.js';
-import { calculateFederalTax, calculateQuebecTax } from '../utils/federalQuebecTax.js';
+import { calculateFederalTax, calculateQuebecTax, resolveQuebecMedicalSpouseStatus } from '../utils/federalQuebecTax.js';
 import { calculateRegionalTax } from '../utils/regionalTax.js';
 import { parseMonetaryInput } from '../utils/monetaryInput.js';
 
@@ -66,6 +66,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const rrspDeduction = ref(undefined)
   const medicalExpenses = ref(undefined)
   const maritalStatus = ref('')
+  const quebecHadSpouse = ref(undefined)
+  const quebecSpouseNetIncome = ref(undefined)
   const numberOfDependents = ref(undefined)
   const numberOfChildrenUnder18 = ref(undefined)
   const numberOfDependentsWithDisabilities = ref(undefined)
@@ -73,9 +75,12 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const monetaryFields = {
     income, selfEmploymentIncome, capitalGainsBeforeJune25, capitalGainsAfterJune25,
     eligibleDividends, ineligibleDividends, otherIncome, rrspDeduction, medicalExpenses,
+    quebecSpouseNetIncome,
   };
   const monetaryDrafts = reactive({});
-  const hasInvalidAmounts = computed(() => Object.values(monetaryDrafts).some(draft => !!draft.error));
+  const hasInvalidAmounts = computed(() => Object.entries(monetaryDrafts).some(([field, draft]) =>
+    !!draft.error && (field !== 'quebecSpouseNetIncome' || requiresQuebecSpouseNetIncome.value)
+  ));
 
   function setMonetaryInput(field, text, locale) {
     if (!Object.hasOwn(monetaryFields, field)) throw new RangeError(`Unknown monetary field: ${field}`);
@@ -99,6 +104,18 @@ export const useCalculatorStore = defineStore('calculator', () => {
     }
     return provinceCodeMap[selectedRegion.value];
   });
+  const quebecMedicalSpouseStatus = computed(() =>
+    resolveQuebecMedicalSpouseStatus(maritalStatus.value, quebecHadSpouse.value)
+  );
+  const needsQuebecMedicalSpouseConfirmation = computed(() =>
+    resolveQuebecMedicalSpouseStatus(maritalStatus.value) === 'unknown'
+  );
+  const requiresQuebecSpouseNetIncome = computed(() =>
+    provinceCode.value === 'QC' && medicalExpenses.value > 0 && quebecMedicalSpouseStatus.value === 'spouse'
+  );
+  // An answer to line 12 should not be carried over to a different marital status.
+  watch(maritalStatus, () => { quebecHadSpouse.value = undefined; }, { flush: 'sync' });
+
   const totalCapitalGains = computed(() =>
     (capitalGainsBeforeJune25.value ?? 0) + (capitalGainsAfterJune25.value ?? 0)
   );
@@ -157,6 +174,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
       ...inputs,
       brackets,
       bpa: params.provincialBasicPersonalAmounts.QC,
+      hadSpouse: quebecHadSpouse.value,
+      spouseNetIncome: quebecSpouseNetIncome.value,
       // Schedule F line 43.1 excludes the employee enhanced QPP deduction.
       healthServicesFundDeduction: inputs.pensionDeduction + inputs.qpipDeduction
         - employee.firstAdditional - employee.secondAdditional,
@@ -307,6 +326,13 @@ export const useCalculatorStore = defineStore('calculator', () => {
     setRrspDeduction: setAmount('rrspDeduction'),
     setMedicalExpenses: setAmount('medicalExpenses'),
 
+    setQuebecHadSpouse: function(value) {
+      if (value !== undefined && typeof value !== 'boolean') return false;
+      quebecHadSpouse.value = value;
+    },
+
+    setQuebecSpouseNetIncome: setAmount('quebecSpouseNetIncome'),
+
     setMaritalStatus: createValidatedAction('calculator', 'maritalStatus', function(status) {
       maritalStatus.value = status;
     }),
@@ -328,6 +354,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
       selectedRegion.value = '';
       for (const field of Object.keys(monetaryFields)) setAmount(field)(undefined);
       maritalStatus.value = '';
+      quebecHadSpouse.value = undefined;
       numberOfDependents.value = undefined;
       numberOfChildrenUnder18.value = undefined;
       numberOfDependentsWithDisabilities.value = undefined;
@@ -349,12 +376,17 @@ export const useCalculatorStore = defineStore('calculator', () => {
     monetaryDrafts,
     hasInvalidAmounts,
     maritalStatus,
+    quebecHadSpouse,
+    quebecSpouseNetIncome,
     numberOfDependents,
     numberOfChildrenUnder18,
     numberOfDependentsWithDisabilities,
     
     // Computed values
     provinceCode,
+    quebecMedicalSpouseStatus,
+    needsQuebecMedicalSpouseConfirmation,
+    requiresQuebecSpouseNetIncome,
     annualIncome,
     federalReturn,
     regionalReturn,

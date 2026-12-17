@@ -110,11 +110,56 @@ test('Québec $80,000 standard employee reconciles each annual return', () => {
 
 test('Québec work and family medical adjustments do not carry to federal income', () => {
   const facts = { netIncome: 35000, taxableIncome: 32000, employmentIncome: 14000, selfEmploymentIncome: 6000 };
-  const qc = quebec(2025, { ...facts, spouseNetIncome: 10000, quebecIncomeAdjustment: -100, medicalExpenses: 4000 });
+  const qc = quebec(2025, { ...facts, maritalStatus: 'married', spouseNetIncome: 10000,
+    quebecIncomeAdjustment: -100, medicalExpenses: 4000 });
   assert.deepEqual(columns(qc, ['workerDeduction', 'netIncome', 'taxableIncome', 'medicalThreshold', 'medicalCredit']),
     [1200, 33700, 30700, 1311, 537.80]);
   assert.equal(federal(2025, { ...facts, region: 'QC' }).taxableIncome, 32000);
   assert.equal(quebec(2025, { ...facts, selfEmploymentIncome: -12000 }).workerDeduction, 840);
+});
+
+test('Québec Schedule B parts A and C reproduce the published 2025 medical expenses example', () => {
+  // CRA's "Claiming amounts for caregivers and home accessibility expenses"
+  // shows Schedule B lines 10 ($33,265), 12 ($15,000), 36 ($1,510), 39
+  // ($1,447.95) and 40 ($62.05). TP-1 line 389 then credits 20% = $12.41.
+  const result = quebec(2025, {
+    netIncome: 33265, taxableIncome: 33265, maritalStatus: 'Married or Common-Law',
+    medicalExpenses: 1510, spouseNetIncome: 15000,
+  });
+  assert.deepEqual(columns(result, ['medicalThreshold', 'medicalAmount', 'medicalCredit']),
+    [1447.95, 62.05, 12.41]);
+});
+
+test('Québec line 381 distinguishes missing spouse income, zero and no spouse in all years', () => {
+  const facts = { netIncome: 40000, taxableIncome: 40000, medicalExpenses: 4000 };
+  const keys = ['medicalThreshold', 'medicalAmount', 'medicalCredit'];
+  for (const year of [2023, 2024, 2025, 2026]) {
+    const calculate = inputs => columns(quebec(year, { ...facts, ...inputs }), keys);
+    for (const maritalStatus of ['married', 'Married or Common-Law', '', 'separated', 'widowed']) {
+      for (const spouseNetIncome of [undefined, null, '', -1, NaN, Infinity]) {
+        assert.deepEqual(calculate({ maritalStatus, spouseNetIncome }), [null, 0, 0]);
+      }
+    }
+    for (const maritalStatus of ['single', 'Divorced']) {
+      assert.deepEqual(calculate({ maritalStatus, spouseNetIncome: 10000 }), [1200, 2800, 560]);
+    }
+    assert.deepEqual(calculate({ maritalStatus: 'married', spouseNetIncome: 0 }), [1200, 2800, 560]);
+    assert.deepEqual(calculate({ maritalStatus: 'married', spouseNetIncome: 30000 }), [2100, 1900, 380]);
+    assert.deepEqual(calculate({ maritalStatus: 'married', spouseNetIncome: 160000 }), [6000, 0, 0]);
+    for (const maritalStatus of ['', 'separated', 'widowed']) {
+      assert.deepEqual(calculate({ maritalStatus, spouseNetIncome: 30000 }), [null, 0, 0]);
+      assert.deepEqual(calculate({ maritalStatus, hadSpouse: true }), [null, 0, 0]);
+      assert.deepEqual(calculate({ maritalStatus, hadSpouse: true, spouseNetIncome: 30000 }), [2100, 1900, 380]);
+      assert.deepEqual(calculate({ maritalStatus, hadSpouse: false, spouseNetIncome: 30000 }), [1200, 2800, 560]);
+    }
+  }
+});
+
+test('Québec line 381 relief does not produce a refund or change the federal medical credit', () => {
+  const facts = { netIncome: 40000, taxableIncome: 40000, region: 'QC', maritalStatus: 'married',
+    medicalExpenses: 50000, spouseNetIncome: 0 };
+  assert.equal(quebec(2025, facts).base, 0);
+  assert.deepEqual(federal(2025, facts), federal(2025, { ...facts, spouseNetIncome: 100000 }));
 });
 
 test('Individual Québec Schedule F is added after non-refundable credits', () => {

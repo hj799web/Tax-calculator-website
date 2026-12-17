@@ -382,7 +382,16 @@
           "aria": "Annual eligible medical expenses",
           "help": "Enter your own eligible expenses for the claim period before subtracting any income-based threshold. Family claims and refundable medical supplements are not included."
         },
-        "familyHelp": "These details are kept with your inputs but do not determine family benefits or family-based credits in this estimate.",
+        "quebecMedicalSpouse": {
+          "label": "Spouse for Québec tax purposes (TP-1, line 12)",
+          "placeholder": "Select an answer",
+          "yes": "I had a spouse for Québec tax purposes",
+          "no": "I did not have a spouse for Québec tax purposes",
+          "help": "Use the definition for December 31 on your Québec return. It can include a spouse who died during the year or a short separation. Leave blank if you are unsure; the Québec medical credit will be omitted.",
+          "incomeLabel": "Spouse’s annual Québec net income (line 275)",
+          "incomeHelp": "Enter your spouse’s net income, not gross pay. Enter 0 only if their net income was zero. If left blank, the Québec medical credit is omitted."
+        },
+        "familyHelp": "Marital status can affect some provincial calculations. Family benefits and other family claims are not estimated.",
         "maritalStatus": {
           "label": "Marital Status",
           "aria": "Select marital status",
@@ -2013,7 +2022,8 @@
     "notes": {
       "scope": "Annual tax estimate, not payroll withholding. Assumes full-year residence in one province or territory and, for wages, one ordinary employer and standard contribution eligibility.",
       "exclusions": "The estimate excludes family benefits and family-based credits, age-related exceptions, voluntary self-employed EI and the separate Northwest Territories and Nunavut payroll taxes.",
-      "quebec": "Québec prescription drug coverage and health or drug premium exemptions cannot be determined from these inputs; applicable amounts may be missing."
+      "quebec": "Québec prescription drug coverage and health or drug premium exemptions cannot be determined from these inputs; applicable amounts may be missing.",
+      "quebecMedicalOmitted": "Québec medical expense credit omitted: spouse status or the applicable spouse’s net income is missing."
     },
     "exportPdf": "Export as PDF",
     "exportPdfAria": "Export income tax and contributions as PDF",
