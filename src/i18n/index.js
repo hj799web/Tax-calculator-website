@@ -286,7 +286,7 @@ const overrides =
       'faq': {
         'a1': 'Estimates are close but simplified and will not cover every situation.',
         'a2': 'All calculations stay in your browser; nothing is stored.',
-        'a3': 'Updated yearly to follow new rates, brackets, and spending.',
+        'a3': 'The calculator uses the rules for the selected income year, from 2023 to 2026. The 2026 estimate uses published annual rules; some return details are not yet final.',
         'a4': 'Designed for personal taxes, not business filings.',
         'a5': 'Spending data comes from Public Accounts and Budget 2024 documents.',
         'a6': 'Includes major credits but not every possible credit.',

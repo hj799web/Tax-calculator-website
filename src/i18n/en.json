@@ -165,12 +165,12 @@
   },
   "welcome": {
     "meta": {
-      "title": "Canada Tax Calculator 2025 | See Your Taxes & Government Spending",
-      "description": "Use our free Canada Tax Calculator to get an accurate breakdown of your 2025 taxes and see how the Canadian government spends your tax dollars across different categories."
+      "title": "Canada Tax Calculator 2023–2026 | See Where Your Taxes Go",
+      "description": "Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized."
     },
     "header": {
       "title": "Canada Tax Calculator",
-      "subtitle": "Get an accurate breakdown of your 2024 taxes and see how your money is spent by the Canadian government with our free, easy-to-use calculator.",
+      "subtitle": "Estimate your Canadian income tax for 2023–2026 and see how federal spending is allocated. The 2026 estimate uses published annual rules; some return details are not yet final.",
       "cta": "Start Calculating Now"
     },
     "nav": {
@@ -180,7 +180,7 @@
     "features": {
       "accurate": {
         "title": "Accurate Tax Breakdown",
-        "description": "Get a detailed breakdown of federal and provincial taxes based on your income and province of residence, using the latest 2024 tax rates."
+        "description": "Get a breakdown of federal and provincial or territorial income tax based on your income, where you live, and the income year you select."
       },
       "spending": {
         "title": "Government Spending Visualization",
@@ -192,10 +192,10 @@
       }
     },
     "about": {
-      "title": "Understanding Canadian Taxes in 2025",
+      "title": "Understanding Canadian Income Tax",
       "intro": "The Canadian tax system is based on a progressive tax structure, where higher income levels are taxed at higher rates. Both the federal government and provincial/territorial governments collect income taxes from individuals.",
       "federal": {
-        "title": "Federal Tax Brackets (2024)",
+        "title": "Federal Tax Brackets (2023 Example)",
         "brackets": [
           "15% on the first $53,359 of taxable income",
           "20.5% on taxable income over $53,359 up to $106,717",
@@ -207,9 +207,9 @@
       "credits": {
         "title": "Key Tax Credits & Deductions",
         "items": [
-          "Basic Personal Amount: $15,000 (2024)",
+          "Federal Basic Personal Amount: up to $15,000 in 2023",
           "RRSP Contributions: Up to 18% of previous year's income",
-          "Medical Expenses: Eligible expenses exceeding lesser of $2,635 or 3% of net income",
+          "Federal Medical Expense Threshold: the lesser of $2,635 or 3% of net income in 2023",
           "Charitable Donations: Tax credits for donations to registered charities"
         ]
       },
@@ -220,7 +220,7 @@
       "items": [
         {
           "question": "How much tax do I pay in Canada?",
-          "answer": "The amount of tax you pay in Canada depends on your income level, province of residence, and eligible deductions. Canada uses a progressive tax system where higher income levels are taxed at higher rates. Our calculator helps you estimate both federal and provincial taxes based on your specific situation, giving you a clear picture of your total tax obligation for 2024."
+          "answer": "Your income tax depends on how much you earn, where you live, and the deductions and credits you can claim. The calculator estimates federal and provincial or territorial income tax for the income year you select."
         },
         {
           "question": "How does the Canadian government spend my taxes?",
@@ -231,8 +231,8 @@
           "answer": "Yes! All calculations are performed in your browser. We don't store any of your personal or financial information on our servers. Your privacy and data security are our top priorities."
         },
         {
-          "question": "How often is the calculator updated?",
-          "answer": "We update the calculator annually to reflect changes in tax rates, brackets, and government spending allocations. The current version uses 2024 tax rates and the latest available government spending data."
+          "question": "Which income years does the calculator support?",
+          "answer": "Choose an income year from 2023 to 2026. The filing year is the following year: for example, 2026 income is generally reported in 2027. The 2026 estimate uses published annual rules; some return details are not yet final."
         },
         {
           "question": "Can I use the calculator for business taxes?",
@@ -1473,7 +1473,7 @@
         "title": "FAQ",
         "q1": "How accurate is the calculator?",
         "q2": "Does the calculator store my data?",
-        "q3": "How often is the calculator updated?",
+        "q3": "Which income years does the calculator support?",
         "q4": "Can I use the calculator for business taxes?",
         "q5": "How are the government spending allocations determined?",
         "q6": "Does the calculator account for all possible tax credits?",
@@ -2037,7 +2037,7 @@
     "q1": "How does the tax breakdown work?",
     "a1": "The calculator uses {year} income-year rules to estimate annual federal and provincial or territorial tax and contributions. The federal spending illustration uses separate fiscal-year data.",
     "q2": "Is this calculator accurate?",
-    "a2": "Our calculator provides a reliable estimate based on the latest available tax rates and government spending data. While it accounts for standard deductions and credits, your actual tax situation may vary depending on specific circumstances like additional deductions, investments, or business income. For personalized tax advice, we recommend consulting with a tax professional.",
+    "a2": "The calculator uses the rules for the selected income year and covers standard deductions and credits, but your actual tax may differ. The 2026 estimate uses published annual rules; some return details are not yet final.",
     "q3": "What sources are used for tax calculations?",
     "a3": "We use official data from the Canada Revenue Agency (CRA) and Department of Finance Canada. Our tax brackets and rates are updated to reflect the {year} tax year, and our government spending breakdown is based on the most recent federal budget reports. We regularly review and update our calculator to ensure accuracy as new information becomes available.",
     "q4": "How much tax do I pay in Canada?",

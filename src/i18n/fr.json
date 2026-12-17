@@ -165,12 +165,12 @@
   },
   "welcome": {
     "meta": {
-      "title": "Calculateur d'impôt du Canada 2025 | Voyez vos impôts et les dépenses gouvernementales",
-      "description": "Utilisez notre calculateur d'impôt du Canada gratuit pour obtenir une répartition précise de vos impôts 2025 et voir comment le gouvernement canadien dépense vos dollars d'impôt dans différentes catégories."
+      "title": "Calculateur d’impôt du Canada 2023–2026 | Voyez où vont vos impôts",
+      "description": "Estimez votre impôt sur le revenu au Canada de 2023 à 2026. L’estimation pour 2026 repose sur les règles annuelles publiées et pourrait changer lorsque les détails de la déclaration seront définitifs."
     },
     "header": {
       "title": "Calculateur d'impôt du Canada",
-      "subtitle": "Obtenez une répartition précise de vos impôts 2024 et découvrez comment votre argent est dépensé par le gouvernement canadien grâce à notre calculateur gratuit et facile à utiliser.",
+      "subtitle": "Estimez votre impôt sur le revenu au Canada de 2023 à 2026 et découvrez la répartition des dépenses fédérales. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
       "cta": "Commencer le calcul maintenant"
     },
     "nav": {
@@ -180,7 +180,7 @@
     "features": {
       "accurate": {
         "title": "Répartition précise des impôts",
-        "description": "Obtenez une répartition détaillée des impôts fédéraux et provinciaux basée sur votre revenu et votre province de résidence, en utilisant les derniers taux d'imposition 2024."
+        "description": "Voyez le détail de votre impôt fédéral, provincial ou territorial selon votre revenu, votre lieu de résidence et l’année d’imposition choisie."
       },
       "spending": {
         "title": "Visualisation des dépenses gouvernementales",
@@ -192,10 +192,10 @@
       }
     },
     "about": {
-      "title": "Comprendre les impôts canadiens en 2025",
+      "title": "Comprendre l’impôt sur le revenu au Canada",
       "intro": "Le système fiscal canadien est basé sur une structure d'impôt progressive, où les niveaux de revenus plus élevés sont imposés à des taux plus élevés. Les gouvernements fédéral et provinciaux/territoriaux perçoivent des impôts sur le revenu des particuliers.",
       "federal": {
-        "title": "Tranches d'imposition fédérales (2024)",
+        "title": "Tranches d’imposition fédérales (exemple de 2023)",
         "brackets": [
           "15 % sur les premiers 53 359 $ de revenu imposable",
           "20,5 % sur le revenu imposable de plus de 53 359 $ jusqu'à 106 717 $",
@@ -207,9 +207,9 @@
       "credits": {
         "title": "Principaux crédits d'impôt et déductions",
         "items": [
-          "Montant personnel de base : 15 000 $ (2024)",
+          "Montant personnel de base fédéral : jusqu’à 15 000 $ en 2023",
           "Cotisations REER : Jusqu'à 18 % du revenu de l'année précédente",
-          "Frais médicaux : Dépenses admissibles dépassant le moindre de 2 635 $ ou 3 % du revenu net",
+          "Seuil fédéral pour frais médicaux : le moins élevé de 2 635 $ et de 3 % du revenu net en 2023",
           "Dons de charité : Crédits d'impôt pour les dons aux organismes de bienfaisance enregistrés"
         ]
       },
@@ -220,7 +220,7 @@
       "items": [
         {
           "question": "Combien d'impôt je paie au Canada ?",
-          "answer": "Le montant d'impôt que vous payez au Canada dépend de votre niveau de revenu, de votre province de résidence et des déductions admissibles. Le Canada utilise un système d'imposition progressive où les niveaux de revenus plus élevés sont imposés à des taux plus élevés. Notre calculateur vous aide à estimer les impôts fédéraux et provinciaux basés sur votre situation spécifique, vous donnant une image claire de votre obligation fiscale totale pour 2024."
+          "answer": "Votre impôt dépend de votre revenu, de votre lieu de résidence et des déductions et crédits auxquels vous avez droit. Le calculateur estime votre impôt fédéral, provincial ou territorial pour l’année d’imposition choisie."
         },
         {
           "question": "Comment le gouvernement canadien dépense-t-il mes impôts ?",
@@ -231,8 +231,8 @@
           "answer": "Oui ! Tous les calculs sont effectués dans votre navigateur. Nous ne stockons aucune de vos informations personnelles ou financières sur nos serveurs. Votre confidentialité et la sécurité de vos données sont nos priorités absolues."
         },
         {
-          "question": "À quelle fréquence le calculateur est-il mis à jour ?",
-          "answer": "Nous mettons à jour le calculateur annuellement pour refléter les changements dans les taux d'imposition, les tranches et les allocations de dépenses gouvernementales. La version actuelle utilise les taux d'imposition 2024 et les dernières données de dépenses gouvernementales disponibles."
+          "question": "Quelles années d’imposition le calculateur prend-il en charge ?",
+          "answer": "Choisissez une année d’imposition de 2023 à 2026. La déclaration se fait l’année suivante : par exemple, les revenus de 2026 sont généralement déclarés en 2027. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs."
         },
         {
           "question": "Puis-je utiliser le calculateur pour les impôts d'entreprise ?",
@@ -785,8 +785,8 @@
         "a1": "Les résultats sont des estimations simplifiées basées sur vos données.",
         "q2": "Mes données sont-elles enregistrées ?",
         "a2": "Non. Les calculs se font localement dans votre navigateur et ne sont pas stockés.",
-        "q3": "À quelle fréquence le calculateur est-il mis à jour ?",
-        "a3": "Le contenu est mis à jour chaque année selon les nouveaux taux.",
+        "q3": "Quelles années d’imposition le calculateur prend-il en charge ?",
+        "a3": "Le calculateur utilise les règles de l’année choisie, de 2023 à 2026. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
         "q4": "Puis-je utiliser ce calculateur pour les impôts des entreprises ?",
         "a4": "Le calculateur cible l’impôt des particuliers, pas celui des entreprises.",
         "q5": "Comment les allocations de dépenses sont-elles déterminées ?",
@@ -1395,7 +1395,7 @@
     "q1": "Comment fonctionne la répartition des impôts ?",
     "a1": "Le calculateur applique les règles de l’année d’imposition {year} pour estimer l’impôt fédéral, provincial ou territorial et les cotisations. La répartition des dépenses fédérales utilise des données d’un exercice distinct.",
     "q2": "Ce calculateur est-il précis ?",
-    "a2": "Notre calculateur fournit une estimation fiable basée sur les derniers taux d'imposition et données de dépenses gouvernementales disponibles. Bien qu'il tienne compte des déductions et crédits standard, votre situation fiscale réelle peut varier selon des circonstances spécifiques comme des déductions supplémentaires, des investissements ou des revenus d'entreprise. Pour des conseils fiscaux personnalisés, nous recommandons de consulter un professionnel fiscal.",
+    "a2": "Le calculateur applique les règles de l’année d’imposition choisie et tient compte des déductions et crédits courants, mais votre impôt réel peut différer. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
     "q3": "Quelles sources sont utilisées pour les calculs d'impôt ?",
     "a3": "Nous utilisons des données officielles de l'Agence du revenu du Canada (ARC) et du ministère des Finances du Canada. Nos tranches et taux d'imposition sont mis à jour pour refléter l'année d'imposition {year}, et notre répartition des dépenses gouvernementales est basée sur les plus récents rapports budgétaires fédéraux. Nous révisons et mettons à jour régulièrement notre calculateur pour assurer la précision au fur et à mesure que de nouvelles informations deviennent disponibles.",
     "q4": "Combien d'impôt je paie au Canada ?",

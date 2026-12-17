@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Canada Tax Calculator",
-    "description": "Get an accurate breakdown of your taxes and see where your money goes with our free Canada tax calculator.",
+    "name": "Canada Tax Calculator 2023–2026",
+    "description": "Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized.",
     "url": "https://hj799web.github.io/Tax-calculator-website/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
@@ -17,13 +17,13 @@ document.addEventListener('DOMContentLoaded', function() {
       "Income tax calculation for Canada",
       "Federal and provincial tax breakdown",
       "Government spending visualization",
-      "2024 tax rates and brackets"
+      "Income-year tax rates and brackets for 2023–2026"
     ],
     "author": {
       "@type": "Organization",
       "name": "Fiscal Insights"
     },
-    "keywords": "Canada tax calculator, income tax breakdown 2024, Canadian government spending, free tax calculator Canada, tax calculator for beginners"
+    "keywords": "Canada tax calculator, income tax 2023–2026, 2026 income, 2027 tax filing, Canadian government spending"
   };
 
   // Create the script element and append to head
