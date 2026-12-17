@@ -30,9 +30,10 @@ Part A instead uses $47,000 and $100,000, in accordance with
 CRA T4127 January 2026 tables 8.1 and 8.22 and the [2026 Manitoba
 T4032, Chart 2](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032mb-jan/t4032mb-january-general-information.html)
 corroborate the frozen annual thresholds. The calculator follows the
-return and provincial rule. The supplied checker is unchanged, so its
-Manitoba 2025 and 2026 mismatches and resulting marginal-probe failures
-are expected. The store regressions use the verified frozen thresholds.
+return and provincial rule, as does the corrected reference JSON. The
+checker is unchanged, and the regional regressions read the thresholds
+directly from the corrected JSON. See [the baseline and updated
+comparisons](verification.md#results) for the effect of this correction.
 
 An income year is the year earned; the displayed filing year is the
 following year. The spending illustration keeps its existing fiscal-year

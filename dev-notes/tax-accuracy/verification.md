@@ -25,14 +25,31 @@ examples](employee-reference.md).
 
 ## Results
 
-- At baseline (`b38c0090279590f3586958a2512bea3b0f102c4d`), the companion
-  checker found 22 bracket mismatches, missing 2026, 277 unsuccessful
-  marginal probes and 43 other failures. After the update, all years are
-  present, and all 220 other checks pass. The unchanged script reports
-  two Manitoba schedule mismatches and 16 marginal probe differences
-  because it expects indexed Manitoba thresholds for 2025 and 2026.
-  The authoritative annual thresholds and rationale are in
-  [annual-sources.md](annual-sources.md#annual-tax-inputs-20232026).
+The companion script is unchanged. The corrected JSON uses the enacted
+Manitoba thresholds for 2025 and 2026; see [annual sources](annual-sources.md).
+
+| Calculator code | Reference JSON | Schedules checked | Missing income year | Schedule mismatches | Marginal probes failed | Other checks failed | Exit |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Baseline | Original | 42 | 2026 | 22 | 277 / 600 | 43 / 164 | 1 |
+| Baseline | Corrected | 42 | 2026 | 21 | 269 / 600 | 43 / 164 | 1 |
+| Updated | Original | 56 | None | 2 | 16 / 807 | 0 / 220 | 1 |
+| Updated | Corrected | 56 | None | 0 | 0 / 807 | 0 / 220 | 0 |
+
+The original baseline's 2025 Manitoba mismatch was a fixture error.
+The corrected fixture also fixes the 2026 Manitoba expectation, but the
+baseline calculator did not have 2026, so its mismatch count falls by one.
+To reproduce both baseline checks from the corrected checkout, run:
+
+```sh
+checker="$PWD/dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs"
+git worktree add --detach /tmp/fiscal-insights-tax-baseline b38c0090279590f3586958a2512bea3b0f102c4d
+(cd /tmp/fiscal-insights-tax-baseline && node dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs)
+(cd /tmp/fiscal-insights-tax-baseline && node "$checker")
+```
+
+The checker reads the JSON next to the script and loads calculator
+modules from the current directory. Both baseline runs are expected to exit 1.
+
 - The focused tests cover all 56 corrected schedules and 807 marginal
   probes, the live Pinia store, annual inputs, deductions, thresholds,
   credits and contribution limits. The 2025 Ontario $80,000/$120,000

@@ -6,10 +6,7 @@ import { calculateRegionalTax } from '../../src/domains/calculator/utils/regiona
 const assignment = JSON.parse(readFileSync(new URL('./Fiscal-Insights-tax-2023-2026.json', import.meta.url)));
 
 function calculate(year, region, amounts) {
-  // The enacted freeze applies instead of the indexed Manitoba schedule in the original assignment.
-  const rates = region === 'MB' && year >= 2025
-    ? [[47000, 1080], [100000, 1275], [null, 1740]]
-    : assignment.brackets[year]?.[region];
+  const rates = assignment.brackets[year]?.[region];
   const brackets = rates?.map(([upTo, basisPoints]) => ({ upTo, rate: basisPoints / 10000 }));
   const { federal, regionalBpaMax } = assignment.parameters[year] ?? {};
   const params = {
