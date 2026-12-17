@@ -381,6 +381,8 @@
       "maxBillion": "La valeur ne peut pas dépasser 1 milliard $",
       "maxDecimal": "Maximum de 2 décimales autorisées",
       "validNumber": "Veuillez saisir un nombre valide",
+      "monetaryFormat": "Saisissez un montant comme 1 234,56.",
+      "resultsUnavailable": "Corrigez les montants signalés pour voir votre estimation et exporter un PDF.",
       "wholeNumber": "Doit être un nombre entier",
       "dependentsLimit": "La valeur ne peut pas dépasser 20"
     }

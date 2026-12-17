@@ -325,6 +325,8 @@
       "maxBillion": "Value cannot exceed $1 billion",
       "maxDecimal": "Maximum 2 decimal places allowed",
       "validNumber": "Please enter a valid number",
+      "monetaryFormat": "Enter a dollar amount like 1,234.56.",
+      "resultsUnavailable": "Correct the highlighted amounts to see your estimate and export a PDF.",
       "wholeNumber": "Must be a whole number",
       "dependentsLimit": "Value cannot exceed 20"
     },

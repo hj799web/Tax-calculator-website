@@ -22,6 +22,7 @@ export function usePdfGenerator(results = useTaxResults()) {
   const { rows, incomeAndFiling, region, period, notes, formatCurrency, formatPercent } = results
 
   const exportToPDF = async () => {
+    if (!calculator.provinceCode || calculator.hasInvalidAmounts) return false
     try {
       const doc = new jsPDF({ format: 'a4' })
       const margin = 16

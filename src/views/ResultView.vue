@@ -53,7 +53,7 @@
       class="placeholder-text"
     >
       <p>
-        {{ t('result.placeholder') }}
+        {{ t(hasInvalidAmounts ? 'calculator.validation.resultsUnavailable' : 'result.placeholder') }}
       </p>
     </div>
     <div
@@ -77,7 +77,7 @@ import { onBeforeUnmount, ref } from 'vue'
 import { useI18n } from '@/i18n'
 
 const { t } = useI18n()
-const { canCalculate } = useCalculator()
+const { canCalculate, hasInvalidAmounts } = useCalculator()
 const results = useTaxResults()
 const { rows, incomeAndFiling, period, notes } = results
 const { exportToPDF } = usePdfGenerator(results)

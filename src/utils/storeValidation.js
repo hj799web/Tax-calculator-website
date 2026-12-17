@@ -1,14 +1,12 @@
 import { handleError } from './errorHandler.js';
 import { SUPPORTED_TAX_YEARS } from '../domains/calculator/constants/annualParameters.js';
+import { monetaryAmountError } from '../domains/calculator/utils/monetaryInput.js';
 
 const optionalCalculatorAmount = {
   type: 'number',
   validate(value) {
-    if (value === undefined) return { valid: true };
-    if (!Number.isFinite(value) || value < 0 || value > 1000000000) {
-      return { valid: false, error: 'Amount must be finite and between 0 and 1,000,000,000' };
-    }
-    return { valid: true };
+    const error = monetaryAmountError(value);
+    return error ? { valid: false, error } : { valid: true };
   }
 };
 
@@ -27,11 +25,7 @@ export const validationSchemas = {
     eligibleDividends: optionalCalculatorAmount,
     ineligibleDividends: optionalCalculatorAmount,
     otherIncome: optionalCalculatorAmount,
-    rrspDeduction: {
-      type: 'number',
-      required: false,
-      validate: validateClaimedRrspDeduction
-    },
+    rrspDeduction: optionalCalculatorAmount,
     medicalExpenses: optionalCalculatorAmount,
     maritalStatus: {
       type: 'string',
@@ -288,19 +282,6 @@ export const budgetValidationSchemas = {
     }
   }
 };
-
-// Validation functions
-function validateClaimedRrspDeduction(value) {
-  // The taxpayer supplies a deduction within their own available room.
-  if (value === undefined) return { valid: true };
-  if (!Number.isFinite(value) || value < 0) {
-    return { valid: false, error: 'RRSP deduction must be a finite, non-negative number' };
-  }
-  if (Number(value.toFixed(2)) !== value) {
-    return { valid: false, error: 'RRSP deduction must have at most two decimal places' };
-  }
-  return { valid: true };
-}
 
 export function validateValue(value, schema) {
   try {

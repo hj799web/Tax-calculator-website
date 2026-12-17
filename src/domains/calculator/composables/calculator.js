@@ -10,17 +10,8 @@ export const useCalculator = () => {
   const calculatorStore = useCalculatorStore();
 
   const {
-    income,
     selectedRegion,
-    selfEmploymentIncome,
-    capitalGainsBeforeJune25,
-    capitalGainsAfterJune25,
-    eligibleDividends,
-    ineligibleDividends,
-    otherIncome,
-    rrspDeduction,
-    medicalExpenses,
-    maritalStatus,
+    hasInvalidAmounts,
     numberOfDependents,
     numberOfChildrenUnder18,
     numberOfDependentsWithDisabilities
@@ -51,96 +42,9 @@ export const useCalculator = () => {
     return value === undefined || typeof value === 'number';
   };
 
-  // Maximum values for different inputs
-  const MAX_INCOME = 1000000000; // $1 billion
   const MAX_DEPENDENTS = 20;
 
   const rules = computed(() => ({
-    income: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    selfEmploymentIncome: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    capitalGainsBeforeJune25: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    capitalGainsAfterJune25: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    eligibleDividends: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    ineligibleDividends: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    otherIncome: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    rrspDeduction: {
-      validClaim: value => validateStoreAction('calculator', 'rrspDeduction', value).valid,
-      minValue: minValue(0),
-      maxDecimalPlaces: helpers.withMessage(
-        'Maximum 2 decimal places allowed',
-        maxDecimalPlaces(2)
-      )
-    },
-    medicalExpenses: {
-      numeric,
-      checkCorrectType,
-      minValue: minValue(0),
-      maxValue: maxValue(MAX_INCOME),
-      maxDecimalPlaces: maxDecimalPlaces(2)
-    },
     numberOfDependents: {
       numeric,
       checkCorrectType,
@@ -174,16 +78,6 @@ export const useCalculator = () => {
   }))
 
   const v$ = useVuelidate(rules, {
-    income,
-    selfEmploymentIncome,
-    capitalGainsBeforeJune25,
-    capitalGainsAfterJune25,
-    eligibleDividends,
-    ineligibleDividends,
-    otherIncome,
-    rrspDeduction,
-    medicalExpenses,
-    maritalStatus,
     numberOfDependents,
     numberOfChildrenUnder18,
     numberOfDependentsWithDisabilities
@@ -191,12 +85,13 @@ export const useCalculator = () => {
 
   const canCalculate = computed(() => {
     return validateStoreAction('calculator', 'selectedRegion', selectedRegion.value).valid
-      && !v$.value.$invalid && !v$.value.$error
+      && !hasInvalidAmounts.value && !v$.value.$invalid && !v$.value.$error
   });
 
   return {
     v$,
     sanitizeNumericInput,
-    canCalculate
+    canCalculate,
+    hasInvalidAmounts
   }
 }

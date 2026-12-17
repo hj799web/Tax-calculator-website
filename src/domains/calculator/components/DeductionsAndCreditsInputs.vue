@@ -1,95 +1,34 @@
 <template>
   <div class="input-group deductions-credits">
-    <div class="input-subgroup">
-      <label
-        class="input-label"
-        for="rrspDeduction"
-      >
-        {{ t('calculator.inputs.deductions.rrsp.label') }}
-      </label>
-      <input
-        id="rrspDeduction"
-        :value="rrspDeduction"
-        type="text"
-        inputmode="decimal"
-        pattern="[0-9]*\.?[0-9]*"
-        class="input-field"
-        :class="{ 'input-error-field': v$.rrspDeduction.$invalid }"
-        :placeholder="t('calculator.inputs.deductions.rrsp.placeholder')"
-        :aria-label="t('calculator.inputs.deductions.rrsp.aria')"
-        aria-describedby="rrsp-deduction-help"
-        autocomplete="off"
-        @input="setRrspDeduction"
-        @keypress="preventInvalidInput"
-      >
+    <MonetaryInput
+      field="rrspDeduction"
+      :label="t('calculator.inputs.deductions.rrsp.label')"
+      :placeholder="t('calculator.inputs.deductions.rrsp.placeholder')"
+      :aria-label="t('calculator.inputs.deductions.rrsp.aria')"
+      described-by="rrsp-deduction-help"
+    >
       <p
         id="rrsp-deduction-help"
         class="input-note"
       >
         {{ t('calculator.inputs.deductions.rrsp.help') }}
       </p>
-      <div
-        v-if="v$.rrspDeduction.$invalid"
-        class="input-error"
-      >
-        <template v-if="v$.rrspDeduction.minValue.$invalid">
-          {{ t('calculator.validation.minValue') }}
-        </template>
-        <template v-else-if="v$.rrspDeduction.maxDecimalPlaces.$invalid">
-          {{ t('calculator.validation.maxDecimal') }}
-        </template>
-        <template v-else>
-          {{ t('calculator.validation.validNumber') }}
-        </template>
-      </div>
-    </div>
+    </MonetaryInput>
 
-    <div class="input-subgroup">
-      <label
-        class="input-label"
-        for="medicalExpenses"
-      >
-        {{ t('calculator.inputs.deductions.medical.label') }}
-      </label>
-      <input
-        id="medicalExpenses"
-        :value="medicalExpenses"
-        type="text"
-        inputmode="decimal"
-        pattern="[0-9]*\.?[0-9]*"
-        class="input-field"
-        :class="{ 'input-error-field': v$.medicalExpenses.$invalid }"
-        :placeholder="t('calculator.inputs.deductions.medical.placeholder')"
-        :aria-label="t('calculator.inputs.deductions.medical.aria')"
-        aria-describedby="medical-expenses-help"
-        autocomplete="off"
-        @input="setMedicalExpenses"
-        @keypress="preventInvalidInput"
-      >
+    <MonetaryInput
+      field="medicalExpenses"
+      :label="t('calculator.inputs.deductions.medical.label')"
+      :placeholder="t('calculator.inputs.deductions.medical.placeholder')"
+      :aria-label="t('calculator.inputs.deductions.medical.aria')"
+      described-by="medical-expenses-help"
+    >
       <p
         id="medical-expenses-help"
         class="input-note"
       >
         {{ t('calculator.inputs.deductions.medical.help') }}
       </p>
-      <div
-        v-if="v$.medicalExpenses.$invalid"
-        class="input-error"
-      >
-        <template v-if="v$.medicalExpenses.minValue.$invalid">
-          {{ t('calculator.validation.minValue') }}
-        </template>
-        <template v-else-if="v$.medicalExpenses.maxValue.$invalid">
-          {{ t('calculator.validation.maxBillion') }}
-        </template>
-        <template v-else-if="v$.medicalExpenses.maxDecimalPlaces.$invalid">
-          {{ t('calculator.validation.maxDecimal') }}
-        </template>
-        <template v-else>
-          {{ t('calculator.validation.validNumber') }}
-        </template>
-      </div>
-    </div>
+    </MonetaryInput>
 
     <p
       id="family-inputs-help"
@@ -267,6 +206,7 @@ import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
 import { storeToRefs } from 'pinia'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
 import { useI18n } from '@/i18n'
+import MonetaryInput from './MonetaryInput.vue'
 
 const calculatorStore = useCalculatorStore()
 const { v$, sanitizeNumericInput } = useCalculator()
@@ -274,24 +214,10 @@ const { t } = useI18n()
 
 const {
   maritalStatus,
-  rrspDeduction,
-  medicalExpenses,
   numberOfDependents,
   numberOfChildrenUnder18,
   numberOfDependentsWithDisabilities
 } = storeToRefs(calculatorStore)
-
-const preventInvalidInput = (event) => {
-  const char = String.fromCharCode(event.keyCode);
-  const pattern = /[0-9.]/;
-  if (!pattern.test(char)) {
-    event.preventDefault();
-  }
-  // Prevent multiple decimal points
-  if (char === '.' && event.target.value.includes('.')) {
-    event.preventDefault();
-  }
-}
 
 const preventWholeNumberInput = (event) => {
   const char = String.fromCharCode(event.keyCode);
@@ -299,19 +225,6 @@ const preventWholeNumberInput = (event) => {
   if (!pattern.test(char)) {
     event.preventDefault();
   }
-}
-
-const setRrspDeduction = ($event) => {
-  const sanitizedValue = sanitizeNumericInput($event.target.value);
-  if (sanitizedValue !== undefined) {
-    calculatorStore.setRrspDeduction(sanitizedValue);
-  } else {
-    calculatorStore.setRrspDeduction(undefined);
-  }
-}
-
-const setMedicalExpenses = (event) => {
-  calculatorStore.setMedicalExpenses(sanitizeNumericInput(event.target.value))
 }
 
 const setNumberOfDependents = ($event) => {

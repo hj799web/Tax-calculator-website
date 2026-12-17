@@ -62,7 +62,7 @@ try {
     socket.send(JSON.stringify({ id, method, params }))
   })
   const evaluate = async (expression) => {
-    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true })
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
     return result.value
   }
@@ -85,17 +85,51 @@ try {
       el.dispatchEvent(new Event(${JSON.stringify(event)}, { bubbles: true }))
     })()`)
   }
+  const selectInput = async (selector) => {
+    await waitFor(selector)
+    await evaluate(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)})
+      el.focus()
+      el.select()
+    })()`)
+  }
+  const type = async (selector, text) => {
+    await selectInput(selector)
+    for (const char of text) await send('Input.dispatchKeyEvent', { type: 'char', text: char, key: char })
+  }
+  const paste = async (selector, text) => {
+    await selectInput(selector)
+    await evaluate(`navigator.clipboard.writeText(${JSON.stringify(text)})`)
+    const modifiers = process.platform === 'darwin' ? 4 : 2
+    await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'v', code: 'KeyV', windowsVirtualKeyCode: 86, modifiers, commands: ['Paste'] })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'v', code: 'KeyV', windowsVirtualKeyCode: 86, modifiers })
+    await eventually(() => evaluate(`document.querySelector(${JSON.stringify(selector)})?.value === ${JSON.stringify(text)}`), `paste into ${selector}`)
+  }
   const amountText = (key) => text(`[data-result="${key}"] dd`)
-  const amount = async (key) => Number((await amountText(key)).split('(')[0].replace(/[^\d.-]/g, ''))
+  const amount = async (key) => Number((await amountText(key)).split('(')[0]
+    .replace(await evaluate('document.querySelector(".language-button.active").matches(":nth-of-type(2)")') ? /[^\d,-]/g : /[^\d.-]/g, '')
+    .replace(',', '.'))
+  const assertBlocked = async (field, error) => {
+    assert.match(await text(`${field}-error`), error)
+    assert.equal(await evaluate(`document.querySelector(${JSON.stringify(field)})?.getAttribute("aria-invalid")`), 'true')
+    assert.equal(await amountText('takeHome'), undefined)
+    assert.equal(await evaluate('!!document.querySelector(".result-box canvas, .result-box .export-button")'), false)
+  }
   const download = async (name) => {
     await click('.result-box .export-button')
     await eventually(async () => (await readdir(dir)).includes(name), `download ${name}`)
-    return new TextDecoder('windows-1252').decode(await readFile(join(dir, name)))
+    // Node 22.14 can decode the PDF WinAnsi dash byte (0x96) as U+0096.
+    return new TextDecoder('windows-1252').decode(await readFile(join(dir, name))).replace(/\u0096/g, '–')
   }
 
   await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir })
+  await send('Browser.grantPermissions', {
+    origin: new URL(appUrl).origin,
+    permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
+  })
   await send('Page.navigate', { url: appUrl })
   await eventually(() => text('.year-button'), 'load real calculator route')
+  await send('Page.bringToFront')
   await pick('.language-button', 1)
   assert.equal(await evaluate('document.querySelectorAll(".year-button").length'), 4)
   await pick('.year-button', 3)
@@ -108,6 +142,28 @@ try {
   assert.equal(await evaluate('!!document.querySelector(".result-box .pie-chart-inner-container canvas")'), false)
 
   await input('#employmentIncome', '80000')
+  assert.equal(await amount('takeHome'), 60047.94)
+  await paste('#employmentIncome', '$80,000.00')
+  await type('#rrspDeduction', '5000')
+  const withRrsp = await amount('takeHome')
+  await type('#rrspDeduction', '15000.123')
+  await assertBlocked('#rrspDeduction', /2 decimal places/)
+  await paste('#rrspDeduction', '5,000.00')
+  assert.equal(await amount('takeHome'), withRrsp)
+  await paste('#employmentIncome', '1100000000')
+  await assertBlocked('#employmentIncome', /1 billion/)
+  await paste('#employmentIncome', '80,000')
+  assert.equal(await amount('takeHome'), withRrsp)
+  await type('#otherIncome', '500.25')
+  assert.equal(await amount('grossCash'), 80500.25)
+  await pick('.language-button', 2)
+  assert.equal(await evaluate('document.querySelector("#otherIncome").value'), '500,25')
+  assert.equal(await amount('grossCash'), 80500.25)
+  await pick('.language-button', 1)
+  await paste('#otherIncome', '500,00')
+  await assertBlocked('#otherIncome', /1,234\.56/)
+  await input('#otherIncome', '')
+  await input('#rrspDeduction', '')
   assert.equal(await amount('takeHome'), 60047.94)
   await input('#employmentIncome', '78000')
   const annualTakeHome = await amount('takeHome')
@@ -151,6 +207,26 @@ try {
   }, 'reload and restore the 2026 income year')
   await pick('.language-button', 2)
   await input('.select-region', 'Quebec', 'change')
+  await paste('#employmentIncome', '80\u00a0000,00\u202f$')
+  await type('#otherIncome', '500,00')
+  assert.equal(await amount('grossCash'), 80500)
+  await paste('#otherIncome', '1\u202f234,56')
+  assert.equal(await amount('grossCash'), 81234.56)
+  await type('#otherIncome', '500.00')
+  await assertBlocked('#otherIncome', /1 234,56/)
+  await input('#otherIncome', '')
+  for (const field of ['selfEmploymentIncome', 'capitalGainsBeforeJune25', 'capitalGainsAfterJune25', 'eligibleDividends', 'ineligibleDividends']) {
+    await paste(`#${field}`, '500,00')
+    assert.equal(await amount('grossCash'), 80500, field)
+    await input(`#${field}`, '')
+  }
+  const frenchTax = await amount('federalTax')
+  await paste('#rrspDeduction', '5\u00a0000,00')
+  assert.ok(await amount('federalTax') < frenchTax)
+  await input('#rrspDeduction', '')
+  await paste('#medicalExpenses', '6\u202f000,00')
+  assert.ok(await amount('federalTax') < frenchTax)
+  await input('#medicalExpenses', '')
   await pick('.salary-option', 2)
   await input('#employmentIncome', '6500')
   await input('#otherIncome', '')
@@ -171,7 +247,7 @@ try {
   assert.match(quebec, /RQAP/)
   assert.match(quebec, /Fonds des services de santé/)
   assert.ok(quebec.includes((await amountText('takeHome')).split(' (')[0].replace(/\u202f/g, '\u00a0')))
-  console.log('Passed: year switching and persistence, zero, annual versus monthly, annual other income and medical, Ontario and Québec (including Schedule F), chart and bilingual PDF.')
+  console.log('Passed: localized typing and paste, invalid estimates withheld, year persistence, zero, annual versus monthly, Ontario and Québec (including Schedule F), chart and bilingual PDF.')
 } finally {
   socket?.close()
   if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {

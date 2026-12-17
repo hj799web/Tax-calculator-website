@@ -1,9 +1,10 @@
 import { defineStore, storeToRefs } from "pinia";
-import { ref, computed } from "vue";
+import { ref, computed, reactive } from "vue";
 import { useSalaryStore } from '@/domains/calculator/store/salary.js'
 import { useYearStore } from '@/domains/calculator/store/year.js'
 import { useConfigStore } from "@/domains/calculator/store/config.js";
 import { createValidatedAction } from '@/utils/storeActionWrapper.js';
+import { validateStoreAction } from '@/utils/storeValidation.js';
 import { useI18n } from '@/i18n';
 import {
   getTaxParams,
@@ -16,6 +17,7 @@ import {
 import { calculateAnnualIncome } from '../utils/annualIncome.js';
 import { calculateFederalTax, calculateQuebecTax } from '../utils/federalQuebecTax.js';
 import { calculateRegionalTax } from '../utils/regionalTax.js';
+import { parseMonetaryInput } from '../utils/monetaryInput.js';
 
 // Province name to code mapping
 const provinceCodeMap = {
@@ -68,6 +70,28 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const numberOfChildrenUnder18 = ref(undefined)
   const numberOfDependentsWithDisabilities = ref(undefined)
 
+  const monetaryFields = {
+    income, selfEmploymentIncome, capitalGainsBeforeJune25, capitalGainsAfterJune25,
+    eligibleDividends, ineligibleDividends, otherIncome, rrspDeduction, medicalExpenses,
+  };
+  const monetaryDrafts = reactive({});
+  const hasInvalidAmounts = computed(() => Object.values(monetaryDrafts).some(draft => !!draft.error));
+
+  function setMonetaryInput(field, text, locale) {
+    if (!Object.hasOwn(monetaryFields, field)) throw new RangeError(`Unknown monetary field: ${field}`);
+    const { error, value } = parseMonetaryInput(text, locale);
+    monetaryDrafts[field] = { text, locale, error };
+    monetaryFields[field].value = value;
+  }
+
+  const setAmount = field => value => {
+    const { valid, error } = validateStoreAction('calculator', field, value);
+    if (valid) delete monetaryDrafts[field];
+    else monetaryDrafts[field] = { text: String(value), error };
+    monetaryFields[field].value = valid ? value : undefined;
+    return valid;
+  };
+
   const provinceCode = computed(() => {
     if (!selectedRegion.value) return null;
     if (!Object.hasOwn(provinceCodeMap, selectedRegion.value)) {
@@ -80,7 +104,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   );
   const currentTaxParams = computed(() => getTaxParams(yearStore.selectedTaxYear));
   const annualIncome = computed(() => {
-    if (!provinceCode.value) return null;
+    if (!provinceCode.value || hasInvalidAmounts.value) return null;
     const year = yearStore.selectedTaxYear;
     return calculateAnnualIncome({
       year,
@@ -141,7 +165,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const netFederalTaxAnnual = computed(() => federalReturn.value?.tax ?? 0);
   const healthServicesFundContributionAnnual = computed(() => regionalReturn.value?.healthServicesFund ?? 0);
   const netProvincialTaxAnnual = computed(() => provinceCode.value === 'QC'
-    ? regionalReturn.value.base
+    ? (regionalReturn.value?.base ?? 0)
     : (regionalReturn.value?.tax ?? 0)
   );
 
@@ -268,45 +292,20 @@ export const useCalculatorStore = defineStore('calculator', () => {
 
   // Validated actions
   const actions = {
-    setIncome: createValidatedAction('calculator', 'income', function(value) {
-      income.value = value;
-    }),
+    setIncome: setAmount('income'),
 
     setSelectedRegion: createValidatedAction('calculator', 'selectedRegion', function(region) {
       selectedRegion.value = region;
     }),
 
-    setSelfEmploymentIncome: createValidatedAction('calculator', 'selfEmploymentIncome', function(value) {
-      selfEmploymentIncome.value = value;
-    }),
-
-    setCapitalGainsBeforeJune25: createValidatedAction('calculator', 'capitalGainsBeforeJune25', function(value) {
-      capitalGainsBeforeJune25.value = value;
-    }),
-
-    setCapitalGainsAfterJune25: createValidatedAction('calculator', 'capitalGainsAfterJune25', function(value) {
-      capitalGainsAfterJune25.value = value;
-    }),
-
-    setEligibleDividends: createValidatedAction('calculator', 'eligibleDividends', function(value) {
-      eligibleDividends.value = value;
-    }),
-
-    setIneligibleDividends: createValidatedAction('calculator', 'ineligibleDividends', function(value) {
-      ineligibleDividends.value = value;
-    }),
-
-    setOtherIncome: createValidatedAction('calculator', 'otherIncome', function(value) {
-      otherIncome.value = value;
-    }),
-
-    setRrspDeduction: createValidatedAction('calculator', 'rrspDeduction', function(value) {
-      rrspDeduction.value = value;
-    }),
-
-    setMedicalExpenses: createValidatedAction('calculator', 'medicalExpenses', function(value) {
-      medicalExpenses.value = value;
-    }),
+    setSelfEmploymentIncome: setAmount('selfEmploymentIncome'),
+    setCapitalGainsBeforeJune25: setAmount('capitalGainsBeforeJune25'),
+    setCapitalGainsAfterJune25: setAmount('capitalGainsAfterJune25'),
+    setEligibleDividends: setAmount('eligibleDividends'),
+    setIneligibleDividends: setAmount('ineligibleDividends'),
+    setOtherIncome: setAmount('otherIncome'),
+    setRrspDeduction: setAmount('rrspDeduction'),
+    setMedicalExpenses: setAmount('medicalExpenses'),
 
     setMaritalStatus: createValidatedAction('calculator', 'maritalStatus', function(status) {
       maritalStatus.value = status;
@@ -327,15 +326,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
     // Reset all calculator data
     resetCalculator: function() {
       selectedRegion.value = '';
-      income.value = undefined;
-      selfEmploymentIncome.value = undefined;
-      capitalGainsBeforeJune25.value = undefined;
-      capitalGainsAfterJune25.value = undefined;
-      eligibleDividends.value = undefined;
-      ineligibleDividends.value = undefined;
-      otherIncome.value = undefined;
-      rrspDeduction.value = undefined;
-      medicalExpenses.value = undefined;
+      for (const field of Object.keys(monetaryFields)) setAmount(field)(undefined);
       maritalStatus.value = '';
       numberOfDependents.value = undefined;
       numberOfChildrenUnder18.value = undefined;
@@ -355,6 +346,8 @@ export const useCalculatorStore = defineStore('calculator', () => {
     otherIncome,
     rrspDeduction,
     medicalExpenses,
+    monetaryDrafts,
+    hasInvalidAmounts,
     maritalStatus,
     numberOfDependents,
     numberOfChildrenUnder18,
@@ -388,6 +381,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
     sortedBudgetCategories,
     
     // Actions
+    setMonetaryInput,
     ...actions
   }
 })
