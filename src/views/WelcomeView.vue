@@ -189,10 +189,38 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
 import { useI18n } from '@/i18n'
 
 const { t, locale } = useI18n()
+let restoreMetadata
+
+onMounted(() => {
+  const originalTitle = document.title
+  const originalLanguage = document.documentElement.lang
+  const meta = [
+    ['meta[name="description"]', 'description'],
+    ['meta[property="og:title"]', 'title'],
+    ['meta[property="og:description"]', 'description'],
+    ['meta[name="twitter:title"]', 'title'],
+    ['meta[name="twitter:description"]', 'description'],
+  ].flatMap(([selector, key]) => {
+    const node = document.querySelector(selector)
+    return node ? [{ node, key, initial: node.content }] : []
+  })
+  const stop = watchEffect(() => {
+    document.title = t('welcome.meta.title')
+    document.documentElement.lang = `${locale.value}-CA`
+    for (const { node, key } of meta) node.content = t(`welcome.meta.${key}`)
+  })
+  restoreMetadata = () => {
+    stop()
+    document.title = originalTitle
+    document.documentElement.lang = originalLanguage
+    for (const { node, initial } of meta) node.content = initial
+  }
+})
+onUnmounted(() => restoreMetadata?.())
 
 const locales = [
   { code: 'en', labelKey: 'home.language.english' },

@@ -266,7 +266,16 @@ try {
   assert.match(quebec, /RQAP/)
   assert.match(quebec, /Fonds des services de santé/)
   assert.ok(quebec.includes((await amountText('takeHome')).split(' (')[0].replace(/\u202f/g, '\u00a0')))
-  console.log('Passed: localized typing and paste, invalid estimates withheld, year persistence, zero, annual versus monthly, Ontario and Québec (including Schedule F), chart and bilingual PDF.')
+
+  await send('Page.navigate', { url: new URL('#/welcome', appUrl).href })
+  await waitFor('.welcome-page .faq-answer')
+  assert.match(await evaluate('document.title'), /Calculateur.*2023–2026/)
+  assert.match(await evaluate('document.querySelector(\'meta[name="description"]\').content'), /2023 à 2026/)
+  assert.match(await text('.welcome-page .faq'), /2026.*2027/s)
+  await pick('.welcome-page .language-button', 1)
+  assert.match(await evaluate('document.title'), /Canada Tax Calculator 2023–2026/)
+  assert.match(await text('.welcome-page .faq'), /2026 income is generally reported in 2027/)
+  console.log('Passed: bilingual typing and paste, invalid estimates withheld, year persistence, zero, pay periods, Ontario and Québec (medical and Schedule F), chart, PDFs, welcome metadata and FAQ.')
 } finally {
   socket?.close()
   if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {

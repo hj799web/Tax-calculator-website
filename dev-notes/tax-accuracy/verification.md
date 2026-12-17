@@ -2,7 +2,8 @@
 
 Run from the repository root with Node 22.14 or newer and the locked npm
 dependencies installed. The browser check needs Chrome or Chromium and a
-running calculator (by default on port 3001).
+running calculator (by default on port 3001). Use a localhost URL or HTTPS
+for the browser clipboard checks.
 
 ```sh
 node dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs --self-check
@@ -64,6 +65,21 @@ modules from the current directory. Both baseline runs are expected to exit 1.
 - Chrome exercised the real route: income year changes and reload,
   zero, annual/monthly rates, annual other income and medical expenses,
   Ontario and Québec, chart updates and English and French PDF downloads.
+  The follow-up also verified typing and clipboard paste in both languages,
+  including French `500,00` and narrow/non-breaking spaces, and checked
+  the localized welcome metadata and FAQ. On Node 22.14.0, the PDF check
+  normalizes the WinAnsi en dash without dropping the fiscal-year assertion.
+- Before the follow-up, the 2025 Ontario estimate for an $80,000 salary
+  with a $5,000 RRSP deduction retained its old result after entering
+  `15000.123` or a salary of `1100000000`. The browser regression now
+  checks localized errors, hidden estimates and charts, and unavailable PDF
+  export until the input is corrected. Blank optional amounts and zero
+  remain valid.
+- For a 2025 Québec salary of $80,000 and $5,000 in eligible medical
+  expenses, the provincial credit is $234.68 with $50,000 of spouse net
+  income and $534.68 with explicit zero. When the applicable spouse
+  information is missing, only the Québec medical credit is omitted and
+  the estimate says so. See [the Schedule B sources](federal-quebec-sources.md#québec-line-381-medical-expenses-and-spouse-net-income).
 - Targeted lint passed. Repository-wide lint reproduced the baseline 77
   errors and 43 warnings with no diagnostic changes. The production
   build passed with the same three reported warning groups as baseline.
