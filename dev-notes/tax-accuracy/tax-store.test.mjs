@@ -100,12 +100,7 @@ test('zero, unearned income, Québec switch and reset do not leak stale deductio
 test('all 56 verified annual schedules: exact bands and both sides of 213 finite thresholds', () => {
   let probes = 0;
   for (const [year, schedules] of Object.entries(reference.brackets)) {
-    for (const [region, original] of Object.entries(schedules)) {
-      // Final MB428 (2025) and the continued freeze (2026) supersede the
-      // original CRA summary values. See annual-sources.md.
-      const expected = region === 'MB' && Number(year) >= 2025
-        ? [[47000, 1080], [100000, 1275], [null, 1740]]
-        : original;
+    for (const [region, expected] of Object.entries(schedules)) {
       const actual = region === 'FED'
         ? getTaxParams(year).federalBrackets
         : getProvincialBrackets(year, region);
