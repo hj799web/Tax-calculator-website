@@ -282,19 +282,6 @@ const overrides =
           },
           'summary': 'A simplified model that emphasises overall fiscal impact rather than individual filings.'
         }
-      },
-      'faq': {
-        'a1': 'Estimates are close but simplified and will not cover every situation.',
-        'a2': 'All calculations stay in your browser; nothing is stored.',
-        'a3': 'The calculator uses the rules for the selected income year, from 2023 to 2026. The 2026 estimate uses published annual rules; some return details are not yet final.',
-        'a4': 'Designed for personal taxes, not business filings.',
-        'a5': 'Spending data comes from Public Accounts and Budget 2024 documents.',
-        'a6': 'Includes major credits but not every possible credit.',
-        'a7': 'Shows how spending changes affect deficit, surplus, and debt-to-GDP.',
-        'a8': 'Auto-balance adjusts revenue to keep the budget even.',
-        'a9': 'Export your budget as a PDF with allocations and impacts.',
-        'a10': 'Impact calculations are simplified; real-world interactions may differ.',
-        'a11': 'Tooltips explain each category with spending levels and program notes.'
       }
     },
     'tour': {

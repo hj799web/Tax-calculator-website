@@ -69,6 +69,9 @@ modules from the current directory. Both baseline runs are expected to exit 1.
   including French `500,00` and narrow/non-breaking spaces, and checked
   the localized welcome metadata and FAQ. On Node 22.14.0, the PDF check
   normalizes the WinAnsi en dash without dropping the fiscal-year assertion.
+- The browser check also opens `/#/how-it-works` in English and French,
+  checks for raw translation keys and all 12 FAQ answers, and verifies the
+  separate `how-it-works.html` guide against key calculator behaviours.
 - Before the follow-up, the 2025 Ontario estimate for an $80,000 salary
   with a $5,000 RRSP deduction retained its old result after entering
   `15000.123` or a salary of `1100000000`. The browser regression now

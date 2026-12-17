@@ -275,7 +275,35 @@ try {
   await pick('.welcome-page .language-button', 1)
   assert.match(await evaluate('document.title'), /Canada Tax Calculator 2023–2026/)
   assert.match(await text('.welcome-page .faq'), /2026 income is generally reported in 2027/)
-  console.log('Passed: bilingual typing and paste, invalid estimates withheld, year persistence, zero, pay periods, Ontario and Québec (medical and Schedule F), chart, PDFs, welcome metadata and FAQ.')
+
+  const howPages = []
+  for (const [language, button] of [['en', 1], ['fr', 2]]) {
+    await send('Page.navigate', { url: new URL('#/welcome', appUrl).href })
+    await pick('.welcome-page .language-button', button)
+    await send('Page.navigate', { url: new URL('#/how-it-works', appUrl).href })
+    await waitFor('.how-it-works-container #faq > p')
+    const body = await evaluate('document.querySelector(".how-it-works-container").innerText')
+    const title = await text('.how-it-works-container h1')
+    const answers = await evaluate('Array.from(document.querySelectorAll(".how-it-works-container #faq > p"), element => element.textContent.trim())')
+    howPages.push({ language, body, title, answers })
+  }
+  for (const { language, body, title, answers } of howPages) {
+    assert.equal(title, language === 'en' ? 'How It Works' : 'Comment ça fonctionne')
+    const rawKeys = body.match(/\b(?:how|home)\.[a-z]\w*(?:\.[\w-]+)+/gi) ?? []
+    assert.deepEqual(rawKeys, [], `${language}: unresolved How It Works keys`)
+    assert.equal(answers.filter(Boolean).length, 12, `${language}: all 12 FAQ answers`)
+    assert.match(answers[1], language === 'en' ? /remembers.*income year/ : /mémorise.*année d’imposition/)
+    assert.match(answers[11], language === 'en' ? /simplified effective rates/ : /taux effectifs simplifiés/)
+  }
+
+  await send('Page.navigate', { url: new URL('how-it-works.html', appUrl).href })
+  await waitFor('#income-types-and-deductions')
+  assert.match(await text('#calculator-methodology'), /2026 income is generally reported in 2027/)
+  assert.match(await text('#income-types-and-deductions'), /includes half of the entered gains for each supported year/)
+  assert.match(await text('#quebec-specific-features'), /combined net income when a spouse applies/)
+  assert.match(await text('#faq'), /remembers preferences such as your selected income year/)
+  assert.doesNotMatch(await text('body'), /latest 2024|June 25|simplified child credits|last updated: March 2024/)
+  console.log('Passed: bilingual calculator inputs and PDFs, year persistence, Ontario and Québec results, welcome metadata, and bilingual and static How It Works guides.')
 } finally {
   socket?.close()
   if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {
