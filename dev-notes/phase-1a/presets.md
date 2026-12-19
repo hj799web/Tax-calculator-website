@@ -1,5 +1,9 @@
 # Phase 1A — presets and sentiment
 
+**Batch 2:** S6 now passes without an expected-failure marker. Results and Presets
+use the same reset action, which restores neutral tax credits and recalculates revenue
+from the original rates and bases. The table records the original Phase 1A findings.
+
 Each case starts in a fresh Chromium context at `http://127.0.0.1:3001/#/simulator` → Skip for now, default 2023–2024 budget. Amounts in CAD billions. Run `STRICT_SIMULATOR=1 npx playwright test presets.spec.js --workers=1` to surface known failures.
 
 | ID / severity | Steps | Expected | Actual | Relevant files (under `src/`) |
