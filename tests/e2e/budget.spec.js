@@ -162,3 +162,24 @@ for (const [category, base, group] of [
     expect(after).toBeCloseTo(before - base, 1);
   });
 }
+
+test('B5: a pending revenue refresh does not discard the next edit', async ({ simulator: page }) => {
+  await openPanel(page, 'Revenue');
+  const tile = incomeTax(page);
+  const rate = tile.locator('.percentage-input');
+  await expect(rate).toHaveValue('21');
+  // Freeze time so the second edit always precedes the first edit's 50 ms refresh.
+  const start = Date.now();
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(start + 1000);
+  await commit(tile.locator('.amount-input'), 220);
+  await expect(rate).toHaveValue('22');
+  await rate.fill('30');
+  await expect(rate).toHaveValue('30');
+  await page.clock.runFor(100);
+  await rate.blur();
+  await page.clock.runFor(500);
+  const current = await tile.locator('.total-amount').innerText();
+  knownIssue('B5');
+  expect(current).toContain('$300.0B');
+});
