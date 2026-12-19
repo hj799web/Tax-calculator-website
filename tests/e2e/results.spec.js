@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 
 async function cutHealthcare(page) {
   await openPanel(page, 'Spending');
@@ -126,8 +126,54 @@ test('Results: Auto-Balance closes the default deficit', async ({ simulator: pag
   const balance = page.locator('.result-item').filter({ hasText: 'Surplus/Deficit' });
   await expect(balance).toContainText(/Deficit:\s*\$[1-9]/);
   await page.getByRole('checkbox', { name: 'Auto-Balance Budget' }).check();
-  knownIssue('R4');
   await expect(balance).toContainText(/\$0\.0B$/, { timeout: 3000 });
+});
+
+test('Auto-Balance fills the remaining gap after hitting the personal tax cap', async ({ simulator: page }) => {
+  await openPanel(page, 'Spending');
+  const sliders = page.locator('.main-category-item input[type=range]');
+  await expect(sliders).toHaveCount(7);
+  for (const slider of await sliders.all()) {
+    await slider.press('End');
+    await expect(slider).toHaveValue('200');
+  }
+  const spending = page.locator('.budget-totals .spending');
+  await expect(spending).toHaveText('$748.8B');
+  await openPanel(page, 'Results');
+  await page.getByRole('checkbox', { name: 'Auto-Balance Budget' }).check();
+  await expect(page.locator('.budget-totals .revenue')).toHaveText('$748.8B', { timeout: 3000 });
+  await expect(spending).toHaveText('$748.8B');
+  await openPanel(page, 'Revenue');
+  await expect(page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' })
+    .locator('.percentage-input')).toHaveValue('50');
+  const rates = await page.locator('.revenue-tile .percentage-input').evaluateAll(inputs =>
+    inputs.map(input => ({ rate: input.valueAsNumber, min: Number(input.min), max: Number(input.max) })));
+  expect(rates).toHaveLength(10);
+  for (const { rate, min, max } of rates) {
+    expect(rate).toBeGreaterThanOrEqual(min);
+    expect(rate).toBeLessThanOrEqual(max);
+  }
+});
+
+test('Auto-Balance follows new spending only while enabled', async ({ simulator: page }) => {
+  await openPanel(page, 'Results');
+  const auto = page.getByRole('checkbox', { name: 'Auto-Balance Budget' });
+  await auto.check();
+  const revenue = page.locator('.budget-totals .revenue');
+  await expect(revenue).toHaveText('$492.9B');
+  await openPanel(page, 'Spending');
+  await page.locator('#spending-healthcare').press('End');
+  await expect(page.locator('.budget-totals .spending')).toHaveText('$543.3B');
+  await expect(revenue).toHaveText('$543.3B', { timeout: 3000 });
+  await openPanel(page, 'Results');
+  await expect(auto).toBeChecked();
+  await auto.uncheck();
+  await openPanel(page, 'Spending');
+  await page.locator('#spending-education').press('End');
+  await expect(page.locator('.budget-totals .spending')).toHaveText('$555.3B');
+  await openPanel(page, 'Results');
+  await expect(auto).not.toBeChecked();
+  await expect(revenue).toHaveText('$543.3B');
 });
 
 test('Healthcare cut autosaves and survives switching panels', async ({ simulator: page }) => {

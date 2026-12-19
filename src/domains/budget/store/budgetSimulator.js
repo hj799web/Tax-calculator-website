@@ -189,6 +189,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       prioritizePIT: true,         // Whether to prioritize Personal Income Tax adjustments
     },
     _isRecalculating: false, // Reentrancy guard
+    _isBalancing: false,
 
     // Revenue sources with base values, rates, and year-specific rates
     revenueSources: {
@@ -1350,8 +1351,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       
       // Only perform additional updates if not in batch mode
       if (!this.isBatchUpdateInProgress) {
-        // Use debounced recalculation for better performance
-        this.recalculateTotals();
+        // An in-progress recalculation already updates goals, badges and storage.
+        if (!this._isRecalculating) this.recalculateTotals();
         
         // Update the reactive triggers to force component updates
         this.lastRevenueSourceUpdate = Date.now();
@@ -1521,26 +1522,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     autoBalanceBudget() {
-      // Prevent recursive calls
-      if (this._isRecalculating) {
-        console.log('Avoiding recursive auto-balance call');
-        return;
-      }
-      
+      const tolerance = 1e-8; // Ignore floating-point residue in CAD billions.
+      if (this._isBalancing || this.surplus >= -tolerance) return;
+      this._isBalancing = true;
       try {
-        this._isRecalculating = true;
-        
-        // Calculate the current deficit
-        const currentDeficit = this.totalSpending - this.totalRevenue;
-        
-        // If there's no deficit or a surplus, no need to balance
-        if (currentDeficit <= 0) {
-          console.log('Budget already balanced or in surplus');
-          return;
-        }
-        
-        console.log(`Attempting to balance budget. Current deficit: $${currentDeficit.toFixed(1)}B`);
-        
         // Define priority order for revenue sources to adjust
         const prioritySourceIds = [
           'personalIncomeTax',  // First choice: adjust personal income tax
@@ -1553,112 +1538,37 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           'nonTaxRevenue'       // Eighth choice: adjust non-tax revenue
         ];
         
-        // Filter to get only available and adjustable revenue sources
-        const adjustableSources = prioritySourceIds
-          .map(id => ({
-            id,
-            ...this.revenueSources[id]
-          }))
-          .filter(source => source && source.base > 0 && source.rate < (source.maxRate || 100));
-        
-        if (adjustableSources.length === 0) {
-          console.log('No adjustable revenue sources found');
-          return;
+        // Retain the existing 70% first-choice rule, then use remaining capacity
+        // in descending order. Tax credits can floor adjusted revenue at zero.
+        const capacity = source => source.base * source.maxRate + source.expenditureImpact - source.adjustedAmount;
+        const sources = prioritySourceIds
+          .map(id => this.revenueSources[id])
+          .filter(source => source?.base > 0 && Number.isFinite(source.maxRate)
+            && source.rate < source.maxRate && capacity(source) > 0);
+        const preferred = sources.find(source => capacity(source) >= -this.surplus * 0.7);
+        sources.sort((a, b) => {
+          if (a === preferred) return -1;
+          if (b === preferred) return 1;
+          return capacity(b) - capacity(a);
+        });
+
+        for (const source of sources) {
+          // Read the actual gap after each clamped edit, not the requested increase.
+          const deficit = -this.surplus;
+          if (deficit <= tolerance) break;
+          const target = (source.adjustedAmount + deficit - source.expenditureImpact) / source.base;
+          this.setRevenueRate(source.id, Math.min(source.maxRate, target));
         }
-        
-        // Calculate how much deficit remains to be covered
-        let remainingDeficit = currentDeficit;
-        let adjustedSources = [];
-        
-        // First try to adjust one major source if it can cover most of the deficit
-        for (const source of adjustableSources) {
-          // Calculate how much additional revenue this source can generate
-          const currentRevenue = source.amount;
-          const maxPossibleRevenue = source.base * (source.maxRate || 100);
-          const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-          
-          // If this source alone can cover at least 70% of the deficit, use it
-          if (additionalRevenuePotential >= remainingDeficit * 0.7) {
-            // Calculate the new rate needed to cover the deficit
-            const rateIncrease = remainingDeficit / source.base;
-            const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-            
-            console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-            
-            // Update the revenue source rate
-            this.setRevenueRate(source.id, newRate);
-            adjustedSources.push(source.name);
-            
-            // The deficit is now covered
-            remainingDeficit = 0;
-            break;
-          }
-        }
-        
-        // If we still have a deficit, adjust multiple sources
-        if (remainingDeficit > 0) {
-          // Sort sources by their potential to generate additional revenue
-          adjustableSources.sort((a, b) => {
-            const aPotential = a.base * ((a.maxRate || 100) - a.rate);
-            const bPotential = b.base * ((b.maxRate || 100) - b.rate);
-            return bPotential - aPotential; // Sort in descending order
-          });
-          
-          // Adjust sources one by one until the deficit is covered
-          for (const source of adjustableSources) {
-            // Skip sources we've already adjusted
-            if (adjustedSources.includes(source.name)) continue;
-            
-            // Calculate how much additional revenue this source can generate
-            const currentRevenue = source.amount;
-            const maxPossibleRevenue = source.base * (source.maxRate || 100);
-            const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-            
-            // If this source can help reduce the deficit
-            if (additionalRevenuePotential > 0) {
-              // Determine how much of the remaining deficit this source should cover
-              const deficitToCover = Math.min(remainingDeficit, additionalRevenuePotential);
-              
-              // Calculate the new rate needed
-              const rateIncrease = deficitToCover / source.base;
-              const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-              
-              console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-              
-              // Update the revenue source rate
-              this.setRevenueRate(source.id, newRate);
-              adjustedSources.push(source.name);
-              
-              // Update the remaining deficit
-              remainingDeficit -= deficitToCover;
-              
-              // If we've covered the deficit, we can stop
-              if (remainingDeficit <= 0.1) break;
-            }
-          }
-        }
-        
-        // Signal update
-        this.lastUpdate = Date.now();
-        
-        if (adjustedSources.length > 0) {
-          console.log(`Budget auto-balanced by adjusting ${adjustedSources.length} revenue source(s): ${adjustedSources.join(', ')}`);
-          // Track auto-balance activity
-          this.trackAutoBalance();
-        } else {
-          console.log('Could not auto-balance the budget with available revenue sources');
-        }
-      } catch (e) {
-        console.error('Error in autoBalanceBudget:', e);
+        if (Math.abs(this.surplus) <= tolerance) this.trackAutoBalance();
       } finally {
-        // Reset the reentrancy guard
-        this._isRecalculating = false;
+        this._isBalancing = false;
       }
     },
 
     toggleAutoBalance(active) {
       // Update the store state
       this.autoBalanceActive = active;
+      if (active) this.simpleAutoBalanceActive = false;
 
       // Diagnostic logging
       console.log('[AutoBalance] toggleAutoBalance called with:', {
@@ -1693,23 +1603,12 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     toggleSimpleAutoBalance(active) {
-      // Update the simple auto-balance state
       this.simpleAutoBalanceActive = active;
-
-      // Diagnostic logging
-      console.log('[SimpleAutoBalance] toggleSimpleAutoBalance called with:', {
-        active,
-        currentDeficit: this.totalSpending - this.totalRevenue,
-        totalRevenue: this.totalRevenue,
-        totalSpending: this.totalSpending
-      });
-
-      // If simple auto-balance is now enabled, balance the budget immediately
-      if (this.simpleAutoBalanceActive) {
-        console.log("[SimpleAutoBalance] Using direct auto-balance (no goals)");
-        console.log(`[SimpleAutoBalance] Current state: Revenue=${this.totalRevenue}B, Spending=${this.totalSpending}B, Deficit=${this.totalSpending - this.totalRevenue}B`);
+      if (active) {
+        this.autoBalanceActive = false;
         this.autoBalanceBudget();
       }
+      this.syncToLocalStorage();
     },
 
     /**
@@ -2289,6 +2188,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
           // Only update timestamps if not in batch mode
           if (!this.isBatchUpdateInProgress) {
+            if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
             // Signal update
             this.lastUpdate = Date.now();
             this.lastTaxExpenditureUpdate = Date.now();
@@ -2507,6 +2407,9 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         this.lastTaxExpenditureUpdate = Date.now();
         this.lastRevenueSourceUpdate = Date.now();
         
+        // Balance before computing status and saving the new totals.
+        if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
+
         // Update the goal status if goals are enabled
         if (this.budgetGoals.enabled) {
           this.updateGoalStatus();
