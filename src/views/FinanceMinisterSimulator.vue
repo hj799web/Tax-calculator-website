@@ -450,10 +450,11 @@
   <!-- Social Share Modal -->
   <SocialShareModal
     v-model="showSocialShareModal"
-    :budget-surplus="budgetSurplus"
-    :debt-to-gdp-ratio="debtToGdpRatio"
-    :total-revenue="totalRevenue"
-    :total-spending="totalSpending"
+    :budget-surplus="budgetStore.surplus"
+    :debt-to-gdp-ratio="budgetStore.debtToGdpRatio"
+    :total-revenue="budgetStore.totalRevenue"
+    :total-spending="budgetStore.totalSpending"
+    :share-url="shareUrl"
     :sentiment-scores="sentimentScores"
     :earned-badges="budgetStore.badges"
     :share-title="shareTitle"
@@ -557,7 +558,7 @@ import AchievementBadge from '@/domains/badges/components/AchievementBadge.vue'
 import BudgetChangesBanner from '@/domains/budget/components/BudgetChangesBanner.vue'
 import { setPreset } from '@/presets'
 
-import { parseSharedBudgetParams, applySharedBudgetToStore } from '@/domains/budget/utils/sharedBudget.js'
+import { parseSharedBudgetParams, applySharedBudgetToStore, sharedBudgetQuery } from '@/domains/budget/utils/sharedBudget.js'
 import { handleError } from '@/utils/errorHandler.js'
 
 const route = useRoute();
@@ -619,13 +620,12 @@ const badgePanelExpanded = ref(true); // Controls whether the badge panel is exp
 // Social share modal state
 const showSocialShareModal = ref(false);
 
-// Computed properties for social share modal with null checks
-const budgetSurplus = computed(() => budgetStore.fiscalIndicators?.surplus || 0);
-const debtToGdpRatio = computed(() => budgetStore.fiscalIndicators?.debtToGdpRatio || 0);
-const totalRevenue = computed(() => budgetStore.fiscalIndicators?.totalRevenue || 0);
-const totalSpending = computed(() => budgetStore.fiscalIndicators?.totalSpending || 0);
+const shareUrl = computed(() => {
+  const { href } = router.resolve({ name: 'shared-budget', query: sharedBudgetQuery(budgetStore) });
+  return new URL(href, window.location.href).href;
+});
 const shareTitle = computed(() => {
-  const surplus = budgetSurplus.value;
+  const surplus = budgetStore.surplus;
   const surplusType = surplus > 0 ? t('simulator.shareTitleSurplus') : t('simulator.shareTitleDeficit');
   return `${t('simulator.shareTitle')} ${surplusType} ${t('simulator.shareTitleAmount')} $${Math.abs(surplus).toFixed(1)}B`;
 });
@@ -932,8 +932,8 @@ const financeMinisterErrorMessage = ref('');
 
 // ...
 
-// Parse shared budget parameters from the URL and apply them to the store
-const parseAndApplySharedBudget = async () => {
+// Preview first: opening a link must not overwrite a recipient's autosaved budget.
+const previewSharedBudget = () => {
   // Get query parameters from the router
   const query = route.query;
   
@@ -942,14 +942,7 @@ const parseAndApplySharedBudget = async () => {
     isSharedBudget.value = true;
     console.log('Detected shared budget link with query params:', query);
     
-    // Parse all shared data from URL
-    const sharedData = parseSharedBudgetParams(query);
-    sharedBudgetData.value = sharedData;
-    
-    // Sync sliders to store (sets revenue/spending factors)
-    await applySharedBudgetToStore(sharedData, budgetStore);
-    
-    // Show the shared budget detail modal immediately
+    sharedBudgetData.value = parseSharedBudgetParams(query);
     showSharedBudgetModal.value = true;
   }
 };
@@ -1118,12 +1111,10 @@ const getBadgeExplanationByName = (name) => {
 
 // Handle applying a shared budget from the modal
 const handleApplySharedBudget = async () => {
-  // Re-apply the shared budget data to the store (in case user wants to make it active)
   if (sharedBudgetData.value) {
     await applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
-    // Optionally recalculate badges, sentiment, etc.
     budgetStore.recalculateTotals();
-    budgetStore.updateBadges();
+    await router.replace({ query: { panel: route.query.panel } });
   }
   showSharedBudgetModal.value = false;
 };
@@ -1143,34 +1134,7 @@ async function openSocialShareModal() {
     // Ensure sentiment scores are updated
     budgetStore.triggerSentimentUpdate();
     
-    // Extra validation to ensure we have valid budget data
-    if (!budgetStore.totalRevenue || budgetStore.totalRevenue <= 0) {
-      console.warn("Invalid total revenue detected. Budget data may not be complete.");
-    }
-    
-    if (!budgetStore.totalSpending || budgetStore.totalSpending <= 0) {
-      console.warn("Invalid total spending detected. Budget data may not be complete.");
-    }
-    
-    // Check for fiscal chaos
-    const isFiscalChaos = sentimentScores.value?.fiscalChaos || false;
-
-    // Log data for debugging with a snapshot of the latest store values
-    const shareSnapshot = {
-      surplus: budgetStore.surplus || 0,
-      debtToGDP: budgetStore.fiscalIndicators?.debtToGdpRatio || 0,
-      revenue: budgetStore.totalRevenue || 0,
-      spending: budgetStore.totalSpending || 0,
-      sentimentScores: sentimentScores.value,
-      fiscalChaos: isFiscalChaos
-    };
-
-    console.log("Budget data prepared for social share:", shareSnapshot);
-    
-    // Artificial delay to ensure all reactive state has updated
-    await new Promise(resolve => setTimeout(resolve, 50));
-    
-    // Then open the modal
+    await nextTick();
     showSocialShareModal.value = true;
   } catch (error) {
     handleError(error, (msg) => financeMinisterErrorMessage.value = msg);
@@ -1189,7 +1153,7 @@ watch(shouldApplyPrefill, async (next) => {
 });
 
 onMounted(async () => {
-  await parseAndApplySharedBudget();
+  previewSharedBudget();
   await applyPreferencesIfNeeded();
   initializeLocalValues();
 });

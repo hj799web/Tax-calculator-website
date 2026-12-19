@@ -1,4 +1,18 @@
 {
+  "socialShare": {
+    "title": "Share Your Budget",
+    "closeModal": "Close modal",
+    "shareOnFacebook": "Share on Facebook",
+    "shareOnFacebookTitle": "Share your budget on Facebook",
+    "shareOnLinkedIn": "Share on LinkedIn",
+    "shareOnLinkedInTitle": "Share your budget on LinkedIn",
+    "shareOnInstagram": "Share on Instagram",
+    "shareOnInstagramTitle": "Share your budget on Instagram",
+    "downloadBudgetImage": "Download budget image",
+    "copyLinkToShare": "Copy link to share",
+    "copied": "Copied!",
+    "copyImageToClipboard": "Copy image to clipboard"
+  },
   "taxYear": {
     "incomeAndFiling": "{incomeYear} income · file in {filingYear}",
     "provisional": "2026 estimate using published annual rules. Some return details are not yet final.",

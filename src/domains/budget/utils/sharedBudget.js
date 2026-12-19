@@ -3,6 +3,27 @@
 
 import { handleError } from '@/utils/errorHandler.js';
 
+// Keep full precision for the recipient; only the UI rounds CAD billions.
+export function sharedBudgetQuery(store) {
+  const query = {
+    revenue: store.totalRevenue,
+    spending: store.totalSpending,
+    surplus: store.surplus,
+    debt: store.debtToGdpRatio,
+  };
+  for (const [id, source] of Object.entries(store.revenueSources)) {
+    query[`r_${id}`] = source.rate;
+  }
+  for (const category of Object.values(store.spendingCategories)) {
+    const items = category.isGroup ? Object.values(category.children) : [category];
+    for (const item of items) query[`s_${item.id}`] = item.adjustmentFactor;
+  }
+  for (const [id, expenditure] of Object.entries(store.taxExpenditures)) {
+    query[`t_${id}`] = expenditure.adjustmentFactor;
+  }
+  return query;
+}
+
 /**
  * Parse budget, badge, and sentiment data from a shared budget URL or route query.
  * @param {Object|URLSearchParams} query - Either URLSearchParams or a route query object
@@ -40,21 +61,9 @@ export function parseSharedBudgetParams(query) {
     const revenue = Number(getValue('revenue') || 0);
     const debt = Number(getValue('debt') || 0);
 
-    // Parse revenue sliders
-    const revenueSources = {};
-    for (const [key, value] of getEntries()) {
-      if (key.startsWith('r_')) {
-        revenueSources[key.substring(2)] = Number(value);
-      }
-    }
-
-    // Parse spending sliders
-    const spendingCategories = {};
-    for (const [key, value] of getEntries()) {
-      if (key.startsWith('s_')) {
-        spendingCategories[key.substring(2)] = Number(value);
-      }
-    }
+    const sliders = prefix => Object.fromEntries(getEntries()
+      .filter(([key, value]) => key.startsWith(prefix) && typeof value === 'string' && value.trim() && Number.isFinite(Number(value)))
+      .map(([key, value]) => [key.slice(prefix.length), Number(value)]));
 
     // Parse badges (just names)
     let badges = [];
@@ -93,9 +102,11 @@ export function parseSharedBudgetParams(query) {
     return {
       surplus,
       revenue,
+      spending: hasKey('spending') ? Number(getValue('spending')) : revenue - surplus,
       debt,
-      revenueSources,
-      spendingCategories,
+      revenueSources: sliders('r_'),
+      spendingCategories: sliders('s_'),
+      taxExpenditures: sliders('t_'),
       badges,
       positiveSegments,
       negativeSegments,
@@ -119,21 +130,22 @@ export function parseSharedBudgetParams(query) {
  */
 export async function applySharedBudgetToStore(sharedData, budgetStore) {
   try {
-    // Set revenue sliders
-    for (const [sourceId, rate] of Object.entries(sharedData.revenueSources || {})) {
-      if (budgetStore.revenueSources[sourceId]) {
-        budgetStore.updateRevenueRate(sourceId, rate);
-      }
+    // Reuse saved-budget validation. Never apply totals, fixed costs or limits from a URL.
+    const factors = items => Object.fromEntries(Object.entries(items || {})
+      .map(([id, adjustmentFactor]) => [id, { adjustmentFactor }]));
+    const spendingCategories = factors(sharedData.spendingCategories);
+    for (const [id, category] of Object.entries(budgetStore.spendingCategories)) {
+      if (!category.isGroup) continue;
+      const children = {};
+      for (const key of Object.keys(category.children)) children[key] = spendingCategories[key];
+      spendingCategories[id] = { children };
     }
-    // Set spending sliders
-    for (const [catId, factor] of Object.entries(sharedData.spendingCategories || {})) {
-      if (budgetStore.spendingCategories[catId]) {
-        budgetStore.updateSpendingFactor(catId, factor);
-      }
-    }
-    // Optionally set surplus, revenue, debt (not needed if computed)
-    // Optionally set badges/sentiment if needed
-    // For now, badges and sentiment are display-only (store computes them)
+    budgetStore.restoreFromSavedState({
+      revenueSources: Object.fromEntries(Object.entries(sharedData.revenueSources || {})
+        .map(([id, rate]) => [id, { rate }])),
+      spendingCategories,
+      taxExpenditures: factors(sharedData.taxExpenditures),
+    });
   } catch (error) {
     handleError(error, (msg) => alert(msg));
   }

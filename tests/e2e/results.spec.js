@@ -75,8 +75,50 @@ test('Results: Save reports a failed storage write', async ({ simulator: page })
 test('Results: Share opens the budget preview', async ({ simulator: page }) => {
   await openPanel(page, 'Results');
   await page.getByRole('button', { name: 'Share Budget' }).click();
-  knownIssue('R3');
   await expect(page.getByRole('heading', { name: 'Share Your Budget', level: 2 })).toBeVisible({ timeout: 3000 });
+  await checkPreview(page, 'Deficit');
+});
+
+async function checkPreview(page, balance) {
+  const result = label => page.locator('.result-item').filter({ hasText: label }).locator('.font-medium').innerText();
+  const values = [
+    await result('Total Revenue'),
+    await result('Total Spending'),
+    (await result('Surplus/Deficit')).replace(`${balance}:`, '').replaceAll(/\s/g, ''),
+    await result('Debt-to-GDP Ratio'),
+  ];
+  const preview = page.locator('.link-preview-metrics');
+  await expect(preview).toContainText(balance);
+  await expect(preview.locator('.metric-value')).toHaveText(values);
+  return values;
+}
+
+test('Copied link reproduces the edited Results totals in another browser context', async ({ simulator: page, browser }) => {
+  await editBudget(page);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async url => { window.copiedBudget = url; };
+  });
+  await page.getByRole('button', { name: 'Share Budget' }).click();
+  const [revenue, spending, surplus, debt] = await checkPreview(page, 'Surplus');
+  await page.getByRole('button', { name: 'Copy link to share' }).click();
+  const link = new URL(await page.evaluate(() => window.copiedBudget));
+  expect(link.origin).toBe(new URL(page.url()).origin);
+  expect(link.hash).toMatch(/^#\/budget-simulator\?/);
+  const query = new URLSearchParams(link.hash.split('?')[1]);
+  expect(query.get('s_healthcare')).toBe('0');
+  expect(query.get('s_studentLoans')).toBe('0');
+  expect(Number(query.get('surplus'))).toBeCloseTo(Number(query.get('revenue')) - Number(query.get('spending')), 8);
+  const recipient = await browser.newPage();
+  try {
+    await recipient.goto(link.href, { waitUntil: 'domcontentloaded' });
+    const modal = recipient.locator('.shared-budget-modal');
+    await expect(modal.locator('.budget-summary .metric-value')).toHaveText([surplus, revenue, spending, debt]);
+    await modal.getByRole('button', { name: /Apply This Budget/ }).click();
+    await expect(modal).toBeHidden();
+    await expect(recipient.locator('.budget-totals .total-value')).toHaveText([revenue, spending, surplus]);
+  } finally {
+    await recipient.close();
+  }
 });
 
 test('Results: Auto-Balance closes the default deficit', async ({ simulator: page }) => {
