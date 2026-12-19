@@ -7,8 +7,13 @@ for the full local Results suite. It also checks:
 - Failed browser storage writes do not show a successful Save. Healthcare and Student Loans
   at 0%, edited tax rates and tax credits survive a save and reload.
 - The share preview matches Results for revenue, spending, balance and debt/GDP. The test
-  intercepts Copy Link locally and applies the budget in a fresh browser context. Opening
-  a link alone does not replace the recipient's saved budget.
+  intercepts Copy Link locally and applies the budget in a fresh browser context.
+- A 2025–2026 link with altered summary figures is recalculated from its controls.
+  Opening or dismissing it leaves the recipient's 2021–2022 save byte-for-byte unchanged.
+  Apply restores the sender's year and edits, including after reload.
+- Invalid years, duplicate or out-of-range controls and totals-only links cannot be applied.
+  Partial links use the selected year's defaults for omitted inputs. Legacy links without
+  a year use the original 2023–2024 default, independent of the recipient's budget.
 - With all seven main categories at 200%, spending is $748.8B. Personal income tax reaches
   its 50% cap and other eligible sources cover the remaining deficit without changing spending.
   Turning Auto-Balance off stops further automatic increases.

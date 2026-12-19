@@ -93,18 +93,24 @@ async function checkPreview(page, balance) {
   return values;
 }
 
-test('Copied link reproduces the edited Results totals in another browser context', async ({ simulator: page, browser }) => {
-  await editBudget(page);
+async function copyBudget(page, balance) {
   await page.evaluate(() => {
     navigator.clipboard.writeText = async url => { window.copiedBudget = url; };
   });
   await page.getByRole('button', { name: 'Share Budget' }).click();
-  const [revenue, spending, surplus, debt] = await checkPreview(page, 'Surplus');
+  const [revenue, spending, amount, debt] = await checkPreview(page, balance);
   await page.getByRole('button', { name: 'Copy link to share' }).click();
   const link = new URL(await page.evaluate(() => window.copiedBudget));
   expect(link.origin).toBe(new URL(page.url()).origin);
   expect(link.hash).toMatch(/^#\/budget-simulator\?/);
+  return { link, revenue, spending, amount, debt };
+}
+
+test('Copied link reproduces the edited Results totals in another browser context', async ({ simulator: page, browser }) => {
+  await editBudget(page);
+  const { link, revenue, spending, amount: surplus, debt } = await copyBudget(page, 'Surplus');
   const query = new URLSearchParams(link.hash.split('?')[1]);
+  expect(query.get('year')).toBe('2024');
   expect(query.get('s_healthcare')).toBe('0');
   expect(query.get('s_studentLoans')).toBe('0');
   expect(Number(query.get('surplus'))).toBeCloseTo(Number(query.get('revenue')) - Number(query.get('spending')), 8);
@@ -113,12 +119,129 @@ test('Copied link reproduces the edited Results totals in another browser contex
     await recipient.goto(link.href, { waitUntil: 'domcontentloaded' });
     const modal = recipient.locator('.shared-budget-modal');
     await expect(modal.locator('.budget-summary .metric-value')).toHaveText([surplus, revenue, spending, debt]);
+    expect(await savedBudget(recipient)).toBeNull();
     await modal.getByRole('button', { name: /Apply This Budget/ }).click();
     await expect(modal).toBeHidden();
     await expect(recipient.locator('.budget-totals .total-value')).toHaveText([revenue, spending, surplus]);
+    const applied = JSON.parse(await savedBudget(recipient)).data.spendingCategories;
+    expect(applied.healthcare.adjustmentFactor).toBe(0);
+    await recipient.reload({ waitUntil: 'domcontentloaded' });
+    await openPanel(recipient, 'Spending');
+    await expect(recipient.locator('#spending-healthcare')).toHaveValue('0');
+    await expect(recipient.locator('#spending-studentLoans')).toHaveValue('0');
   } finally {
     await recipient.close();
   }
+});
+
+const savedBudget = page => page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+const fiscalYear = (page, year) => page.getByRole('radio', { name: `${year - 1}-${year}`, exact: true });
+
+test('A shared year and its edits replace an existing budget only on Apply', async ({ simulator: sender, browser }) => {
+  test.slow(); // Two independent budgets, a fresh recipient tab and a full reload.
+  await fiscalYear(sender, 2026).click();
+  await openPanel(sender, 'Revenue');
+  const tax = page => page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' });
+  await expect(tax(sender).locator('.percentage-input')).toHaveValue('22');
+  await tax(sender).locator('.percentage-input').fill('24');
+  await tax(sender).locator('.percentage-input').blur();
+  await openPanel(sender, 'Results');
+  const { link, revenue, spending, amount, debt } = await copyBudget(sender, 'Deficit');
+  const params = new URLSearchParams(link.hash.split('?')[1]);
+  expect(params.get('year')).toBe('2026');
+  // A recipient must see the same four figures even when every summary field lies.
+  params.set('revenue', '9999');
+  params.set('spending', 'NaN');
+  params.set('surplus', '1234');
+  params.set('debt', '-100');
+  link.hash = `/budget-simulator?${params}`;
+
+  const context = await browser.newContext();
+  try {
+    const owner = await context.newPage();
+    await owner.goto(new URL('/#/simulator', link).href, { waitUntil: 'domcontentloaded' });
+    await owner.getByRole('button', { name: 'Skip for now' }).click();
+    await fiscalYear(owner, 2022).click();
+    const { edited } = await cutHealthcare(owner);
+    await waitForAutosave(owner);
+    const original = await savedBudget(owner);
+    expect(JSON.parse(original).data.currentYear).toBe(2022);
+
+    const recipient = await context.newPage();
+    await recipient.goto(link.href, { waitUntil: 'domcontentloaded' });
+    const modal = recipient.locator('.shared-budget-modal');
+    await expect(modal.locator('h2')).toContainText('2025-2026');
+    await expect(modal.locator('.budget-summary .metric-value')).toHaveText([amount, revenue, spending, debt]);
+    await expect(fiscalYear(recipient, 2022)).toBeChecked();
+    await expect(recipient.locator('.budget-totals .spending')).toHaveText(edited);
+    expect(await savedBudget(recipient)).toBe(original);
+    await modal.getByRole('button', { name: 'Close modal' }).click();
+    await expect(modal).toBeHidden();
+    await openPanel(recipient, 'Spending');
+    await expect(modal).toBeHidden();
+    await expect(recipient.locator('#spending-healthcare')).toHaveValue('80');
+    expect(await savedBudget(recipient)).toBe(original);
+
+    await recipient.goto(link.href, { waitUntil: 'domcontentloaded' });
+    await expect(modal).toBeVisible();
+    expect(await savedBudget(recipient)).toBe(original);
+    await modal.getByRole('button', { name: /Apply This Budget/ }).click();
+    await expect(modal).toBeHidden();
+    await expect(fiscalYear(recipient, 2026)).toBeChecked();
+    const applied = JSON.parse(await savedBudget(recipient)).data;
+    expect(applied.currentYear).toBe(2026);
+    expect(applied.revenueSources.personalIncomeTax.rate).toBe(24);
+    expect(applied.spendingCategories.healthcare.adjustmentFactor).toBe(1);
+    await recipient.reload({ waitUntil: 'domcontentloaded' });
+    await expect(fiscalYear(recipient, 2026)).toBeChecked();
+    await openPanel(recipient, 'Revenue');
+    await expect(tax(recipient).locator('.base-amount')).toContainText('$220.0B');
+    await expect(tax(recipient).locator('.percentage-input')).toHaveValue('24');
+    await openPanel(recipient, 'Results');
+    await expect(recipient.locator('.result-item .font-medium')).toHaveText([
+      revenue, spending, '$47.3B', `Deficit: ${amount}`, debt,
+    ]);
+  } finally {
+    await context.close();
+  }
+});
+
+test('Malformed shared controls or years cannot be applied or rewrite a saved budget', async ({ simulator: page }) => {
+  await cutHealthcare(page);
+  await waitForAutosave(page);
+  const before = await savedBudget(page);
+  const viewer = await page.context().newPage();
+  const modal = viewer.locator('.shared-budget-modal');
+  for (const query of [
+    'year=2099&s_healthcare=0', 'year=2025.5&s_healthcare=0', 'year=2024&year=2026&s_healthcare=0',
+    'r_gst=NaN', 'r_personalIncomeTax=51&s_healthcare=1', 's_studentLoans=-1', 's_healthcare=',
+    'year=&s_healthcare=1', 'year=2026&s_unknown=0', 's_healthcare=2.1',
+    's_healthcare=1&s_healthcare=0', 't_personalTaxCredits=101', 'revenue=400&spending=100',
+  ]) {
+    await viewer.goto(`/#/budget-simulator?${query}`, { waitUntil: 'domcontentloaded' });
+    await expect(modal.getByRole('alert'), query).toContainText('Your budget has not changed');
+    await expect(modal.locator('.apply-button')).toHaveCount(0);
+    await expect(modal.locator('.metric-value')).toHaveCount(0);
+    await modal.getByRole('button', { name: 'Close modal' }).click();
+    await expect(modal).toBeHidden();
+    expect(await savedBudget(viewer), query).toBe(before);
+  }
+});
+
+test('Partial and legacy links use model defaults, not recipient edits or supplied totals', async ({ simulator: page }) => {
+  await editBudget(page);
+  const viewer = await page.context().newPage();
+  const modal = viewer.locator('.shared-budget-modal');
+  await viewer.goto('/#/budget-simulator?year=2022&s_healthcare=0', { waitUntil: 'domcontentloaded' });
+  await expect(modal.locator('.metric-value')).toHaveText(['$31.5B', '$411.0B', '$442.5B', '48.2%']);
+  await viewer.goto('/#/budget-simulator?revenue=9999&r_personalIncomeTax=21', { waitUntil: 'domcontentloaded' });
+  await expect(modal.locator('h2')).toContainText('2023-2024');
+  await expect(modal.locator('.metric-value')).toHaveText(['$59.0B', '$434.0B', '$492.9B', '49.3%']);
+  await modal.getByRole('button', { name: /Apply This Budget/ }).click();
+  await expect(modal).toBeHidden();
+  await openPanel(viewer, 'Spending');
+  await expect(viewer.locator('#spending-studentLoans')).toHaveValue('100');
+  await expect(viewer.locator('.tax-expenditure-item .percentage-input').first()).toHaveValue('0');
 });
 
 test('Results: Auto-Balance closes the default deficit', async ({ simulator: page }) => {
