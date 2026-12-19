@@ -131,8 +131,9 @@
       </p>
 
       <!-- Year Selector -->
-      <YearSelector 
-        :current-year="currentYear" 
+      <YearSelector
+        :current-year="budgetStore.currentYear"
+        :years="budgetStore.availableFiscalYears"
         @year-selected="selectYear" 
       />
 
@@ -464,8 +465,9 @@
 
   <!-- Shared Budget Detail Modal -->
   <SharedBudgetDetailModal
-    v-model="showSharedBudgetModal"
+    :model-value="showSharedBudgetModal"
     :budget-data="sharedBudgetData"
+    @update:model-value="closeSharedBudget"
     @apply-budget="handleApplySharedBudget"
   />
 
@@ -564,7 +566,6 @@ import { handleError } from '@/utils/errorHandler.js'
 const route = useRoute();
 const router = useRouter();
 const budgetStore = useBudgetSimulatorStore();
-const currentYear = ref(budgetStore.currentYear);
 const expandedGroups = ref({
   mainCategories: false,
   otherCategories: false,
@@ -734,8 +735,9 @@ const fallbackGovOpsSorter = (a, b) => {
 
 function selectYear(year) {
   if (year === budgetStore.currentYear) return;
-  currentYear.value = year;
   budgetStore.setCurrentYear(year);
+  budgetStore.syncToLocalStorage();
+  budgetStore.recalculateTotals();
   initializeLocalValues();
 }
 
@@ -925,27 +927,19 @@ const FEATURES_ENABLED = {
 // Add refs for loading state and shared budget modal
 const isModalDataLoading = ref(false);
 const showSharedBudgetModal = ref(false);
-const sharedBudgetData = ref({}); // will hold the parsed shared budget data
+const sharedBudgetData = ref(null);
 const isSharedBudget = ref(false);
 const financeMinisterErrorMessage = ref('');
 
 
-// ...
-
 // Preview first: opening a link must not overwrite a recipient's autosaved budget.
-const previewSharedBudget = () => {
-  // Get query parameters from the router
-  const query = route.query;
-  
-  // Only proceed if this is a shared budget link
-  if ('surplus' in query || 'revenue' in query || 'debt' in query) {
-    isSharedBudget.value = true;
-    console.log('Detected shared budget link with query params:', query);
-    
-    sharedBudgetData.value = parseSharedBudgetParams(query);
-    showSharedBudgetModal.value = true;
-  }
-};
+watch(() => route.query, query => {
+  const hasBudget = (route.meta.isSharedBudget && 'year' in query) || Object.keys(query).some(key =>
+    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt'].includes(key));
+  isSharedBudget.value = hasBudget;
+  sharedBudgetData.value = hasBudget ? parseSharedBudgetParams(query) : null;
+  showSharedBudgetModal.value = hasBudget;
+}, { immediate: true });
 
 const DEBUG_QUIZ_APPLY = true;
 
@@ -1109,14 +1103,15 @@ const getBadgeExplanationByName = (name) => {
 
 // No longer needed, logic replaced by sharedBudget.js utility
 
-// Handle applying a shared budget from the modal
-const handleApplySharedBudget = async () => {
-  if (sharedBudgetData.value) {
-    await applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
-    budgetStore.recalculateTotals();
-    await router.replace({ query: { panel: route.query.panel } });
-  }
+const handleApplySharedBudget = () => {
+  if (sharedBudgetData.value) applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
+};
+
+// Both Apply and Cancel close the preview. Drop the share parameters so a
+// subsequent panel change or reload cannot reopen a dismissed link.
+const closeSharedBudget = () => {
   showSharedBudgetModal.value = false;
+  router.replace({ query: { panel: route.query.panel } });
 };
 
 // Improved function to ensure budget data is loaded before showing the social share modal
@@ -1153,7 +1148,6 @@ watch(shouldApplyPrefill, async (next) => {
 });
 
 onMounted(async () => {
-  previewSharedBudget();
   await applyPreferencesIfNeeded();
   initializeLocalValues();
 });

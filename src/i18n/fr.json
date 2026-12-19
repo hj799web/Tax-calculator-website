@@ -1947,6 +1947,7 @@
         "debtToGdp": "Dette/PIB"
       },
       "title": "Détails du budget partagé",
+      "invalid": "Des données budgétaires sont manquantes ou le lien contient un exercice ou un ajustement invalide. Votre budget n’a pas changé.",
       "highlights": {
         "title": "Faits saillants du budget"
       },

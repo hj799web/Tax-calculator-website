@@ -613,6 +613,7 @@
         "closeModal": "Close modal"
       },
       "title": "Shared Budget Details",
+      "invalid": "This link is missing budget inputs or contains an invalid fiscal year or adjustment. Your budget has not changed.",
       "metrics": {
         "surplus": "Surplus",
         "deficit": "Deficit",

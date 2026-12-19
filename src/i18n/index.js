@@ -314,10 +314,7 @@ const overrides =
     },
     'simulator': {
       'yearSelector': {
-        'aria': 'Fiscal year selector',
-        'labels': {
-          'y2024': '2023-2024'
-        }
+        'aria': 'Fiscal year selector'
       }
     }
   },
@@ -338,10 +335,7 @@ const overrides =
     },
     'simulator': {
       'yearSelector': {
-        'aria': 'SÃ©lecteur dâ€™exercice fiscal',
-        'labels': {
-          'y2024': '2023-2024'
-        }
+        'aria': 'Sélecteur d’exercice fiscal'
       }
     }
   }

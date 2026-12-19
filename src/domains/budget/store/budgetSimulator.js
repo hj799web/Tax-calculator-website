@@ -1221,7 +1221,6 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         this.restoreFromSavedState(saved);
       } else {
         this.rebuildBudgetAmounts();
-        this.syncToLocalStorage();
       }
 
       // Initialize change history
@@ -1238,6 +1237,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
     
     setCurrentYear(year) {
+      if (!this.availableFiscalYears.some(option => option.value === year)) return;
       // Update revenue sources immutably with year-specific rates
       const updatedSources = {};
       for (const sourceId in this.revenueSources) {
@@ -2007,49 +2007,44 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this.syncToLocalStorage();
     },
 
+    // Plain, complete input snapshot for persistence and explicit share application.
+    budgetInputs() {
+      const revenueSources = {};
+      const spendingCategories = {};
+      const taxExpenditures = {};
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        revenueSources[id] = { rate: source.rate };
+      }
+      for (const [id, category] of Object.entries(this.spendingCategories)) {
+        if (category.isGroup) {
+          const children = {};
+          for (const [key, child] of Object.entries(category.children)) {
+            children[key] = { adjustmentFactor: child.adjustmentFactor };
+          }
+          spendingCategories[id] = { children };
+        } else {
+          spendingCategories[id] = { adjustmentFactor: category.adjustmentFactor };
+        }
+      }
+      for (const [id, expenditure] of Object.entries(this.taxExpenditures)) {
+        taxExpenditures[id] = { adjustmentFactor: expenditure.adjustmentFactor };
+      }
+      return { currentYear: this.currentYear, revenueSources, spendingCategories, taxExpenditures };
+    },
+
     syncToLocalStorage() {
       try {
         this.isSaving = true;
-        
-        const budgetData = {
-          revenueSources: {},
-          spendingCategories: {},
-          taxExpenditures: {},
+        return budgetPersistence.save({
+          ...this.budgetInputs(),
           simpleAutoBalanceActive: this.simpleAutoBalanceActive,
           expandedGroups: this.expandedGroups,
-          currentYear: this.currentYear,
           budgetGoals: this.budgetGoals,
           goalStatus: this.goalStatus,
           badges: this.badges,
           lastBadgeUpdate: this.lastBadgeUpdate,
           activePreset: this.activePreset
-        };
-
-        for (const sourceId in this.revenueSources) {
-          budgetData.revenueSources[sourceId] = {
-            rate: this.revenueSources[sourceId].rate,
-          };
-        }
-
-        for (const [id, category] of Object.entries(this.spendingCategories)) {
-          if (category.isGroup) {
-            const children = {};
-            for (const [key, child] of Object.entries(category.children)) {
-              children[key] = { adjustmentFactor: child.adjustmentFactor };
-            }
-            budgetData.spendingCategories[id] = { children };
-          } else {
-            budgetData.spendingCategories[id] = { adjustmentFactor: category.adjustmentFactor };
-          }
-        }
-
-        for (const expId in this.taxExpenditures) {
-          budgetData.taxExpenditures[expId] = {
-            adjustmentFactor: this.taxExpenditures[expId].adjustmentFactor,
-          };
-        }
-
-        return budgetPersistence.save(budgetData);
+        });
       } catch (error) {
         console.error("Error saving budget to localStorage:", error);
         return false;
@@ -2064,11 +2059,22 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
     // Only restore editable inputs. Bases, limits, fixed costs and calculated
     // amounts always come from the current model, never browser storage.
-    restoreFromSavedState(saved) {
-      const valid = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
+    restoreBudgetInputs(saved) {
+      let validInputs = true;
+      const valid = (value, min, max) => {
+        if (value === undefined) return false;
+        if (Number.isFinite(value) && value >= min && value <= max) return true;
+        validInputs = false;
+        return false;
+      };
+      if (this.availableFiscalYears.some(year => year.value === saved.currentYear)) {
+        this.currentYear = saved.currentYear;
+      } else if (saved.currentYear !== undefined) {
+        validInputs = false;
+      }
       for (const [id, source] of Object.entries(this.revenueSources)) {
         const rate = saved.revenueSources?.[id]?.rate;
-        if (valid(rate, source.minRate, source.maxRate)) source.rate = rate;
+        source.rate = valid(rate, source.minRate, source.maxRate) ? rate : this.getDefaultRate(id);
       }
       const restoreFactor = (category, input) => {
         const factor = input?.adjustmentFactor;
@@ -2091,7 +2097,12 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           expenditure.adjustmentFactor = factor;
         }
       }
-      if (this.availableFiscalYears.some(year => year.value === saved.currentYear)) this.currentYear = saved.currentYear;
+      this.rebuildBudgetAmounts();
+      return validInputs;
+    },
+
+    restoreFromSavedState(saved) {
+      this.restoreBudgetInputs(saved);
       for (const id of Object.keys(this.expandedGroups)) {
         if (typeof saved.expandedGroups?.[id] === 'boolean') this.expandedGroups[id] = saved.expandedGroups[id];
       }
@@ -2102,8 +2113,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         if (Number.isFinite(target) || target === null) this.budgetGoals[key] = target;
       }
       this.simpleAutoBalanceActive = saved.simpleAutoBalanceActive === true;
-      this.rebuildBudgetAmounts();
-      this.updateBadges();
+      // Loading a recipient's budget must not rewrite or renew their save.
+      this.updateBadges({ persist: false });
     },
 
     rebuildBudgetAmounts() {
@@ -2357,7 +2368,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       console.log('Reset all tax expenditures to 0');
     },
 
-    updateBadges() {
+    updateBadges({ persist = true } = {}) {
       // Get the budget data in the format expected by the badge engine
       const budgetData = this.budgetDataForBadges;
       
@@ -2383,8 +2394,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       // Force a UI update by triggering a reactive property
       this.$patch({ lastBadgeUpdate: Date.now() });
       
-      // Sync to localStorage
-      this.syncToLocalStorage();
+      if (persist) this.syncToLocalStorage();
     },
     
     // Internal method that performs the actual recalculation

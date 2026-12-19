@@ -25,7 +25,8 @@
             :style="partyHeaderStyle"
           >
             <h2 class="modal-title">
-              {{ budgetData.title || t('simulator.sharedBudgetDetailModal.title') }}
+              {{ budgetData?.title || t('simulator.sharedBudgetDetailModal.title') }}
+              <span v-if="budgetData"> · {{ budgetData.fiscalYear }}</span>
             </h2>
             <button
               class="close-button"
@@ -48,7 +49,17 @@
           </div>
 
           <!-- Modal Body -->
-          <div class="modal-body">
+          <div
+            v-if="!budgetData"
+            class="modal-body"
+            role="alert"
+          >
+            {{ t('simulator.sharedBudgetDetailModal.invalid') }}
+          </div>
+          <div
+            v-else
+            class="modal-body"
+          >
             <div class="budget-summary metrics-grid">
               <div
                 class="metric-card"
@@ -251,6 +262,7 @@
           </div>
           <div class="action-buttons">
             <button
+              v-if="budgetData"
               class="apply-button"
               @click="applyBudget"
             >
@@ -284,27 +296,13 @@ const props = defineProps({
   },
   budgetData: {
     type: Object,
-    default: () => ({
-      surplus: 0,
-      revenue: 0,
-      spending: 0,
-      debt: 0,
-      badges: [],
-      positiveSegments: [],
-      negativeSegments: [],
-      title: '',
-      description: '',
-      partyId: null,
-      partyColor: '',
-      highlights: [],
-      sliders: {}
-    })
+    default: null
   }
 });
 
 // Create a dynamic style for the header based on party color
 const partyHeaderStyle = computed(() => {
-  if (props.budgetData.partyColor) {
+  if (props.budgetData?.partyColor) {
     return {
       background: `linear-gradient(135deg, ${props.budgetData.partyColor}, ${lightenColor(props.budgetData.partyColor, 20)})`,
       color: '#ffffff'
