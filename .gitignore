@@ -2,6 +2,9 @@
 node_modules
 /dist
 
+# Playwright reports, screenshots and traces
+/playwright-report/
+/test-results/
 
 # local env files
 .env.local

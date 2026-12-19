@@ -22,6 +22,30 @@ npm install
 npm run serve
 ```
 
+### Browser tests (Playwright)
+After `npm ci` with Node.js 22, install Chromium once per machine and again
+after Playwright upgrades:
+```sh
+npx playwright install chromium
+```
+On Linux hosts missing browser libraries, use `npx playwright install --with-deps chromium`.
+
+```sh
+npm run test:e2e                # Local: starts npm run serve or reuses port 3001
+npm run test:e2e -- --headed    # Local: watch the browser
+npm run test:e2e:live           # https://fiscal-insights.ca/#/ (no local server)
+npm run test:e2e:report         # Open the latest HTML report
+```
+
+Put browser tests in `tests/e2e/` as `*.spec.js`. Only name a test file
+`*.smoke.spec.js` if every test in it is safe to run on the live site.
+The Budget Simulator smoke test follows the homepage link, skips the tour,
+and checks revenue and spending sliders without changing budget values.
+
+Each run replaces `playwright-report/` and `test-results/`. On failure, open
+the failed test in the HTML report to see its screenshot and trace. These
+generated files are ignored by Git.
+
 ### Compiles and minifies for production
 ```
 npm run build

@@ -9,6 +9,9 @@
     "deploy:gh-pages": "cross-env DEPLOY_ENV=GH_PAGES npm run build:gh-pages && gh-pages -d docs",
     "deploy": "gh-pages -d dist",
     "lint": "vue-cli-service lint",
+    "test:e2e": "playwright test",
+    "test:e2e:live": "cross-env E2E_TARGET=live playwright test",
+    "test:e2e:report": "playwright show-report",
     "optimize-images": "node scripts/optimize-images.js"
   },
   "dependencies": {
@@ -48,6 +51,7 @@
     "@babel/plugin-transform-nullish-coalescing-operator": "^7.25.9",
     "@babel/plugin-transform-optional-chaining": "^7.25.9",
     "@fullhuman/postcss-purgecss": "^7.0.2",
+    "@playwright/test": "^1.66.1",
     "@vue/cli-plugin-babel": "~5.0.0",
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-plugin-router": "~5.0.0",
