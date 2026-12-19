@@ -109,7 +109,6 @@ test('S6: resetting Austerity restores controls and initial revenue', async ({ s
   await expect(incomeTax(page)).toHaveValue('21');
   await openPanel(page, 'Spending');
   await expect(page.locator('#spending-healthcare')).toHaveValue('100');
-  knownIssue('S6');
   await expect(revenue).toHaveText(initial, { timeout: 2000 });
 });
 

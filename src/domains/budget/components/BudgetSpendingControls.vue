@@ -2,6 +2,7 @@
   <section
     class="simulator-card spending-card w-full"
     style="min-height: 1440px; display: flex; flex-direction: column;"
+    @focusout="debouncedUpdateCategory.flush()"
   >
     <!-- Add loading indicator -->
     <LoadingIndicator 
@@ -457,7 +458,7 @@
 </template>
 
 <script setup>
-import { computed, defineEmits, defineProps, ref } from 'vue';
+import { computed, defineEmits, defineProps, onDeactivated, ref } from 'vue';
 import { useI18n, getCategoryName, getCategoryDescription } from '@/i18n'
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator';
 import CategoryGroup from './CategoryGroup.vue';
@@ -574,6 +575,9 @@ const debouncedUpdateCategory = createDebouncedFunction((categoryId, value) => {
     isUpdating.value = false;
   }
 }, 150);
+
+// Commit the last edit before a Results action can save or reset this budget.
+onDeactivated(() => debouncedUpdateCategory.flush());
 
 // Ensure we have valid spending factors for all categories
 const validSpendingFactors = computed(() => {

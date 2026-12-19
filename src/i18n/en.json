@@ -668,6 +668,8 @@
         "shareBudget": "Share Budget",
         "resetBudget": "Reset Budget",
         "saveBudget": "Save Budget",
+        "saved": "Budget saved successfully!",
+        "saveFailed": "Budget could not be saved. Check your browser storage settings.",
         "autoBalance": "Auto-Balance Budget",
         "downloadImage": "Download as Image"
       },

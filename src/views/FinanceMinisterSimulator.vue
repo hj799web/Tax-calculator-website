@@ -141,7 +141,13 @@
         v-if="FEATURES.PANEL_NAV"
         class="mb-4"
       >
-        <PanelHost />
+        <PanelHost
+          :simple-auto-balance-active="budgetStore.simpleAutoBalanceActive"
+          @reset-budget="resetBudget"
+          @save-budget="saveBudget"
+          @share-budget="openSocialShareModal"
+          @toggle-simple-auto-balance="toggleSimpleAutoBalance"
+        />
       </div>
 
       <!-- Sub Navigation Bar -->
@@ -857,8 +863,8 @@ function handlePresetApplied(presetKey) {
 }
 
 function saveBudget() {
-  budgetStore.syncToLocalStorage();
-  alert('Budget saved successfully!');
+  const saved = budgetStore.syncToLocalStorage();
+  alert(t(saved ? 'simulator.results.actions.saved' : 'simulator.results.actions.saveFailed'));
 }
 
 function updateGoalStatus(statusData) {

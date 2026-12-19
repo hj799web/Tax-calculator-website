@@ -2132,6 +2132,8 @@
         "shareBudget": "Partager le budget",
         "resetBudget": "Réinitialiser le budget",
         "saveBudget": "Enregistrer le budget",
+        "saved": "Budget enregistré avec succès !",
+        "saveFailed": "Impossible d’enregistrer le budget. Vérifiez les paramètres de stockage de votre navigateur.",
         "autoBalance": "Équilibrage automatique du budget"
       },
       "title": "Résultats budgétaires",
