@@ -32,6 +32,7 @@ On Linux hosts missing browser libraries, use `npx playwright install --with-dep
 
 ```sh
 npm run test:e2e                # Local: starts npm run serve or reuses port 3001
+npm run test:e2e:strict         # Local: report known defects as failures too
 npm run test:e2e -- --headed    # Local: watch the browser
 npm run test:e2e:live           # https://fiscal-insights.ca/#/ (no local server)
 npm run test:e2e:report         # Open the latest HTML report
@@ -41,6 +42,14 @@ Put browser tests in `tests/e2e/` as `*.spec.js`. Only name a test file
 `*.smoke.spec.js` if every test in it is safe to run on the live site.
 The Budget Simulator smoke test follows the homepage link, skips the tour,
 and checks revenue and spending sliders without changing budget values.
+
+The [Phase 1A findings](dev-notes/phase-1a/README.md) map simulator regression
+tests to observed defects. Local tests use fresh browser contexts. In normal
+mode `knownIssue(id)` marks the documented assertion as an expected failure;
+an unexpected pass also fails the run. Use strict mode for a defect inventory,
+or filter it, e.g. `npm run test:e2e:strict -- budget.spec.js -g B4`.
+Remove the marker when the corresponding fix lands. The live command only
+discovers the read-only smoke spec.
 
 Each run replaces `playwright-report/` and `test-results/`. On failure, open
 the failed test in the HTML report to see its screenshot and trace. These
