@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 
 // All amounts are displayed in CAD billions, rounded to one decimal place.
 function billions(text) {
@@ -160,7 +160,6 @@ for (const [category, base, group] of [
     await zeroSpending(page);
     const after = await projectedSpending();
     // Compare deltas: projection interest is modeled separately from fixed costs.
-    knownIssue('B4');
     expect(after).toBeCloseTo(before - base, 1);
   });
 }
