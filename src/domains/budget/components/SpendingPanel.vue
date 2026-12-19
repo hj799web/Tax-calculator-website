@@ -62,7 +62,7 @@ const sortedGovOpsChildren = computed(() => {
 
 const spendingFactors = computed(() => {
   const map = {};
-  const pushCat = (c) => { map[c.id] = Number((c.adjustmentFactor || 1) * 100); };
+  const pushCat = (c) => { map[c.id] = (c.adjustmentFactor ?? 1) * 100; };
   for (const [, cat] of Object.entries(budget.spendingCategories)) {
     if (cat?.isGroup && cat?.children) {
       for (const child of Object.values(cat.children)) pushCat(child);

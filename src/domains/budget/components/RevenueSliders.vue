@@ -18,7 +18,10 @@
         </p>
       </div>
     </details>
-    <div class="revenue-controls">
+    <div
+      class="revenue-controls"
+      @focusout="debouncedStoreUpdate.flush()"
+    >
       <div class="overflow-y-auto pr-2 max-h-[60vh]">
         <!-- {{ i18nText('simulator.controls.revenue.groupTitle.incomeTaxes', 'Income Taxes') }} Group -->
         <div class="mb-4">
@@ -1218,11 +1221,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, computed, shallowRef, nextTick } from 'vue';
+import { ref, watch, computed } from 'vue';
 import CategoryInfo from '@/domains/budget/components/BudgetCategoryInfo.vue';
 import { useI18n, getCategoryName, getCategoryDescription } from '@/i18n'
 import debounce from 'lodash.debounce';
-import throttle from 'lodash.throttle';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator';
 
 const budgetStore = useBudgetSimulatorStore();
@@ -1246,23 +1248,9 @@ const expandedGroups = ref({
   otherRevenues: true
 });
 
-// Use shallowRef for better performance with large objects
-const revenueRates = shallowRef({});
-const localSliderValues = shallowRef({});
-
-// Local reactive object for amount inputs
-const amountInputs = ref({
-  personalIncomeTax: 0,
-  corporateIncomeTax: 0,
-  gst: 0,
-  exciseTaxes: 0,
-  carbonPricing: 0,
-  eiPremiums: 0,
-  customsDuties: 0,
-  crownProfits: 0,
-  nonTaxRevenue: 0,
-  resourceRoyalties: 0
-});
+const revenueRates = ref({});
+const localSliderValues = ref({});
+const amountInputs = ref({});
 
 // Memoized computed properties
 const totalRevenue = computed(() => {
@@ -1352,79 +1340,45 @@ function toggleGroupExpansion(groupName) {
   expandedGroups.value[groupName] = !expandedGroups.value[groupName];
 }
 
-// Initialize local slider values from the store.
-function initializeLocalValues() {
-  const sources = budgetStore.revenueSources;
-  const newRates = {};
-  const newSliderValues = {};
-  
-  Object.keys(sources).forEach(sourceId => {
-    const source = sources[sourceId];
-    if (source) {
-      newRates[sourceId] = source.rate || 0;
-      newSliderValues[sourceId] = source.rate || 0;
-    }
-  });
-  
-  // Batch update reactive refs
-  revenueRates.value = newRates;
-  localSliderValues.value = newSliderValues;
-  
-  // Update amount inputs
-  updateAmountInputs();
+// Recalculation replaces source objects even when their editable values haven't
+// changed. Only sync committed changes for this tile, never a delayed global refresh.
+for (const id of Object.keys(budgetStore.revenueSources)) {
+  watch([
+    () => budgetStore.revenueSources[id]?.rate,
+    () => budgetStore.revenueSources[id]?.amount,
+  ], () => syncInputs(id), { immediate: true });
 }
 
-// Debounced store updates
+function syncInputs(id) {
+  const source = budgetStore.revenueSources[id];
+  if (!source) return;
+  revenueRates.value[id] = source.rate ?? 0;
+  localSliderValues.value[id] = source.rate ?? 0;
+  amountInputs.value[id] = Number(formatCurrency(source.amount, 1));
+}
+
+// v-model already moves the slider immediately. Flush on focusout so an
+// outstanding drag cannot overwrite a subsequent numeric edit.
 const debouncedStoreUpdate = debounce((sourceId, value) => {
   budgetStore.updateRevenueRate(sourceId, value);
 }, 150);
 
-// Throttled UI updates
-const throttledUIUpdate = throttle((sourceId, value) => {
-  localSliderValues.value[sourceId] = value;
-}, 16); // ~60fps
-
-// Optimized slider input handler
 function onSliderInput(sourceId, value) {
-  // Update UI immediately for responsiveness
-  throttledUIUpdate(sourceId, value);
-  
-  // Debounce store update to prevent excessive calculations
   debouncedStoreUpdate(sourceId, value);
 }
 
-// Update revenue rate in the store.
 function updateRevenueRate(sourceId) {
   budgetStore.updateRevenueRate(sourceId, revenueRates.value[sourceId]);
-  // Update the corresponding amount input
-  updateAmountInput(sourceId, true);
+  // A clamped edit may leave the store unchanged, so no watcher would run.
+  syncInputs(sourceId);
 }
 
-// Update amount inputs based on current rates
-function updateAmountInputs() {
-  Object.keys(revenueRates.value).forEach(sourceId => {
-    updateAmountInput(sourceId, true);
-  });
-}
-
-// Update amount input for a specific source
-function updateAmountInput(sourceId, fromRate = false) {
+function updateAmountInput(sourceId) {
   const source = budgetStore.revenueSources[sourceId];
   if (!source) return;
-  
-  if (fromRate) {
-    // Calculate amount from rate
-    amountInputs.value[sourceId] = parseFloat(formatCurrency(source.amount, 1));
-  } else {
-    // Calculate rate from amount
-    const newRate = amountInputs.value[sourceId] / source.base;
-    // Ensure rate is within bounds
-    const minRate = getLabel(sourceId, 'min');
-    const maxRate = getLabel(sourceId, 'max');
-    revenueRates.value[sourceId] = Math.max(minRate, Math.min(maxRate, newRate));
-    // Update the store
-    budgetStore.updateRevenueRate(sourceId, revenueRates.value[sourceId]);
-  }
+  const newRate = amountInputs.value[sourceId] / source.base;
+  revenueRates.value[sourceId] = Math.max(getLabel(sourceId, 'min'), Math.min(getLabel(sourceId, 'max'), newRate));
+  updateRevenueRate(sourceId);
 }
 
 // Function to calculate additional revenue for a source with proper precision
@@ -1439,77 +1393,10 @@ const getAdditionalRevenue = (sourceId) => {
 };
 
 // Format currency with proper precision
-const formatCurrency = (value, decimals = 1) => {
+function formatCurrency(value, decimals = 1) {
   return (Math.round(value * Math.pow(10, decimals)) / Math.pow(10, decimals)).toFixed(decimals);
-};
+}
 
-// Optimized watchers with proper dependencies
-watch(
-  () => budgetStore.stateVersion,
-  () => {
-    console.log('[REVENUE SLIDERS] State version changed, refreshing values');
-    nextTick(() => {
-      initializeLocalValues();
-    });
-  }
-);
-
-// Watch for changes in the store's revenue sources and reinitialize if necessary.
-watch(() => budgetStore.revenueSources, () => {
-  initializeLocalValues();
-}, { deep: true });
-
-// Watch for state version changes to detect batch updates (like preset applications)
-watch(() => budgetStore.stateVersion, (newVersion, oldVersion) => {
-  console.log(`[REVENUE SLIDERS] Detected state version change: ${oldVersion} → ${newVersion}, refreshing local values`);
-  initializeLocalValues();
-  
-  // Special handling for carbon tax to ensure UI is in sync
-  if (budgetStore.revenueSources.carbonPricing) {
-    console.log(`[CARBON TAX] Ensuring UI is in sync with store value: ${budgetStore.revenueSources.carbonPricing.rate}%`);
-    localSliderValues.value.carbonPricing = budgetStore.revenueSources.carbonPricing.rate;
-  }
-});
-
-// Watch for budget resets specifically (using lastUpdate as a trigger)
-watch(() => budgetStore.lastUpdate, () => {
-  console.log('Budget update detected - reinitializing sliders');
-  // Force a complete reinitialization of all slider values
-  // This ensures sliders reflect the reset values in the store
-  setTimeout(() => {
-    initializeLocalValues();
-  }, 50); // Small delay to ensure store has completed all updates
-});
-
-// Watch for changes in the revenue source update timestamp
-watch(() => budgetStore.lastRevenueSourceUpdate, () => {
-  console.log('Revenue source update detected - reinitializing sliders');
-  // Force a complete reinitialization of all slider values
-  setTimeout(() => {
-    initializeLocalValues();
-  }, 50); // Small delay to ensure store has completed all updates
-});
-
-// Watch for changes in auto-balance state
-watch(() => budgetStore.autoBalanceActive, (newValue, oldValue) => {
-  // When auto-balance is turned off (especially during reset), reinitialize sliders
-  if (oldValue === true && newValue === false) {
-    console.log('Auto-balance turned off - reinitializing sliders');
-    setTimeout(() => {
-      initializeLocalValues();
-    }, 50);
-  }
-});
-
-// Watch for changes in revenue rates to update amount inputs
-watch(() => revenueRates.value, () => {
-  updateAmountInputs();
-}, { deep: true });
-
-// Initialize on component mount
-onMounted(() => {
-    initializeLocalValues();
-});
 </script>
 
 <style scoped>

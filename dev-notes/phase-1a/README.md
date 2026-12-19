@@ -11,6 +11,11 @@ audit. All edits were in fresh local browser contexts; nothing was shared extern
 child. U5 and D2–D5 are additional observations, not separate failing tests.
 The normal run had no unexpected failures or unexpected passes.
 
+**Batch 1 update:** The findings below describe the original baseline. B1–B5
+now run as seven required regressions without expected-failure markers. Run
+`npm run test:e2e:strict -- budget.spec.js` to check these repairs alongside
+the existing totals, slider, and reset tests.
+
 ## Reproduce
 
 1. With Node 22, run `npm ci` and `npx playwright install chromium`.

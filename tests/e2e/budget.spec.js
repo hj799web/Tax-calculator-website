@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 
 // All amounts are displayed in CAD billions, rounded to one decimal place.
 function billions(text) {
@@ -76,8 +76,11 @@ test('B1: a rate edit preserves the original personal income tax comparison base
   await commit(tile.locator('.percentage-input'), 30);
   await expect(tile.locator('.total-amount')).toContainText('$300.0B');
   const current = await tile.locator('.base-amount').innerText();
-  knownIssue('B1');
   expect(current).toBe(original);
+  expect(current).toContain('$210.0B');
+  await expect(tile.locator('.total-amount')).toContainText('+$90.0B');
+  await page.locator('.year-selector').getByRole('radio', { checked: true }).click();
+  await expect(tile.getByRole('slider')).toHaveValue('30');
 });
 
 test('Spending dollars update the percentage, deficit and Results; category reset restores totals', async ({ simulator: page }) => {
@@ -109,12 +112,12 @@ test('B2: tabbing through the unchanged amount field preserves a percentage edit
   await rate.press('Tab');
   await expect(tile.locator('.amount-input')).toBeFocused();
   await expect(tile.locator('.impact-value')).toContainText('$63.0B');
+  await expect(tile.locator('.amount-input')).toHaveValue('63');
   await page.keyboard.press('Tab');
   await expect(tile.locator('.amount-input')).not.toBeFocused();
   // Advance past the component's 150 ms debounced commit before reading the total.
   await page.clock.runFor(300);
   const spending = (await overview(page)).spending;
-  knownIssue('B2');
   expect(spending).toBeCloseTo(505.5, 1);
 });
 
@@ -144,7 +147,6 @@ for (const [category, base, group] of [
     await openPanel(page, 'Spending');
     await expect(tile).toBeVisible();
     const values = await tile.locator('input').evaluateAll(inputs => inputs.map(input => input.valueAsNumber));
-    knownIssue('B3');
     expect(values).toEqual([0, 0, 0]);
   });
 
@@ -158,7 +160,6 @@ for (const [category, base, group] of [
     await zeroSpending(page);
     const after = await projectedSpending();
     // Compare deltas: projection interest is modeled separately from fixed costs.
-    knownIssue('B4');
     expect(after).toBeCloseTo(before - base, 1);
   });
 }
@@ -177,9 +178,11 @@ test('B5: a pending revenue refresh does not discard the next edit', async ({ si
   await rate.fill('30');
   await expect(rate).toHaveValue('30');
   await page.clock.runFor(100);
+  await expect(rate).toHaveValue('30');
   await rate.blur();
   await page.clock.runFor(500);
   const current = await tile.locator('.total-amount').innerText();
-  knownIssue('B5');
   expect(current).toContain('$300.0B');
+  await expect(tile.getByRole('slider')).toHaveValue('30');
+  await expect(tile.locator('.amount-input')).toHaveValue('300');
 });
