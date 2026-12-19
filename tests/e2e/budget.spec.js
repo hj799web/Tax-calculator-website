@@ -147,7 +147,6 @@ for (const [category, base, group] of [
     await openPanel(page, 'Spending');
     await expect(tile).toBeVisible();
     const values = await tile.locator('input').evaluateAll(inputs => inputs.map(input => input.valueAsNumber));
-    knownIssue('B3');
     expect(values).toEqual([0, 0, 0]);
   });
 

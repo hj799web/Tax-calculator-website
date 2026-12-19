@@ -774,11 +774,11 @@ const sortedGovOpsChildren = computed(() => {
 function initializeLocalValues() {
   Object.values(budgetStore.spendingCategories).forEach(category => {
     if (!category.isGroup) {
-      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor || 1) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor ?? 1) * 100);
     } else if (category.children) {
-      spendingFactors.value[category.id] = Math.round(budgetStore.getGroupFactor(category.id) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round((budgetStore.getGroupFactor(category.id) ?? 1) * 100);
       Object.values(category.children).forEach(child => {
-        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor || 1) * 100) || 100;
+        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor ?? 1) * 100);
       });
     }
   });
