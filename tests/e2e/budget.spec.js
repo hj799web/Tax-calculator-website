@@ -112,12 +112,12 @@ test('B2: tabbing through the unchanged amount field preserves a percentage edit
   await rate.press('Tab');
   await expect(tile.locator('.amount-input')).toBeFocused();
   await expect(tile.locator('.impact-value')).toContainText('$63.0B');
+  await expect(tile.locator('.amount-input')).toHaveValue('63');
   await page.keyboard.press('Tab');
   await expect(tile.locator('.amount-input')).not.toBeFocused();
   // Advance past the component's 150 ms debounced commit before reading the total.
   await page.clock.runFor(300);
   const spending = (await overview(page)).spending;
-  knownIssue('B2');
   expect(spending).toBeCloseTo(505.5, 1);
 });
 
