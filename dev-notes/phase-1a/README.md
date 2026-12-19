@@ -6,6 +6,11 @@ Playwright setup from `241360c`. No app or data changes. Desktop Chromium
 with an in-app switch to French. This is not a physical-device or cross-browser
 audit. All edits were in fresh local browser contexts; nothing was shared externally.
 
+**Baseline: 45 cases, 15 passed, 30 reproduced failures.** The failures cover
+28 issue IDs: B3 and B4 each run against both a main category and a grouped
+child. U5 and D2–D5 are additional observations, not separate failing tests.
+The normal run had no unexpected failures or unexpected passes.
+
 ## Reproduce
 
 1. With Node 22, run `npm ci` and `npx playwright install chromium`.
@@ -69,6 +74,7 @@ Files below are relative to `src/domains/budget/components/`.
 | U2 Medium | Desktop → select Revenue → press ArrowRight. | Select adjacent Spending tab. | Selects Goals. The code mixes the pinned order with the original panel order. | `PanelBanner.vue` (`onKeydown`), `PanelHost.vue` |
 | U3 Medium | Inspect the accessibility tree for Personal Income Tax and Healthcare sliders. | Both announce the category as well as the value. | Unnamed sliders with values 21 and 100. | `RevenueSliders.vue`, `PercentageInput.vue`, `BudgetSpendingControls.vue` |
 | U4 Medium | At 390 × 844 inspect the collapsed panel menu button's accessible name. | Announce More or equivalent. | Unnamed button: the text is hidden and the icon is `aria-hidden`. | `PanelBanner.vue` (`.compact .label`) |
+| U5 Low | Open Revenue, Spending and Results in English or French; inspect the information icons. | Readable information symbols. | Category info contains `�"~`; debt and Auto-Balance help show `â“˜`. | `BudgetCategoryInfo.vue`, `BudgetResults.vue` |
 
 ## Console and network — `diagnostics.spec.js` and browser attachments
 
