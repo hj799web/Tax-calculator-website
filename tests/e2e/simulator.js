@@ -1,6 +1,25 @@
 const { test: base, expect } = require('@playwright/test');
 
 const test = base.extend({
+  diagnostics: [async ({ page }, use, testInfo) => {
+    const entries = new Set();
+    const record = (type, message) => entries.add(`${type}: ${message.split('\n')[0]}`);
+    page.on('console', message => {
+      if (['warning', 'error'].includes(message.type())) record(message.type(), message.text());
+    });
+    page.on('pageerror', error => record('exception', error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) record(`HTTP ${response.status()}`, response.url());
+    });
+    page.on('requestfailed', request => record(request.failure().errorText, request.url()));
+    page.on('websocket', socket => socket.on('socketerror', error => {
+      record('socket', `${socket.url()} ${error}`);
+    }));
+    await use(entries);
+    await testInfo.attach('Browser diagnostics', {
+      body: [...entries].join('\n'), contentType: 'text/plain',
+    });
+  }, { auto: true }],
   simulator: async ({ page, baseURL }, use) => {
     if (new URL(baseURL).hostname !== '127.0.0.1') {
       throw new Error('Simulator regression tests require the local Vue server');
@@ -19,6 +38,7 @@ async function openPanel(page, name) {
 }
 
 function knownIssue(id) {
+  test.info().annotations.push({ type: 'issue', description: id });
   if (!process.env.STRICT_SIMULATOR) test.fail(true, id);
 }
 

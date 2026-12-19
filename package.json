@@ -10,6 +10,7 @@
     "deploy": "gh-pages -d dist",
     "lint": "vue-cli-service lint",
     "test:e2e": "playwright test",
+    "test:e2e:strict": "cross-env E2E_TARGET=local STRICT_SIMULATOR=1 playwright test",
     "test:e2e:live": "cross-env E2E_TARGET=live playwright test",
     "test:e2e:report": "playwright show-report",
     "optimize-images": "node scripts/optimize-images.js"

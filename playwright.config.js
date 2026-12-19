@@ -7,6 +7,7 @@ module.exports = defineConfig({
   testDir: './tests/e2e',
   // Only explicitly marked, read-only smoke specs may run against production.
   testMatch: live ? '**/*.smoke.spec.js' : '**/*.spec.js',
+  workers: 2,
   projects: [{ name: live ? 'live-chromium' : 'local-chromium' }],
   reporter: [['list'], ['html', { open: 'never' }]],
   expect: { timeout: 10_000 },
