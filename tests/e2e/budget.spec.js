@@ -180,9 +180,11 @@ test('B5: a pending revenue refresh does not discard the next edit', async ({ si
   await rate.fill('30');
   await expect(rate).toHaveValue('30');
   await page.clock.runFor(100);
+  await expect(rate).toHaveValue('30');
   await rate.blur();
   await page.clock.runFor(500);
   const current = await tile.locator('.total-amount').innerText();
-  knownIssue('B5');
   expect(current).toContain('$300.0B');
+  await expect(tile.getByRole('slider')).toHaveValue('30');
+  await expect(tile.locator('.amount-input')).toHaveValue('300');
 });
