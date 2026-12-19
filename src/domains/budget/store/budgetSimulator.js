@@ -1390,13 +1390,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         devLog(`Updating revenue source ${sourceId} rate from ${source.rate} to ${clampedRate}`);
       }
       
-      // Update the rate history for the current year
-      if (updatedSource.rateByYear) {
-        updatedSource.rateByYear = { ...updatedSource.rateByYear };
-        updatedSource.rateByYear[this.currentYear] = clampedRate;
-      }
-      
-      // Update the revenue source reactively
+      // rateByYear is the comparison baseline, not a history of simulated edits.
       this.revenueSources = {
         ...this.revenueSources,
         [sourceId]: updatedSource

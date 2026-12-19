@@ -76,8 +76,11 @@ test('B1: a rate edit preserves the original personal income tax comparison base
   await commit(tile.locator('.percentage-input'), 30);
   await expect(tile.locator('.total-amount')).toContainText('$300.0B');
   const current = await tile.locator('.base-amount').innerText();
-  knownIssue('B1');
   expect(current).toBe(original);
+  expect(current).toContain('$210.0B');
+  await expect(tile.locator('.total-amount')).toContainText('+$90.0B');
+  await page.locator('.year-selector').getByRole('radio', { checked: true }).click();
+  await expect(tile.getByRole('slider')).toHaveValue('30');
 });
 
 test('Spending dollars update the percentage, deficit and Results; category reset restores totals', async ({ simulator: page }) => {

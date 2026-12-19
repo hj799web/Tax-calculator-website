@@ -727,6 +727,7 @@ const fallbackGovOpsSorter = (a, b) => {
 };
 
 function selectYear(year) {
+  if (year === budgetStore.currentYear) return;
   currentYear.value = year;
   budgetStore.setCurrentYear(year);
   initializeLocalValues();
