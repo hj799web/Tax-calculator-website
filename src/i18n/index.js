@@ -428,7 +428,7 @@ function get(obj, path) {
 
 function format(str, params) {
   if (!params || typeof str !== 'string') return str
-  return str.replace(/\{(\w+)\}/g, (_, key) => (key in params ? String(params[key]) : `{${key}}`))
+  return str.replace(/\{\{?\s*(\w+)\s*\}?\}/g, (_, key) => (key in params ? String(params[key]) : `{${key}}`))
 }
 
 function translate(key, params) {
