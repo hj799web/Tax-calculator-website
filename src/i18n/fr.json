@@ -1,4 +1,18 @@
 {
+  "socialShare": {
+    "title": "Partager votre budget",
+    "closeModal": "Fermer la fenêtre",
+    "shareOnFacebook": "Partager sur Facebook",
+    "shareOnFacebookTitle": "Partager votre budget sur Facebook",
+    "shareOnLinkedIn": "Partager sur LinkedIn",
+    "shareOnLinkedInTitle": "Partager votre budget sur LinkedIn",
+    "shareOnInstagram": "Partager sur Instagram",
+    "shareOnInstagramTitle": "Partager votre budget sur Instagram",
+    "downloadBudgetImage": "Télécharger l’image du budget",
+    "copyLinkToShare": "Copier le lien de partage",
+    "copied": "Lien copié !",
+    "copyImageToClipboard": "Copier l’image dans le presse-papiers"
+  },
   "taxYear": {
     "incomeAndFiling": "Revenus de {incomeYear} · déclaration en {filingYear}",
     "provisional": "Estimation pour 2026 selon les règles annuelles publiées. Certains détails de la déclaration ne sont pas encore définitifs.",
@@ -1933,6 +1947,7 @@
         "debtToGdp": "Dette/PIB"
       },
       "title": "Détails du budget partagé",
+      "invalid": "Des données budgétaires sont manquantes ou le lien contient un exercice ou un ajustement invalide. Votre budget n’a pas changé.",
       "highlights": {
         "title": "Faits saillants du budget"
       },
@@ -2132,6 +2147,8 @@
         "shareBudget": "Partager le budget",
         "resetBudget": "Réinitialiser le budget",
         "saveBudget": "Enregistrer le budget",
+        "saved": "Budget enregistré avec succès !",
+        "saveFailed": "Impossible d’enregistrer le budget. Vérifiez les paramètres de stockage de votre navigateur.",
         "autoBalance": "Équilibrage automatique du budget"
       },
       "title": "Résultats budgétaires",

@@ -11,6 +11,7 @@
       <KeepAlive>
         <component
           :is="currentComp"
+          v-bind="panel === 'results' ? $attrs : {}"
           @open-plan="openPlan"
         />
       </KeepAlive>
@@ -35,6 +36,9 @@ import PanelBanner from '@/domains/budget/components/PanelBanner.vue';
 import MultiYearItemPlanModal from '@/domains/budget/components/MultiYearItemPlanModal.vue';
 import { useMultiYearSettingsStore } from '@/domains/budget/store/multiYearSettings.js';
 import { FEATURES } from '@/features.js';
+
+// Forward the simulator's Results listeners and checkbox state only to that tab.
+defineOptions({ inheritAttrs: false });
 
 // Pinned tabs and compact mode
 const planningStore = useMultiYearSettingsStore();

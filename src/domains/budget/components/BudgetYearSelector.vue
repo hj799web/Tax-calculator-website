@@ -4,25 +4,30 @@
     role="radiogroup"
     :aria-label="t('simulator.yearSelector.aria')"
   >
-    <button 
+    <button
+      v-for="year in years"
+      :key="year.value"
       role="radio"
-      :aria-checked="currentYear === 2024"
-      class="year-button" 
-      :class="{ active: currentYear === 2024 }"
-      @click="selectYear(2024)"
+      :aria-checked="currentYear === year.value"
+      class="year-button"
+      :class="{ active: currentYear === year.value }"
+      @click="selectYear(year.value)"
     >
-      {{ t('simulator.yearSelector.labels.y2024') }}
+      {{ year.label }}
     </button>
   </div>
 </template>
 
 <script setup>
-/* eslint-disable */
 import { useI18n } from '@/i18n'
 
 const { t } = useI18n()
 
 defineProps({
+  years: {
+    type: Array,
+    required: true
+  },
   currentYear: {
     type: Number,
     required: true
@@ -39,6 +44,7 @@ function selectYear(year) {
 <style scoped>
 .year-selector {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1.5rem;

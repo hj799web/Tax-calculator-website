@@ -1,4 +1,18 @@
 {
+  "socialShare": {
+    "title": "Share Your Budget",
+    "closeModal": "Close modal",
+    "shareOnFacebook": "Share on Facebook",
+    "shareOnFacebookTitle": "Share your budget on Facebook",
+    "shareOnLinkedIn": "Share on LinkedIn",
+    "shareOnLinkedInTitle": "Share your budget on LinkedIn",
+    "shareOnInstagram": "Share on Instagram",
+    "shareOnInstagramTitle": "Share your budget on Instagram",
+    "downloadBudgetImage": "Download budget image",
+    "copyLinkToShare": "Copy link to share",
+    "copied": "Copied!",
+    "copyImageToClipboard": "Copy image to clipboard"
+  },
   "taxYear": {
     "incomeAndFiling": "{incomeYear} income · file in {filingYear}",
     "provisional": "2026 estimate using published annual rules. Some return details are not yet final.",
@@ -599,6 +613,7 @@
         "closeModal": "Close modal"
       },
       "title": "Shared Budget Details",
+      "invalid": "This link is missing budget inputs or contains an invalid fiscal year or adjustment. Your budget has not changed.",
       "metrics": {
         "surplus": "Surplus",
         "deficit": "Deficit",
@@ -668,6 +683,8 @@
         "shareBudget": "Share Budget",
         "resetBudget": "Reset Budget",
         "saveBudget": "Save Budget",
+        "saved": "Budget saved successfully!",
+        "saveFailed": "Budget could not be saved. Check your browser storage settings.",
         "autoBalance": "Auto-Balance Budget",
         "downloadImage": "Download as Image"
       },
