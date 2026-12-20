@@ -13,6 +13,9 @@ const getTranslatedName = (categoryId, categoryType = 'spending') => {
   return getCategoryName(categoryId, categoryType);
 };
 
+// Goal status and goal Auto-Balance both treat a gap within $0.05B as achieved.
+export const GOAL_ACHIEVEMENT_TOLERANCE = 0.05;
+
 // Change types for categorization
 const CHANGE_TYPES = {
   REVENUE: 'revenue',
@@ -730,9 +733,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
     // Budget goals and goal status
     budgetGoals: {
-      enabled: true,
-      revenueTarget: 400, // Target revenue in billions
-      deficitTarget: 30, // Target deficit in billions
+      enabled: false,
+      revenueTarget: null,
+      deficitTarget: null,
+      targetRevenue: null,
+      targetDeficit: null,
     },
     goalStatus: {
       revenue: {
@@ -983,14 +988,16 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     revenueGoalStatus() {
-      if (!this.budgetGoals.enabled || !this.budgetGoals.targetRevenue) {
+      const target = this.budgetGoals.targetRevenue ?? this.budgetGoals.revenueTarget;
+      if (!this.budgetGoals.enabled || !Number.isFinite(target)) {
         return null;
       }
       return this.goalStatus.revenue;
     },
 
     deficitGoalStatus() {
-      if (!this.budgetGoals.enabled || this.budgetGoals.targetDeficit === null) {
+      const target = this.budgetGoals.targetDeficit ?? this.budgetGoals.deficitTarget;
+      if (!this.budgetGoals.enabled || !Number.isFinite(target)) {
         return null;
       }
       return this.goalStatus.deficit;
@@ -1222,6 +1229,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       } else {
         this.rebuildBudgetAmounts();
       }
+
+      // Keep goal aliases consistent after restore, including a zero deficit target.
+      // Do not write a blank startup save: opening a shared link must leave the
+      // recipient's storage untouched until they apply the preview.
+      this.restoreSavedGoals();
 
       // Initialize change history
       this.changeHistory = [];
@@ -1490,30 +1502,46 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }
     },
 
+    finiteGoal(value) {
+      return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    },
+
+    currentGoalTargets() {
+      return {
+        revenue: this.finiteGoal(this.budgetGoals.targetRevenue ?? this.budgetGoals.revenueTarget),
+        deficit: this.finiteGoal(this.budgetGoals.targetDeficit ?? this.budgetGoals.deficitTarget),
+      };
+    },
+
     updateBudgetGoals(goals) {
       if (goals.enabled !== undefined) this.budgetGoals.enabled = goals.enabled;
-      if (goals.revenueTarget !== undefined)
-        this.budgetGoals.revenueTarget = goals.revenueTarget;
-      if (goals.deficitTarget !== undefined)
-        this.budgetGoals.deficitTarget = goals.deficitTarget;
+      const revenue = goals.targetRevenue !== undefined ? goals.targetRevenue : goals.revenueTarget;
+      const deficit = goals.targetDeficit !== undefined ? goals.targetDeficit : goals.deficitTarget;
+      if (revenue !== undefined) {
+        this.budgetGoals.revenueTarget = this.finiteGoal(revenue);
+        this.budgetGoals.targetRevenue = this.budgetGoals.revenueTarget;
+      }
+      if (deficit !== undefined) {
+        this.budgetGoals.deficitTarget = this.finiteGoal(deficit);
+        this.budgetGoals.targetDeficit = this.budgetGoals.deficitTarget;
+      }
+    },
+
+    restoreSavedGoals() {
+      const saved = budgetPersistence.load(null);
+      if (saved?.budgetGoals) this.updateBudgetGoals(saved.budgetGoals);
     },
 
     updateGoalStatus(statusData = {}) {
-      const revenueGoal = this.budgetGoals.revenueTarget || 0;
+      const { revenue: revenueGoal, deficit: deficitGoal } = this.currentGoalTargets();
       const currentRevenue = this.totalRevenue || 0;
-      const revenueStatus =
-        revenueGoal > 0 ? (currentRevenue / revenueGoal) * 100 : 100;
-
-      const deficitGoal = this.budgetGoals.deficitTarget || 0;
-      const currentDeficit = this.surplus < 0 ? Math.abs(this.surplus) : 0;
-      const deficitStatus =
-        deficitGoal > 0
-          ? currentDeficit <= deficitGoal
-            ? 100
-            : (deficitGoal / currentDeficit) * 100
-          : currentDeficit === 0
-          ? 100
-          : 0;
+      const currentDeficit = this.totalSpending - currentRevenue;
+      const revenueStatus = revenueGoal === null
+        ? 0
+        : Math.abs(currentRevenue - revenueGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : (revenueGoal === 0 ? 0 : (currentRevenue / revenueGoal) * 100);
+      const deficitStatus = deficitGoal === null
+        ? 0
+        : Math.abs(currentDeficit - deficitGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : 0;
 
       this.goalStatus = {
         revenue: statusData.revenue || revenueStatus,
@@ -1570,34 +1598,26 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this.autoBalanceActive = active;
       if (active) this.simpleAutoBalanceActive = false;
 
-      // Diagnostic logging
+      const { revenue, deficit } = this.currentGoalTargets();
       console.log('[AutoBalance] toggleAutoBalance called with:', {
         active,
         goalsEnabled: this.budgetGoals.enabled,
-        targetDeficit: this.budgetGoals.targetDeficit
+        targetRevenue: revenue,
+        targetDeficit: deficit
       });
 
-      // Make sure budget goals are enabled when auto-balance is activated
       if (active && !this.budgetGoals.enabled) {
         this.budgetGoals.enabled = true;
       }
 
-      // If auto-balance is now enabled, balance the budget
       if (this.autoBalanceActive) {
-        // If goals are enabled but targetDeficit is null/undefined, default to zero
-        if (this.budgetGoals.enabled && (this.budgetGoals.targetDeficit === null || this.budgetGoals.targetDeficit === undefined)) {
-          console.log('[AutoBalance] budgetGoals.targetDeficit was not set; defaulting to 0');
-          this.budgetGoals.targetDeficit = 0;
+        if (revenue === null && deficit === null) {
+          this.autoBalanceActive = false;
+          return;
         }
-        if (this.budgetGoals.enabled && this.budgetGoals.targetDeficit !== null && this.budgetGoals.targetDeficit !== undefined) {
-          console.log("[AutoBalance] Using goal-based auto-balance (target deficit mode)");
-          const feedback = this.autoBalanceBudgetForGoal();
-          if (feedback && feedback.message) {
-            console.log(`[AutoBalance] Result: ${feedback.message}`);
-          }
-        } else {
-          console.log("[AutoBalance] Using standard auto-balance (no target deficit)");
-          this.autoBalanceBudget();
+        const feedback = this.autoBalanceBudgetForGoal();
+        if (feedback && feedback.message) {
+          console.log(`[AutoBalance] Result: ${feedback.message}`);
         }
       }
     },
@@ -1624,42 +1644,53 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         revenueGap: 0
       };
       
+      if (this._goalBalanceInProgress) return feedback;
+      this._goalBalanceInProgress = true;
+      let batchStarted = false;
       try {
-        this.beginBatchUpdate();
+        batchStarted = this.beginBatchUpdate();
         
         // Ensure budget goals are enabled
         this.budgetGoals.enabled = true;
-        
-        // Set default target deficit if not set
-        if (this.budgetGoals.targetDeficit === null || this.budgetGoals.targetDeficit === undefined) {
-          this.budgetGoals.targetDeficit = 0;
-        }
-        
-        // Calculate revenue adjustment needed
-        let revenueAdjustmentNeeded = 0;
-        if (this.budgetGoals.targetRevenue !== null && this.budgetGoals.targetRevenue !== undefined) {
-          revenueAdjustmentNeeded = this.budgetGoals.targetRevenue - this.totalRevenue;
-          feedback.revenueGap = Math.abs(revenueAdjustmentNeeded);
-        }
-        
-        // Calculate deficit adjustment needed
-        const targetDeficit = this.budgetGoals.targetDeficit;
+
+        const { revenue: targetRevenue, deficit: targetDeficit } = this.currentGoalTargets();
         const currentDeficit = this.totalSpending - this.totalRevenue;
-        const deficitAdjustmentNeeded = currentDeficit - targetDeficit;
+        const revenueAdjustmentNeeded = targetRevenue === null ? 0 : targetRevenue - this.totalRevenue;
+        const deficitAdjustmentNeeded = targetDeficit === null ? 0 : currentDeficit - targetDeficit;
+        feedback.revenueGap = Math.abs(revenueAdjustmentNeeded);
         feedback.deficitGap = Math.abs(deficitAdjustmentNeeded);
-        
-        // If we have both targets, prioritize revenue target
-        const adjustmentNeeded = this.budgetGoals.targetRevenue !== null ? 
-          revenueAdjustmentNeeded : deficitAdjustmentNeeded;
+
+        // Revenue-only goals move revenue to the target. Deficit goals change
+        // revenue so spending - revenue matches the target. When both are set,
+        // they are compatible only if the revenue target also produces the deficit.
+        let adjustmentNeeded = 0;
+        if (targetRevenue !== null && targetDeficit !== null) {
+          // Revenue adjustments can satisfy both goals only when the revenue
+          // target also produces the deficit target. Otherwise follow the
+          // revenue goal and judge achievement from the resulting figures.
+          adjustmentNeeded = revenueAdjustmentNeeded;
+        } else if (targetRevenue !== null) {
+          adjustmentNeeded = revenueAdjustmentNeeded;
+        } else if (targetDeficit !== null) {
+          adjustmentNeeded = deficitAdjustmentNeeded;
+        } else {
+          feedback.message = 'Set a revenue or deficit goal before auto-balancing';
+          return feedback;
+        }
         
         devLog(`Need to adjust revenue by $${adjustmentNeeded.toFixed(1)}B to reach target`);
         
         // If we're already close enough, don't adjust
-        if (Math.abs(adjustmentNeeded) < 0.1) {
-          devLog('Already at target, no adjustment needed');
-          feedback.success = true;
-          feedback.achieved = true;
-          feedback.message = 'Already at target';
+        if (Math.abs(adjustmentNeeded) <= GOAL_ACHIEVEMENT_TOLERANCE) {
+          const currentRevenue = this.totalRevenue;
+          const latestDeficit = this.totalSpending - currentRevenue;
+          const revenueMet = targetRevenue === null || Math.abs(currentRevenue - targetRevenue) <= GOAL_ACHIEVEMENT_TOLERANCE;
+          const deficitMet = targetDeficit === null || Math.abs(latestDeficit - targetDeficit) <= GOAL_ACHIEVEMENT_TOLERANCE;
+          feedback.achieved = revenueMet && deficitMet;
+          feedback.success = feedback.achieved;
+          feedback.message = feedback.achieved
+            ? 'Already at target'
+            : 'Auto-balance could not meet every active goal with revenue adjustments alone.';
           return feedback;
         }
         
@@ -1689,46 +1720,27 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         }
         
         // Use the adjustRevenueProportionally helper method
-        const result = this.adjustRevenueProportionally(adjustmentNeeded, adjustableSources);
-        
-        if (!result.success) {
-          feedback.success = false;
-          feedback.message = result.message || 'Failed to adjust revenue sources';
-          return feedback;
-        }
-        
-        // Check if we achieved the target
+        this.adjustRevenueProportionally(adjustmentNeeded, adjustableSources);
+
+        // Check if we achieved the target from the resulting figures, not from
+        // the helper's 80% adjustment heuristic.
         const finalRevenue = this.totalRevenue;
         const finalDeficit = this.totalSpending - finalRevenue;
         
         // Check revenue target achievement
-        if (this.budgetGoals.targetRevenue !== null) {
-          const revenueGap = Math.abs(finalRevenue - this.budgetGoals.targetRevenue);
-          const revenueThreshold = this.budgetGoals.targetRevenue * 0.05; // 5% threshold
-          feedback.achieved = revenueGap <= revenueThreshold;
-          
-          if (!feedback.achieved) {
-            feedback.success = false;
-            feedback.message = `Auto-balance could not reach the revenue target (off by $${revenueGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
-            devWarn(`[AutoBalance] Could not reach revenue target. Gap: $${revenueGap.toFixed(2)}B`);
-          } else {
-            feedback.success = true;
-            feedback.message = 'Auto-balance succeeded in reaching revenue target.';
-          }
+        const revenueGap = targetRevenue === null ? 0 : Math.abs(finalRevenue - targetRevenue);
+        const deficitGap = targetDeficit === null ? 0 : Math.abs(finalDeficit - targetDeficit);
+        feedback.revenueGap = revenueGap;
+        feedback.deficitGap = deficitGap;
+        const revenueMet = targetRevenue === null || revenueGap <= GOAL_ACHIEVEMENT_TOLERANCE;
+        const deficitMet = targetDeficit === null || deficitGap <= GOAL_ACHIEVEMENT_TOLERANCE;
+        feedback.achieved = revenueMet && deficitMet;
+        feedback.success = feedback.achieved;
+        if (!feedback.achieved) {
+          feedback.message = `Auto-balance could not reach the goal (revenue gap $${revenueGap.toFixed(2)}B, deficit gap $${deficitGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
+          devWarn(`[AutoBalance] ${feedback.message}`);
         } else {
-          // Check deficit target achievement
-          const deficitGap = Math.abs(finalDeficit - targetDeficit);
-          const thresholdAchieved = 0.5; // $0.5B threshold for considering goal achieved
-          feedback.achieved = deficitGap <= thresholdAchieved;
-          
-          if (!feedback.achieved) {
-            feedback.success = false;
-            feedback.message = `Auto-balance could not reach the deficit target (off by $${deficitGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
-            devWarn(`[AutoBalance] Could not reach deficit target. Gap: $${deficitGap.toFixed(2)}B`);
-          } else {
-            feedback.success = true;
-            feedback.message = 'Auto-balance succeeded in reaching deficit target.';
-          }
+          feedback.message = 'Auto-balance reached the active goal.';
         }
         
         return feedback;
@@ -1738,7 +1750,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         console.error(feedback.message);
         return feedback;
       } finally {
-        this.completeBatchUpdate();
+        if (batchStarted) this.completeBatchUpdate();
+        this._goalBalanceInProgress = false;
       }
     },
 
@@ -2107,11 +2120,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         if (typeof saved.expandedGroups?.[id] === 'boolean') this.expandedGroups[id] = saved.expandedGroups[id];
       }
       if (typeof saved.activePreset === 'string') this.activePreset = saved.activePreset;
-      if (typeof saved.budgetGoals?.enabled === 'boolean') this.budgetGoals.enabled = saved.budgetGoals.enabled;
-      for (const key of ['targetRevenue', 'targetDeficit', 'revenueTarget', 'deficitTarget']) {
-        const target = saved.budgetGoals?.[key];
-        if (Number.isFinite(target) || target === null) this.budgetGoals[key] = target;
-      }
+      if (saved.budgetGoals) this.updateBudgetGoals(saved.budgetGoals);
       this.simpleAutoBalanceActive = saved.simpleAutoBalanceActive === true;
       // Loading a recipient's budget must not rewrite or renew their save.
       this.updateBadges({ persist: false });
@@ -2430,11 +2439,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         
         // If auto-balance is active, attempt to balance the budget
         if (this.autoBalanceActive) {
-          if (this.budgetGoals.enabled && this.budgetGoals.targetDeficit !== null) {
-            this.autoBalanceBudgetForGoal();
-          } else {
-            this.autoBalanceBudget();
-          }
+          this.autoBalanceBudgetForGoal();
         }
         
         // Check for deficit/surplus limits

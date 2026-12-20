@@ -1,5 +1,15 @@
 # Phase 1A — planning
 
+**Batch 3:** G1–G5 were reproduced on `6e988ed` and are now required regressions.
+The table below preserves the original findings. Run `npm run test:e2e:strict -- planning.spec.js`
+for the local Goals and Projections suite. It also checks positive, negative and zero
+deficit targets, simultaneous revenue and deficit goals, compatible and
+incompatible simultaneous Auto-Balance, unattainable targets, reload persistence
+of goals and spending, French labels, spending cuts, Reset restoring original
+totals while keeping active goals, shared-budget preview until Apply, Results and
+Goals Auto-Balance turning each other off, and goal Auto-Balance after visiting
+Results. Goal achievement uses a $0.05B tolerance.
+
 Local Chromium, `acc3a82`. Start each case at `http://127.0.0.1:3001/#/simulator`, choose **Skip for now**, keep defaults and tab out after each edit. Amounts are CAD billions. Run `STRICT_SIMULATOR=1 npx playwright test planning.spec.js --workers=1` to surface known failures.
 
 ## Goals
