@@ -13,6 +13,9 @@ const getTranslatedName = (categoryId, categoryType = 'spending') => {
   return getCategoryName(categoryId, categoryType);
 };
 
+// Goal status and goal Auto-Balance both treat a gap within $0.05B as achieved.
+export const GOAL_ACHIEVEMENT_TOLERANCE = 0.05;
+
 // Change types for categorization
 const CHANGE_TYPES = {
   REVENUE: 'revenue',
@@ -189,6 +192,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       prioritizePIT: true,         // Whether to prioritize Personal Income Tax adjustments
     },
     _isRecalculating: false, // Reentrancy guard
+    _isBalancing: false,
 
     // Revenue sources with base values, rates, and year-specific rates
     revenueSources: {
@@ -1219,42 +1223,17 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return true;
     },
     initializeStore() {
-      // Initialize with default values if not already loaded
-      if (!this.loadFromLocalStorage()) {
-        // Initialize revenue sources immutably
-        const initialRevenueSources = {};
-        for (const sourceId in this.revenueSources) {
-          const source = this.revenueSources[sourceId];
-          initialRevenueSources[sourceId] = {
-            ...source,
-            amount: source.base * source.rate,
-            adjustedAmount: source.base * source.rate,
-            expenditureImpact: 0
-          };
-        }
-        this.revenueSources = initialRevenueSources;
-
-        // Initialize tax expenditures immutably
-        const initialExpenditures = {};
-        for (const expId in this.taxExpenditures) {
-          const exp = this.taxExpenditures[expId];
-          initialExpenditures[expId] = {
-            ...exp,
-            adjustment: exp.baseAdjustment || 0,
-            revenueImpact: 0
-          };
-        }
-        this.taxExpenditures = initialExpenditures;
-
-        // Update all revenue sources to account for tax expenditure impacts
-        for (const sourceId in this.revenueSources) {
-          this.updateRevenueSourceAdjustedAmount(sourceId);
-        }
+      const saved = budgetPersistence.load(null);
+      if (saved) {
+        this.restoreFromSavedState(saved);
+      } else {
+        this.rebuildBudgetAmounts();
       }
 
-      // Restore goals after defaults so a blank startup write cannot erase them.
+      // Keep goal aliases consistent after restore, including a zero deficit target.
+      // Do not write a blank startup save: opening a shared link must leave the
+      // recipient's storage untouched until they apply the preview.
       this.restoreSavedGoals();
-      if (!budgetPersistence.load(null)) this.syncToLocalStorage();
 
       // Initialize change history
       this.changeHistory = [];
@@ -1269,33 +1248,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }, 150); // 150ms delay for smooth UX
     },
     
-    // Load budget data from localStorage
-    loadFromLocalStorage() {
-      try {
-        const storedData = localStorage.getItem("budgetSimulator");
-        if (storedData) {
-          // Optionally, parse and restore any desired parts of the state:
-          const parsedData = JSON.parse(storedData);
-          this.activePreset = parsedData.activePreset || null;
-          
-          // Restore fixed costs if they exist in storage
-          if (parsedData.fixedCosts) {
-            this.fixedCosts = { ...this.fixedCosts, ...parsedData.fixedCosts };
-          }
-          
-          // If you want to restore other properties, you can set them here:
-          // e.g., this.badges = parsedData.badges || [];
-          console.log("Loaded budget from localStorage:", parsedData);
-          return true;
-        }
-        return false;
-      } catch (error) {
-        console.error("Error loading budget from localStorage:", error);
-        return false;
-      }
-    },
-  
     setCurrentYear(year) {
+      if (!this.availableFiscalYears.some(option => option.value === year)) return;
       // Update revenue sources immutably with year-specific rates
       const updatedSources = {};
       for (const sourceId in this.revenueSources) {
@@ -1409,8 +1363,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       
       // Only perform additional updates if not in batch mode
       if (!this.isBatchUpdateInProgress) {
-        // Use debounced recalculation for better performance
-        this.recalculateTotals();
+        // An in-progress recalculation already updates goals, badges and storage.
+        if (!this._isRecalculating) this.recalculateTotals();
         
         // Update the reactive triggers to force component updates
         this.lastRevenueSourceUpdate = Date.now();
@@ -1584,10 +1538,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       const currentDeficit = this.totalSpending - currentRevenue;
       const revenueStatus = revenueGoal === null
         ? 0
-        : Math.abs(currentRevenue - revenueGoal) <= 0.05 ? 100 : (revenueGoal === 0 ? 0 : (currentRevenue / revenueGoal) * 100);
+        : Math.abs(currentRevenue - revenueGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : (revenueGoal === 0 ? 0 : (currentRevenue / revenueGoal) * 100);
       const deficitStatus = deficitGoal === null
         ? 0
-        : Math.abs(currentDeficit - deficitGoal) <= 0.05 ? 100 : 0;
+        : Math.abs(currentDeficit - deficitGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : 0;
 
       this.goalStatus = {
         revenue: statusData.revenue || revenueStatus,
@@ -1596,26 +1550,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     autoBalanceBudget() {
-      // Prevent recursive calls
-      if (this._isRecalculating) {
-        console.log('Avoiding recursive auto-balance call');
-        return;
-      }
-      
+      const tolerance = 1e-8; // Ignore floating-point residue in CAD billions.
+      if (this._isBalancing || this.surplus >= -tolerance) return;
+      this._isBalancing = true;
       try {
-        this._isRecalculating = true;
-        
-        // Calculate the current deficit
-        const currentDeficit = this.totalSpending - this.totalRevenue;
-        
-        // If there's no deficit or a surplus, no need to balance
-        if (currentDeficit <= 0) {
-          console.log('Budget already balanced or in surplus');
-          return;
-        }
-        
-        console.log(`Attempting to balance budget. Current deficit: $${currentDeficit.toFixed(1)}B`);
-        
         // Define priority order for revenue sources to adjust
         const prioritySourceIds = [
           'personalIncomeTax',  // First choice: adjust personal income tax
@@ -1628,106 +1566,30 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           'nonTaxRevenue'       // Eighth choice: adjust non-tax revenue
         ];
         
-        // Filter to get only available and adjustable revenue sources
-        const adjustableSources = prioritySourceIds
-          .map(id => ({
-            id,
-            ...this.revenueSources[id]
-          }))
-          .filter(source => source && source.base > 0 && source.rate < (source.maxRate || 100));
-        
-        if (adjustableSources.length === 0) {
-          console.log('No adjustable revenue sources found');
-          return;
+        // Retain the existing 70% first-choice rule, then use remaining capacity
+        // in descending order. Tax credits can floor adjusted revenue at zero.
+        const capacity = source => source.base * source.maxRate + source.expenditureImpact - source.adjustedAmount;
+        const sources = prioritySourceIds
+          .map(id => this.revenueSources[id])
+          .filter(source => source?.base > 0 && Number.isFinite(source.maxRate)
+            && source.rate < source.maxRate && capacity(source) > 0);
+        const preferred = sources.find(source => capacity(source) >= -this.surplus * 0.7);
+        sources.sort((a, b) => {
+          if (a === preferred) return -1;
+          if (b === preferred) return 1;
+          return capacity(b) - capacity(a);
+        });
+
+        for (const source of sources) {
+          // Read the actual gap after each clamped edit, not the requested increase.
+          const deficit = -this.surplus;
+          if (deficit <= tolerance) break;
+          const target = (source.adjustedAmount + deficit - source.expenditureImpact) / source.base;
+          this.setRevenueRate(source.id, Math.min(source.maxRate, target));
         }
-        
-        // Calculate how much deficit remains to be covered
-        let remainingDeficit = currentDeficit;
-        let adjustedSources = [];
-        
-        // First try to adjust one major source if it can cover most of the deficit
-        for (const source of adjustableSources) {
-          // Calculate how much additional revenue this source can generate
-          const currentRevenue = source.amount;
-          const maxPossibleRevenue = source.base * (source.maxRate || 100);
-          const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-          
-          // If this source alone can cover at least 70% of the deficit, use it
-          if (additionalRevenuePotential >= remainingDeficit * 0.7) {
-            // Calculate the new rate needed to cover the deficit
-            const rateIncrease = remainingDeficit / source.base;
-            const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-            
-            console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-            
-            // Update the revenue source rate
-            this.setRevenueRate(source.id, newRate);
-            adjustedSources.push(source.name);
-            
-            // The deficit is now covered
-            remainingDeficit = 0;
-            break;
-          }
-        }
-        
-        // If we still have a deficit, adjust multiple sources
-        if (remainingDeficit > 0) {
-          // Sort sources by their potential to generate additional revenue
-          adjustableSources.sort((a, b) => {
-            const aPotential = a.base * ((a.maxRate || 100) - a.rate);
-            const bPotential = b.base * ((b.maxRate || 100) - b.rate);
-            return bPotential - aPotential; // Sort in descending order
-          });
-          
-          // Adjust sources one by one until the deficit is covered
-          for (const source of adjustableSources) {
-            // Skip sources we've already adjusted
-            if (adjustedSources.includes(source.name)) continue;
-            
-            // Calculate how much additional revenue this source can generate
-            const currentRevenue = source.amount;
-            const maxPossibleRevenue = source.base * (source.maxRate || 100);
-            const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-            
-            // If this source can help reduce the deficit
-            if (additionalRevenuePotential > 0) {
-              // Determine how much of the remaining deficit this source should cover
-              const deficitToCover = Math.min(remainingDeficit, additionalRevenuePotential);
-              
-              // Calculate the new rate needed
-              const rateIncrease = deficitToCover / source.base;
-              const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-              
-              console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-              
-              // Update the revenue source rate
-              this.setRevenueRate(source.id, newRate);
-              adjustedSources.push(source.name);
-              
-              // Update the remaining deficit
-              remainingDeficit -= deficitToCover;
-              
-              // If we've covered the deficit, we can stop
-              if (remainingDeficit <= 0.1) break;
-            }
-          }
-        }
-        
-        // Signal update
-        this.lastUpdate = Date.now();
-        
-        if (adjustedSources.length > 0) {
-          console.log(`Budget auto-balanced by adjusting ${adjustedSources.length} revenue source(s): ${adjustedSources.join(', ')}`);
-          // Track auto-balance activity
-          this.trackAutoBalance();
-        } else {
-          console.log('Could not auto-balance the budget with available revenue sources');
-        }
-      } catch (e) {
-        console.error('Error in autoBalanceBudget:', e);
+        if (Math.abs(this.surplus) <= tolerance) this.trackAutoBalance();
       } finally {
-        // Reset the reentrancy guard
-        this._isRecalculating = false;
+        this._isBalancing = false;
       }
     },
 
@@ -1761,24 +1623,12 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     toggleSimpleAutoBalance(active) {
-      // Update the simple auto-balance state
       this.simpleAutoBalanceActive = active;
-      if (active) this.autoBalanceActive = false;
-
-      // Diagnostic logging
-      console.log('[SimpleAutoBalance] toggleSimpleAutoBalance called with:', {
-        active,
-        currentDeficit: this.totalSpending - this.totalRevenue,
-        totalRevenue: this.totalRevenue,
-        totalSpending: this.totalSpending
-      });
-
-      // If simple auto-balance is now enabled, balance the budget immediately
-      if (this.simpleAutoBalanceActive) {
-        console.log("[SimpleAutoBalance] Using direct auto-balance (no goals)");
-        console.log(`[SimpleAutoBalance] Current state: Revenue=${this.totalRevenue}B, Spending=${this.totalSpending}B, Deficit=${this.totalSpending - this.totalRevenue}B`);
+      if (active) {
+        this.autoBalanceActive = false;
         this.autoBalanceBudget();
       }
+      this.syncToLocalStorage();
     },
 
     /**
@@ -1831,11 +1681,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         devLog(`Need to adjust revenue by $${adjustmentNeeded.toFixed(1)}B to reach target`);
         
         // If we're already close enough, don't adjust
-        if (Math.abs(adjustmentNeeded) < 0.1) {
+        if (Math.abs(adjustmentNeeded) <= GOAL_ACHIEVEMENT_TOLERANCE) {
           const currentRevenue = this.totalRevenue;
           const latestDeficit = this.totalSpending - currentRevenue;
-          const revenueMet = targetRevenue === null || Math.abs(currentRevenue - targetRevenue) <= 0.5;
-          const deficitMet = targetDeficit === null || Math.abs(latestDeficit - targetDeficit) <= 0.5;
+          const revenueMet = targetRevenue === null || Math.abs(currentRevenue - targetRevenue) <= GOAL_ACHIEVEMENT_TOLERANCE;
+          const deficitMet = targetDeficit === null || Math.abs(latestDeficit - targetDeficit) <= GOAL_ACHIEVEMENT_TOLERANCE;
           feedback.achieved = revenueMet && deficitMet;
           feedback.success = feedback.achieved;
           feedback.message = feedback.achieved
@@ -1882,8 +1732,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         const deficitGap = targetDeficit === null ? 0 : Math.abs(finalDeficit - targetDeficit);
         feedback.revenueGap = revenueGap;
         feedback.deficitGap = deficitGap;
-        const revenueMet = targetRevenue === null || revenueGap <= 0.5;
-        const deficitMet = targetDeficit === null || deficitGap <= 0.5;
+        const revenueMet = targetRevenue === null || revenueGap <= GOAL_ACHIEVEMENT_TOLERANCE;
+        const deficitMet = targetDeficit === null || deficitGap <= GOAL_ACHIEVEMENT_TOLERANCE;
         feedback.achieved = revenueMet && deficitMet;
         feedback.success = feedback.achieved;
         if (!feedback.achieved) {
@@ -2143,349 +1993,149 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
     
     resetBudget() {
-      devLog('Starting budget reset...');
-      
-      // Track the reset
       this.trackBudgetReset();
-      
-      // Store the current auto-balance state to log it
-      const wasAutoBalanceActive = this.autoBalanceActive;
-      if (wasAutoBalanceActive) {
-        devLog('Auto-Balance was active - disabling it for reset');
-      }
-      
-      // Disable auto-balance first to prevent it from interfering with the reset
-      // This must happen before any other changes
       this.autoBalanceActive = false;
-      
-      // Reset active preset
+      this.simpleAutoBalanceActive = false;
       this.activePreset = null;
-      
-      // Clear badges
       this.badges = [];
-      
-      // Ensure currentYear is set to the default value
-      if (!this.currentYear) {
-        this.currentYear = 2024;
+      this.lastBadgeUpdate = Date.now();
+
+      // Use the same rates and unrounded base × rate calculation as a fresh load.
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        source.rate = this.getDefaultRate(id);
       }
-      
-      // Skip automatic recalculation to ensure we maintain exact values
-      this._isRecalculating = true; // Prevent recursive calls
-      
-      try {
-        // Define exact original values for all revenue sources
-        const sources = {
-          // Income Taxes: 290B total (210 + 80)
-          personalIncomeTax: { rate: 21, amount: 210, adjustedAmount: 210 },
-          corporateIncomeTax: { rate: 15, amount: 80, adjustedAmount: 80 },
-          
-          // Consumption Taxes: 76B total (50 + 12 + 8 + 6)
-          gst: { rate: 5, amount: 50, adjustedAmount: 50 },
-          exciseTaxes: { rate: 2.5, amount: 12, adjustedAmount: 12 },
-          carbonPricing: { rate: 1, amount: 8, adjustedAmount: 8 },
-          customsDuties: { rate: 1, amount: 6, adjustedAmount: 6 },
-          
-          // Other Revenue: 68B total (27 + 6 + 5 + 30)
-          eiPremiums: { rate: 1.35, amount: 27, adjustedAmount: 27 },
-          crownProfits: { rate: 2.5, amount: 6, adjustedAmount: 6 },
-          resourceRoyalties: { rate: 1, amount: 5, adjustedAmount: 5 },
-          nonTaxRevenue: { rate: 3, amount: 30, adjustedAmount: 30 }
-        };
-        
-        // Calculate expected total dynamically instead of hardcoding it
-        const expectedTotal = Object.values(sources).reduce((total, source) => total + source.amount, 0);
-        devLog(`Expected total revenue after reset: ${expectedTotal}B`);
-
-        // Create a new shallow copy of revenue sources to maintain reactivity
-        const resetSources = { ...this.revenueSources };
-        
-        // Reset each revenue source individually to preserve all properties
-        Object.keys(sources).forEach(sourceId => {
-          if (resetSources[sourceId]) {
-            const source = sources[sourceId];
-            
-            // Create a shallow copy of each source to maintain reactivity
-            resetSources[sourceId] = {
-              ...resetSources[sourceId],
-              rate: source.rate,
-              amount: source.amount,
-              adjustedAmount: source.adjustedAmount,
-              expenditureImpact: 0
-            };
-            
-            devLog(`Reset ${sourceId} to rate: ${source.rate}, amount: ${source.amount}B`);
-          } else {
-            devWarn(`Revenue source ${sourceId} does not exist and cannot be reset`);
-          }
-        });
-        
-        // Apply the immutable update to revenue sources
-        this.revenueSources = resetSources;
-        
-        // Reset spending categories immutably
-        const resetCategories = {};
-        for (const catId in this.spendingCategories) {
-          const cat = this.spendingCategories[catId];
-          if (!cat.isGroup) {
-            resetCategories[catId] = { ...cat, adjustmentFactor: 1 };
-          } else if (cat.children) {
-            const resetChildren = {};
-            for (const childId in cat.children) {
-              resetChildren[childId] = { ...cat.children[childId], adjustmentFactor: 1 };
-            }
-            resetCategories[catId] = { ...cat, children: resetChildren };
-          }
+      for (const category of Object.values(this.spendingCategories)) {
+        if (category.isGroup) {
+          for (const child of Object.values(category.children)) child.adjustmentFactor = 1;
+        } else {
+          category.adjustmentFactor = 1;
         }
-        this.spendingCategories = resetCategories;
-        
-        // Fixed costs remain unchanged during reset
-        // (debt servicing is not user-adjustable)
-        
-        // Reset expanded groups immutably
-        this.expandedGroups = {
-          incomeTaxes: true,
-          consumptionTaxes: true,
-          otherRevenues: true,
-          mainCategories: true,
-          otherCategories: false,
-          governmentOperations: false,
-          taxExpenditures: true,
-        };
-        
-        // Handle CPP Premiums if they exist in the store but not in our defaults
-        if (this.revenueSources.cppPremiums) {
-          devLog('CPP Premiums found in store but not in defaults - setting to zero');
-          // Update immutably
-          this.revenueSources = {
-            ...this.revenueSources,
-            cppPremiums: {
-              ...this.revenueSources.cppPremiums,
-              rate: 0,
-              amount: 0,
-              adjustedAmount: 0,
-              expenditureImpact: 0
-            }
-          };
-        }
-        
-        // Now perform a controlled recalculation
-        this.recalculateTotals();
-        
-        // Verify the total revenue is correct
-        const actualTotal = this.totalRevenue;
-        
-        devLog(`Total revenue after reset: ${actualTotal}B (expected: ${expectedTotal}B)`);
-        
-        // Ensure badges remain empty after recalculation
-        this.badges = [];
-        this.lastBadgeUpdate = Date.now();
-        
-        // Force a UI update for all revenue sources
-        this.lastRevenueSourceUpdate = Date.now();
-        
-        // Double-check that auto-balance is still disabled
-        // This is critical when auto-balance was active before reset
-        if (this.autoBalanceActive) {
-          devWarn('Auto-balance was re-enabled during reset - forcing it off again');
-          this.autoBalanceActive = false;
-        }
-        
-        // Double-check totals one more time
-        const finalTotal = this.totalRevenue;
-        if (Math.abs(finalTotal - expectedTotal) > 0.5) {
-          devWarn(`Final revenue check: ${finalTotal}B doesn't match expected ${expectedTotal}B`);
-          // Force direct correction of any discrepancy immutably
-          const correction = expectedTotal - finalTotal;
-          
-          this.revenueSources = {
-            ...this.revenueSources,
-            personalIncomeTax: {
-              ...this.revenueSources.personalIncomeTax,
-              amount: this.revenueSources.personalIncomeTax.amount + correction,
-              adjustedAmount: this.revenueSources.personalIncomeTax.adjustedAmount + correction,
-              rate: (this.revenueSources.personalIncomeTax.amount + correction) / this.revenueSources.personalIncomeTax.base
-            }
-          };
-          
-          devLog(`Applied final correction of ${correction}B to personal income tax`);
-        }
-      } finally {
-        this._isRecalculating = false;
       }
-
-      // Signal reset complete
-      this.lastUpdate = Date.now();
-
-      // Sync to localStorage
+      for (const expenditure of Object.values(this.taxExpenditures)) {
+        expenditure.adjustmentFactor = 0;
+      }
+      this.rebuildBudgetAmounts();
+      this.recalculateTotals();
+      this.setSentimentUpdateRequired(true);
       this.syncToLocalStorage();
+    },
 
-      console.log('Budget reset to initial state with badges cleared');
-      console.log('Total Revenue after reset:', this.totalRevenue);
+    // Plain, complete input snapshot for persistence and explicit share application.
+    budgetInputs() {
+      const revenueSources = {};
+      const spendingCategories = {};
+      const taxExpenditures = {};
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        revenueSources[id] = { rate: source.rate };
+      }
+      for (const [id, category] of Object.entries(this.spendingCategories)) {
+        if (category.isGroup) {
+          const children = {};
+          for (const [key, child] of Object.entries(category.children)) {
+            children[key] = { adjustmentFactor: child.adjustmentFactor };
+          }
+          spendingCategories[id] = { children };
+        } else {
+          spendingCategories[id] = { adjustmentFactor: category.adjustmentFactor };
+        }
+      }
+      for (const [id, expenditure] of Object.entries(this.taxExpenditures)) {
+        taxExpenditures[id] = { adjustmentFactor: expenditure.adjustmentFactor };
+      }
+      return { currentYear: this.currentYear, revenueSources, spendingCategories, taxExpenditures };
     },
 
     syncToLocalStorage() {
       try {
         this.isSaving = true;
-        
-        const budgetData = {
-          revenueSources: {},
-          spendingCategories: {},
-          taxExpenditures: {},
-          fixedCosts: this.fixedCosts, // Include fixed costs in storage
+        return budgetPersistence.save({
+          ...this.budgetInputs(),
+          simpleAutoBalanceActive: this.simpleAutoBalanceActive,
           expandedGroups: this.expandedGroups,
-          currentYear: this.currentYear,
           budgetGoals: this.budgetGoals,
           goalStatus: this.goalStatus,
           badges: this.badges,
           lastBadgeUpdate: this.lastBadgeUpdate,
           activePreset: this.activePreset
-        };
-
-        for (const sourceId in this.revenueSources) {
-          budgetData.revenueSources[sourceId] = {
-            rate: this.revenueSources[sourceId].rate,
-          };
-        }
-
-        for (const catId in this.spendingCategories) {
-          budgetData.spendingCategories[catId] = {
-            adjustmentFactor: this.spendingCategories[catId].adjustmentFactor,
-          };
-        }
-
-        for (const expId in this.taxExpenditures) {
-          budgetData.taxExpenditures[expId] = {
-            adjustmentFactor: this.taxExpenditures[expId].adjustmentFactor,
-          };
-        }
-
-        // Use the enhanced state persistence utility
-        budgetPersistence.save(budgetData);
-        
-        console.log("Successfully saved budget to localStorage using enhanced persistence");
+        });
       } catch (error) {
         console.error("Error saving budget to localStorage:", error);
+        return false;
       } finally {
         this.isSaving = false;
       }
     },
 
-    // Enhanced state persistence methods
-    autoSaveState() {
-      try {
-        const stateToSave = {
-          revenueSources: this.revenueSources,
-          spendingCategories: this.spendingCategories,
-          taxExpenditures: this.taxExpenditures,
-          currentYear: this.currentYear,
-          expandedGroups: this.expandedGroups,
-          badges: this.badges,
-          activePreset: this.activePreset,
-          lastUpdate: Date.now()
-        };
-        
-        budgetPersistence.autoSave(stateToSave);
-      } catch (error) {
-        console.error('[BudgetStore] Failed to auto-save state:', error);
-      }
+    initializeBudget() {
+      this.initializeStore();
     },
 
-    // Enhanced initialization with loading state
-    async initializeBudget() {
-      this.isLoading = true;
-      try {
-        // Try to load from localStorage first
-        const savedState = budgetPersistence.load();
-        
-        if (savedState) {
-          // Restore state
-          this.restoreFromSavedState(savedState);
+    // Only restore editable inputs. Bases, limits, fixed costs and calculated
+    // amounts always come from the current model, never browser storage.
+    restoreBudgetInputs(saved) {
+      let validInputs = true;
+      const valid = (value, min, max) => {
+        if (value === undefined) return false;
+        if (Number.isFinite(value) && value >= min && value <= max) return true;
+        validInputs = false;
+        return false;
+      };
+      if (this.availableFiscalYears.some(year => year.value === saved.currentYear)) {
+        this.currentYear = saved.currentYear;
+      } else if (saved.currentYear !== undefined) {
+        validInputs = false;
+      }
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        const rate = saved.revenueSources?.[id]?.rate;
+        source.rate = valid(rate, source.minRate, source.maxRate) ? rate : this.getDefaultRate(id);
+      }
+      const restoreFactor = (category, input) => {
+        const factor = input?.adjustmentFactor;
+        // Manual cuts can go to zero, below the automatic adjustment floor.
+        if (valid(factor, 0, this.autoBalanceConfig.maxSpendingFactor)) category.adjustmentFactor = factor;
+      };
+      for (const [id, category] of Object.entries(this.spendingCategories)) {
+        const input = saved.spendingCategories?.[id];
+        if (category.isGroup) {
+          for (const [key, child] of Object.entries(category.children)) {
+            restoreFactor(child, input?.children?.[key]);
+          }
         } else {
-          // Initialize with defaults
-          this.initializeWithDefaults();
+          restoreFactor(category, input);
         }
-        
-        // Ensure calculations are up to date
-        this.recalculateTotals();
-        
-      } catch (error) {
-        console.error('[BudgetStore] Failed to initialize budget:', error);
-        // Fallback to defaults
-        this.initializeWithDefaults();
-      } finally {
-        this.isLoading = false;
       }
+      for (const [id, expenditure] of Object.entries(this.taxExpenditures)) {
+        const factor = saved.taxExpenditures?.[id]?.adjustmentFactor;
+        if (valid(factor, expenditure.minAdjustment, expenditure.maxAdjustment)) {
+          expenditure.adjustmentFactor = factor;
+        }
+      }
+      this.rebuildBudgetAmounts();
+      return validInputs;
     },
 
-    // Restore state from saved data
-    restoreFromSavedState(savedState) {
-      if (savedState.revenueSources) {
-        Object.keys(savedState.revenueSources).forEach(sourceId => {
-          if (this.revenueSources[sourceId]) {
-            this.revenueSources[sourceId].rate = savedState.revenueSources[sourceId].rate;
-          }
-        });
+    restoreFromSavedState(saved) {
+      this.restoreBudgetInputs(saved);
+      for (const id of Object.keys(this.expandedGroups)) {
+        if (typeof saved.expandedGroups?.[id] === 'boolean') this.expandedGroups[id] = saved.expandedGroups[id];
       }
-      
-      if (savedState.spendingCategories) {
-        Object.keys(savedState.spendingCategories).forEach(categoryId => {
-          if (this.spendingCategories[categoryId]) {
-            this.spendingCategories[categoryId].adjustmentFactor = savedState.spendingCategories[categoryId].adjustmentFactor;
-          }
-        });
-      }
-      
-      if (savedState.currentYear) {
-        this.currentYear = savedState.currentYear;
-      }
-      
-      if (savedState.expandedGroups) {
-        this.expandedGroups = { ...this.expandedGroups, ...savedState.expandedGroups };
-      }
-      
-      if (savedState.badges) {
-        this.badges = savedState.badges;
-      }
-      
-      if (savedState.activePreset) {
-        this.activePreset = savedState.activePreset;
-      }
+      if (typeof saved.activePreset === 'string') this.activePreset = saved.activePreset;
+      if (saved.budgetGoals) this.updateBudgetGoals(saved.budgetGoals);
+      this.simpleAutoBalanceActive = saved.simpleAutoBalanceActive === true;
+      // Loading a recipient's budget must not rewrite or renew their save.
+      this.updateBadges({ persist: false });
     },
 
-    // Initialize with default values
-    initializeWithDefaults() {
-      // Initialize revenue sources immutably
-      const initialRevenueSources = {};
-      for (const sourceId in this.revenueSources) {
-        const source = this.revenueSources[sourceId];
-        initialRevenueSources[sourceId] = {
-          ...source,
-          amount: source.base * source.rate,
-          adjustedAmount: source.base * source.rate,
-          expenditureImpact: 0
-        };
+    rebuildBudgetAmounts() {
+      for (const expenditure of Object.values(this.taxExpenditures)) {
+        expenditure.revenueImpact = -expenditure.netAmount * (expenditure.adjustmentFactor / 100);
       }
-      this.revenueSources = initialRevenueSources;
-
-      // Initialize tax expenditures immutably
-      const initialExpenditures = {};
-      for (const expId in this.taxExpenditures) {
-        const exp = this.taxExpenditures[expId];
-        initialExpenditures[expId] = {
-          ...exp,
-          adjustment: exp.baseAdjustment || 0,
-          revenueImpact: 0
-        };
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        source.amount = source.base * source.rate;
+        this.updateRevenueSourceAdjustedAmount(id);
       }
-      this.taxExpenditures = initialExpenditures;
-
-      // Update all revenue sources to account for tax expenditure impacts
-      for (const sourceId in this.revenueSources) {
-        this.updateRevenueSourceAdjustedAmount(sourceId);
-      }
-
-      // Save initial state
-      this.syncToLocalStorage();
+      this.lastRevenueSourceUpdate = Date.now();
+      this.lastTaxExpenditureUpdate = Date.now();
     },
 
     getDefaultRate(sourceId) {
@@ -2558,6 +2208,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
           // Only update timestamps if not in batch mode
           if (!this.isBatchUpdateInProgress) {
+            if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
             // Signal update
             this.lastUpdate = Date.now();
             this.lastTaxExpenditureUpdate = Date.now();
@@ -2726,7 +2377,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       console.log('Reset all tax expenditures to 0');
     },
 
-    updateBadges() {
+    updateBadges({ persist = true } = {}) {
       // Get the budget data in the format expected by the badge engine
       const budgetData = this.budgetDataForBadges;
       
@@ -2752,8 +2403,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       // Force a UI update by triggering a reactive property
       this.$patch({ lastBadgeUpdate: Date.now() });
       
-      // Sync to localStorage
-      this.syncToLocalStorage();
+      if (persist) this.syncToLocalStorage();
     },
     
     // Internal method that performs the actual recalculation
@@ -2776,6 +2426,9 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         this.lastTaxExpenditureUpdate = Date.now();
         this.lastRevenueSourceUpdate = Date.now();
         
+        // Balance before computing status and saving the new totals.
+        if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
+
         // Update the goal status if goals are enabled
         if (this.budgetGoals.enabled) {
           this.updateGoalStatus();

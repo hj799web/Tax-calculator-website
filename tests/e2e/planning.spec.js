@@ -166,6 +166,26 @@ test.describe('Goals', () => {
     await expect(page.locator('.goal-tracker')).toContainText(/too large/i);
   });
 
+  test('spending edits and active goals both survive reload', async ({ simulator: page }) => {
+    await setGoal(page, 'deficit', 20);
+    await openPanel(page, 'Spending');
+    await page.locator('#spending-healthcare').press('Home');
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$442.5B');
+    await expect.poll(() => page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('budget-simulator-state') || 'null');
+      return {
+        healthcare: saved?.data?.spendingCategories?.healthcare?.adjustmentFactor,
+        deficit: saved?.data?.budgetGoals?.targetDeficit ?? saved?.data?.budgetGoals?.deficitTarget,
+      };
+    })).toEqual({ healthcare: 0, deficit: 20 });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$442.5B');
+    await openPanel(page, 'Goals');
+    await expect(page.getByLabel('Enable Budget Goals')).toBeChecked();
+    await expect(page.locator('#target-deficit')).toHaveValue('20');
+    await expect(goalStatus(page)).toHaveText(/too small/i);
+  });
+
   test('goal Auto-Balance stays in effect after visiting Results', async ({ simulator: page }) => {
     await setGoal(page, 'deficit', 0);
     await page.getByLabel('Auto-balance budget to match goal').check();
@@ -173,13 +193,39 @@ test.describe('Goals', () => {
     await expect.poll(async () => {
       const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
       return Math.abs(spending - revenue);
-    }).toBeLessThanOrEqual(0.5);
+    }).toBeLessThanOrEqual(0.05);
+    await expect(goalStatus(page)).toHaveText(/On Target/);
     await openPanel(page, 'Results');
     const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
-    expect(Math.abs(spending - revenue)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(spending - revenue)).toBeLessThanOrEqual(0.05);
     await openPanel(page, 'Goals');
     await expect(page.getByLabel('Auto-balance budget to match goal')).toBeChecked();
     await expect(goalStatus(page)).toHaveText(/On Target/);
+  });
+
+  test('Results and Goals Auto-Balance turn each other off', async ({ simulator: page }) => {
+    await setGoal(page, 'deficit', 0);
+    await page.getByLabel('Auto-balance budget to match goal').check();
+    await expect(goalStatus(page)).toHaveText(/On Target/);
+    await openPanel(page, 'Results');
+    const resultsAuto = page.getByRole('checkbox', { name: 'Auto-Balance Budget' });
+    await resultsAuto.check();
+    await expect(resultsAuto).toBeChecked();
+    const totals = page.locator('.budget-totals .revenue, .budget-totals .spending');
+    await expect.poll(async () => {
+      const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
+      return Math.abs(spending - revenue);
+    }).toBeLessThanOrEqual(0.05);
+    await openPanel(page, 'Goals');
+    await expect(page.getByLabel('Auto-balance budget to match goal')).not.toBeChecked();
+    await expect(goalStatus(page)).toHaveText(/On Target/);
+    await page.getByLabel('Auto-balance budget to match goal').check();
+    await openPanel(page, 'Results');
+    await expect(resultsAuto).not.toBeChecked();
+    await expect.poll(async () => {
+      const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
+      return Math.abs(spending - revenue);
+    }).toBeLessThanOrEqual(0.05);
   });
 
   test('French goal labels and status have no unresolved placeholders', async ({ simulator: page }) => {
@@ -205,37 +251,46 @@ test.describe('Goals', () => {
     await expect(goalStatus(page)).toHaveText(/too small/i);
   });
 
-  test('Reset keeps active goals and classifies them from the resulting totals', async ({ simulator: page }) => {
+  test('Reset restores original totals and keeps active goals', async ({ simulator: page }) => {
     await setGoal(page, 'deficit', 20);
     await openPanel(page, 'Spending');
     await page.locator('#spending-healthcare').press('Home');
     await expect(page.locator('.budget-totals .spending')).toHaveText('$442.5B');
     await openPanel(page, 'Results');
     await page.getByRole('button', { name: 'Reset Budget' }).click();
-    const spending = Number((await page.locator('.budget-totals .spending').innerText()).slice(1, -1));
-    const revenue = Number((await page.locator('.budget-totals .revenue').innerText()).slice(1, -1));
-    const deficit = spending - revenue;
+    await expect(page.locator('.budget-totals .revenue')).toHaveText('$433.9B');
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await expect(page.locator('.budget-totals .deficit')).toHaveText('$59.0B');
     await openPanel(page, 'Goals');
     await expect(page.getByLabel('Enable Budget Goals')).toBeChecked();
     await expect(page.locator('#target-deficit')).toHaveValue('20');
-    if (Math.abs(deficit - 20) <= 0.05) {
-      await expect(goalStatus(page)).toHaveText(/On Target/);
-    } else if (deficit > 20) {
-      await expect(goalStatus(page)).toHaveText(/too large/i);
-    } else if (deficit >= 0) {
-      await expect(goalStatus(page)).toHaveText(/too small/i);
-    } else {
-      await expect(goalStatus(page)).toHaveText(/deficit instead of a surplus|surplus/i);
-    }
+    await expect(goalStatus(page)).toHaveText(/too large/i);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.budget-totals .revenue')).toHaveText('$433.9B');
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await openPanel(page, 'Goals');
+    await expect(page.locator('#target-deficit')).toHaveValue('20');
+    await expect(goalStatus(page)).toHaveText(/too large/i);
   });
 
-  test('opening a shared budget keeps active goals and reclassifies them from applied totals', async ({ simulator: page }) => {
+  test('a shared budget is applied only after consent and then reclassifies active goals', async ({ simulator: page }) => {
     await setGoal(page, 'deficit', 20);
-    await page.goto('/#/budget-simulator?revenue=433.9&surplus=-8.6&debt=47&s_healthcare=0', { waitUntil: 'domcontentloaded' });
-    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await page.goto('/#/budget-simulator?year=2024&s_healthcare=0', { waitUntil: 'domcontentloaded' });
     const modal = page.locator('.shared-budget-modal');
     await expect(modal).toBeVisible();
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
     await modal.getByRole('button', { name: 'Close modal' }).click();
+    await expect(modal).toBeHidden();
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await openPanel(page, 'Goals');
+    await expect(page.locator('#target-deficit')).toHaveValue('20');
+    await expect(goalStatus(page)).toHaveText(/too large/i);
+
+    await page.goto('/#/budget-simulator?year=2024&s_healthcare=0', { waitUntil: 'domcontentloaded' });
+    await expect(modal).toBeVisible();
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await modal.getByRole('button', { name: /Apply This Budget/ }).click();
     await expect(modal).toBeHidden();
     await expect(page.locator('.budget-totals .spending')).toHaveText('$442.5B');
     await openPanel(page, 'Goals');

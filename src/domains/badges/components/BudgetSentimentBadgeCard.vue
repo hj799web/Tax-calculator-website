@@ -35,6 +35,22 @@
             </div>
           </div>
         </div>
+        <div
+          v-if="Number.isFinite(budgetData.spending)"
+          class="metric-card"
+        >
+          <div class="metric-icon">
+            <span class="material-icons">trending_down</span>
+          </div>
+          <div class="metric-content">
+            <div class="metric-label">
+              {{ t('simulator.results.tabs.spending') }}
+            </div>
+            <div class="metric-value">
+              ${{ formatCurrency(budgetData.spending) }}B
+            </div>
+          </div>
+        </div>
         <div class="metric-card">
           <div class="metric-icon">
             <span class="material-icons">account_balance</span>
@@ -150,6 +166,9 @@
 </template>
 
 <script setup>
+import { useI18n } from '@/i18n';
+
+const { t } = useI18n();
 // eslint-disable-next-line no-unused-vars
 defineProps({
   budgetData: {
@@ -158,9 +177,8 @@ defineProps({
   }
 });
 
-const formatCurrency = (value) => {
-  return Math.abs(value).toFixed(1);
-};
+const currency = new Intl.NumberFormat('en-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const formatCurrency = value => currency.format(Math.abs(value));
 const formatSegmentScore = (score) => {
   if (typeof score !== 'number' || isNaN(score)) return '0.0';
   return score.toFixed(1);

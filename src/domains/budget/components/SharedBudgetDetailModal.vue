@@ -6,17 +6,17 @@
     >
       <div
         v-if="modelValue"
-        class="shared-budget-modal" 
+        class="shared-budget-modal"
         aria-modal="true"
-        role="dialog" 
+        role="dialog"
         tabindex="-1"
       >
         <!-- Modal Backdrop -->
-        <div 
+        <div
           class="modal-backdrop"
           @click="$emit('update:modelValue', false)"
         />
-        
+
         <!-- Modal Container -->
         <div class="modal-container">
           <!-- Modal Header with optional party color styling -->
@@ -25,9 +25,10 @@
             :style="partyHeaderStyle"
           >
             <h2 class="modal-title">
-              {{ budgetData.title || t('simulator.sharedBudgetDetailModal.title') }}
+              {{ budgetData?.title || t('simulator.sharedBudgetDetailModal.title') }}
+              <span v-if="budgetData"> · {{ budgetData.fiscalYear }}</span>
             </h2>
-            <button 
+            <button
               class="close-button"
               :aria-label="t('simulator.sharedBudgetDetailModal.ariaLabels.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
@@ -46,212 +47,235 @@
               </svg>
             </button>
           </div>
-          
+
           <!-- Modal Body -->
-          <div class="modal-body">
-            <!-- Detailed Card Preview -->
-            <BudgetSentimentBadgeCard :budget-data="budgetData" />
-            <div
-              class="metric-card"
-              :class="budgetData.surplus >= 0 ? 'positive' : 'negative'"
-            >
-              <div class="metric-icon">
-                <span class="material-icons">{{ budgetData.surplus >= 0 ? 'trending_up' : 'trending_down' }}</span>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">
-                  {{ budgetData.surplus >= 0 ? t('simulator.sharedBudgetDetailModal.metrics.surplus') : t('simulator.sharedBudgetDetailModal.metrics.deficit') }}
-                </div>
-                <div class="metric-value">
-                  {{ budgetData.surplus >= 0 ? '+' : '' }}${{ formatCurrency(budgetData.surplus) }}B
-                </div>
-              </div>
-            </div>
-                
-            <div class="metric-card">
-              <div class="metric-icon">
-                <span class="material-icons">payments</span>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">
-                  {{ t('simulator.sharedBudgetDetailModal.metrics.revenue') }}
-                </div>
-                <div class="metric-value">
-                  ${{ formatCurrency(budgetData.revenue) }}B
-                </div>
-              </div>
-            </div>
-                
-            <div class="metric-card">
-              <div class="metric-icon">
-                <span class="material-icons">account_balance</span>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">
-                  {{ t('simulator.sharedBudgetDetailModal.metrics.debtToGdp') }}
-                </div>
-                <div class="metric-value">
-                  {{ budgetData.debt.toFixed(1) }}%
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-            
-        <!-- Party Budget Description & Highlights (if available) -->
-        <div
-          v-if="budgetData.description || budgetData.highlights?.length"
-          class="budget-highlights-section"
-        >
           <div
-            v-if="budgetData.description"
-            class="budget-description"
+            v-if="!budgetData"
+            class="modal-body"
+            role="alert"
           >
-            <p>{{ budgetData.description }}</p>
+            {{ t('simulator.sharedBudgetDetailModal.invalid') }}
           </div>
-              
           <div
-            v-if="budgetData.highlights?.length"
-            class="budget-highlights"
+            v-else
+            class="modal-body"
           >
-            <h3 class="highlights-title">
-              {{ t('simulator.sharedBudgetDetailModal.highlights.title') }}
-            </h3>
-            <ul class="highlights-list">
-              <li
-                v-for="(highlight, index) in budgetData.highlights"
-                :key="index"
-                class="highlight-item"
-              >
-                <span class="highlight-bullet">•</span>
-                <span class="highlight-text">{{ highlight }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-            
-        <!-- Sentiment Analysis Section -->
-        <div class="sentiment-section">
-          <h3 class="section-title">
-            {{ t('simulator.sharedBudgetDetailModal.sentiment.title') }}
-          </h3>
-              
-          <!-- Positive Segments -->
-          <div
-            v-if="budgetData.positiveSegments.length > 0"
-            class="sentiment-group"
-          >
-            <div class="sentiment-header positive">
-              <span class="material-icons">trending_up</span>
-              <h4>{{ t('simulator.sharedBudgetDetailModal.sentiment.mostPositive') }}</h4>
-            </div>
-            <div class="segments-grid">
+            <div class="budget-summary metrics-grid">
               <div
-                v-for="segment in budgetData.positiveSegments"
-                :key="segment.name" 
-                class="segment-card positive"
+                class="metric-card"
+                :class="budgetData.surplus >= 0 ? 'positive' : 'negative'"
               >
-                <div class="segment-score">
-                  +{{ formatSegmentScore(segment.score) }}
+                <div class="metric-icon">
+                  <span class="material-icons">{{ budgetData.surplus >= 0 ? 'trending_up' : 'trending_down' }}</span>
                 </div>
-                <div class="segment-name">
-                  {{ segment.name }}
+                <div class="metric-content">
+                  <div class="metric-label">
+                    {{ budgetData.surplus >= 0 ? t('simulator.sharedBudgetDetailModal.metrics.surplus') : t('simulator.sharedBudgetDetailModal.metrics.deficit') }}
+                  </div>
+                  <div class="metric-value">
+                    {{ budgetData.surplus >= 0 ? '+' : '' }}${{ formatCurrency(Math.abs(budgetData.surplus)) }}B
+                  </div>
+                </div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <span class="material-icons">payments</span>
+                </div>
+                <div class="metric-content">
+                  <div class="metric-label">
+                    {{ t('simulator.sharedBudgetDetailModal.metrics.revenue') }}
+                  </div>
+                  <div class="metric-value">
+                    ${{ formatCurrency(budgetData.revenue) }}B
+                  </div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <span class="material-icons">trending_down</span>
+                </div>
+                <div class="metric-content">
+                  <div class="metric-label">
+                    {{ t('simulator.results.tabs.spending') }}
+                  </div>
+                  <div class="metric-value">
+                    ${{ formatCurrency(budgetData.spending) }}B
+                  </div>
+                </div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <span class="material-icons">account_balance</span>
+                </div>
+                <div class="metric-content">
+                  <div class="metric-label">
+                    {{ t('simulator.sharedBudgetDetailModal.metrics.debtToGdp') }}
+                  </div>
+                  <div class="metric-value">
+                    {{ budgetData.debt.toFixed(1) }}%
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-              
-          <!-- Negative Segments -->
-          <div
-            v-if="budgetData.negativeSegments.length > 0"
-            class="sentiment-group"
-          >
-            <div class="sentiment-header negative">
-              <span class="material-icons">trending_down</span>
-              <h4>{{ t('simulator.sharedBudgetDetailModal.sentiment.mostNegative') }}</h4>
-            </div>
-            <div class="segments-grid">
-              <div
-                v-for="segment in budgetData.negativeSegments"
-                :key="segment.name" 
-                class="segment-card negative"
-              >
-                <div class="segment-score">
-                  {{ formatSegmentScore(segment.score) }}
-                </div>
-                <div class="segment-name">
-                  {{ segment.name }}
-                </div>
-              </div>
-            </div>
-          </div>
-              
-          <div
-            v-if="budgetData.positiveSegments.length === 0 && budgetData.negativeSegments.length === 0" 
-            class="no-data-message"
-          >
-            {{ t('simulator.sharedBudgetDetailModal.sentiment.noData') }}
-          </div>
-        </div>
-            
-        <!-- Badges Section -->
-        <div class="badges-section">
-          <h3 class="section-title">
-            {{ t('simulator.sharedBudgetDetailModal.badges.title') }}
-          </h3>
-              
-          <div
-            v-if="budgetData.badges.length > 0"
-            class="badges-grid"
-          >
+
+            <!-- Party Budget Description & Highlights (if available) -->
             <div
-              v-for="badge in budgetData.badges"
-              :key="badge.name" 
-              class="badge-card"
+              v-if="budgetData.description || budgetData.highlights?.length"
+              class="budget-highlights-section"
             >
-              <div class="badge-icon">
-                {{ badge.icon }}
+              <div
+                v-if="budgetData.description"
+                class="budget-description"
+              >
+                <p>{{ budgetData.description }}</p>
               </div>
-              <div class="badge-content">
-                <div class="badge-name">
-                  {{ badge.name }}
+
+              <div
+                v-if="budgetData.highlights?.length"
+                class="budget-highlights"
+              >
+                <h3 class="highlights-title">
+                  {{ t('simulator.sharedBudgetDetailModal.highlights.title') }}
+                </h3>
+                <ul class="highlights-list">
+                  <li
+                    v-for="(highlight, index) in budgetData.highlights"
+                    :key="index"
+                    class="highlight-item"
+                  >
+                    <span class="highlight-bullet">•</span>
+                    <span class="highlight-text">{{ highlight }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Sentiment Analysis Section -->
+            <div class="sentiment-section">
+              <h3 class="section-title">
+                {{ t('simulator.sharedBudgetDetailModal.sentiment.title') }}
+              </h3>
+
+              <!-- Positive Segments -->
+              <div
+                v-if="budgetData.positiveSegments.length > 0"
+                class="sentiment-group"
+              >
+                <div class="sentiment-header positive">
+                  <span class="material-icons">trending_up</span>
+                  <h4>{{ t('simulator.sharedBudgetDetailModal.sentiment.mostPositive') }}</h4>
                 </div>
-                <div class="badge-description">
-                  {{ badge.explanation || t('simulator.sharedBudgetDetailModal.badges.fallbackDescription') }}
+                <div class="segments-grid">
+                  <div
+                    v-for="segment in budgetData.positiveSegments"
+                    :key="segment.name"
+                    class="segment-card positive"
+                  >
+                    <div class="segment-score">
+                      +{{ formatSegmentScore(segment.score) }}
+                    </div>
+                    <div class="segment-name">
+                      {{ segment.name }}
+                    </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Negative Segments -->
+              <div
+                v-if="budgetData.negativeSegments.length > 0"
+                class="sentiment-group"
+              >
+                <div class="sentiment-header negative">
+                  <span class="material-icons">trending_down</span>
+                  <h4>{{ t('simulator.sharedBudgetDetailModal.sentiment.mostNegative') }}</h4>
+                </div>
+                <div class="segments-grid">
+                  <div
+                    v-for="segment in budgetData.negativeSegments"
+                    :key="segment.name"
+                    class="segment-card negative"
+                  >
+                    <div class="segment-score">
+                      {{ formatSegmentScore(segment.score) }}
+                    </div>
+                    <div class="segment-name">
+                      {{ segment.name }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                v-if="budgetData.positiveSegments.length === 0 && budgetData.negativeSegments.length === 0"
+                class="no-data-message"
+              >
+                {{ t('simulator.sharedBudgetDetailModal.sentiment.noData') }}
+              </div>
+            </div>
+
+            <!-- Badges Section -->
+            <div class="badges-section">
+              <h3 class="section-title">
+                {{ t('simulator.sharedBudgetDetailModal.badges.title') }}
+              </h3>
+
+              <div
+                v-if="budgetData.badges.length > 0"
+                class="badges-grid"
+              >
+                <div
+                  v-for="badge in budgetData.badges"
+                  :key="badge.name"
+                  class="badge-card"
+                >
+                  <div class="badge-icon">
+                    {{ badge.icon }}
+                  </div>
+                  <div class="badge-content">
+                    <div class="badge-name">
+                      {{ badge.name }}
+                    </div>
+                    <div class="badge-description">
+                      {{ badge.explanation || t('simulator.sharedBudgetDetailModal.badges.fallbackDescription') }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                v-if="budgetData.badges.length === 0"
+                class="no-data-message"
+              >
+                {{ t('simulator.sharedBudgetDetailModal.badges.noBadges') }}
               </div>
             </div>
           </div>
-              
+          <!-- Action Buttons -->
           <div
-            v-if="budgetData.badges.length === 0"
-            class="no-data-message"
+            v-if="errorMessage"
+            class="error-message"
           >
-            {{ t('simulator.sharedBudgetDetailModal.badges.noBadges') }}
+            {{ errorMessage }}
           </div>
-        </div>
-            
-        <!-- Action Buttons -->
-        <div
-          v-if="errorMessage"
-          class="error-message"
-        >
-          {{ errorMessage }}
-        </div>
-        <div class="action-buttons">
-          <button
-            class="apply-button"
-            @click="applyBudget"
-          >
-            <span class="material-icons">play_arrow</span>
-            {{ t('simulator.sharedBudgetDetailModal.buttons.apply') }}
-          </button>
-          <button
-            class="cancel-button"
-            @click="$emit('update:modelValue', false)"
-          >
-            {{ t('simulator.sharedBudgetDetailModal.buttons.createCustom') }}
-          </button>
+          <div class="action-buttons">
+            <button
+              v-if="budgetData"
+              class="apply-button"
+              @click="applyBudget"
+            >
+              <span class="material-icons">play_arrow</span>
+              {{ t('simulator.sharedBudgetDetailModal.buttons.apply') }}
+            </button>
+            <button
+              class="cancel-button"
+              @click="$emit('update:modelValue', false)"
+            >
+              {{ t('simulator.sharedBudgetDetailModal.buttons.createCustom') }}
+            </button>
+          </div>
         </div>
       </div>
     </transition>
@@ -261,7 +285,6 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { handleError } from '@/utils/errorHandler.js';
-import BudgetSentimentBadgeCard from '@/domains/badges/components/BudgetSentimentBadgeCard.vue';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n();
@@ -273,26 +296,13 @@ const props = defineProps({
   },
   budgetData: {
     type: Object,
-    default: () => ({
-      surplus: 0,
-      revenue: 0,
-      debt: 0,
-      badges: [],
-      positiveSegments: [],
-      negativeSegments: [],
-      title: '',
-      description: '',
-      partyId: null,
-      partyColor: '',
-      highlights: [],
-      sliders: {}
-    })
+    default: null
   }
 });
 
 // Create a dynamic style for the header based on party color
 const partyHeaderStyle = computed(() => {
-  if (props.budgetData.partyColor) {
+  if (props.budgetData?.partyColor) {
     return {
       background: `linear-gradient(135deg, ${props.budgetData.partyColor}, ${lightenColor(props.budgetData.partyColor, 20)})`,
       color: '#ffffff'
@@ -641,7 +651,7 @@ const applyBudget = () => {
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
-  margin-top: 1rem;
+  padding: 1rem;
 }
 
 .apply-button {
@@ -754,71 +764,71 @@ const applyBudget = () => {
   .modal-container {
     background-color: #1a202c;
   }
-  
+
   .section-title {
     color: #e2e8f0;
   }
-  
+
   .metric-card {
     background-color: #2d3748;
   }
-  
+
   .metric-card.positive {
     background-color: rgba(56, 161, 105, 0.2);
   }
-  
+
   .metric-card.negative {
     background-color: rgba(229, 62, 62, 0.2);
   }
-  
+
   .metric-label {
     color: #a0aec0;
   }
-  
+
   .metric-value {
     color: #e2e8f0;
   }
-  
+
   .segment-card {
     background-color: #2d3748;
     border-color: #4a5568;
   }
-  
+
   .segment-card.positive {
     background-color: rgba(56, 161, 105, 0.2);
     border-color: rgba(56, 161, 105, 0.4);
   }
-  
+
   .segment-card.negative {
     background-color: rgba(229, 62, 62, 0.2);
     border-color: rgba(229, 62, 62, 0.4);
   }
-  
+
   .segment-name {
     color: #a0aec0;
   }
-  
+
   .badge-card {
     background-color: #2d3748;
   }
-  
+
   .badge-name {
     color: #e2e8f0;
   }
-  
+
   .badge-description {
     color: #a0aec0;
   }
-  
+
   .cancel-button {
     background-color: #4a5568;
     color: #e2e8f0;
   }
-  
+
   .cancel-button:hover {
     background-color: #2d3748;
   }
-  
+
   .no-data-message {
     background-color: #2d3748;
     color: #a0aec0;
@@ -832,11 +842,11 @@ const applyBudget = () => {
   .badges-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .action-buttons {
     flex-direction: column;
   }
-  
+
   .apply-button,
   .cancel-button {
     width: 100%;

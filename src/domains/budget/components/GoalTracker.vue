@@ -196,7 +196,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { useBudgetSimulatorStore } from '../store/budgetSimulator';
+import { useBudgetSimulatorStore, GOAL_ACHIEVEMENT_TOLERANCE } from '../store/budgetSimulator';
 import { useI18n } from '@/i18n';
 
 // Props
@@ -236,7 +236,7 @@ const i18nText = (key, fallback = '') => {
 // Local state
 const finiteOrNull = (value) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 const hasGoal = (value) => finiteOrNull(value) !== null;
-const near = (actual, target, tolerance = 0.05) => Math.abs(actual - target) <= tolerance;
+const near = (actual, target, tolerance = GOAL_ACHIEVEMENT_TOLERANCE) => Math.abs(actual - target) <= tolerance;
 
 function goalsFrom(source = {}) {
   return {
@@ -468,8 +468,8 @@ function handleAutoBalanceChange() {
     // until the parent re-renders.
     const actualRevenue = budgetStore.totalRevenue;
     const actualDeficit = budgetStore.totalSpending - actualRevenue;
-    const revenueMissed = hasRevenueGoal && Math.abs(actualRevenue - normalizedRevenue) > 0.5;
-    const deficitMissed = hasDeficitGoal && Math.abs(actualDeficit - normalizedDeficit) > 0.5;
+    const revenueMissed = hasRevenueGoal && Math.abs(actualRevenue - normalizedRevenue) > GOAL_ACHIEVEMENT_TOLERANCE;
+    const deficitMissed = hasDeficitGoal && Math.abs(actualDeficit - normalizedDeficit) > GOAL_ACHIEVEMENT_TOLERANCE;
     if (revenueMissed || deficitMissed) {
       autoBalanceMessage.value = i18nText(
         'simulator.goals.messages.autoBalanceIncomplete',

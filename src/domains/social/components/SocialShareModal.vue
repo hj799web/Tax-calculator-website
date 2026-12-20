@@ -101,10 +101,18 @@
                         <div class="link-preview-metrics">
                           <div class="metric">
                             <div class="metric-label">
-                              Revenue
+                              {{ t('simulator.results.tabs.revenue') }}
                             </div>
                             <div class="metric-value">
-                              {{ formatCurrency(effectiveTotalRevenue) }}B
+                              ${{ formatCurrency(effectiveTotalRevenue) }}B
+                            </div>
+                          </div>
+                          <div class="metric">
+                            <div class="metric-label">
+                              {{ t('simulator.results.tabs.spending') }}
+                            </div>
+                            <div class="metric-value">
+                              ${{ formatCurrency(effectiveTotalSpending) }}B
                             </div>
                           </div>
                           
@@ -113,16 +121,16 @@
                             :class="effectiveBudgetSurplus >= 0 ? 'positive' : 'negative'"
                           >
                             <div class="metric-label">
-                              {{ effectiveBudgetSurplus >= 0 ? 'Surplus' : 'Deficit' }}
+                              {{ t(effectiveBudgetSurplus >= 0 ? 'simulator.goals.surplus' : 'simulator.goals.deficit') }}
                             </div>
                             <div class="metric-value">
-                              {{ effectiveBudgetSurplus >= 0 ? '+' : '' }}{{ formatCurrency(effectiveBudgetSurplus) }}B
+                              {{ effectiveBudgetSurplus >= 0 ? '+' : '' }}${{ formatCurrency(Math.abs(effectiveBudgetSurplus)) }}B
                             </div>
                           </div>
                           
                           <div class="metric">
                             <div class="metric-label">
-                              Debt-to-GDP
+                              {{ t('simulator.sharedBudgetDetailModal.metrics.debtToGdp') }}
                             </div>
                             <div class="metric-value">
                               {{ effectiveDebtToGdpRatio.toFixed(1) }}%
@@ -176,7 +184,7 @@
                               clip-rule="evenodd"
                             />
                           </svg>
-                          <span>{{ safeHostUrl }}/budget-simulator</span>
+                          <span>{{ safeHostUrl }}/#/budget-simulator</span>
                         </div>
                       </div>
                       
@@ -199,7 +207,7 @@
               <!-- Right Column: Share Options -->
               <div>
                 <h4 class="text-lg font-semibold mb-4">
-                  Share Your Budget
+                  {{ t('socialShare.title') }}
                 </h4>
                 
                 <!-- Social Share Buttons -->
@@ -390,12 +398,14 @@ import { handleError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n();
+defineEmits(['update:modelValue']);
 
 // Build previewBudgetData from current store/computed values
 const previewBudgetData = computed(() => ({
   sentiment: budgetStore.sentimentAnalysis?.overall || 3,
   surplus: effectiveBudgetSurplus.value,
   revenue: effectiveTotalRevenue.value,
+  spending: effectiveTotalSpending.value,
   debt: effectiveDebtToGdpRatio.value,
   badges: props.earnedBadges || effectiveBadges.value.slice(0, 3),
   positiveSegments: props.sentimentScores ? getSentimentSegments(props.sentimentScores, true) : mostPositiveSegments.value,
@@ -453,10 +463,10 @@ const budgetStore = useBudgetSimulatorStore();
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
-  budgetSurplus: { type: Number, default: 0 },
-  debtToGdpRatio: { type: Number, default: 0 },
-  totalRevenue: { type: Number, default: 0 },
-  totalSpending: { type: Number, default: 0 },
+  budgetSurplus: { type: Number, default: undefined },
+  debtToGdpRatio: { type: Number, default: undefined },
+  totalRevenue: { type: Number, default: undefined },
+  totalSpending: { type: Number, default: undefined },
   badges: { type: Array, default: () => [] },
   shareUrl: { type: String, default: window.location.href },
   shareTitle: { type: String, default: 'Check out my budget!' },
@@ -487,23 +497,10 @@ const chartRendered = ref(false);
 // eslint-disable-next-line no-unused-vars
 const cardType = ref('regular');
 
-// Create computed versions of the props that fallback to store data if props are zero
-const effectiveBudgetSurplus = computed(() => {
-  return props.budgetSurplus || budgetStore.surplus || 0;
-});
-
-const effectiveDebtToGdpRatio = computed(() => {
-  return props.debtToGdpRatio || (budgetStore.fiscalIndicators?.debtToGdpRatio) || 0;
-});
-
-const effectiveTotalRevenue = computed(() => {
-  return props.totalRevenue || budgetStore.totalRevenue || 0;
-});
-
-// eslint-disable-next-line no-unused-vars
-const effectiveTotalSpending = computed(() => {
-  return props.totalSpending || budgetStore.totalSpending || 0;
-});
+const effectiveBudgetSurplus = computed(() => props.budgetSurplus ?? budgetStore.surplus);
+const effectiveDebtToGdpRatio = computed(() => props.debtToGdpRatio ?? budgetStore.debtToGdpRatio);
+const effectiveTotalRevenue = computed(() => props.totalRevenue ?? budgetStore.totalRevenue);
+const effectiveTotalSpending = computed(() => props.totalSpending ?? budgetStore.totalSpending);
 
 const effectiveBadges = computed(() => {
   return props.badges || [];
@@ -573,45 +570,7 @@ onUnmounted(() => {
 
 // Simplified Instagram sharing with link-based approach
 const handleInstagramShare = () => {
-  // Create a shareable URL with budget parameters
-  const shareUrl = new URL('/budget-simulator', window.location.origin);
-  
-  // Add high-level budget parameters to the URL
-  shareUrl.searchParams.set('surplus', Number(effectiveBudgetSurplus.value ?? 0).toFixed(1));
-  shareUrl.searchParams.set('debt', Number(effectiveDebtToGdpRatio.value ?? 0).toFixed(1));
-  shareUrl.searchParams.set('revenue', Number(effectiveTotalRevenue.value ?? 0).toFixed(1));
-  
-  // Add all revenue slider positions
-  Object.entries(budgetStore.revenueSources).forEach(([key, source]) => {
-    shareUrl.searchParams.set(`r_${key}`, Number(source.rate ?? 0).toFixed(2));
-  });
-  
-  // Add all spending category slider positions
-  Object.entries(budgetStore.spendingCategories).forEach(([key, category]) => {
-    shareUrl.searchParams.set(`s_${key}`, Number(category.factor ?? 0).toFixed(2));
-  });
-  
-  // Add badge information if available
-  if (effectiveBadges.value.length > 0) {
-    // Include up to 3 badge names
-    const badgeNames = effectiveBadges.value.slice(0, 3).map(badge => badge.name).join(',');
-    shareUrl.searchParams.set('badges', badgeNames);
-  }
-  
-  // Add sentiment data if available
-  if (mostPositiveSegments.value.length > 0) {
-    const positiveData = mostPositiveSegments.value.map(seg => 
-      `${encodeURIComponent(seg.name)}:${seg.score.toFixed(1)}`
-    ).join(',');
-    shareUrl.searchParams.set('pos', positiveData);
-  }
-  
-  if (mostNegativeSegments.value.length > 0) {
-    const negativeData = mostNegativeSegments.value.map(seg => 
-      `${encodeURIComponent(seg.name)}:${seg.score.toFixed(1)}`
-    ).join(',');
-    shareUrl.searchParams.set('neg', negativeData);
-  }
+  const shareUrl = props.shareUrl;
   
   // Create share text with key budget information
   const shareText = `Check out my Canadian federal budget with ${formatCurrency(effectiveTotalRevenue.value)}B in revenue and a ${effectiveBudgetSurplus.value >= 0 ? 'surplus' : 'deficit'} of ${formatCurrency(Math.abs(effectiveBudgetSurplus.value))}B!`;
@@ -676,7 +635,7 @@ const openInstagramWithUrl = (url, text) => {
 
 // Unified social media sharing function with confirmation feedback
 const shareToSocialMedia = (platform) => {
-  const budgetStatus = effectiveBudgetSurplus.value > 0 ? 
+  const budgetStatus = effectiveBudgetSurplus.value >= 0 ?
     `Surplus: $${formatCurrency(effectiveBudgetSurplus.value)}B` : 
     `Deficit: $${formatCurrency(Math.abs(effectiveBudgetSurplus.value))}B`;
   
