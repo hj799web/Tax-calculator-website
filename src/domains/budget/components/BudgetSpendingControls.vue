@@ -22,14 +22,14 @@
       >
         <!-- Main Categories Group -->
         <CategoryGroup
-          :title="i18nText('simulator.controls.spending.groupTitle.main', 'Main Categories')"
+          :title="i18nText('simulator.controls.spending.groupTitle.main', 'Major transfers to persons')"
           :total-amount="totalMainCategories"
           :expanded="expandedGroups.mainCategories"
           group-id="mainCategories"
           @toggle="toggleGroup"
         >
           <div class="main-categories-info">
-            <p>{{ i18nText('simulator.controls.spending.mainIntro', 'Adjust spending for major federal budget categories. Increasing percentages raises spending, while decreasing them reduces spending.') }}</p>
+            <p>{{ i18nText('simulator.controls.spending.mainIntro', 'Major transfers to persons start at 100% of the selected year’s official actual. Relative adjustments scale those amounts. Historical recoveries stay fixed.') }}</p>
           </div>
           <div class="main-categories-grid">
             <div
@@ -54,14 +54,22 @@
               <div class="main-category-content">
                 <div class="main-category-controls">
                   <PercentageInput
+                    v-if="category.adjustable !== false"
                     :id="`spending-${category.id}`"
                     :model-value="validSpendingFactors[category.id]"
                     :disabled="autoBalanceActive"
-                    :base-amount="category.baseAmount"
+                    :base-amount="Math.abs(category.baseAmount)"
                     class="main-category-percentage-input"
                     @update:model-value="updateCategoryAdjustment(category.id, $event)"
                   />
-                  <button 
+                  <p
+                    v-else
+                    class="fixed-spending-note"
+                  >
+                    {{ i18nText('simulator.controls.spending.fixedHistorical', 'Fixed historical amount') }}
+                  </p>
+                  <button
+                    v-if="category.adjustable !== false"
                     class="reset-button" 
                     :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                     @click="updateCategoryAdjustment(category.id, 100)"
@@ -77,7 +85,7 @@
                     class="impact-value"
                     :class="validSpendingFactors[category.id] > 100 ? 'text-green-600' : validSpendingFactors[category.id] < 100 ? 'text-red-600' : 'text-gray-600'"
                   >
-                    ${{ formatAmount(category.baseAmount * validSpendingFactors[category.id] / 100) }}B
+                    ${{ formatAmount(category.adjustable === false ? category.baseAmount : category.baseAmount * validSpendingFactors[category.id] / 100) }}B
                     ({{ validSpendingFactors[category.id] > 100 ? '+' : '' }}{{ (validSpendingFactors[category.id] - 100).toFixed(0) }}%)
                   </div>
                 </div>
@@ -88,7 +96,7 @@
 
         <!-- Other Categories Group -->
         <CategoryGroup
-          :title="i18nText('simulator.controls.spending.groupTitle.other', 'Other Categories')"
+          :title="i18nText('simulator.controls.spending.groupTitle.other', 'Other consolidated expenses')"
           :total-amount="totalOtherCategories"
           :expanded="expandedGroups.otherCategories"
           group-id="otherCategories"
@@ -99,11 +107,11 @@
             class="w-full"
           >
             <div class="other-categories-info">
-              <p>{{ i18nText('simulator.controls.spending.otherIntro', 'Adjust spending for additional federal budget categories. These categories represent specialized programs and investments.') }}</p>
+              <p>{{ i18nText('simulator.controls.spending.otherIntro', 'These groups follow the Fiscal Reference Tables. Adjustable lines use a relative factor. Signed historical offsets stay fixed.') }}</p>
             </div>
             <div class="other-categories-grid">
               <div
-                v-for="group in otherCategoriesGroups.filter(g => g.id !== 'governmentOperations' && g.id !== 'loansInvestments')"
+                v-for="group in otherCategoriesGroups"
                 :key="group.id"
                 class="other-category-item"
               >
@@ -122,36 +130,12 @@
                   </div>
                 </div>
                 <div class="other-category-content">
-                  <div class="other-category-controls">
-                    <PercentageInput
-                      :id="`spending-${group.id}`"
-                      :model-value="validSpendingFactors[group.id]"
-                      :disabled="autoBalanceActive"
-                      :base-amount="group.baseAmount"
-                      class="other-category-percentage-input"
-                      @update:model-value="updateCategoryAdjustment(group.id, $event)"
-                    />
-                    <button 
-                      class="reset-button" 
-                      :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
-                      @click="updateCategoryAdjustment(group.id, 100)"
-                    >
-                      <span
-                        class="material-icons"
-                        style="font-size: 14px;"
-                      >restart_alt</span>
-                    </button>
-                  </div>
                   <div class="other-category-impact">
                     <div class="impact-label">
                       {{ i18nText('simulator.controls.common.current', 'Current:') }}
                     </div>
-                    <div
-                      class="impact-value"
-                      :class="validSpendingFactors[group.id] > 100 ? 'text-green-600' : validSpendingFactors[group.id] < 100 ? 'text-red-600' : 'text-gray-600'"
-                    >
-                      ${{ formatAmount(group.baseAmount * validSpendingFactors[group.id] / 100) }}B
-                      ({{ validSpendingFactors[group.id] > 100 ? '+' : '' }}{{ (validSpendingFactors[group.id] - 100).toFixed(0) }}%)
+                    <div class="impact-value">
+                      ${{ formatAmount(group.currentAmount ?? group.baseAmount) }}B
                     </div>
                   </div>
                 </div>
@@ -164,24 +148,27 @@
                 {{ i18nText('simulator.controls.spending.subcategoriesTitle', 'Subcategories') }}
               </h4>
               <div class="grid grid-cols-1 gap-4 w-full">
-                <!-- Display Loans, Investments & Advances subcategories -->
-                <div class="w-full mb-4">
+                <div
+                  v-for="group in otherCategoriesGroups"
+                  :key="`${group.id}-children`"
+                  class="w-full mb-4"
+                >
                   <div class="text-sm font-medium text-gray-700 mb-3 border-b border-gray-200 pb-1">
-                    {{ i18nText('simulator.controls.spending.loansSubTitle', 'Loans, Investments & Advances Subcategories') }}
+                    {{ localizedName(group.id, 'spending', group.name) }}
                   </div>
                   <div class="subcategories-grid">
                     <div
-                      v-for="child in getGroupChildren('loansInvestments')"
+                      v-for="child in getGroupChildren(group.id)"
                       :key="child.id"
                       class="subcategory-item"
                     >
                       <div class="subcategory-header">
-                        <h4>{{ localizedName(child.id, 'spending.subcategories', child.name) }}</h4>
+                        <h4>{{ localizedName(child.id, 'spending', child.name) }}</h4>
                         <div class="subcategory-base">
                           {{ i18nText('simulator.controls.common.base', 'Base:') }} ${{ formatAmount(child.baseAmount) }}B
                           <CategoryInfo
-                            :name="localizedName(child.id, 'spending.subcategories', child.name)"
-                            :description="localizedDescription(child.id, 'spending.subcategories', child.description || '')"
+                            :name="localizedName(child.id, 'spending', child.name)"
+                            :description="localizedDescription(child.id, 'spending', child.description || '')"
                             :base-amount="child.baseAmount"
                             :current-setting="validSpendingFactors[child.id]"
                             @show-tooltip="showTooltip"
@@ -192,15 +179,23 @@
                       <div class="subcategory-content">
                         <div class="subcategory-controls">
                           <PercentageInput
+                            v-if="child.adjustable !== false"
                             :id="`spending-${child.id}`"
                             :model-value="validSpendingFactors[child.id]"
                             :disabled="autoBalanceActive"
-                            :base-amount="child.baseAmount"
+                            :base-amount="Math.abs(child.baseAmount)"
                             class="subcategory-percentage-input"
                             @update:model-value="updateCategoryAdjustment(child.id, $event)"
                           />
-                          <button 
-                            class="reset-button" 
+                          <p
+                            v-else
+                            class="fixed-spending-note"
+                          >
+                            {{ i18nText('simulator.controls.spending.fixedHistorical', 'Fixed historical amount') }}
+                          </p>
+                          <button
+                            v-if="child.adjustable !== false"
+                            class="reset-button"
                             :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                             @click="updateCategoryAdjustment(child.id, 100)"
                           >
@@ -214,20 +209,14 @@
                           <div class="impact-label">
                             {{ i18nText('simulator.controls.common.current', 'Current:') }}
                           </div>
-                          <div
-                            class="impact-value"
-                            :class="validSpendingFactors[child.id] > 100 ? 'text-green-600' : validSpendingFactors[child.id] < 100 ? 'text-red-600' : 'text-gray-600'"
-                          >
-                            ${{ formatAmount(child.baseAmount * validSpendingFactors[child.id] / 100) }}B
-                            ({{ validSpendingFactors[child.id] > 100 ? '+' : '' }}{{ (validSpendingFactors[child.id] - 100).toFixed(0) }}%)
+                          <div class="impact-value">
+                            ${{ formatAmount(child.adjustable === false ? child.baseAmount : child.baseAmount * validSpendingFactors[child.id] / 100) }}B
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                
-                <!-- Add other groups with subcategories here if needed -->
               </div>
             </div>
             
@@ -243,8 +232,29 @@
           </div>
         </CategoryGroup>
 
+        <!-- Fixed historical accounting lines -->
+        <CategoryGroup
+          :title="i18nText('simulator.controls.spending.groupTitle.fixedAccounting', 'Fixed historical accounting')"
+          :total-amount="budgetStore.fixedCostsTotal"
+          :expanded="true"
+          group-id="fixedAccounting"
+        >
+          <p>{{ i18nText('simulator.controls.spending.fixedAccountingIntro', 'Public debt charges and net actuarial losses stay at the selected year’s official actuals. They are included in total expenses.') }}</p>
+          <div class="subcategories-grid">
+            <div class="subcategory-item">
+              <h4>{{ i18nText('simulator.categories.spending.publicDebtCharges', 'Public debt charges') }}</h4>
+              <div>${{ formatAmount(budgetStore.debtServicing) }}B</div>
+            </div>
+            <div class="subcategory-item">
+              <h4>{{ i18nText('simulator.categories.spending.netActuarialLosses', 'Net actuarial losses') }}</h4>
+              <div>${{ formatAmount(budgetStore.actuarialLosses) }}B</div>
+            </div>
+          </div>
+        </CategoryGroup>
+
         <!-- Government Operations Group -->
         <CategoryGroup
+          v-if="false"
           :title="i18nText('simulator.controls.spending.groupTitle.governmentOperations', 'Government Operations')"
           :total-amount="totalGovOps"
           :expanded="expandedGroups.governmentOperations"
@@ -338,6 +348,15 @@
 
         <!-- Tax Expenditures / Tax Credits Group -->
         <CategoryGroup
+          :title="i18nText('simulator.controls.spending.groupTitle.taxExpenditures', 'Tax Expenditures / Tax Credits')"
+          :total-amount="0"
+          :expanded="true"
+          group-id="taxExpenditures"
+        >
+          <p>{{ i18nText('simulator.controls.spending.taxExpendituresDisabled', 'Tax expenditure controls are temporarily disabled. Official revenue already reflects the current tax system, and unsupported aggregate coefficients are not applied.') }}</p>
+        </CategoryGroup>
+        <CategoryGroup
+          v-if="false"
           :title="i18nText('simulator.controls.spending.groupTitle.taxExpenditures', 'Tax Expenditures / Tax Credits')"
           :total-amount="totalTaxExpenditures"
           :expanded="expandedGroups.taxExpenditures"
@@ -736,7 +755,8 @@ function formatAmount(amount) {
   if (amount === undefined || amount === null || isNaN(amount)) {
     return '0.0';
   }
-  return amount.toFixed(1);
+  const decimals = Math.abs(amount) < 0.05 ? 3 : 1;
+  return amount.toFixed(decimals);
 }
 
 function calculateImpact(expenditure) {

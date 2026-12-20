@@ -195,18 +195,18 @@
           >
             <span class="result-label">
               <span class="material-icons text-gray-500 mr-1 text-xs">account_balance</span>
-              {{ t('simulator.results.labels.debtToGdpRatio') }}
+              {{ t('simulator.results.labels.closingDebt', 'Closing accumulated deficit') }}
               <span
                 class="info-icon tooltip-container" 
                 style="margin-left: 4px; cursor: pointer;"
-                @mouseenter="showTooltip(t('simulator.results.tooltips.debtToGdpRatio'))"
+                @mouseenter="showTooltip(t('simulator.results.tooltips.closingDebt', 'Simulated closing accumulated deficit, anchored to the published actual for the selected year.'))"
                 @mouseleave="hideTooltip()"
               >
                 â“˜
               </span>
             </span>
             <span class="font-medium text-gray-700 text-sm">
-              {{ budgetStore.debtToGdpRatio.toFixed(1) }}%
+              ${{ Number(budgetStore.currentDebt || 0).toFixed(1) }}B
             </span>
           </div>
           

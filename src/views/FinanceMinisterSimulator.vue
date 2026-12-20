@@ -18,6 +18,7 @@
     </transition>
     <!-- Public Sentiment Banner (includes fiscal chaos warning when needed) -->
     <CollapsibleSentimentBanner
+      v-if="FEATURES.SENTIMENT"
       :emoji="groupSentimentEmoji"
       :score="groupSentimentScore"
       :label="groupSentimentLabel"
@@ -25,6 +26,13 @@
       :fiscal-chaos="fiscalChaos"
       @update:selected-groups="selectedGroups = $event"
     />
+    <p
+      v-if="budgetStore.legacyStateNotice"
+      class="legacy-state-notice"
+      role="status"
+    >
+      {{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model could not be restored. The selected year now starts from official actuals.') }}
+    </p>
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
     <div
@@ -632,6 +640,15 @@ const shareTitle = computed(() => {
 });
 
 const sentimentScores = computed(() => {
+  if (!FEATURES.SENTIMENT) {
+    return {
+      overall: 3,
+      provinces: {},
+      sectors: {},
+      demographics: {},
+      fiscalChaos: false
+    };
+  }
   // Robust validation for budgetData and revenueMix
   const data = budgetStore.budgetData;
   if (!data || typeof data !== 'object' || !data.revenueMix || typeof data.revenueMix !== 'object') {
@@ -735,6 +752,13 @@ const fallbackGovOpsSorter = (a, b) => {
 
 function selectYear(year) {
   if (year === budgetStore.currentYear) return;
+  if (budgetStore.scenarioIsModified) {
+    const confirmed = window.confirm(t(
+      'simulator.yearChangeConfirm',
+      'Changing the fiscal year will discard the current scenario edits and load that year’s official actuals. Continue?'
+    ));
+    if (!confirmed) return;
+  }
   budgetStore.setCurrentYear(year);
   budgetStore.syncToLocalStorage();
   budgetStore.recalculateTotals();
@@ -934,8 +958,8 @@ const financeMinisterErrorMessage = ref('');
 
 // Preview first: opening a link must not overwrite a recipient's autosaved budget.
 watch(() => route.query, query => {
-  const hasBudget = (route.meta.isSharedBudget && 'year' in query) || Object.keys(query).some(key =>
-    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt'].includes(key));
+  const hasBudget = (route.meta.isSharedBudget && ('year' in query || 'v' in query)) || Object.keys(query).some(key =>
+    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt', 'v', 'vintage'].includes(key));
   isSharedBudget.value = hasBudget;
   sharedBudgetData.value = hasBudget ? parseSharedBudgetParams(query) : null;
   showSharedBudgetModal.value = hasBudget;

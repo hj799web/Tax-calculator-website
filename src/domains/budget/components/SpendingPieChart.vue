@@ -79,43 +79,36 @@ const categories = computed(() => {
     const category = budgetStore.spendingCategories[key];
     
     // Include direct categories (not groups) and not children of groups
-    if (!category.isGroup && category.baseAmount && !key.includes('.')) {
-      result.push({
-        id: category.id,
-        name: category.name,
-        amount: category.baseAmount * category.adjustmentFactor,
-        color: category.color
-      });
+    if (category.isGroup) {
+      for (const child of Object.values(category.children || {})) {
+        const amount = child.adjustable === false
+          ? Number(child.baseAmount) || 0
+          : (Number(child.baseAmount) || 0) * (Number(child.adjustmentFactor) || 0);
+        if (amount === 0) continue; // Zero remains valid; omit empty slices only.
+        result.push({
+          id: child.id,
+          name: child.name,
+          amount,
+          color: child.color
+        });
+      }
     }
   }
   
-  // Add Loans, Investments & Advances as a whole section
-  if (budgetStore.spendingCategories.loansInvestments) {
+  if (budgetStore.fixedCosts.publicDebtCharges) {
     result.push({
-      id: 'loansInvestments',
-      name: 'Loans, Investments & Advances',
-      amount: budgetStore.loansInvestmentsSpending,
-      color: '#ECC94B' // yellow-500
-    });
-  }
-  
-  // Add Government Operations as a whole section
-  if (budgetStore.spendingCategories.governmentOperations) {
-    result.push({
-      id: 'governmentOperations',
-      name: 'Government Operations',
-      amount: budgetStore.governmentOperationsSpending,
-      color: '#ED64A6' // pink-500
-    });
-  }
-  
-  // Add Debt Servicing as a separate fixed cost category
-  if (budgetStore.fixedCosts.debtServicing) {
-    result.push({
-      id: 'debtServicing',
-      name: 'Debt Servicing (Fixed)',
+      id: 'publicDebtCharges',
+      name: 'Public debt charges',
       amount: budgetStore.debtServicing,
-      color: '#667EEA' // indigo-500
+      color: '#667EEA'
+    });
+  }
+  if (budgetStore.fixedCosts.netActuarialLosses) {
+    result.push({
+      id: 'netActuarialLosses',
+      name: 'Net actuarial losses',
+      amount: budgetStore.actuarialLosses,
+      color: '#4C51BF'
     });
   }
   

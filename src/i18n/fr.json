@@ -1605,13 +1605,15 @@
           "corporate": "Impôt sur le revenu des sociétés"
         },
         "summaryTitle": "À propos de ces curseurs",
-        "summaryBody": "Le simulateur budgétaire utilise une approche simplifiée des calculs d'impôts pour vous aider à comprendre l'impact budgétaire des modifications fiscales. Au lieu de tranches d'imposition détaillées, il utilise des taux effectifs moyens:",
+        "summaryBody": "Chaque poste ajustable commence à 100 % du montant réel officiel de l'exercice choisi. Une variation relative met à l'échelle ce montant perçu. Il ne s'agit pas d'un changement de taux d'imposition prévu par la loi, et l'exercice maintient les autres postes fiscaux inchangés.",
         "summaryItems": {
           "personal": "Impôt sur le revenu des particuliers: taux de base de 21% (2024) avec 10 milliards de dollars de revenus par point de pourcentage",
           "corporate": "Impôt sur le revenu des sociétés: taux de base de 15% (2024) avec 5,33 milliards de dollars de revenus par point de pourcentage",
           "credits": "Les crédits d'impôt et les dépenses peuvent être ajustés séparément pour voir leur impact sur les revenus"
         },
-        "summaryFooter": "Cette approche se concentre sur l'impact global des revenus plutôt que sur les scénarios individuels des contribuables.",
+        "summaryFooter": "Les produits de la tarification de la pollution et les autres revenus demeurent au montant historique réel, y compris les montants signés. Les chiffres sont des montants fédéraux consolidés selon la comptabilité d'exercice des Comptes publics.",
+        "sourceLink": "Tableaux de référence financiers de Finances Canada, novembre 2026",
+        "fixedHistorical": "Montant historique fixe",
         "groupTitle": {
           "incomeTaxes": "Impôts sur le revenu",
           "consumptionTaxes": "Taxes sur la consommation",
@@ -1635,14 +1637,18 @@
       },
       "spending": {
         "groupTitle": {
-          "main": "Catégories principales",
+          "main": "Principaux transferts aux particuliers",
           "governmentOperations": "Opérations gouvernementales",
-          "other": "Autres catégories",
-          "taxExpenditures": "Dépenses fiscales / crédits d'impôt"
+          "other": "Autres charges consolidées",
+          "taxExpenditures": "Dépenses fiscales / crédits d'impôt",
+          "fixedAccounting": "Comptabilité historique fixe"
         },
         "updating": "Mise à jour des calculs du budget ...",
-        "mainIntro": "Ajustez les dépenses pour les grandes catégories de budget fédérales. L'augmentation des pourcentages augmente les dépenses, tandis que la diminution des dépenses réduit les dépenses.",
-        "otherIntro": "Ajustez les dépenses pour des catégories de budget fédérales supplémentaires. Ces catégories représentent des programmes et des investissements spécialisés.",
+        "mainIntro": "Les principaux transferts aux particuliers commencent à 100 % du montant réel officiel de l'exercice choisi. Les ajustements relatifs mettent ces montants à l'échelle. Les recouvrements historiques demeurent fixes.",
+        "otherIntro": "Ces groupes suivent les Tableaux de référence financiers. Les postes ajustables utilisent un facteur relatif. Les compensations historiques signées demeurent fixes.",
+        "fixedHistorical": "Montant historique fixe",
+        "fixedAccountingIntro": "Les frais de la dette publique et les pertes actuarielles nettes demeurent aux montants réels officiels de l'exercice choisi. Ils sont inclus dans les charges totales.",
+        "taxExpendituresDisabled": "Les contrôles des dépenses fiscales sont temporairement désactivés. Les recettes officielles reflètent déjà le régime fiscal en vigueur, et aucun coefficient agrégé non étayé n'est appliqué.",
         "subcategoriesTitle": "Sous-catégories",
         "loansSubTitle": "Sous-catégories de prêts, d'investissements et d'avancées",
         "governmentOperationsIntro": "Les opérations gouvernementales comprennent des fonctions administratives, des transferts et d'autres services gouvernementaux essentiels.",
@@ -1728,15 +1734,22 @@
       "revenue": {
         "personalIncomeTax": "Impôt sur le revenu des particuliers",
         "corporateIncomeTax": "Impôt sur le revenu des sociétés",
-        "gst": "TPS/TVH",
+        "gst": "TPS",
         "exciseTaxes": "Taxes d'accise",
         "carbonPricing": "Revenus de tarification du carbone",
-        "employmentInsurancePremiums": "Primes d'assurance-emploi",
-        "customsAndImportDuties": "Douanes et droits d'importation",
+        "employmentInsurancePremiums": "Cotisations d'assurance-emploi",
+        "customsAndImportDuties": "Droits de douane à l'importation",
         "crownCorporationProfits": "Profits des sociétés d'État",
         "otherNonTaxRevenues": "Autres revenus non fiscaux",
         "resourceRoyalties": "Redevances sur les ressources",
-        "gstHst": "TPS/TVH"
+        "gstHst": "TPS",
+        "nonResidentIncomeTax": "Impôt sur le revenu des non-résidents",
+        "energyTaxes": "Taxes sur l'énergie",
+        "otherExciseTaxes": "Autres droits d'accise",
+        "customsDuties": "Droits de douane à l'importation",
+        "eiPremiums": "Cotisations d'assurance-emploi",
+        "pollutionPricingProceeds": "Produits de la tarification de la pollution",
+        "otherRevenue": "Autres revenus"
       },
       "spending": {
         "healthcare": "Santé (TCS)",
@@ -1744,11 +1757,11 @@
         "supportForSeniors": "Soutien aux aînés",
         "childrenAndFamilies": "Enfants et familles",
         "indigenousServices": "Services aux Autochtones et réconciliation",
-        "employmentInsurance": "Assurance-emploi",
+        "employmentInsurance": "Assurance-emploi et mesures de soutien",
         "defenseAndPublicSafety": "Défense et sécurité publique",
         "loansInvestmentsAdvances": "Prêts, investissements et avances",
         "governmentOperations": "Opérations gouvernementales",
-        "debtServicing": "Service de la dette",
+        "debtServicing": "Frais de la dette publique",
         "personalIncomeTaxCredits": "Crédits d'impôt sur le revenu des particuliers",
         "corporateTaxExpenditures": "Dépenses fiscales des sociétés",
         "subcategories": {
@@ -1780,7 +1793,25 @@
         "childrenFamilies": "Enfants et familles",
         "healthcareCht": "Santé (TCS)",
         "defensePublicSafety": "Défense et sécurité publique",
-        "loansInvestments": "Prêts, investissements et avances"
+        "loansInvestments": "Prêts, investissements et avances",
+        "majorTransfersToPersons": "Principaux transferts aux particuliers",
+        "majorTransfersToGovernments": "Principaux transferts aux provinces, territoires et municipalités",
+        "otherTransferPaymentsGroup": "Autres paiements de transfert",
+        "directProgramExpensesGroup": "Charges de programmes directes",
+        "oldAgeSecurity": "Prestations de la Sécurité de la vieillesse",
+        "childrensBenefits": "Prestations pour enfants",
+        "covidWorkerSupport": "Soutien du revenu lié à la COVID-19 pour les travailleurs",
+        "healthAndSocialTransfers": "Transferts pour la santé et les programmes sociaux",
+        "fiscalArrangements": "Arrangements fiscaux",
+        "earlyLearningChildCareTransfers": "Transferts pour l'apprentissage et la garde des jeunes enfants",
+        "otherIntergovernmentalTransfers": "Autres transferts intergouvernementaux",
+        "quebecAbatement": "Abattement du Québec",
+        "pollutionPricingReturned": "Produits de la tarification de la pollution retournés",
+        "emergencyWageSubsidy": "Subvention salariale d'urgence du Canada",
+        "otherTransferPayments": "Autres paiements de transfert",
+        "otherDirectProgramExpenses": "Autres charges de programmes directes",
+        "publicDebtCharges": "Frais de la dette publique",
+        "netActuarialLosses": "Pertes actuarielles nettes"
       },
       "mainIntro": "Ajustez les dépenses pour les principales catégories du budget fédéral. Augmenter les pourcentages accroît les dépenses, les réduire les diminue.",
       "otherIntro": "Ajustez les dépenses pour des catégories budgétaires fédérales supplémentaires. Ces catégories représentent des programmes et des investissements spécialisés.",
@@ -1944,6 +1975,7 @@
         "revenue": "Recettes",
         "surplus": "Excédent",
         "deficit": "Déficit",
+        "closingDebt": "Déficit accumulé de clôture",
         "debtToGdp": "Dette/PIB"
       },
       "title": "Détails du budget partagé",
@@ -2157,11 +2189,13 @@
         "totalSpending": "Dépenses totales :",
         "debtServicing": "Service de la dette :",
         "surplusDeficit": "Excédent/Déficit :",
-        "debtToGdpRatio": "Ratio dette/PIB :"
+        "debtToGdpRatio": "Ratio dette/PIB :",
+        "closingDebt": "Déficit accumulé de clôture"
       },
       "tooltips": {
         "debtServicing": "Paiements d’intérêts sur la dette fédérale (coût fixe non ajustable)",
         "debtToGdpRatio": "Ratio de la dette fédérale totale par rapport à la taille de l’économie canadienne (PIB). Plus il est faible, mieux c’est.",
+        "closingDebt": "Déficit accumulé de clôture simulé, ancré au montant réel publié pour l'exercice choisi.",
         "ofTotalRevenue": "des recettes totales",
         "autoBalance": "Lorsque cette option est active, le système ajuste automatiquement les recettes pour équilibrer le budget en fonction de vos choix de dépenses.",
         "downloadImage": "Télécharger en image"
@@ -2371,11 +2405,11 @@
         "supportForSeniors": "Sécurité de la vieillesse, supplément de revenu garanti et autres programmes de soutien supérieur.",
         "childrenAndFamilies": "Les avantages pour enfants du Canada et autres programmes de soutien familial.",
         "indigenousServices": "Services, infrastructures et efforts de réconciliation pour les communautés autochtones.",
-        "employmentInsurance": "Avantages pour les chômeurs, les congés parentaux et la formation aux compétences.",
+        "employmentInsurance": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
         "defensePublicSafety": "Militaire, GRC, services frontaliers et autres agences de sécurité.",
         "personalIncomeTaxCredits": "Crédits d'impôt et déductions pour les particuliers, y compris le montant personnel de base et les dons de bienfaisance.",
         "corporateTaxExpenditures": "Crédits d'impôt et déductions pour les entreprises, y compris les crédits de R&D et les déductions sur les petites entreprises.",
-        "debtServicing": "Paiements d'intérêts sur la dette fédérale (coût fixe).",
+        "debtServicing": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
         "loansInvestmentsAdvances": "Programmes d'aide financière soutenant les étudiants, les entreprises et le développement international.",
         "governmentOperations": "Financement opérationnel pour les départements fédéraux offrant des services publics essentiels.",
         "loansInvestments": "Programmes d'aide financière soutenant les étudiants, les entreprises et le développement international.",
@@ -2398,7 +2432,25 @@
           "culturalAndHeritagePrograms": "Financement pour les institutions culturelles nationales et la préservation du patrimoine.",
           "diplomaticAndInternationalRepresentation": "Coûts opérationnels des affaires mondiales Canada et des missions diplomatiques.",
           "scientificResearchDevelopment": "Financement pour la recherche scientifique dans divers secteurs."
-        }
+        },
+        "majorTransfersToPersons": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "majorTransfersToGovernments": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "otherTransferPaymentsGroup": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "directProgramExpensesGroup": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "oldAgeSecurity": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "childrensBenefits": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "covidWorkerSupport": "Soutien du revenu lié à la COVID-19 pour les travailleurs, classé parmi les principaux transferts aux particuliers au tableau 10 des Tableaux de référence financiers. Affiché seulement lorsque la version le déclare séparément.",
+        "healthAndSocialTransfers": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "fiscalArrangements": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "earlyLearningChildCareTransfers": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "otherIntergovernmentalTransfers": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "quebecAbatement": "Abattement du Québec, montant signé. Ce rajustement historique demeure fixe.",
+        "pollutionPricingReturned": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "emergencyWageSubsidy": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "otherTransferPayments": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "otherDirectProgramExpenses": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "publicDebtCharges": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "netActuarialLosses": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics."
       },
       "taxExpenditures": {
         "personalIncomeTaxCredits": "Crédits d'impôt et déductions pour les particuliers, y compris le montant personnel de base et les dons de bienfaisance.",
@@ -2410,17 +2462,32 @@
         "taxDeferrals": "Les comptes d'épargne fiscale, y compris les RRSP, les régimes de retraite enregistrés et les TFSA."
       },
       "revenue": {
-        "personalIncomeTax": "Contrôle le taux d'impôt sur le revenu personnel moyen moyen entre les supports.",
-        "corporateIncomeTax": "Reflète les contributions commerciales via les impôts des sociétés.",
-        "gst": "Taxe fondée sur la consommation, généralement 5% au Canada.",
+        "personalIncomeTax": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "corporateIncomeTax": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "gst": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
         "exciseTaxes": "Les taxes sur le carburant, le tabac et l'alcool.",
         "carbonPricing": "Prélèvement sur les émissions de carbone.",
-        "eiPremiums": "Contributions de paie des employeurs et des employés.",
-        "customsAndImportDuties": "Tarifs sur les marchandises importées.",
+        "eiPremiums": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "customsAndImportDuties": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
         "crownCorporationProfits": "Bénéfices annuels de Crown Corporations comme Canada Post et EDC.",
         "nonTaxRevenue": "Licences, frais et revenus de placement.",
-        "resourceRoyalties": "Royalités pétrolières, gazières et minérales."
+        "resourceRoyalties": "Royalités pétrolières, gazières et minérales.",
+        "nonResidentIncomeTax": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "gstHst": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "energyTaxes": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "otherExciseTaxes": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "customsDuties": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "employmentInsurancePremiums": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "pollutionPricingProceeds": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
+        "otherRevenue": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant."
       }
+    },
+    "legacyStateNotice": "Un budget enregistré selon l'ancien modèle n'a pas pu être restauré. L'exercice choisi commence maintenant à partir des montants réels officiels.",
+    "yearChangeConfirm": "Changer d'exercice annulera les modifications du scénario actuel et chargera les montants réels officiels de cet exercice. Continuer?",
+    "projectionsDisabled": "Les projections pluriannuelles sont temporairement désactivées jusqu'à ce que le PIB de l'exercice et les hypothèses de projection soient vérifiés de façon indépendante.",
+    "featureUnavailable": {
+      "title": "Temporairement indisponible",
+      "message": "Cette fonction est temporairement désactivée jusqu'à ce qu'elle puisse utiliser la base fiscale officielle sans hypothèses non étayées."
     }
   },
   "budgetResults": {
@@ -2439,7 +2506,8 @@
       "totalSpending": "Dépenses totales",
       "debtServicing": "Service de la dette",
       "surplusDeficit": "Excédent / Déficit",
-      "debtToGdp": "Ratio dette/PIB"
+      "debtToGdp": "Ratio dette/PIB",
+      "closingDebt": "Déficit accumulé de clôture"
     }
   },
   "budgetChangesBanner": {
@@ -2688,8 +2756,8 @@
   },
   "chaosWarning": "Indignation populaire : système de recettes en chaos !",
   "description": {
-    "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les sources de recettes et les priorités de dépenses pour équilibrer le budget tout en tenant compte du sentiment public dans les régions et secteurs.",
-    "disclaimer": "*Le simulateur budgétaire utilise les données budgétaires fédérales des Comptes publics du Canada et du budget 2024, les chiffres du déficit des Tables de référence financières du ministère des Finances, les ratios dette/PIB des séries FRED/Banque mondiale et les projections du directeur parlementaire du budget."
+      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
+      "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les projections pluriannuelles, les ratios dette/PIB, les préréglages et les calculs de sentiment sont temporairement désactivés jusqu'à ce qu'ils puissent utiliser des hypothèses vérifiées."
   },
   "categories": {
     "revenue": {

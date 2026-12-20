@@ -18,13 +18,13 @@
         <strong :class="{ neg: deficit > 0, pos: deficit <= 0 }">{{ fmtB(deficit) }}</strong>
       </div>
       <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.debtToGdp') }}</span>
-        <strong>{{ (debtToGdp * 100).toFixed(1) }}%</strong>
+        <span class="label">{{ t('simulator.overview.labels.closingDebt', 'Closing accumulated deficit') }}</span>
+        <strong>${{ Number(budget.currentDebt || 0).toFixed(1) }}B</strong>
       </div>
     </header>
 
     <section class="mini-projections">
-      <ProjectionsPanelLite :show-controls="false" />
+      <p>{{ t('simulator.projectionsDisabled', 'Multi-year projections are temporarily disabled until fiscal-year GDP and projection assumptions are independently verified.') }}</p>
     </section>
   </div>
 </template>
@@ -33,16 +33,12 @@
 import { computed } from 'vue';
 import { useI18n } from '@/i18n';
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator';
-import ProjectionsPanelLite from '@/domains/budget/components/ProjectionsPanelLite.vue';
-
 const budget = useBudgetSimulatorStore();
 const { t } = useI18n();
 
 const deficit = computed(() => Number(budget.totalSpending || 0) - Number(budget.totalRevenue || 0));
-const debtToGdp = computed(() => safeRatio(budget.fiscalIndicators?.debt, budget.fiscalIndicators?.gdp));
 
 function fmtB(n) { return `$${Number(n || 0).toFixed(1)}B`; }
-function safeRatio(n, d) { const N = Number(n || 0), D = Number(d || 0); return D ? N / D : 0; }
 </script>
 
 <style scoped>

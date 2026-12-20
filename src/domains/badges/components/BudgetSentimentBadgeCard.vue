@@ -57,10 +57,10 @@
           </div>
           <div class="metric-content">
             <div class="metric-label">
-              Debt-to-GDP
+              Closing accumulated deficit
             </div>
             <div class="metric-value">
-              {{ budgetData.debt.toFixed(1) }}%
+              ${{ Number(budgetData.debt || 0).toFixed(1) }}B
             </div>
           </div>
         </div>
@@ -68,7 +68,10 @@
     </div>
 
     <!-- Sentiment Analysis Section -->
-    <div class="sentiment-section">
+    <div
+      v-if="FEATURES.SENTIMENT"
+      class="sentiment-section"
+    >
       <h3 class="section-title">
         Budget Impact Analysis
       </h3>
@@ -127,6 +130,12 @@
         No sentiment data available for this budget.
       </div>
     </div>
+    <p
+      v-else
+      class="no-data-message"
+    >
+      {{ t('simulator.featureUnavailable.message', 'This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions.') }}
+    </p>
 
     <!-- Badges Section -->
     <div class="badges-section">
@@ -167,6 +176,7 @@
 
 <script setup>
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 const { t } = useI18n();
 // eslint-disable-next-line no-unused-vars

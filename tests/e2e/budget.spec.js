@@ -1,4 +1,7 @@
 const { test, expect, openPanel } = require('./simulator');
+const { snapshot } = require('./fiscal-fixtures');
+
+const current = snapshot(2026);
 
 // All amounts are displayed in CAD billions, rounded to one decimal place.
 function billions(text) {
@@ -25,7 +28,7 @@ function incomeTax(page) {
   return page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' });
 }
 
-test('Revenue subtotals, program groups and fixed debt charges reconcile with Overview', async ({ simulator: page }) => {
+test('Revenue subtotals, program groups and fixed accounting lines reconcile with Overview', async ({ simulator: page }) => {
   const totals = await overview(page);
   await openPanel(page, 'Revenue');
   const groups = page.locator('.revenue-controls .group-total');
@@ -34,64 +37,68 @@ test('Revenue subtotals, program groups and fixed debt charges reconcile with Ov
   expect(Math.abs(totals.revenue - sum)).toBeLessThan(0.11);
 
   await openPanel(page, 'Spending');
-  // Other Categories already includes Government Operations; don't count it twice.
   const group = name => page.locator('.group-summary').filter({ hasText: name }).innerText();
-  const programs = billions(await group('Main Categories')) + billions(await group('Other Categories'));
-  expect(Math.abs(totals.spending - programs - totals.interest)).toBeLessThan(0.11);
+  const programs = billions(await group('Major transfers to persons')) + billions(await group('Other consolidated expenses'));
+  const fixed = billions(await group('Fixed historical accounting'));
+  expect(Math.abs(totals.spending - programs - fixed)).toBeLessThan(0.11);
+  expect(totals.interest).toBeCloseTo(current.record.expense.publicDebtCharges / 1000, 1);
 });
 
-test('Income tax slider and dollar amount update the rate and revenue tile', async ({ simulator: page }) => {
+test('Income tax slider and dollar amount update the relative factor and revenue tile', async ({ simulator: page }) => {
   await openPanel(page, 'Revenue');
   const tile = incomeTax(page);
   const rate = tile.locator('.percentage-input');
   const amount = tile.locator('.amount-input');
   await tile.getByRole('slider').press('ArrowRight');
-  await expect(rate).toHaveValue('21.1');
-  await expect(amount).toHaveValue('211');
-  await commit(amount, 220);
-  await expect(rate).toHaveValue('22');
-  await expect(tile.locator('.total-amount')).toContainText('$220.0B');
+  await expect(rate).toHaveValue('101');
+  await expect(amount).toHaveValue((current.pitBillions * 1.01).toFixed(1));
+  const target = Number((current.pitBillions * 1.1).toFixed(1));
+  await commit(amount, target);
+  await expect(rate).toHaveValue('110');
+  await expect(tile.locator('.total-amount')).toContainText(`$${target.toFixed(1)}B`);
 });
 
-test('A rate edit changes only revenue; Results labels the surplus', async ({ simulator: page }) => {
+test('A relative revenue edit changes only revenue; Results labels the deficit', async ({ simulator: page }) => {
   const initial = await overview(page);
   await openPanel(page, 'Revenue');
   const tile = incomeTax(page);
-  await commit(tile.locator('.percentage-input'), 30);
-  await expect(tile.locator('.amount-input')).toHaveValue('300');
+  await commit(tile.locator('.percentage-input'), 110);
+  const expectedAmount = current.pitBillions * 1.1;
+  await expect(tile.locator('.amount-input')).toHaveValue(expectedAmount.toFixed(1));
   const changed = await overview(page);
-  expect(Math.abs(changed.revenue - initial.revenue - 90)).toBeLessThan(0.11);
+  expect(Math.abs(changed.revenue - initial.revenue - current.pitBillions * 0.1)).toBeLessThan(0.11);
   expect(changed.spending).toBe(initial.spending);
-  expect(changed.deficit).toBeLessThan(0);
+  expect(changed.deficit).toBeGreaterThan(0);
   await openPanel(page, 'Results');
   const balance = page.locator('.result-item').filter({ hasText: 'Surplus/Deficit' });
-  await expect(balance).toContainText('Surplus: +');
-  expect(billions(await balance.innerText())).toBeCloseTo(-changed.deficit, 1);
+  await expect(balance).toContainText('Deficit:');
+  expect(billions(await balance.innerText())).toBeCloseTo(changed.deficit, 1);
 });
 
-test('B1: a rate edit preserves the original personal income tax comparison base', async ({ simulator: page }) => {
+test('B1: a relative edit preserves the original personal income tax comparison base', async ({ simulator: page }) => {
   await openPanel(page, 'Revenue');
   const tile = incomeTax(page);
   const original = await tile.locator('.base-amount').innerText();
-  await commit(tile.locator('.percentage-input'), 30);
-  await expect(tile.locator('.total-amount')).toContainText('$300.0B');
-  const current = await tile.locator('.base-amount').innerText();
-  expect(current).toBe(original);
-  expect(current).toContain('$210.0B');
-  await expect(tile.locator('.total-amount')).toContainText('+$90.0B');
+  await commit(tile.locator('.percentage-input'), 110);
+  await expect(tile.locator('.total-amount')).toContainText(`$${(current.pitBillions * 1.1).toFixed(1)}B`);
+  const currentBase = await tile.locator('.base-amount').innerText();
+  expect(currentBase).toBe(original);
+  expect(currentBase).toContain(`$${current.pitBillions.toFixed(1)}B`);
+  await expect(tile.locator('.total-amount')).toContainText(`+$${(current.pitBillions * 0.1).toFixed(1)}B`);
   await page.locator('.year-selector').getByRole('radio', { checked: true }).click();
-  await expect(tile.getByRole('slider')).toHaveValue('30');
+  await expect(tile.getByRole('slider')).toHaveValue('110');
 });
 
 test('Spending dollars update the percentage, deficit and Results; category reset restores totals', async ({ simulator: page }) => {
   const initial = await overview(page);
   await openPanel(page, 'Spending');
-  const tile = page.locator('.main-category-item').filter({ has: page.locator('#spending-healthcare') });
-  await commit(tile.locator('.amount-input'), 63);
+  const tile = page.locator('.main-category-item').filter({ has: page.locator('#spending-oldAgeSecurity') });
+  const raised = current.oasBillions * 1.25;
+  await commit(tile.locator('.amount-input'), raised);
   await expect(tile.getByRole('slider')).toHaveValue('125');
   await expect(tile.locator('.percentage-input')).toHaveValue('125');
   const changed = await overview(page);
-  expect(changed.spending - initial.spending).toBeCloseTo(12.6, 1);
+  expect(changed.spending - initial.spending).toBeCloseTo(current.oasBillions * 0.25, 1);
   expect(changed.revenue).toBe(initial.revenue);
   await openPanel(page, 'Results');
   const balance = page.locator('.result-item').filter({ hasText: 'Surplus/Deficit' });
@@ -106,24 +113,23 @@ test('Spending dollars update the percentage, deficit and Results; category rese
 test('B2: tabbing through the unchanged amount field preserves a percentage edit', async ({ simulator: page }) => {
   await page.clock.install();
   await openPanel(page, 'Spending');
-  const tile = page.locator('.main-category-item').filter({ has: page.locator('#spending-healthcare') });
+  const tile = page.locator('.main-category-item').filter({ has: page.locator('#spending-oldAgeSecurity') });
   const rate = tile.locator('.percentage-input');
   await rate.fill('125');
   await rate.press('Tab');
   await expect(tile.locator('.amount-input')).toBeFocused();
-  await expect(tile.locator('.impact-value')).toContainText('$63.0B');
-  await expect(tile.locator('.amount-input')).toHaveValue('63');
+  await expect(tile.locator('.impact-value')).toContainText(`$${(current.oasBillions * 1.25).toFixed(1)}B`);
+  await expect(tile.locator('.amount-input')).toHaveValue(String(current.oasBillions * 1.25));
   await page.keyboard.press('Tab');
   await expect(tile.locator('.amount-input')).not.toBeFocused();
-  // Advance past the component's 150 ms debounced commit before reading the total.
   await page.clock.runFor(300);
   const spending = (await overview(page)).spending;
-  expect(spending).toBeCloseTo(505.5, 1);
+  expect(spending).toBeCloseTo(current.spendingBillions + current.oasBillions * 0.25, 1);
 });
 
 for (const [category, base, group] of [
-  ['healthcare', 50.4, 'Main Categories'],
-  ['studentLoans', 24, 'Other Categories'],
+  ['oldAgeSecurity', current.oasBillions, 'Major transfers to persons'],
+  ['healthAndSocialTransfers', current.healthBillions, 'Other consolidated expenses'],
 ]) {
   const zeroSpending = async page => {
     const initial = await overview(page);
@@ -135,7 +141,10 @@ for (const [category, base, group] of [
     await commit(tile.locator('.percentage-input'), 125);
     await expect(tile.getByRole('slider')).toHaveValue('125');
     await commit(tile.locator('.percentage-input'), 0);
-    await expect(subtotal).toContainText(`$${(before - base).toFixed(1)}B`);
+    const remaining = group === 'Major transfers to persons'
+      ? (current.record.expense.childrensBenefits + current.record.expense.employmentInsurance) / 1000
+      : before - base;
+    await expect(subtotal).toContainText(`$${remaining.toFixed(1)}B`);
     const changed = await overview(page);
     expect(changed.spending).toBeCloseTo(initial.spending - base, 1);
     expect(changed.revenue).toBe(initial.revenue);
@@ -150,17 +159,11 @@ for (const [category, base, group] of [
     expect(values).toEqual([0, 0, 0]);
   });
 
-  test(`B4: projections include the full ${category} cut to zero`, async ({ simulator: page }) => {
-    const projectedSpending = async () => {
-      await openPanel(page, 'Projections');
-      const row = page.locator('.proj-table tbody tr').first();
-      return Number(await row.locator('td').nth(3).innerText());
-    };
-    const before = await projectedSpending();
+  test(`B4: projections stay disabled after a full ${category} cut to zero`, async ({ simulator: page }) => {
     await zeroSpending(page);
-    const after = await projectedSpending();
-    // Compare deltas: projection interest is modeled separately from fixed costs.
-    expect(after).toBeCloseTo(before - base, 1);
+    await openPanel(page, 'Projections');
+    await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
+    await expect(page.locator('.proj-table')).toHaveCount(0);
   });
 }
 
@@ -168,21 +171,20 @@ test('B5: a pending revenue refresh does not discard the next edit', async ({ si
   await openPanel(page, 'Revenue');
   const tile = incomeTax(page);
   const rate = tile.locator('.percentage-input');
-  await expect(rate).toHaveValue('21');
-  // Freeze time so the second edit always precedes the first edit's 50 ms refresh.
+  await expect(rate).toHaveValue('100');
   const start = Date.now();
   await page.clock.install({ time: start });
   await page.clock.pauseAt(start + 1000);
-  await commit(tile.locator('.amount-input'), 220);
-  await expect(rate).toHaveValue('22');
-  await rate.fill('30');
-  await expect(rate).toHaveValue('30');
+  await commit(tile.locator('.amount-input'), Number((current.pitBillions * 1.1).toFixed(1)));
+  await expect(rate).toHaveValue('110');
+  await rate.fill('130');
+  await expect(rate).toHaveValue('130');
   await page.clock.runFor(100);
-  await expect(rate).toHaveValue('30');
+  await expect(rate).toHaveValue('130');
   await rate.blur();
   await page.clock.runFor(500);
-  const current = await tile.locator('.total-amount').innerText();
-  expect(current).toContain('$300.0B');
-  await expect(tile.getByRole('slider')).toHaveValue('30');
-  await expect(tile.locator('.amount-input')).toHaveValue('300');
+  const currentTotal = await tile.locator('.total-amount').innerText();
+  expect(currentTotal).toContain(`$${(current.pitBillions * 1.3).toFixed(1)}B`);
+  await expect(tile.getByRole('slider')).toHaveValue('130');
+  await expect(tile.locator('.amount-input')).toHaveValue((current.pitBillions * 1.3).toFixed(1));
 });

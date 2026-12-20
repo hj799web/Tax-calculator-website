@@ -111,10 +111,10 @@
                 </div>
                 <div class="metric-content">
                   <div class="metric-label">
-                    {{ t('simulator.sharedBudgetDetailModal.metrics.debtToGdp') }}
+                    {{ t('simulator.sharedBudgetDetailModal.metrics.closingDebt', 'Closing accumulated deficit') }}
                   </div>
                   <div class="metric-value">
-                    {{ budgetData.debt.toFixed(1) }}%
+                    ${{ Number(budgetData.debt).toFixed(1) }}B
                   </div>
                 </div>
               </div>
@@ -153,7 +153,10 @@
             </div>
 
             <!-- Sentiment Analysis Section -->
-            <div class="sentiment-section">
+            <div
+              v-if="FEATURES.SENTIMENT"
+              class="sentiment-section"
+            >
               <h3 class="section-title">
                 {{ t('simulator.sharedBudgetDetailModal.sentiment.title') }}
               </h3>
@@ -215,6 +218,12 @@
                 {{ t('simulator.sharedBudgetDetailModal.sentiment.noData') }}
               </div>
             </div>
+            <p
+              v-else
+              class="no-data-message"
+            >
+              {{ t('simulator.featureUnavailable.message') }}
+            </p>
 
             <!-- Badges Section -->
             <div class="badges-section">
@@ -286,6 +295,7 @@
 import { computed, ref } from 'vue';
 import { handleError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 const { t } = useI18n();
 

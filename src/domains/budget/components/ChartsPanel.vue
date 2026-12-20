@@ -312,10 +312,8 @@ const revenueSources = computed(() => {
 // Direct methods for calculating category totals with explicit conversion
 function getIncomeTaxTotal() {
   try {
-    const personal = Number(budgetStore.revenueSources?.personalIncomeTax?.adjustedAmount) || 0;
-    const corporate = Number(budgetStore.revenueSources?.corporateIncomeTax?.adjustedAmount) || 0;
-    const total = personal + corporate;
-    return isNaN(total) ? 0 : total;
+    const total = Number(budgetStore.incomeTaxTotal);
+    return Number.isFinite(total) ? total : 0;
   } catch (e) {
     handleError(e, (msg) => errorMessage.value = msg);
     return 0;
@@ -324,10 +322,8 @@ function getIncomeTaxTotal() {
 
 function getConsumptionTaxTotal() {
   try {
-    const gst = Number(budgetStore.revenueSources?.gst?.adjustedAmount) || 0;
-    const excise = Number(budgetStore.revenueSources?.exciseTaxes?.adjustedAmount) || 0;
-    const total = gst + excise;
-    return isNaN(total) ? 0 : total;
+    const total = Number(budgetStore.consumptionTaxTotal);
+    return Number.isFinite(total) ? total : 0;
   } catch (e) {
     handleError(e, (msg) => errorMessage.value = msg);
     return 0;
@@ -336,13 +332,8 @@ function getConsumptionTaxTotal() {
 
 function getOtherRevenueTotal() {
   try {
-    const otherSources = Object.values(budgetStore.revenueSources || {})
-      .filter(s => s && s.id && !['personalIncomeTax', 'corporateIncomeTax', 'gst', 'exciseTaxes'].includes(s.id));
-    const total = otherSources.reduce((sum, source) => {
-      const amt = Number(source.adjustedAmount) || 0;
-      return sum + amt;
-    }, 0);
-    return isNaN(total) ? 0 : total;
+    const total = Number(budgetStore.otherRevenueTotal);
+    return Number.isFinite(total) ? total : 0;
   } catch (e) {
     handleError(e, (msg) => errorMessage.value = msg);
     return 0;
@@ -362,19 +353,19 @@ function getTotalRevenue() {
 // Filtered revenue sources for categories
 const incomeTaxSources = computed(() => {
   return revenueSources.value.filter(s =>
-    ['personalIncomeTax', 'corporateIncomeTax'].includes(s.id)
+    ['personalIncomeTax', 'corporateIncomeTax', 'nonResidentIncomeTax'].includes(s.id)
   );
 });
 
 const consumptionTaxSources = computed(() => {
   return revenueSources.value.filter(s =>
-    ['gst', 'exciseTaxes'].includes(s.id)
+    ['gst', 'energyTaxes', 'otherExciseTaxes', 'customsDuties'].includes(s.id)
   );
 });
 
 const otherRevenueSources = computed(() => {
   return revenueSources.value.filter(s =>
-    !['personalIncomeTax', 'corporateIncomeTax', 'gst', 'exciseTaxes'].includes(s.id)
+    ['eiPremiums', 'pollutionPricingProceeds', 'otherRevenue'].includes(s.id)
   );
 });
 

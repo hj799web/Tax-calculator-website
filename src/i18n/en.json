@@ -587,7 +587,7 @@
       "title": "Budget Changes",
       "empty": {
         "title": "No budget changes yet",
-        "subtitle": "Start adjusting taxes and spending to see changes here"
+        "subtitle": "Start adjusting revenue and spending to see changes here"
       },
       "summary": {
         "revenue": "Revenue:",
@@ -618,6 +618,7 @@
         "surplus": "Surplus",
         "deficit": "Deficit",
         "revenue": "Revenue",
+        "closingDebt": "Closing accumulated deficit",
         "debtToGdp": "Debt-to-GDP"
       },
       "highlights": {
@@ -655,11 +656,13 @@
         "totalSpending": "Total Spending:",
         "debtServicing": "Debt Servicing:",
         "surplusDeficit": "Surplus/Deficit:",
-        "debtToGdpRatio": "Debt-to-GDP Ratio:"
+        "debtToGdpRatio": "Debt-to-GDP Ratio:",
+        "closingDebt": "Closing accumulated deficit"
       },
       "tooltips": {
         "debtServicing": "Interest payments on the federal debt (fixed cost that cannot be adjusted)",
         "debtToGdpRatio": "The ratio of total federal debt to the size of the Canadian economy (GDP). Lower is generally better for fiscal health.",
+        "closingDebt": "Simulated closing accumulated deficit, anchored to the published actual for the selected year.",
         "ofTotalRevenue": "of total revenue",
         "autoBalance": "When enabled, the system will automatically adjust revenue sources to balance the budget based on your spending choices."
       },
@@ -747,13 +750,15 @@
       },
       "revenue": {
         "summaryTitle": "About these sliders",
-        "summaryBody": "The Budget Simulator uses a simplified approach to tax calculations to help you understand the fiscal impact of tax changes. Instead of detailed tax brackets, it uses average effective rates:",
+        "summaryBody": "Each adjustable line starts at 100% of the selected year’s official actual revenue. A relative change scales that collected amount. It is not a statutory tax-rate change, and the exercise holds other fiscal items unchanged.",
         "summaryItems": {
           "personal": "Personal Income Tax: Base rate of 21% (2024) with $10 billion in revenue per percentage point",
           "corporate": "Corporate Income Tax: Base rate of 15% (2024) with $5.33 billion in revenue per percentage point",
           "credits": "Tax credits and expenditures can be adjusted separately to see their impact on revenue"
         },
-        "summaryFooter": "This approach focuses on overall revenue impact rather than individual taxpayer scenarios.",
+        "summaryFooter": "Pollution pricing proceeds and other revenues stay at the historical actual, including signed amounts. Figures are consolidated federal actuals on the Public Accounts accrual basis.",
+        "sourceLink": "Finance Canada Fiscal Reference Tables, November 2026",
+        "fixedHistorical": "Fixed historical amount",
         "groupTitle": {
           "incomeTaxes": "Income Taxes",
           "consumptionTaxes": "Consumption Taxes",
@@ -782,13 +787,17 @@
       "spending": {
         "updating": "Updating budget calculations...",
         "groupTitle": {
-          "main": "Main Categories",
-          "other": "Other Categories",
+          "main": "Major transfers to persons",
+          "other": "Other consolidated expenses",
           "governmentOperations": "Government Operations",
-          "taxExpenditures": "Tax Expenditures / Tax Credits"
+          "taxExpenditures": "Tax Expenditures / Tax Credits",
+          "fixedAccounting": "Fixed historical accounting"
         },
-        "mainIntro": "Adjust spending for major federal budget categories. Increasing percentages raises spending, while decreasing them reduces spending.",
-        "otherIntro": "Adjust spending for additional federal budget categories. These categories represent specialized programs and investments.",
+        "mainIntro": "Major transfers to persons start at 100% of the selected year’s official actual. Relative adjustments scale those amounts. Historical recoveries stay fixed.",
+        "otherIntro": "These groups follow the Fiscal Reference Tables. Adjustable lines use a relative factor. Signed historical offsets stay fixed.",
+        "fixedHistorical": "Fixed historical amount",
+        "fixedAccountingIntro": "Public debt charges and net actuarial losses stay at the selected year’s official actuals. They are included in total expenses.",
+        "taxExpendituresDisabled": "Tax expenditure controls are temporarily disabled. Official revenue already reflects the current tax system, and unsupported aggregate coefficients are not applied.",
         "subcategoriesTitle": "Subcategories",
         "loansSubTitle": "Loans, Investments & Advances Subcategories",
         "governmentOperationsIntro": "Government operations include administrative functions, transfers, and other essential government services.",
@@ -833,22 +842,29 @@
     },
     "chaosWarning": "Public outrage: Revenue system in chaos!",
     "description": {
-      "intro": "Experience what it's like to manage Canada's federal budget. Adjust revenue sources and spending priorities to balance the budget while considering public sentiment across different regions and sectors.",
-      "disclaimer": "*The Budget Simulator uses federal budget data from the Public Accounts of Canada and Budget 2024, deficit figures from the Department of Finance's Fiscal Reference Tables, debt-to-GDP ratios from the FRED/World Bank series, and projections from the Parliamentary Budget Officer."
+      "intro": "Experience what it's like to manage Canada's federal budget. Adjust revenue and spending relative to the selected year's official actuals.",
+      "disclaimer": "*The Budget Simulator uses consolidated federal actuals from Finance Canada's November 2026 Fiscal Reference Tables, on the Public Accounts accrual basis. Adjustable controls scale those actuals. Multi-year projections, debt-to-GDP ratios, presets, and sentiment calculations are temporarily disabled until they can use verified assumptions."
     },
     "categories": {
       "revenue": {
         "personalIncomeTax": "Personal Income Tax",
         "corporateIncomeTax": "Corporate Income Tax",
-        "gst": "GST/HST",
+        "gst": "GST",
         "exciseTaxes": "Excise Taxes",
         "carbonPricing": "Carbon Pricing Revenue",
-        "employmentInsurancePremiums": "Employment Insurance Premiums",
-        "customsAndImportDuties": "Customs and Import Duties",
+        "employmentInsurancePremiums": "Employment Insurance premiums",
+        "customsAndImportDuties": "Customs import duties",
         "crownCorporationProfits": "Crown Corporation Profits",
         "otherNonTaxRevenues": "Other Non-Tax Revenues",
         "resourceRoyalties": "Resource Royalties",
-        "gstHst": "GST/HST"
+        "gstHst": "GST",
+        "nonResidentIncomeTax": "Non-resident income tax",
+        "energyTaxes": "Energy taxes",
+        "otherExciseTaxes": "Other excise taxes",
+        "customsDuties": "Customs import duties",
+        "eiPremiums": "Employment Insurance premiums",
+        "pollutionPricingProceeds": "Pollution pricing proceeds",
+        "otherRevenue": "Other revenues"
       },
       "spending": {
         "healthcare": "Healthcare (CHT)",
@@ -856,11 +872,11 @@
         "supportForSeniors": "Support for Seniors",
         "childrenAndFamilies": "Children and Families",
         "indigenousServices": "Indigenous Services & Reconciliation",
-        "employmentInsurance": "Employment Insurance",
+        "employmentInsurance": "Employment Insurance and support measures",
         "defenseAndPublicSafety": "Defense & Public Safety",
         "loansInvestmentsAdvances": "Loans, Investments & Advances",
         "governmentOperations": "Government Operations",
-        "debtServicing": "Debt Servicing",
+        "debtServicing": "Public debt charges",
         "personalIncomeTaxCredits": "Personal Income Tax Credits",
         "corporateTaxExpenditures": "Corporate Tax Expenditures",
         "subcategories": {
@@ -892,7 +908,25 @@
         },
         "healthcareCht": "Healthcare (CHT)",
         "defensePublicSafety": "Defense & Public Safety",
-        "loansInvestments": "Loans, Investments & Advances"
+        "loansInvestments": "Loans, Investments & Advances",
+        "majorTransfersToPersons": "Major transfers to persons",
+        "majorTransfersToGovernments": "Major transfers to provinces, territories and municipalities",
+        "otherTransferPaymentsGroup": "Other transfer payments",
+        "directProgramExpensesGroup": "Direct program expenses",
+        "oldAgeSecurity": "Old Age Security benefits",
+        "childrensBenefits": "Children's benefits",
+        "covidWorkerSupport": "COVID-19 income support for workers",
+        "healthAndSocialTransfers": "Health and social transfers",
+        "fiscalArrangements": "Fiscal arrangements",
+        "earlyLearningChildCareTransfers": "Early learning and child care transfers",
+        "otherIntergovernmentalTransfers": "Other intergovernmental transfers",
+        "quebecAbatement": "Quebec abatement",
+        "pollutionPricingReturned": "Pollution pricing proceeds returned",
+        "emergencyWageSubsidy": "Canada Emergency Wage Subsidy",
+        "otherTransferPayments": "Other transfer payments",
+        "otherDirectProgramExpenses": "Other direct program expenses",
+        "publicDebtCharges": "Public debt charges",
+        "netActuarialLosses": "Net actuarial losses"
       },
       "tax": {
         "expenditures": {
@@ -968,7 +1002,8 @@
         "totalSpending": "Total Spending",
         "debtServicing": "Debt Servicing",
         "surplusDeficit": "Surplus / Deficit",
-        "debtToGdp": "Debt-to-GDP"
+        "debtToGdp": "Debt-to-GDP",
+        "closingDebt": "Closing accumulated deficit"
       }
     },
     "exportCard": {
@@ -1026,14 +1061,32 @@
         "supportForSeniors": "Old Age Security, Guaranteed Income Supplement, and other senior support programs.",
         "childrenAndFamilies": "Canada Child Benefit and other family support programs.",
         "indigenousServices": "Services, infrastructure, and reconciliation efforts for Indigenous communities.",
-        "employmentInsurance": "Benefits for unemployed workers, parental leave, and skills training.",
+        "employmentInsurance": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
         "defensePublicSafety": "Military, RCMP, border services, and other security agencies.",
         "personalIncomeTaxCredits": "Tax credits and deductions for individuals, including the basic personal amount and charitable donations.",
         "corporateTaxExpenditures": "Tax credits and deductions for businesses, including R&D credits and small business deductions.",
-        "debtServicing": "Interest payments on the federal debt (fixed cost).",
+        "debtServicing": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
         "loansInvestmentsAdvances": "Financial assistance programs supporting students, businesses, and international development.",
         "governmentOperations": "Operational funding for federal departments delivering essential public services.",
-        "loansInvestments": "Financial assistance programs supporting students, businesses, and international development."
+        "loansInvestments": "Financial assistance programs supporting students, businesses, and international development.",
+        "majorTransfersToPersons": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "majorTransfersToGovernments": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "otherTransferPaymentsGroup": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "directProgramExpensesGroup": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "oldAgeSecurity": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "childrensBenefits": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "covidWorkerSupport": "Separately reported COVID-19 income support for workers, classified under major transfers to persons in Fiscal Reference Table 10. Shown only when the vintage reports the line.",
+        "healthAndSocialTransfers": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "fiscalArrangements": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "earlyLearningChildCareTransfers": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "otherIntergovernmentalTransfers": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "quebecAbatement": "Signed Quebec abatement. This historical offset stays fixed.",
+        "pollutionPricingReturned": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "emergencyWageSubsidy": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "otherTransferPayments": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "otherDirectProgramExpenses": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "publicDebtCharges": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "netActuarialLosses": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis."
       },
       "spending.subcategories": {
         "studentLoans": "Financial assistance for post-secondary education.",
@@ -1065,16 +1118,24 @@
         "taxDeferrals": "Tax-advantaged savings accounts including RRSPs, Registered Pension Plans, and TFSAs."
       },
       "revenue": {
-        "personalIncomeTax": "Controls the average effective personal income tax rate across all brackets.",
-        "corporateIncomeTax": "Reflects business contributions via corporate taxes.",
-        "gst": "Consumption-based tax, commonly 5% in Canada.",
+        "personalIncomeTax": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "corporateIncomeTax": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "gst": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
         "exciseTaxes": "Fuel, tobacco, and alcohol excise taxes.",
         "carbonPricing": "Levy on carbon emissions.",
-        "eiPremiums": "Payroll contributions from employers and employees.",
-        "customsAndImportDuties": "Tariffs on imported goods.",
+        "eiPremiums": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "customsAndImportDuties": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
         "crownCorporationProfits": "Annual profits from Crown corporations like Canada Post and EDC.",
         "nonTaxRevenue": "Licenses, fees, and investment income.",
-        "resourceRoyalties": "Oil, gas, and mineral royalties."
+        "resourceRoyalties": "Oil, gas, and mineral royalties.",
+        "nonResidentIncomeTax": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "gstHst": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "energyTaxes": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "otherExciseTaxes": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "customsDuties": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "employmentInsurancePremiums": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "pollutionPricingProceeds": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
+        "otherRevenue": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual."
       }
     },
     "sentiment": {
@@ -1187,6 +1248,13 @@
           "veteransServices": "Veterans Services"
         }
       }
+    },
+    "legacyStateNotice": "A saved budget from the previous simulator model could not be restored. The selected year now starts from official actuals.",
+    "yearChangeConfirm": "Changing the fiscal year will discard the current scenario edits and load that year’s official actuals. Continue?",
+    "projectionsDisabled": "Multi-year projections are temporarily disabled until fiscal-year GDP and projection assumptions are independently verified.",
+    "featureUnavailable": {
+      "title": "Temporarily unavailable",
+      "message": "This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions."
     }
   },
   "terms": {
