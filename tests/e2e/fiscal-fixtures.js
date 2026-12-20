@@ -1,6 +1,6 @@
-const actuals = require('../../src/domains/budget/data/federalActuals2026.json');
+const official = require('../fiscal/official-reference-2026-11-06.json');
 
-const SCHEMA = { v: '2', vintage: actuals.sourceVintage };
+const SCHEMA = { v: '2', vintage: official.sourceVintage };
 
 function billions(millions) {
   return millions / 1000;
@@ -11,8 +11,8 @@ function display(millions) {
 }
 
 function yearRecord(year) {
-  const record = actuals.years.find(entry => entry.year === year);
-  if (!record) throw new Error(`Missing fiscal year ${year}`);
+  const record = official.years.find(entry => entry.year === year);
+  if (!record) throw new Error(`Missing official fiscal year ${year}`);
   return record;
 }
 
@@ -40,4 +40,4 @@ function shareQuery(params = {}) {
   return new URLSearchParams({ ...SCHEMA, ...params }).toString();
 }
 
-module.exports = { actuals, snapshot, display, billions, yearRecord, shareQuery, SCHEMA };
+module.exports = { actuals: official, official, snapshot, display, billions, yearRecord, shareQuery, SCHEMA };

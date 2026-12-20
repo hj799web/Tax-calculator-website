@@ -4,41 +4,71 @@
     :class="{ 'dark-mode': darkMode }"
   >
     <h3 class="chart-title">
-      Federal Spending Breakdown
+      {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
     </h3>
-    
+    <p class="chart-note">
+      {{ i18nText('chartsPanel.spendingNote', 'Bars show signed CAD billions. Negative amounts are historical offsets, not pie slices.') }}
+    </p>
+
     <div
-      v-if="totalSpending === 0 || !hasValidData"
+      v-if="!hasValidData"
       class="no-data-message"
     >
-      Adjust spending sliders to view the breakdown.
+      {{ i18nText('chartsPanel.spendingEmpty', 'Adjust spending sliders to view the breakdown.') }}
     </div>
-    
+
     <div
       v-else
       class="chart-container"
     >
-      <Pie 
-        v-if="chartMounted"
-        :data="chartData" 
-        :options="chartOptions"
-        :height="height"
-        :width="width"
-      />
+      <ul class="signed-breakdown">
+        <li
+          v-for="category in categories"
+          :key="category.id"
+          class="signed-breakdown-item"
+        >
+          <span class="signed-breakdown-name">{{ category.name }}</span>
+          <span
+            class="signed-breakdown-amount"
+            :class="{ negative: category.amount < 0 }"
+          >{{ formatSignedBillions(category.amount) }}</span>
+        </li>
+      </ul>
+      <div
+        class="chart-canvas"
+        :style="{ height: `${chartHeight}px` }"
+      >
+        <Bar
+          v-if="chartMounted"
+          :key="chartLayoutKey"
+          ref="barChart"
+          :data="chartData"
+          :options="chartOptions"
+          :height="chartHeight"
+          :width="width"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
-import { Pie } from 'vue-chartjs';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from 'chart.js';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { Bar } from 'vue-chartjs';
+import {
+  Chart as ChartJS,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+  Title,
+} from 'chart.js';
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator';
+import { useI18n, getCategoryName } from '@/i18n';
 
-// Register Chart.js components
-ChartJS.register(ArcElement, Tooltip, Legend, Title);
+ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend, Title);
 
-// Props
 const props = defineProps({
   darkMode: {
     type: Boolean,
@@ -54,51 +84,61 @@ const props = defineProps({
   }
 });
 
-// Store
 const budgetStore = useBudgetSimulatorStore();
+const { t, locale } = useI18n();
+const i18nText = (key, fallback = '') => {
+  const value = t(key);
+  return value === key ? fallback : value;
+};
 
-// Computed properties
-const totalSpending = computed(() => budgetStore.totalSpending);
-
-// Chart mounting state
 const chartMounted = ref(false);
+const barChart = ref(null);
+const viewportWidth = ref(typeof window === 'undefined' ? 1024 : window.innerWidth);
+const chartLayoutKey = computed(() => (viewportWidth.value > 768 ? 'wide' : 'narrow'));
 
-// Check if data is valid for chart rendering
-const hasValidData = computed(() => {
-  return Array.isArray(categories.value) && 
-         categories.value.length > 0 && 
-         categories.value.every(cat => cat && typeof cat.amount === 'number');
-});
+function updateViewportWidth() {
+  viewportWidth.value = window.innerWidth;
+  barChart.value?.chart?.resize();
+}
 
-// Get categories including main categories and group totals for Other Categories and Government Operations
+function leafAmount(child) {
+  if (child.adjustable === false) return Number(child.baseAmount) || 0;
+  return (Number(child.baseAmount) || 0) * (Number(child.adjustmentFactor) || 0);
+}
+
+function localizedSpendingName(id, fallback = '') {
+  return getCategoryName(id, 'spending') || fallback || id;
+}
+
+function formatSignedBillions(value) {
+  const amount = Number(value) || 0;
+  const decimals = Math.abs(amount) < 0.05 ? 3 : 1;
+  const formatted = Math.abs(amount).toFixed(decimals);
+  return amount < 0 ? `$-${formatted}B` : `$${formatted}B`;
+}
+
 const categories = computed(() => {
+  locale.value;
   const result = [];
-  
-  // Add main categories (healthcare, seniors, etc.)
-  for (const key in budgetStore.spendingCategories) {
-    const category = budgetStore.spendingCategories[key];
-    
-    // Include direct categories (not groups) and not children of groups
-    if (category.isGroup) {
-      for (const child of Object.values(category.children || {})) {
-        const amount = child.adjustable === false
-          ? Number(child.baseAmount) || 0
-          : (Number(child.baseAmount) || 0) * (Number(child.adjustmentFactor) || 0);
-        if (amount === 0) continue; // Zero remains valid; omit empty slices only.
-        result.push({
-          id: child.id,
-          name: child.name,
-          amount,
-          color: child.color
-        });
-      }
+
+  for (const category of Object.values(budgetStore.spendingCategories)) {
+    if (!category.isGroup) continue;
+    for (const child of Object.values(category.children || {})) {
+      const amount = leafAmount(child);
+      if (amount === 0) continue;
+      result.push({
+        id: child.id,
+        name: localizedSpendingName(child.id, child.name),
+        amount,
+        color: child.color
+      });
     }
   }
-  
+
   if (budgetStore.fixedCosts.publicDebtCharges) {
     result.push({
       id: 'publicDebtCharges',
-      name: 'Public debt charges',
+      name: localizedSpendingName('publicDebtCharges', 'Public debt charges'),
       amount: budgetStore.debtServicing,
       color: '#667EEA'
     });
@@ -106,34 +146,31 @@ const categories = computed(() => {
   if (budgetStore.fixedCosts.netActuarialLosses) {
     result.push({
       id: 'netActuarialLosses',
-      name: 'Net actuarial losses',
+      name: localizedSpendingName('netActuarialLosses', 'Net actuarial losses'),
       amount: budgetStore.actuarialLosses,
       color: '#4C51BF'
     });
   }
-  
+
   return result;
 });
 
-// Chart data
+const chartHeight = computed(() => Math.max(Number(props.height) || 300, categories.value.length * 32));
+
+const hasValidData = computed(() => {
+  return Array.isArray(categories.value)
+    && categories.value.length > 0
+    && categories.value.every(cat => cat && typeof cat.amount === 'number');
+});
+
 const chartData = computed(() => {
-  // Ensure categories is an array and has items
   const safeCategories = Array.isArray(categories.value) ? categories.value : [];
-  
-  // Safely extract data with null checks
-  const labels = safeCategories.map(cat => cat?.name || 'Unknown');
-  const data = safeCategories.map(cat => {
-    const amount = cat?.amount;
-    return (typeof amount === 'number' && !isNaN(amount)) ? amount : 0;
-  });
-  const backgroundColor = safeCategories.map(cat => cat?.color || '#CBD5E0');
-  
   return {
-    labels,
+    labels: safeCategories.map(cat => cat?.name || 'Unknown'),
     datasets: [
       {
-        data,
-        backgroundColor,
+        data: safeCategories.map(cat => (typeof cat?.amount === 'number' && !isNaN(cat.amount) ? cat.amount : 0)),
+        backgroundColor: safeCategories.map(cat => (cat?.amount < 0 ? '#C53030' : (cat?.color || '#CBD5E0'))),
         borderWidth: 1,
         borderColor: props.darkMode ? '#2D3748' : '#FFFFFF'
       }
@@ -141,61 +178,27 @@ const chartData = computed(() => {
   };
 });
 
-// Chart options
 const chartOptions = computed(() => {
+  locale.value;
   return {
+    indexAxis: 'y',
     responsive: true,
     maintainAspectRatio: false,
     animation: {
-      animateRotate: true,
-      animateScale: true,
-      duration: 800
+      duration: 400
     },
     plugins: {
       legend: {
-        position: window.innerWidth < 768 ? 'bottom' : 'right',
-        align: 'center',
-        labels: {
-          color: props.darkMode ? '#E2E8F0' : '#2D3748',
-          font: {
-            size: window.innerWidth < 768 ? 10 : 12
-          },
-          boxWidth: window.innerWidth < 768 ? 12 : 15,
-          padding: window.innerWidth < 768 ? 10 : 15,
-          generateLabels: (chart) => {
-            const datasets = chart.data.datasets;
-            return chart.data.labels.map((label, i) => {
-              const value = datasets[0].data[i];
-              const total = datasets[0].data.reduce((a, b) => a + b, 0);
-              const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
-              return {
-                text: `${label} (${percentage}%)`,
-                fillStyle: datasets[0].backgroundColor[i],
-                strokeStyle: datasets[0].backgroundColor[i],
-                lineWidth: 0,
-                hidden: isNaN(datasets[0].data[i]),
-                index: i
-              };
-            });
-          }
-        }
+        display: false
       },
       tooltip: {
         callbacks: {
           label: (context) => {
-            if (!context || context.raw === undefined || context.raw === null) {
-              return 'No data available';
-            }
-            
             const value = Number(context.raw);
-            if (isNaN(value)) {
-              return `${context.label || 'Unknown'}: Invalid data`;
+            if (!Number.isFinite(value)) {
+              return `${context.label || 'Unknown'}: ${i18nText('chartsPanel.spendingInvalid', 'Invalid data')}`;
             }
-            
-            const total = context.chart?.getDatasetMeta?.(0)?.total || 0;
-            const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
-            
-            return `${context.label || 'Unknown'}: $${value.toFixed(1)}B (${percentage}%)`;
+            return `${context.label || 'Unknown'}: ${formatSignedBillions(value)}`;
           }
         },
         backgroundColor: props.darkMode ? '#4A5568' : '#FFFFFF',
@@ -203,72 +206,52 @@ const chartOptions = computed(() => {
         bodyColor: props.darkMode ? '#E2E8F0' : '#2D3748',
         borderColor: props.darkMode ? '#2D3748' : '#E2E8F0',
         borderWidth: 1,
-        padding: window.innerWidth < 768 ? 8 : 10,
-        displayColors: true,
-        usePointStyle: true,
-        bodyFont: {
-          size: window.innerWidth < 768 ? 11 : 12
-        },
-        titleFont: {
-          size: window.innerWidth < 768 ? 12 : 14
-        },
-        maxWidth: window.innerWidth < 768 ? 200 : 300
+        padding: 10,
+        displayColors: true
       },
       title: {
         display: false
+      }
+    },
+    scales: {
+      x: {
+        ticks: {
+          color: props.darkMode ? '#E2E8F0' : '#2D3748',
+          callback: (value) => formatSignedBillions(value)
+        },
+        grid: {
+          color: props.darkMode ? '#4A5568' : '#E2E8F0'
+        },
+        title: {
+          display: true,
+          text: i18nText('chartsPanel.axis.amountLabel', 'Billions of Dollars'),
+          color: props.darkMode ? '#E2E8F0' : '#2D3748'
+        }
+      },
+      y: {
+        ticks: {
+          display: viewportWidth.value > 768,
+          color: props.darkMode ? '#E2E8F0' : '#2D3748',
+          autoSkip: false,
+          font: { size: 11 }
+        },
+        grid: {
+          display: false
+        }
       }
     }
   };
 });
 
-// Handle responsive legend and tooltip
-const updateResponsiveSettings = () => {
-  const isMobile = window.innerWidth < 768;
-  chartOptions.value.plugins.legend.position = isMobile ? 'bottom' : 'right';
-  chartOptions.value.plugins.legend.labels.font.size = isMobile ? 10 : 12;
-  chartOptions.value.plugins.legend.labels.boxWidth = isMobile ? 12 : 15;
-  chartOptions.value.plugins.legend.labels.padding = isMobile ? 10 : 15;
-  chartOptions.value.plugins.tooltip.padding = isMobile ? 8 : 10;
-  chartOptions.value.plugins.tooltip.bodyFont.size = isMobile ? 11 : 12;
-  chartOptions.value.plugins.tooltip.titleFont.size = isMobile ? 12 : 14;
-  chartOptions.value.plugins.tooltip.maxWidth = isMobile ? 200 : 300;
-};
-
-// Watch for spending changes to update the chart
-watch(totalSpending, () => {
-  // Chart will automatically update due to reactivity
-}, { deep: true });
-
-// Watch for dark mode changes
-watch(() => props.darkMode, () => {
-  // Update chart colors for dark mode
-  chartOptions.value.plugins.legend.labels.color = props.darkMode ? '#E2E8F0' : '#2D3748';
-  chartOptions.value.plugins.tooltip.backgroundColor = props.darkMode ? '#4A5568' : '#FFFFFF';
-  chartOptions.value.plugins.tooltip.titleColor = props.darkMode ? '#E2E8F0' : '#2D3748';
-  chartOptions.value.plugins.tooltip.bodyColor = props.darkMode ? '#E2E8F0' : '#2D3748';
-  chartOptions.value.plugins.tooltip.borderColor = props.darkMode ? '#2D3748' : '#E2E8F0';
-  chartData.value.datasets[0].borderColor = props.darkMode ? '#2D3748' : '#FFFFFF';
-}, { immediate: true });
-
-// Set up resize listener for responsive settings
 onMounted(() => {
-  window.addEventListener('resize', updateResponsiveSettings);
-  updateResponsiveSettings(); // Initial setup
-  
-  // Safely mount the chart after a short delay to ensure DOM is ready
-  setTimeout(() => {
-    chartMounted.value = true;
-    console.log('Chart mounted');
-  }, 50);
+  chartMounted.value = true;
+  updateViewportWidth();
+  window.addEventListener('resize', updateViewportWidth);
 });
 
-// Clean up event listener and chart resources
 onUnmounted(() => {
-  window.removeEventListener('resize', updateResponsiveSettings);
-  
-  // Ensure chart is unmounted before component is destroyed
   chartMounted.value = false;
-  console.log('Chart unmounted');
+  window.removeEventListener('resize', updateViewportWidth);
 });
 </script>
 
@@ -295,16 +278,64 @@ onUnmounted(() => {
   font-size: 1.25rem;
   font-weight: 600;
   color: #2d3748;
-  margin-bottom: 1rem;
+  margin-bottom: 0.35rem;
   text-align: center;
   width: 100%;
 }
 
+.chart-note {
+  margin: 0 0 1rem;
+  color: #4a5568;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .chart-container {
   width: 100%;
-  height: 100%;
-  min-height: 300px;
   position: relative;
+}
+
+.chart-canvas {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-canvas :deep(canvas) {
+  max-width: 100% !important;
+}
+
+.signed-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.signed-breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.signed-breakdown-name {
+  min-width: 0;
+}
+
+.signed-breakdown-amount {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.signed-breakdown-amount.negative {
+  color: #c53030;
+  font-weight: 600;
 }
 
 .no-data-message {
@@ -318,30 +349,18 @@ onUnmounted(() => {
   .spending-pie-chart {
     padding: 0.75rem;
   }
-  
+
   .chart-title {
     font-size: 1.1rem;
-    margin-bottom: 0.75rem;
   }
-  
-  .chart-container {
-    min-height: 250px;
-  }
-  
-  .no-data-message {
-    padding: 1.5rem;
-    font-size: 0.9rem;
-  }
-}
 
-@media (max-width: 600px) {
-  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
-    writing-mode: initial !important;
-    text-orientation: initial !important;
-    transform: none !important;
-    display: block !important;
-    white-space: normal !important;
-    word-break: break-word !important;
+  .chart-canvas {
+    min-height: 280px;
+  }
+
+  .signed-breakdown-item {
+    gap: 0.5rem;
+    font-size: 0.85rem;
   }
 }
 </style>

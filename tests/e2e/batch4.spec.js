@@ -113,6 +113,77 @@ test('unsupported presets, sentiment and projections stay present but disabled',
   await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
 });
 
+test('goal Auto-Balance closes a $0.1B revenue gap within the $0.05B tolerance', async ({ simulator: page }) => {
+  await openPanel(page, 'Goals');
+  await page.getByLabel('Enable Budget Goals').check();
+  const target = Number((current.revenueBillions + 0.1).toFixed(1));
+  await page.locator('#target-revenue').fill(String(target));
+  await page.locator('#target-revenue').blur();
+  await page.getByLabel('Auto-balance budget to match goal').check();
+  await expect.poll(async () => {
+    const revenue = Number((await page.locator('.budget-totals .revenue').innerText()).replace(/[^0-9.-]/g, ''));
+    return Math.abs(revenue - target);
+  }).toBeLessThanOrEqual(0.05);
+  await expect(page.locator('.goal-tracker')).not.toContainText(/could not meet the goal/i);
+});
+
+test('switching years disables both Auto-Balance modes and loads unmodified official actuals', async ({ simulator: page }) => {
+  await openPanel(page, 'Results');
+  await page.getByRole('checkbox', { name: 'Auto-Balance Budget' }).check();
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.spending, { timeout: 3000 });
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('radio', { name: '2023-2024', exact: true }).click();
+  const year = snapshot(2024);
+  await expect(page.getByRole('checkbox', { name: 'Auto-Balance Budget' })).not.toBeChecked();
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(year.revenue);
+  await expect(page.locator('.budget-totals .spending')).toHaveText(year.spending);
+  await expect(page.locator('.budget-changes-banner .change-count')).toHaveText('(0)');
+
+  await openPanel(page, 'Goals');
+  await page.getByLabel('Enable Budget Goals').check();
+  await page.locator('#target-deficit').fill('0');
+  await page.locator('#target-deficit').blur();
+  await page.getByLabel('Auto-balance budget to match goal').check();
+  await expect(page.getByLabel('Auto-balance budget to match goal')).toBeChecked();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('radio', { name: '2022-2023', exact: true }).click();
+  const earlier = snapshot(2023);
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(earlier.revenue);
+  await expect(page.locator('.budget-totals .spending')).toHaveText(earlier.spending);
+  await openPanel(page, 'Goals');
+  await expect(page.getByLabel('Auto-balance budget to match goal')).not.toBeChecked();
+  await openPanel(page, 'Results');
+  await expect(page.getByRole('checkbox', { name: 'Auto-Balance Budget' })).not.toBeChecked();
+});
+
+test('Analysis shows signed spending amounts and translated category labels', async ({ simulator: page }) => {
+  await page.getByRole('radio', { name: '2022-2023', exact: true }).click();
+  await openPanel(page, 'Analysis');
+  const chart = page.locator('.spending-pie-chart');
+  await expect(chart.locator('.chart-title')).toHaveText('Spending Breakdown');
+  await expect(chart.locator('.signed-breakdown')).toContainText('Quebec abatement');
+  await expect(chart.locator('.signed-breakdown')).toContainText('$-7.4B');
+  await expect(chart.locator('.signed-breakdown')).toContainText('COVID-19 income support for workers');
+  await expect(chart.locator('.signed-breakdown')).toContainText('$-3.5B');
+  await expect(chart.locator('canvas')).toBeVisible();
+  await page.locator('#simulator-language-switch').selectOption('fr');
+  await expect(chart.locator('.chart-title')).toHaveText('Répartition des dépenses');
+  await expect(chart.locator('.signed-breakdown')).toContainText('Abattement du Québec');
+  await expect(chart.locator('.signed-breakdown')).toContainText('Soutien du revenu lié à la COVID-19 pour les travailleurs');
+  await expect(chart.locator('.signed-breakdown')).not.toContainText('quebecAbatement');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const quebecAmount = chart.locator('.signed-breakdown-item').filter({ hasText: 'Abattement du Québec' }).locator('.signed-breakdown-amount');
+  await expect(quebecAmount).toBeVisible();
+  await expect(quebecAmount).toHaveText('$-7.4B');
+  await quebecAmount.scrollIntoViewIfNeeded();
+  await expect.poll(async () => {
+    const box = await quebecAmount.boundingBox();
+    return box ? box.x + box.width : Number.POSITIVE_INFINITY;
+  }).toBeLessThanOrEqual(390);
+  const amountBox = await quebecAmount.boundingBox();
+  expect(amountBox.x).toBeGreaterThanOrEqual(0);
+});
+
 test('a schema-2 share preview ignores supplied totals and applies only after consent', async ({ simulator: page }) => {
   const query = shareQuery({
     year: '2022',

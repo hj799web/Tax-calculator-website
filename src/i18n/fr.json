@@ -1554,8 +1554,12 @@
   },
   "chartsPanel": {
     "sections": {
-      "revenueSources": "Sources de recettes"
+      "revenueSources": "Sources de recettes",
+      "spendingBreakdown": "Répartition des dépenses"
     },
+    "spendingNote": "Les barres indiquent des milliards de dollars canadiens signés. Les montants négatifs sont des rajustements historiques, et non des parts d'un diagramme circulaire.",
+    "spendingEmpty": "Ajustez les curseurs de dépenses pour afficher la répartition.",
+    "spendingInvalid": "Données invalides",
     "buttons": {
       "expand": "Développer",
       "collapse": "Réduire"

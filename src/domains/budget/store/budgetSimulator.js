@@ -755,8 +755,47 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return true;
     },
 
+    disableAutoBalanceModes() {
+      this.autoBalanceActive = false;
+      this.simpleAutoBalanceActive = false;
+    },
+
     setCurrentYear(year) {
+      // A year change loads that year's official actuals. Leaving either
+      // Auto-Balance mode on would immediately rewrite those actuals.
+      this.disableAutoBalanceModes();
       this.applyFiscalYear(year, { resetControls: true });
+    },
+
+    adjustableRevenueIds() {
+      return [
+        'personalIncomeTax',
+        'corporateIncomeTax',
+        'nonResidentIncomeTax',
+        'gst',
+        'energyTaxes',
+        'otherExciseTaxes',
+        'customsDuties',
+        'eiPremiums',
+      ];
+    },
+
+    applyRevenueTowardTarget(targetRevenue) {
+      if (!Number.isFinite(targetRevenue)) return;
+      let guard = 0;
+      while (Math.abs(this.totalRevenue - targetRevenue) > 1e-8 && guard < 16) {
+        guard += 1;
+        const gap = targetRevenue - this.totalRevenue;
+        const source = this.adjustableRevenueIds()
+          .map(id => this.revenueSources[id])
+          .filter(item => item?.adjustable && item.base > 0)
+          .filter(item => (gap > 0 ? item.rate < item.maxRate : item.rate > item.minRate))
+          .sort((a, b) => b.base - a.base)[0];
+        if (!source) break;
+        const before = this.totalRevenue;
+        this.setRevenueRate(source.id, source.rate + gap / source.base);
+        if (Math.abs(this.totalRevenue - before) < 1e-12) break;
+      }
     },
 
     toggleGroupExpansion(groupId) {
@@ -795,15 +834,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         clampedRate = Math.min(source.maxRate, clampedRate);
       }
       
-      // Skip update if rate hasn't actually changed (lowered threshold for better tracking)
-      if (Math.abs(source.rate - clampedRate) < 0.001) {
-        console.log('%c[CHANGE DEBUG] Rate change too small, skipping:', 'background: #f39c12; color: white; padding: 2px 5px;', {
-          sourceId,
-          oldRate: source.rate,
-          newRate: clampedRate,
-          diff: Math.abs(source.rate - clampedRate),
-          threshold: 0.001
-        });
+      // Keep enough factor precision for Auto-Balance to close gaps within $0.05B.
+      // A 0.001 factor skip is about $0.25B on personal income tax.
+      const previousAmount = revenueLeafAmount(source);
+      const nextAmount = (Number(source.base) || 0) * clampedRate;
+      if (Math.abs(source.rate - clampedRate) < 1e-12 && Math.abs(nextAmount - previousAmount) < 1e-12) {
         return true;
       }
       
@@ -1045,16 +1080,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this._isBalancing = true;
       try {
         // Define priority order for revenue sources to adjust
-        const prioritySourceIds = [
-          'personalIncomeTax',
-          'corporateIncomeTax',
-          'nonResidentIncomeTax',
-          'gst',
-          'energyTaxes',
-          'otherExciseTaxes',
-          'customsDuties',
-          'eiPremiums',
-        ];
+        const prioritySourceIds = this.adjustableRevenueIds();
         
         // Retain the existing 70% first-choice rule, then use remaining capacity
         // in descending order. Fixed historical revenue lines stay unchanged.
@@ -1077,7 +1103,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           const target = (source.adjustedAmount + deficit) / source.base;
           this.setRevenueRate(source.id, Math.min(source.maxRate, target));
         }
-        if (Math.abs(this.surplus) <= tolerance) this.trackAutoBalance();
+        this.applyRevenueTowardTarget(this.totalSpending);
+        if (Math.abs(this.surplus) <= GOAL_ACHIEVEMENT_TOLERANCE) this.trackAutoBalance();
       } finally {
         this._isBalancing = false;
       }
@@ -1212,6 +1239,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         
         // Use the adjustRevenueProportionally helper method
         this.adjustRevenueProportionally(adjustmentNeeded, adjustableSources);
+
+        const impliedRevenueTarget = targetRevenue !== null
+          ? targetRevenue
+          : this.totalSpending - targetDeficit;
+        this.applyRevenueTowardTarget(impliedRevenueTarget);
 
         // Check if we achieved the target from the resulting figures, not from
         // the helper's 80% adjustment heuristic.
@@ -1483,8 +1515,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
     
     resetBudget() {
-      this.autoBalanceActive = false;
-      this.simpleAutoBalanceActive = false;
+      this.disableAutoBalanceModes();
       this.activePreset = null;
       this.badges = [];
       this.lastBadgeUpdate = Date.now();

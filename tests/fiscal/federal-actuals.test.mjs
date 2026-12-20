@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const data = JSON.parse(readFileSync(join(root, 'src/domains/budget/data/federalActuals2026.json'), 'utf8'));
+const official = JSON.parse(readFileSync(join(root, 'tests/fiscal/official-reference-2026-11-06.json'), 'utf8'));
 
 function sumReported(values) {
   return Object.values(values).reduce((total, value) => (value == null ? total : total + value), 0);
@@ -12,6 +13,16 @@ function sumReported(values) {
 
 assert.equal(data.sourceVintage, '2026-11-06');
 assert.equal(data.years.length, 5);
+assert.equal(official.years.length, 5);
+for (const officialYear of official.years) {
+  const appYear = data.years.find(entry => entry.year === officialYear.year);
+  assert.deepEqual(appYear.revenue, officialYear.revenue, `${officialYear.fiscalYear} official revenue`);
+  assert.deepEqual(appYear.expense, officialYear.expense, `${officialYear.fiscalYear} official expense`);
+  assert.equal(appYear.totalRevenue, officialYear.totalRevenue);
+  assert.equal(appYear.totalExpense, officialYear.totalExpense);
+  assert.equal(appYear.budgetBalance, officialYear.budgetBalance);
+  assert.equal(appYear.closingFederalDebt, officialYear.closingFederalDebt);
+}
 
 let previousClose = null;
 for (const year of data.years) {

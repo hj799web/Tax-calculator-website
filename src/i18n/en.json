@@ -973,8 +973,12 @@
     },
     "chartsPanel": {
       "sections": {
-        "revenueSources": "Revenue Sources"
+        "revenueSources": "Revenue Sources",
+        "spendingBreakdown": "Spending Breakdown"
       },
+      "spendingNote": "Bars show signed CAD billions. Negative amounts are historical offsets, not pie slices.",
+      "spendingEmpty": "Adjust spending sliders to view the breakdown.",
+      "spendingInvalid": "Invalid data",
       "buttons": {
         "expand": "Expand",
         "collapse": "Collapse"

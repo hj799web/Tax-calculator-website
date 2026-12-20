@@ -213,8 +213,8 @@
     <div class="chart-section">
       <div class="section-header">
         <h2 class="section-title">
-          <span class="material-icons icon">donut_large</span>
-          Spending Breakdown
+          <span class="material-icons icon">bar_chart</span>
+          {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
         </h2>
         <button 
           class="toggle-button" 
