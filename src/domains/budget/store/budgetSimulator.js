@@ -1815,10 +1815,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         // they are compatible only if the revenue target also produces the deficit.
         let adjustmentNeeded = 0;
         if (targetRevenue !== null && targetDeficit !== null) {
-          const revenueForDeficit = this.totalSpending - targetDeficit;
-          adjustmentNeeded = Math.abs(revenueForDeficit - targetRevenue) <= 0.5
-            ? revenueAdjustmentNeeded
-            : revenueAdjustmentNeeded;
+          // Revenue adjustments can satisfy both goals only when the revenue
+          // target also produces the deficit target. Otherwise follow the
+          // revenue goal and judge achievement from the resulting figures.
+          adjustmentNeeded = revenueAdjustmentNeeded;
         } else if (targetRevenue !== null) {
           adjustmentNeeded = revenueAdjustmentNeeded;
         } else if (targetDeficit !== null) {

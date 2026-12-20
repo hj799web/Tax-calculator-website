@@ -464,8 +464,12 @@ function handleAutoBalanceChange() {
     }
 
     emit('autoBalanceToggled', true);
-    const revenueMissed = hasRevenueGoal && Math.abs(currentRevenue.value - normalizedRevenue) > 0.5;
-    const deficitMissed = hasDeficitGoal && Math.abs(currentDeficit.value - normalizedDeficit) > 0.5;
+    // Read store totals after Auto-Balance. Props can still hold the pre-balance figures
+    // until the parent re-renders.
+    const actualRevenue = budgetStore.totalRevenue;
+    const actualDeficit = budgetStore.totalSpending - actualRevenue;
+    const revenueMissed = hasRevenueGoal && Math.abs(actualRevenue - normalizedRevenue) > 0.5;
+    const deficitMissed = hasDeficitGoal && Math.abs(actualDeficit - normalizedDeficit) > 0.5;
     if (revenueMissed || deficitMissed) {
       autoBalanceMessage.value = i18nText(
         'simulator.goals.messages.autoBalanceIncomplete',

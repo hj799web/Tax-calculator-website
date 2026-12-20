@@ -65,6 +65,8 @@ test.describe('Goals', () => {
       const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
       return Math.abs(spending - revenue);
     }).toBeLessThanOrEqual(0.5);
+    await expect(goalStatus(page)).toHaveText(/On Target/);
+    await expect(page.locator('.goal-tracker')).not.toContainText(/could not meet the goal/i);
   });
 
   test('a deficit above target is not reported as a surplus', async ({ simulator: page }) => {
@@ -103,6 +105,33 @@ test.describe('Goals', () => {
     await expect(page.locator('.goal-tracker')).toContainText(/Deficit is too large/i);
     await expect(page.locator('.goal-tracker')).toContainText('$66.1B');
     await expect(page.locator('.goal-tracker')).toContainText('$39.0B');
+  });
+
+  test('compatible simultaneous goals can both be met by Auto-Balance', async ({ simulator: page }) => {
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$492.9B');
+    await setGoal(page, 'revenue', 472.9);
+    await setGoal(page, 'deficit', 20);
+    await page.getByLabel('Auto-balance budget to match goal').check();
+    await expect(page.locator('.budget-totals .revenue')).toHaveText('$472.9B');
+    await expect(page.locator('.budget-totals .deficit')).toHaveText('$20.0B');
+    await expect(page.locator('.goal-tracker')).toContainText('Revenue Goal:');
+    await expect(page.locator('.goal-tracker')).toContainText('On Target');
+    await expect(page.locator('.goal-tracker')).not.toContainText(/could not meet the goal/i);
+    await expect(page.locator('.goal-tracker')).not.toContainText(/Under Target|Over Target|too large|too small|instead of/i);
+  });
+
+  test('incompatible simultaneous goals are not reported as achieved', async ({ simulator: page }) => {
+    await setGoal(page, 'revenue', 500);
+    await setGoal(page, 'deficit', 20);
+    await page.getByLabel('Auto-balance budget to match goal').check();
+    const totals = page.locator('.budget-totals .revenue, .budget-totals .spending');
+    await expect.poll(async () => {
+      const [revenue, spending] = (await totals.allInnerTexts()).map(s => Number(s.slice(1, -1)));
+      return Math.abs(spending - revenue - 20);
+    }).toBeGreaterThan(0.5);
+    await expect(page.locator('.goal-tracker')).toContainText(/could not meet the goal/i);
+    await expect(page.locator('.goal-tracker')).toContainText(/instead of a deficit|too large|too small/i);
+    await expect(page.locator('.goal-tracker')).not.toContainText('Your budget is right on target!');
   });
 
   test('an unattainable revenue goal stops at adjustment limits', async ({ simulator: page }) => {
@@ -174,6 +203,30 @@ test.describe('Goals', () => {
     await openPanel(page, 'Goals');
     await expect(page.locator('#target-deficit')).toHaveValue('20');
     await expect(goalStatus(page)).toHaveText(/too small/i);
+  });
+
+  test('Reset keeps active goals and classifies them from the resulting totals', async ({ simulator: page }) => {
+    await setGoal(page, 'deficit', 20);
+    await openPanel(page, 'Spending');
+    await page.locator('#spending-healthcare').press('Home');
+    await expect(page.locator('.budget-totals .spending')).toHaveText('$442.5B');
+    await openPanel(page, 'Results');
+    await page.getByRole('button', { name: 'Reset Budget' }).click();
+    const spending = Number((await page.locator('.budget-totals .spending').innerText()).slice(1, -1));
+    const revenue = Number((await page.locator('.budget-totals .revenue').innerText()).slice(1, -1));
+    const deficit = spending - revenue;
+    await openPanel(page, 'Goals');
+    await expect(page.getByLabel('Enable Budget Goals')).toBeChecked();
+    await expect(page.locator('#target-deficit')).toHaveValue('20');
+    if (Math.abs(deficit - 20) <= 0.05) {
+      await expect(goalStatus(page)).toHaveText(/On Target/);
+    } else if (deficit > 20) {
+      await expect(goalStatus(page)).toHaveText(/too large/i);
+    } else if (deficit >= 0) {
+      await expect(goalStatus(page)).toHaveText(/too small/i);
+    } else {
+      await expect(goalStatus(page)).toHaveText(/deficit instead of a surplus|surplus/i);
+    }
   });
 
   test('opening a shared budget keeps active goals and reclassifies them from applied totals', async ({ simulator: page }) => {
