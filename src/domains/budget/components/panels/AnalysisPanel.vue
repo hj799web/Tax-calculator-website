@@ -3,12 +3,16 @@
     <section class="charts">
       <AsyncChartsPanel />
     </section>
+    <section class="explorer">
+      <HistoricalPortfolioExplorer />
+    </section>
     <!-- Multi-year projections moved to Projections and Assumptions tabs -->
   </div>
 </template>
 
 <script setup>
 import { defineAsyncComponent } from 'vue';
+import HistoricalPortfolioExplorer from '@/domains/budget/components/HistoricalPortfolioExplorer.vue';
 
 const AsyncChartsPanel = defineAsyncComponent({
   loader: () => import('@/domains/budget/components/BudgetChartsPanel.vue'),
@@ -19,5 +23,5 @@ const AsyncChartsPanel = defineAsyncComponent({
 
 <style scoped>
 .analysis { display: grid; gap: 12px; }
-.charts, .projections { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; }
+.charts, .projections, .explorer { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; }
 </style>

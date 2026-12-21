@@ -26,13 +26,20 @@
       :fiscal-chaos="fiscalChaos"
       @update:selected-groups="selectedGroups = $event"
     />
-    <p
+    <div
       v-if="budgetStore.legacyStateNotice"
       class="legacy-state-notice"
       role="status"
     >
-      {{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model could not be restored. The selected year now starts from official actuals.') }}
-    </p>
+      <p>{{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model is still stored. The selected year now starts from official actuals. Your previous save will stay until you reset or replace it.') }}</p>
+      <button
+        type="button"
+        class="legacy-replace-button"
+        @click="budgetStore.replaceLegacySave(); budgetStore.syncToLocalStorage()"
+      >
+        {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
+      </button>
+    </div>
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
     <div
@@ -2090,6 +2097,28 @@ input:focus, select:focus, textarea:focus {
 
 .site-logo:hover {
   transform: scale(1.05);
+}
+
+.legacy-state-notice {
+  margin: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #2d3748;
+}
+
+.legacy-state-notice p {
+  margin: 0 0 0.5rem;
+}
+
+.legacy-replace-button {
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #2d3748;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
 }
 
 /* Sub Navigation Styles */

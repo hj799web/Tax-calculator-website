@@ -801,7 +801,11 @@
         "subcategoriesTitle": "Subcategories",
         "loansSubTitle": "Loans, Investments & Advances Subcategories",
         "governmentOperationsIntro": "Government operations include administrative functions, transfers, and other essential government services.",
-        "taxExpendituresIntro": "Adjust tax credits and deductions to see their impact on federal revenue. Reducing credits increases revenue, while expanding them decreases revenue."
+        "taxExpendituresIntro": "Adjust tax credits and deductions to see their impact on federal revenue. Reducing credits increases revenue, while expanding them decreases revenue.",
+        "programIntro": "Direct program lines show other program expenses for each portfolio. They are not the portfolio’s total historical spending. Canada Health Transfer is listed separately with transfers to governments.",
+        "programSource": "Sources: Finance Canada Fiscal Reference Tables, November 2026, and Public Accounts of Canada Volume I.",
+        "frtLink": "Fiscal Reference Tables",
+        "publicAccountsLink": "Public Accounts of Canada"
       }
     },
     "presets": {
@@ -926,7 +930,10 @@
         "otherTransferPayments": "Other transfer payments",
         "otherDirectProgramExpenses": "Other direct program expenses",
         "publicDebtCharges": "Public debt charges",
-        "netActuarialLosses": "Net actuarial losses"
+        "netActuarialLosses": "Net actuarial losses",
+        "canadaHealthTransfer": "Canada Health Transfer",
+        "canadaSocialTransfer": "Canada Social Transfer",
+        "ops_remainingNet": "Remaining other program expenses"
       },
       "tax": {
         "expenditures": {
@@ -1090,7 +1097,10 @@
         "otherTransferPayments": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
         "otherDirectProgramExpenses": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
         "publicDebtCharges": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
-        "netActuarialLosses": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis."
+        "netActuarialLosses": "Official consolidated federal expense for the selected fiscal year, on the Public Accounts accrual basis.",
+        "canadaHealthTransfer": "Federal transfer to provinces and territories for health care. This is not the total cost of Canadian healthcare.",
+        "canadaSocialTransfer": "Federal transfer supporting post-secondary education, social assistance and social services, and related purposes. It is not an education-only amount.",
+        "ops_remainingNet": "The rest of official other program expenses after the selected portfolios. This remainder stays fixed."
       },
       "spending.subcategories": {
         "studentLoans": "Financial assistance for post-secondary education.",
@@ -1140,6 +1150,29 @@
         "employmentInsurancePremiums": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
         "pollutionPricingProceeds": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual.",
         "otherRevenue": "Official consolidated federal actual for the selected fiscal year. Adjustable lines use a relative factor indexed to 100% of that actual."
+      },
+      "portfolioExamples": {
+        "agricultureAgriFood": "Examples include farm income support, food-system programs, and agricultural research. These examples are illustrative and can cross portfolio lines.",
+        "canadianHeritage": "Examples include cultural institutions, heritage programs, and official-languages support.",
+        "crownIndigenousRelations": "Examples include treaty relationships, northern affairs, and claims processes. Claims and settlements are not recurring operating services.",
+        "environmentClimate": "Examples include weather services, air and water monitoring, and ecosystem protection.",
+        "globalAffairs": "Examples include diplomatic missions, consular services, trade, and international assistance.",
+        "health": "Examples include food and drug safety, disease surveillance, and public-health regulation. This is separate from the Canada Health Transfer.",
+        "immigration": "Examples include application processing, settlement, and citizenship services. Border security is a Public Safety activity.",
+        "indigenousServices": "Examples include community infrastructure and services for First Nations, Inuit, and Métis communities.",
+        "innovationScienceIndustry": "Examples include research grants and industrial programs. Research spending also occurs in other portfolios.",
+        "housingInfrastructureCommunities": "Examples include housing programs, community infrastructure, and related federal support.",
+        "justice": "Examples include justice administration, legal services, and related federal institutions.",
+        "nationalDefence": "Examples include defence readiness, military support, and disaster assistance. This line is not total defence spending.",
+        "publicSafety": "Examples include policing, corrections, emergency management, and national security.",
+        "publicServicesProcurement": "Examples include procurement and shared government services. This is not the whole federal payroll.",
+        "transport": "Examples include transport oversight, safety, and related infrastructure programs.",
+        "treasuryBoard": "Examples include public-service management and shared administrative oversight.",
+        "employmentWorkforce": "Examples include employment supports and workforce programs. Major transfers to persons are counted separately.",
+        "fisheriesOceans": "Examples include fisheries management, oceans protection, and related maritime services.",
+        "energyNaturalResources": "Examples include energy, forestry, mining, and earth-science programs.",
+        "veteransAffairs": "Examples include veterans’ benefits administration and related support services.",
+        "parliament": "Examples include the House of Commons, the Senate, and parliamentary administration."
       }
     },
     "sentiment": {
@@ -1253,12 +1286,26 @@
         }
       }
     },
-    "legacyStateNotice": "A saved budget from the previous simulator model could not be restored. The selected year now starts from official actuals.",
+    "legacyStateNotice": "A saved budget from the previous simulator model is still stored. The selected year now starts from official actuals. Your previous save will stay until you reset or replace it.",
     "yearChangeConfirm": "Changing the fiscal year will discard the current scenario edits and load that year’s official actuals. Continue?",
     "projectionsDisabled": "Multi-year projections are temporarily disabled until fiscal-year GDP and projection assumptions are independently verified.",
     "featureUnavailable": {
       "title": "Temporarily unavailable",
       "message": "This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions."
+    },
+    "legacyStateReplace": "Replace saved budget",
+    "portfolioExplorer": {
+      "title": "Historical portfolio spending",
+      "intro": "These official portfolio totals are a historical view of the same spending. They are not added to the simulated budget.",
+      "comparability": "Portfolio names and boundaries change by year, so these figures are not a constant-scope time series.",
+      "unavailable": "Unavailable",
+      "portfolio": "Portfolio",
+      "total": "Total historical spending",
+      "otherExpenses": "Other program expenses",
+      "majorTransfers": "Major transfers",
+      "otherTransfers": "Other transfers",
+      "debtCharges": "Debt charges",
+      "transferNote": "Other transfers in this table can overlap amounts already counted elsewhere. They are shown for historical context only."
     }
   },
   "terms": {

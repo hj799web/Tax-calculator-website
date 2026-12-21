@@ -1,0 +1,1202 @@
+{
+  "schemaVersion": 1,
+  "detailRevision": "2026-12-20",
+  "sourceVintage": "2026-11-06",
+  "retrievedOn": "2026-12-20",
+  "unit": "CAD millions, nominal",
+  "scope": "Public Accounts Volume I Table 3.6 external expenses by segment, consolidated accrual basis",
+  "status": "Verified transcription of published portfolio rows. Other transfers are informational only.",
+  "amountSource": "English Public Accounts tables",
+  "notes": [
+    "Use English Table 3.6 amounts. French pages supply official portfolio names.",
+    "Dashes are recorded as zero at published million-dollar precision.",
+    "otherTransfersAsPublished overlaps separately classified Fiscal Reference Tables items and must not enter scenario math.",
+    "Portfolio totals are an alternative classification of the same spending and must never be added to simulated totals.",
+    "See dev-notes/batch-4c/source-verification-2026-12-20.md for flagged French-table disagreements."
+  ],
+  "selectedIds": [
+    "agricultureAgriFood",
+    "canadianHeritage",
+    "crownIndigenousRelations",
+    "environmentClimate",
+    "globalAffairs",
+    "health",
+    "immigration",
+    "indigenousServices",
+    "innovationScienceIndustry",
+    "housingInfrastructureCommunities",
+    "justice",
+    "nationalDefence",
+    "publicSafety",
+    "publicServicesProcurement",
+    "transport",
+    "treasuryBoard",
+    "employmentWorkforce",
+    "fisheriesOceans",
+    "energyNaturalResources",
+    "veteransAffairs",
+    "parliament"
+  ],
+  "years": [
+    {
+      "year": 2022,
+      "fiscalYear": "2021-2022",
+      "publication": 2023,
+      "comparativeColumn": true,
+      "sourceTables": {
+        "segments": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2023/vol1/s3/charges-expenses-eng.html",
+        "audited": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2023/vol1/s2/efc-cfs-eng.html",
+        "segmentTable": "3.6",
+        "majorTransfersTable": "11",
+        "segmentTotalsTable": "14"
+      },
+      "canadaHealthTransfer": 45133,
+      "canadaSocialTransfer": 15474,
+      "healthAndSocialTransfersParent": 60607,
+      "otherDirectProgramExpensesParent": 124445,
+      "selectedOtherExpenses": 119840,
+      "remainingOtherExpenses": 4605,
+      "officialTotalExpenses": 503592,
+      "ministries": [
+        {
+          "id": "agricultureAgriFood",
+          "name": "Agriculture and Agri-Food",
+          "nameFr": "Agriculture et Agroalimentaire",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2223,
+          "otherExpenses": 1061,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3284
+        },
+        {
+          "id": "canadianHeritage",
+          "name": "Canadian Heritage",
+          "nameFr": "Patrimoine canadien",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1735,
+          "otherExpenses": 4031,
+          "publicDebtCharges": 8,
+          "totalExpenses": 5774
+        },
+        {
+          "id": "crownIndigenousRelations",
+          "name": "Crown-Indigenous Relations and Northern Affairs",
+          "nameFr": "Relations Couronne-Autochtones et Affaires du Nord",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 7766,
+          "otherExpenses": 6415,
+          "publicDebtCharges": 0,
+          "totalExpenses": 14181
+        },
+        {
+          "id": "environmentClimate",
+          "name": "Environment and Climate Change",
+          "nameFr": "Environnement et Changement climatique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 648,
+          "otherExpenses": 2085,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2733
+        },
+        {
+          "id": "globalAffairs",
+          "name": "Global Affairs",
+          "nameFr": "Affaires mondiales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 6185,
+          "otherExpenses": 2943,
+          "publicDebtCharges": 0,
+          "totalExpenses": 9128
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "nameFr": "Santé",
+          "majorTransfers": 2500,
+          "otherTransfersAsPublished": 2588,
+          "otherExpenses": 13050,
+          "publicDebtCharges": 0,
+          "totalExpenses": 18138
+        },
+        {
+          "id": "immigration",
+          "name": "Immigration, Refugees and Citizenship",
+          "nameFr": "Immigration, Réfugiés et Citoyenneté",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1770,
+          "otherExpenses": 2003,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3773
+        },
+        {
+          "id": "indigenousServices",
+          "name": "Indigenous Services",
+          "nameFr": "Services aux Autochtones",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 15916,
+          "otherExpenses": 6811,
+          "publicDebtCharges": 0,
+          "totalExpenses": 22727
+        },
+        {
+          "id": "innovationScienceIndustry",
+          "name": "Innovation, Science and Industry",
+          "nameFr": "Innovation, Sciences et Industrie",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 5635,
+          "otherExpenses": 3518,
+          "publicDebtCharges": 0,
+          "totalExpenses": 9153
+        },
+        {
+          "id": "housingInfrastructureCommunities",
+          "name": "Intergovernmental Affairs, Infrastructure and Communities",
+          "nameFr": "Affaires intergouvernementales, Infrastructure et Collectivités",
+          "majorTransfers": 2319,
+          "otherTransfersAsPublished": 8610,
+          "otherExpenses": 898,
+          "publicDebtCharges": 43,
+          "totalExpenses": 11870
+        },
+        {
+          "id": "justice",
+          "name": "Justice",
+          "nameFr": "Justice",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 518,
+          "otherExpenses": 1548,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2066
+        },
+        {
+          "id": "nationalDefence",
+          "name": "National Defence",
+          "nameFr": "Défense nationale",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 314,
+          "otherExpenses": 28829,
+          "publicDebtCharges": 67,
+          "totalExpenses": 29210
+        },
+        {
+          "id": "publicSafety",
+          "name": "Public Safety",
+          "nameFr": "Sécurité publique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 5557,
+          "otherExpenses": 14625,
+          "publicDebtCharges": 1,
+          "totalExpenses": 20183
+        },
+        {
+          "id": "publicServicesProcurement",
+          "name": "Public Services and Procurement",
+          "nameFr": "Services publics et Approvisionnement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 5,
+          "otherExpenses": 6045,
+          "publicDebtCharges": 124,
+          "totalExpenses": 6174
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "nameFr": "Transports",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1010,
+          "otherExpenses": 2860,
+          "publicDebtCharges": 44,
+          "totalExpenses": 3914
+        },
+        {
+          "id": "treasuryBoard",
+          "name": "Treasury Board",
+          "nameFr": "Conseil du Trésor",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 11698,
+          "publicDebtCharges": 0,
+          "totalExpenses": 11699
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment, Workforce Development and Disability Inclusion",
+          "nameFr": "Emploi, Développement de la main-d'œuvre et Inclusion des personnes en situation de handicap",
+          "majorTransfers": 118230,
+          "otherTransfersAsPublished": 12257,
+          "otherExpenses": 5387,
+          "publicDebtCharges": 0,
+          "totalExpenses": 135874
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 618,
+          "otherExpenses": 2178,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2796
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1306,
+          "otherExpenses": 2716,
+          "publicDebtCharges": 1,
+          "totalExpenses": 4023
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 43,
+          "otherExpenses": 391,
+          "publicDebtCharges": 0,
+          "totalExpenses": 434
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 748,
+          "publicDebtCharges": 0,
+          "totalExpenses": 750
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "fiscalYear": "2022-2023",
+      "publication": 2023,
+      "comparativeColumn": false,
+      "sourceTables": {
+        "segments": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2023/vol1/s3/charges-expenses-eng.html",
+        "audited": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2023/vol1/s2/efc-cfs-eng.html",
+        "segmentTable": "3.6",
+        "majorTransfersTable": "11",
+        "segmentTotalsTable": "14"
+      },
+      "canadaHealthTransfer": 47141,
+      "canadaSocialTransfer": 15938,
+      "healthAndSocialTransfersParent": 63079,
+      "otherDirectProgramExpensesParent": 129596,
+      "selectedOtherExpenses": 115656,
+      "remainingOtherExpenses": 13940,
+      "officialTotalExpenses": 483137,
+      "ministries": [
+        {
+          "id": "agricultureAgriFood",
+          "name": "Agriculture and Agri-Food",
+          "nameFr": "Agriculture et Agroalimentaire",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2300,
+          "otherExpenses": 1052,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3352
+        },
+        {
+          "id": "canadianHeritage",
+          "name": "Canadian Heritage",
+          "nameFr": "Patrimoine canadien",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1999,
+          "otherExpenses": 3986,
+          "publicDebtCharges": 12,
+          "totalExpenses": 5997
+        },
+        {
+          "id": "crownIndigenousRelations",
+          "name": "Crown-Indigenous Relations and Northern Affairs",
+          "nameFr": "Relations Couronne-Autochtones et Affaires du Nord",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 17001,
+          "otherExpenses": 9700,
+          "publicDebtCharges": 0,
+          "totalExpenses": 26701
+        },
+        {
+          "id": "environmentClimate",
+          "name": "Environment and Climate Change",
+          "nameFr": "Environnement et Changement climatique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 736,
+          "otherExpenses": 2471,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3207
+        },
+        {
+          "id": "globalAffairs",
+          "name": "Global Affairs",
+          "nameFr": "Affaires mondiales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 7090,
+          "otherExpenses": 3180,
+          "publicDebtCharges": 0,
+          "totalExpenses": 10270
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "nameFr": "Santé",
+          "majorTransfers": 1200,
+          "otherTransfersAsPublished": 2762,
+          "otherExpenses": 8184,
+          "publicDebtCharges": 0,
+          "totalExpenses": 12146
+        },
+        {
+          "id": "immigration",
+          "name": "Immigration, Refugees and Citizenship",
+          "nameFr": "Immigration, Réfugiés et Citoyenneté",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2795,
+          "otherExpenses": 2906,
+          "publicDebtCharges": 0,
+          "totalExpenses": 5701
+        },
+        {
+          "id": "indigenousServices",
+          "name": "Indigenous Services",
+          "nameFr": "Services aux Autochtones",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 17695,
+          "otherExpenses": 6141,
+          "publicDebtCharges": 0,
+          "totalExpenses": 23836
+        },
+        {
+          "id": "innovationScienceIndustry",
+          "name": "Innovation, Science and Industry",
+          "nameFr": "Innovation, Sciences et Industrie",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 6747,
+          "otherExpenses": 3591,
+          "publicDebtCharges": 0,
+          "totalExpenses": 10338
+        },
+        {
+          "id": "housingInfrastructureCommunities",
+          "name": "Intergovernmental Affairs, Infrastructure and Communities",
+          "nameFr": "Affaires intergouvernementales, Infrastructure et Collectivités",
+          "majorTransfers": 2270,
+          "otherTransfersAsPublished": 8295,
+          "otherExpenses": 1125,
+          "publicDebtCharges": 43,
+          "totalExpenses": 11733
+        },
+        {
+          "id": "justice",
+          "name": "Justice",
+          "nameFr": "Justice",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 595,
+          "otherExpenses": 1621,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2216
+        },
+        {
+          "id": "nationalDefence",
+          "name": "National Defence",
+          "nameFr": "Défense nationale",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1332,
+          "otherExpenses": 31255,
+          "publicDebtCharges": 66,
+          "totalExpenses": 32653
+        },
+        {
+          "id": "publicSafety",
+          "name": "Public Safety",
+          "nameFr": "Sécurité publique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 477,
+          "otherExpenses": 14289,
+          "publicDebtCharges": 1,
+          "totalExpenses": 14767
+        },
+        {
+          "id": "publicServicesProcurement",
+          "name": "Public Services and Procurement",
+          "nameFr": "Services publics et Approvisionnement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": -4,
+          "otherExpenses": 6279,
+          "publicDebtCharges": 119,
+          "totalExpenses": 6394
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "nameFr": "Transports",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1066,
+          "otherExpenses": 3649,
+          "publicDebtCharges": 47,
+          "totalExpenses": 4762
+        },
+        {
+          "id": "treasuryBoard",
+          "name": "Treasury Board",
+          "nameFr": "Conseil du Trésor",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 4897,
+          "publicDebtCharges": 0,
+          "totalExpenses": 4898
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment, Workforce Development and Disability Inclusion",
+          "nameFr": "Emploi, Développement de la main-d'œuvre et Inclusion des personnes en situation de handicap",
+          "majorTransfers": 92174,
+          "otherTransfersAsPublished": 11851,
+          "otherExpenses": 5908,
+          "publicDebtCharges": 0,
+          "totalExpenses": 109933
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 393,
+          "otherExpenses": 2693,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3086
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1606,
+          "otherExpenses": 1510,
+          "publicDebtCharges": 1,
+          "totalExpenses": 3117
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 48,
+          "otherExpenses": 408,
+          "publicDebtCharges": 0,
+          "totalExpenses": 456
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 811,
+          "publicDebtCharges": 0,
+          "totalExpenses": 813
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "fiscalYear": "2023-2024",
+      "publication": 2024,
+      "comparativeColumn": false,
+      "sourceTables": {
+        "segments": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2024/vol1/s3/charges-expenses-eng.html",
+        "audited": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2024/vol1/s2/efc-cfs-eng.html",
+        "segmentTable": "3.6",
+        "majorTransfersTable": "11",
+        "segmentTotalsTable": "14"
+      },
+      "canadaHealthTransfer": 49431,
+      "canadaSocialTransfer": 16417,
+      "healthAndSocialTransfersParent": 65848,
+      "otherDirectProgramExpensesParent": 140014,
+      "selectedOtherExpenses": 124365,
+      "remainingOtherExpenses": 15649,
+      "officialTotalExpenses": 521425,
+      "ministries": [
+        {
+          "id": "agricultureAgriFood",
+          "name": "Agriculture and Agri-Food",
+          "nameFr": "Agriculture et Agroalimentaire",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 4300,
+          "otherExpenses": 1124,
+          "publicDebtCharges": 0,
+          "totalExpenses": 5424
+        },
+        {
+          "id": "canadianHeritage",
+          "name": "Canadian Heritage",
+          "nameFr": "Patrimoine canadien",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1849,
+          "otherExpenses": 3166,
+          "publicDebtCharges": 12,
+          "totalExpenses": 5027
+        },
+        {
+          "id": "crownIndigenousRelations",
+          "name": "Crown-Indigenous Relations and Northern Affairs",
+          "nameFr": "Relations Couronne-Autochtones et Affaires du Nord",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 9588,
+          "otherExpenses": 11276,
+          "publicDebtCharges": 0,
+          "totalExpenses": 20864
+        },
+        {
+          "id": "environmentClimate",
+          "name": "Environment and Climate Change",
+          "nameFr": "Environnement et Changement climatique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1024,
+          "otherExpenses": 2823,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3847
+        },
+        {
+          "id": "globalAffairs",
+          "name": "Global Affairs",
+          "nameFr": "Affaires mondiales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 5225,
+          "otherExpenses": 3037,
+          "publicDebtCharges": 0,
+          "totalExpenses": 8262
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "nameFr": "Santé",
+          "majorTransfers": 4300,
+          "otherTransfersAsPublished": 2834,
+          "otherExpenses": 7511,
+          "publicDebtCharges": 0,
+          "totalExpenses": 14645
+        },
+        {
+          "id": "immigration",
+          "name": "Immigration, Refugees and Citizenship",
+          "nameFr": "Immigration, Réfugiés et Citoyenneté",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2981,
+          "otherExpenses": 3821,
+          "publicDebtCharges": 0,
+          "totalExpenses": 6802
+        },
+        {
+          "id": "indigenousServices",
+          "name": "Indigenous Services",
+          "nameFr": "Services aux Autochtones",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 19636,
+          "otherExpenses": 4249,
+          "publicDebtCharges": 0,
+          "totalExpenses": 23885
+        },
+        {
+          "id": "innovationScienceIndustry",
+          "name": "Innovation, Science and Industry",
+          "nameFr": "Innovation, Sciences et Industrie",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 6871,
+          "otherExpenses": 3513,
+          "publicDebtCharges": 0,
+          "totalExpenses": 10384
+        },
+        {
+          "id": "housingInfrastructureCommunities",
+          "name": "Infrastructure and Communities",
+          "nameFr": "Infrastructure et Collectivités",
+          "majorTransfers": 2368,
+          "otherTransfersAsPublished": 10389,
+          "otherExpenses": 850,
+          "publicDebtCharges": 47,
+          "totalExpenses": 13654
+        },
+        {
+          "id": "justice",
+          "name": "Justice",
+          "nameFr": "Justice",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 671,
+          "otherExpenses": 1772,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2443
+        },
+        {
+          "id": "nationalDefence",
+          "name": "National Defence",
+          "nameFr": "Défense nationale",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1131,
+          "otherExpenses": 31868,
+          "publicDebtCharges": 64,
+          "totalExpenses": 33063
+        },
+        {
+          "id": "publicSafety",
+          "name": "Public Safety, Democratic Institutions and Intergovernmental Affairs",
+          "nameFr": "Sécurité publique, Institutions démocratiques et Affaires intergouvernementales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1759,
+          "otherExpenses": 17016,
+          "publicDebtCharges": 1,
+          "totalExpenses": 18776
+        },
+        {
+          "id": "publicServicesProcurement",
+          "name": "Public Services and Procurement",
+          "nameFr": "Services publics et Approvisionnement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 6775,
+          "publicDebtCharges": 108,
+          "totalExpenses": 6884
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "nameFr": "Transports",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1583,
+          "otherExpenses": 3725,
+          "publicDebtCharges": 48,
+          "totalExpenses": 5356
+        },
+        {
+          "id": "treasuryBoard",
+          "name": "Treasury Board",
+          "nameFr": "Conseil du Trésor",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 4955,
+          "publicDebtCharges": 0,
+          "totalExpenses": 4956
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 99941,
+          "otherTransfersAsPublished": 14474,
+          "otherExpenses": 9957,
+          "publicDebtCharges": 0,
+          "totalExpenses": 124372
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 565,
+          "otherExpenses": 3089,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3654
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2392,
+          "otherExpenses": 2423,
+          "publicDebtCharges": 1,
+          "totalExpenses": 4816
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 50,
+          "otherExpenses": 482,
+          "publicDebtCharges": 0,
+          "totalExpenses": 532
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 933,
+          "publicDebtCharges": 0,
+          "totalExpenses": 935
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "fiscalYear": "2024-2025",
+      "publication": 2026,
+      "comparativeColumn": true,
+      "sourceTables": {
+        "segments": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s3/charges-expenses-eng.html",
+        "audited": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s2/efc-cfs-eng.html",
+        "segmentTable": "3.6",
+        "majorTransfersTable": "10",
+        "segmentTotalsTable": "12"
+      },
+      "canadaHealthTransfer": 52070,
+      "canadaSocialTransfer": 16909,
+      "healthAndSocialTransfersParent": 68979,
+      "otherDirectProgramExpensesParent": 130454,
+      "selectedOtherExpenses": 120817,
+      "remainingOtherExpenses": 9637,
+      "officialTotalExpenses": 547299,
+      "ministries": [
+        {
+          "id": "agricultureAgriFood",
+          "name": "Agriculture and Agri-Food",
+          "nameFr": "Agriculture et Agroalimentaire",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2799,
+          "otherExpenses": 1154,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3953
+        },
+        {
+          "id": "canadianHeritage",
+          "name": "Canadian Heritage",
+          "nameFr": "Patrimoine canadien",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1848,
+          "otherExpenses": 3851,
+          "publicDebtCharges": 12,
+          "totalExpenses": 5711
+        },
+        {
+          "id": "crownIndigenousRelations",
+          "name": "Crown-Indigenous Relations and Northern Affairs",
+          "nameFr": "Relations Couronne-Autochtones et Affaires du Nord",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 12971,
+          "otherExpenses": -359,
+          "publicDebtCharges": 0,
+          "totalExpenses": 12612
+        },
+        {
+          "id": "environmentClimate",
+          "name": "Environment and Climate Change",
+          "nameFr": "Environnement et Changement climatique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1666,
+          "otherExpenses": 2748,
+          "publicDebtCharges": 0,
+          "totalExpenses": 4414
+        },
+        {
+          "id": "globalAffairs",
+          "name": "Global Affairs",
+          "nameFr": "Affaires mondiales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 6232,
+          "otherExpenses": 3212,
+          "publicDebtCharges": 0,
+          "totalExpenses": 9444
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "nameFr": "Santé",
+          "majorTransfers": 4300,
+          "otherTransfersAsPublished": 4665,
+          "otherExpenses": 5090,
+          "publicDebtCharges": 0,
+          "totalExpenses": 14055
+        },
+        {
+          "id": "immigration",
+          "name": "Immigration, Refugees and Citizenship",
+          "nameFr": "Immigration, Réfugiés et Citoyenneté",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3568,
+          "otherExpenses": 3758,
+          "publicDebtCharges": 0,
+          "totalExpenses": 7326
+        },
+        {
+          "id": "indigenousServices",
+          "name": "Indigenous Services",
+          "nameFr": "Services aux Autochtones",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 24858,
+          "otherExpenses": 1879,
+          "publicDebtCharges": 0,
+          "totalExpenses": 26737
+        },
+        {
+          "id": "innovationScienceIndustry",
+          "name": "Innovation, Science and Industry",
+          "nameFr": "Innovation, Sciences et Industrie",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 7292,
+          "otherExpenses": 3738,
+          "publicDebtCharges": 0,
+          "totalExpenses": 11030
+        },
+        {
+          "id": "housingInfrastructureCommunities",
+          "name": "Housing, Infrastructure and Communities",
+          "nameFr": "Logement, Infrastructure et Collectivités",
+          "majorTransfers": 2368,
+          "otherTransfersAsPublished": 10769,
+          "otherExpenses": 999,
+          "publicDebtCharges": 46,
+          "totalExpenses": 14182
+        },
+        {
+          "id": "justice",
+          "name": "Justice",
+          "nameFr": "Justice",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 938,
+          "otherExpenses": 2175,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3113
+        },
+        {
+          "id": "nationalDefence",
+          "name": "National Defence",
+          "nameFr": "Défense nationale",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1629,
+          "otherExpenses": 35913,
+          "publicDebtCharges": 63,
+          "totalExpenses": 37605
+        },
+        {
+          "id": "publicSafety",
+          "name": "Public Safety",
+          "nameFr": "Sécurité publique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1005,
+          "otherExpenses": 17781,
+          "publicDebtCharges": 1,
+          "totalExpenses": 18787
+        },
+        {
+          "id": "publicServicesProcurement",
+          "name": "Public Services and Procurement",
+          "nameFr": "Services publics et Approvisionnement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 0,
+          "otherExpenses": 6929,
+          "publicDebtCharges": 100,
+          "totalExpenses": 7029
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "nameFr": "Transports",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2089,
+          "otherExpenses": 3869,
+          "publicDebtCharges": 48,
+          "totalExpenses": 6006
+        },
+        {
+          "id": "treasuryBoard",
+          "name": "Treasury Board",
+          "nameFr": "Conseil du Trésor",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 11747,
+          "publicDebtCharges": 0,
+          "totalExpenses": 11748
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 111814,
+          "otherTransfersAsPublished": 8453,
+          "otherExpenses": 10057,
+          "publicDebtCharges": 0,
+          "totalExpenses": 130324
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries and Oceans",
+          "nameFr": "Pêches et Océans",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 703,
+          "otherExpenses": 1417,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2120
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Energy and Natural Resources",
+          "nameFr": "Énergie et Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3276,
+          "otherExpenses": 3417,
+          "publicDebtCharges": 1,
+          "totalExpenses": 6694
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 56,
+          "otherExpenses": 490,
+          "publicDebtCharges": 0,
+          "totalExpenses": 546
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 952,
+          "publicDebtCharges": 0,
+          "totalExpenses": 954
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "fiscalYear": "2025-2026",
+      "publication": 2026,
+      "comparativeColumn": false,
+      "sourceTables": {
+        "segments": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s3/charges-expenses-eng.html",
+        "audited": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s2/efc-cfs-eng.html",
+        "segmentTable": "3.6",
+        "majorTransfersTable": "10",
+        "segmentTotalsTable": "12"
+      },
+      "canadaHealthTransfer": 54662,
+      "canadaSocialTransfer": 17416,
+      "healthAndSocialTransfersParent": 72078,
+      "otherDirectProgramExpensesParent": 131041,
+      "selectedOtherExpenses": 108105,
+      "remainingOtherExpenses": 22936,
+      "officialTotalExpenses": 565728,
+      "ministries": [
+        {
+          "id": "agricultureAgriFood",
+          "name": "Agriculture and Agri-Food",
+          "nameFr": "Agriculture et Agroalimentaire",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2739,
+          "otherExpenses": 1260,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3999
+        },
+        {
+          "id": "canadianHeritage",
+          "name": "Canadian Heritage",
+          "nameFr": "Patrimoine canadien",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1916,
+          "otherExpenses": 3603,
+          "publicDebtCharges": 11,
+          "totalExpenses": 5530
+        },
+        {
+          "id": "crownIndigenousRelations",
+          "name": "Crown-Indigenous Relations and Northern Affairs",
+          "nameFr": "Relations Couronne-Autochtones et Affaires du Nord",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 8128,
+          "otherExpenses": 1356,
+          "publicDebtCharges": 0,
+          "totalExpenses": 9484
+        },
+        {
+          "id": "environmentClimate",
+          "name": "Environment and Climate Change",
+          "nameFr": "Environnement et Changement climatique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1874,
+          "otherExpenses": 2633,
+          "publicDebtCharges": 0,
+          "totalExpenses": 4507
+        },
+        {
+          "id": "globalAffairs",
+          "name": "Global Affairs",
+          "nameFr": "Affaires mondiales",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 6113,
+          "otherExpenses": 3301,
+          "publicDebtCharges": 0,
+          "totalExpenses": 9414
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "nameFr": "Santé",
+          "majorTransfers": 4300,
+          "otherTransfersAsPublished": 7329,
+          "otherExpenses": 4000,
+          "publicDebtCharges": 0,
+          "totalExpenses": 15629
+        },
+        {
+          "id": "immigration",
+          "name": "Immigration, Refugees and Citizenship",
+          "nameFr": "Immigration, Réfugiés et Citoyenneté",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3741,
+          "otherExpenses": 2381,
+          "publicDebtCharges": 0,
+          "totalExpenses": 6122
+        },
+        {
+          "id": "indigenousServices",
+          "name": "Indigenous Services",
+          "nameFr": "Services aux Autochtones",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 23760,
+          "otherExpenses": 1985,
+          "publicDebtCharges": 0,
+          "totalExpenses": 25745
+        },
+        {
+          "id": "innovationScienceIndustry",
+          "name": "Innovation, Science and Industry",
+          "nameFr": "Innovation, Sciences et Industrie",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 7893,
+          "otherExpenses": 3901,
+          "publicDebtCharges": 0,
+          "totalExpenses": 11794
+        },
+        {
+          "id": "housingInfrastructureCommunities",
+          "name": "Housing, Infrastructure and Communities",
+          "nameFr": "Logement, Infrastructure et Collectivités",
+          "majorTransfers": 2467,
+          "otherTransfersAsPublished": 11440,
+          "otherExpenses": 792,
+          "publicDebtCharges": 46,
+          "totalExpenses": 14745
+        },
+        {
+          "id": "justice",
+          "name": "Justice",
+          "nameFr": "Justice",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 984,
+          "otherExpenses": 1973,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2957
+        },
+        {
+          "id": "nationalDefence",
+          "name": "National Defence",
+          "nameFr": "Défense nationale",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3133,
+          "otherExpenses": 36168,
+          "publicDebtCharges": 60,
+          "totalExpenses": 39361
+        },
+        {
+          "id": "publicSafety",
+          "name": "Public Safety",
+          "nameFr": "Sécurité publique",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": -80,
+          "otherExpenses": 14712,
+          "publicDebtCharges": 0,
+          "totalExpenses": 14632
+        },
+        {
+          "id": "publicServicesProcurement",
+          "name": "Public Services and Procurement",
+          "nameFr": "Services publics et Approvisionnement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 0,
+          "otherExpenses": 6907,
+          "publicDebtCharges": 97,
+          "totalExpenses": 7004
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "nameFr": "Transports",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 988,
+          "otherExpenses": 4224,
+          "publicDebtCharges": 49,
+          "totalExpenses": 5261
+        },
+        {
+          "id": "treasuryBoard",
+          "name": "Treasury Board",
+          "nameFr": "Conseil du Trésor",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 5519,
+          "publicDebtCharges": 0,
+          "totalExpenses": 5520
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 119474,
+          "otherTransfersAsPublished": 12866,
+          "otherExpenses": 6381,
+          "publicDebtCharges": 0,
+          "totalExpenses": 138721
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries and Oceans",
+          "nameFr": "Pêches et Océans",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 873,
+          "otherExpenses": 2700,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3573
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Energy and Natural Resources",
+          "nameFr": "Énergie et Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3510,
+          "otherExpenses": 2897,
+          "publicDebtCharges": 1,
+          "totalExpenses": 6408
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 67,
+          "otherExpenses": 432,
+          "publicDebtCharges": 0,
+          "totalExpenses": 499
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 980,
+          "publicDebtCharges": 0,
+          "totalExpenses": 982
+        }
+      ]
+    }
+  ]
+}

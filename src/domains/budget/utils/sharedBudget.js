@@ -147,6 +147,7 @@ export function applySharedBudgetToStore(sharedData, budgetStore) {
   budgetStore.autoBalanceActive = false;
   budgetStore.simpleAutoBalanceActive = false;
   budgetStore.activePreset = null;
+  budgetStore.replaceLegacySave();
   budgetStore.restoreBudgetInputs(sharedData.inputs);
   budgetStore.updateBadges();
   budgetStore.recalculateTotals();

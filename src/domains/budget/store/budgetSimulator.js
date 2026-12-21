@@ -205,6 +205,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     ...createFiscalState(DEFAULT_FISCAL_YEAR),
     taxExpenditures: {},
     legacyStateNotice: false,
+    legacySavePreserved: false,
 
     // Budget goals and goal status
     budgetGoals: {
@@ -698,8 +699,14 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       if (saved && saved.schemaVersion === FISCAL_SCHEMA_VERSION && saved.dataVintage === FISCAL_DATA_VINTAGE) {
         this.restoreFromSavedState(saved);
       } else {
-        if (saved || (storedVersion && storedVersion !== '2.0')) this.legacyStateNotice = true;
-        this.applyFiscalYear(DEFAULT_FISCAL_YEAR, { resetControls: true });
+        if (saved || (storedVersion && storedVersion !== '2.0')) {
+          this.legacyStateNotice = true;
+          this.legacySavePreserved = true;
+        }
+        const savedYear = this.availableFiscalYears.some(option => option.value === saved?.currentYear)
+          ? saved.currentYear
+          : DEFAULT_FISCAL_YEAR;
+        this.applyFiscalYear(savedYear, { resetControls: true });
         this.rebuildBudgetAmounts();
       }
 
@@ -1525,7 +1532,13 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this.recalculateTotals();
       this.trackBudgetReset();
       this.setSentimentUpdateRequired(true);
+      this.replaceLegacySave();
       this.syncToLocalStorage();
+    },
+
+    replaceLegacySave() {
+      this.legacySavePreserved = false;
+      this.legacyStateNotice = false;
     },
 
     // Plain, complete input snapshot for persistence and explicit share application.
@@ -1561,6 +1574,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     syncToLocalStorage() {
+      if (this.legacySavePreserved) return false;
       try {
         this.isSaving = true;
         return budgetPersistence.save({
@@ -2047,7 +2061,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       // Search in main categories
       Object.values(this.spendingCategories).forEach((cat) => {
         if (cat.id === categoryId && !cat.isGroup) {
-          categoryName = cat.name;
+          categoryName = cat.displayNameEn || cat.name;
           baseAmount = cat.baseAmount || 0;  // Get base amount for dollar calculation
           category = SPENDING_CATEGORY_MAP[categoryId] || CHANGE_CATEGORIES.MAIN_SPENDING;
         }
@@ -2059,7 +2073,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         .forEach((group) => {
           const child = Object.values(group.children).find((c) => c.id === categoryId);
           if (child) {
-            categoryName = child.name;
+            categoryName = child.displayNameEn || child.name;
             baseAmount = child.baseAmount || 0;  // Get base amount for dollar calculation
             category = SPENDING_CATEGORY_MAP[categoryId] || CHANGE_CATEGORIES.MAIN_SPENDING;
           }
