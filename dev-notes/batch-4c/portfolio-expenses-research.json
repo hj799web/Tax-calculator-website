@@ -8,8 +8,9 @@
     "Use 2023 Public Accounts comparative restated 2022 and current 2023; 2024 current; 2026 comparative 2025 and current 2026. Portfolio boundaries change between publications; show period-specific official labels and comparability warnings.",
     "Other transfers as published in Table 3.6 include some separately identified FRT transfers such as pollution pricing proceeds returned. They are informational only; do not add to otherTransferPayments or make adjustable without a disjoint crosswalk.",
     "Total portfolio expenses include major transfers, debt charges and other expenses; do not add them to FRT totals. Other expenses in Table 3.6 exclude net actuarial losses; only proposedOperatingSplit feeds the parent otherDirectProgramExpenses.",
-    "Null indicates the exact split has not been transcribed and verified. Do not treat it as zero. Heritage and Treasury Board excluded from the proposed adjustable subset for all years to keep common coverage.",
-    "Remaining other expenses is a calculated residual within the same parent, not a distinct official program. It includes unselected portfolios, valuation adjustments and other remaining items."
+    "Remaining other expenses is a calculated residual within the same parent, not a distinct official program. It includes unselected portfolios, valuation adjustments and other remaining items.",
+    "All 21 selected portfolio rows have a reported split for all five years. Amounts shown as dashes in the source tables are recorded as zero at published million-dollar precision. Source translations are proposed UI translations; verify wording in the French Public Accounts.",
+    "2024–25 Crown-Indigenous Relations other expenses are negative (-359 million); the reported value must stay fixed and signed. The positive remaining net expense residual must also stay fixed pending decomposition of valuation adjustments. Do not scale these components."
   ],
   "records": [
     {
@@ -187,12 +188,63 @@
           "otherExpenses": 11698,
           "publicDebtCharges": 0,
           "totalExpenses": 11699
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment, Workforce Development and Disability Inclusion",
+          "nameFr": "Emploi, Développement de la main-d'œuvre et Inclusion des personnes en situation de handicap",
+          "majorTransfers": 118230,
+          "otherTransfersAsPublished": 12257,
+          "otherExpenses": 5387,
+          "publicDebtCharges": 0,
+          "totalExpenses": 135874
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 618,
+          "otherExpenses": 2178,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2796
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1306,
+          "otherExpenses": 2716,
+          "publicDebtCharges": 1,
+          "totalExpenses": 4023
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 43,
+          "otherExpenses": 391,
+          "publicDebtCharges": 0,
+          "totalExpenses": 434
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 748,
+          "publicDebtCharges": 0,
+          "totalExpenses": 750
         }
       ],
       "proposedOperatingSplit": {
         "parent": 124445,
         "selectedIds": [
           "agricultureAgriFood",
+          "canadianHeritage",
           "crownIndigenousRelations",
           "environmentClimate",
           "globalAffairs",
@@ -205,10 +257,16 @@
           "nationalDefence",
           "publicSafety",
           "publicServicesProcurement",
-          "transport"
+          "transport",
+          "treasuryBoard",
+          "employmentWorkforce",
+          "fisheriesOceans",
+          "energyNaturalResources",
+          "veteransAffairs",
+          "parliament"
         ],
-        "selectedTotal": 92691,
-        "remainingOtherExpenses": 31754
+        "selectedTotal": 119840,
+        "remainingOtherExpenses": 4605
       },
       "officialTotalExpenses": 503592
     },
@@ -387,12 +445,63 @@
           "otherExpenses": 4897,
           "publicDebtCharges": 0,
           "totalExpenses": 4898
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment, Workforce Development and Disability Inclusion",
+          "nameFr": "Emploi, Développement de la main-d'œuvre et Inclusion des personnes en situation de handicap",
+          "majorTransfers": 92174,
+          "otherTransfersAsPublished": 11851,
+          "otherExpenses": 5908,
+          "publicDebtCharges": 0,
+          "totalExpenses": 109933
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 393,
+          "otherExpenses": 2693,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3086
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1606,
+          "otherExpenses": 1510,
+          "publicDebtCharges": 1,
+          "totalExpenses": 3117
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 48,
+          "otherExpenses": 408,
+          "publicDebtCharges": 0,
+          "totalExpenses": 456
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 811,
+          "publicDebtCharges": 0,
+          "totalExpenses": 813
         }
       ],
       "proposedOperatingSplit": {
         "parent": 129596,
         "selectedIds": [
           "agricultureAgriFood",
+          "canadianHeritage",
           "crownIndigenousRelations",
           "environmentClimate",
           "globalAffairs",
@@ -405,10 +514,16 @@
           "nationalDefence",
           "publicSafety",
           "publicServicesProcurement",
-          "transport"
+          "transport",
+          "treasuryBoard",
+          "employmentWorkforce",
+          "fisheriesOceans",
+          "energyNaturalResources",
+          "veteransAffairs",
+          "parliament"
         ],
-        "selectedTotal": 95443,
-        "remainingOtherExpenses": 34153
+        "selectedTotal": 115656,
+        "remainingOtherExpenses": 13940
       },
       "officialTotalExpenses": 483137
     },
@@ -442,10 +557,10 @@
           "id": "canadianHeritage",
           "name": "Canadian Heritage",
           "nameFr": "Patrimoine canadien",
-          "majorTransfers": null,
-          "otherTransfersAsPublished": null,
-          "otherExpenses": null,
-          "publicDebtCharges": null,
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1849,
+          "otherExpenses": 3166,
+          "publicDebtCharges": 12,
           "totalExpenses": 5027
         },
         {
@@ -582,17 +697,68 @@
           "id": "treasuryBoard",
           "name": "Treasury Board",
           "nameFr": "Conseil du Trésor",
-          "majorTransfers": null,
-          "otherTransfersAsPublished": null,
-          "otherExpenses": null,
-          "publicDebtCharges": null,
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 1,
+          "otherExpenses": 4955,
+          "publicDebtCharges": 0,
           "totalExpenses": 4956
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 99941,
+          "otherTransfersAsPublished": 14474,
+          "otherExpenses": 9957,
+          "publicDebtCharges": 0,
+          "totalExpenses": 124372
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries, Oceans and the Canadian Coast Guard",
+          "nameFr": "Pêches, Océans et Garde côtière canadienne",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 565,
+          "otherExpenses": 3089,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3654
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Natural Resources",
+          "nameFr": "Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2392,
+          "otherExpenses": 2423,
+          "publicDebtCharges": 1,
+          "totalExpenses": 4816
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 50,
+          "otherExpenses": 482,
+          "publicDebtCharges": 0,
+          "totalExpenses": 532
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 933,
+          "publicDebtCharges": 0,
+          "totalExpenses": 935
         }
       ],
       "proposedOperatingSplit": {
         "parent": 140014,
         "selectedIds": [
           "agricultureAgriFood",
+          "canadianHeritage",
           "crownIndigenousRelations",
           "environmentClimate",
           "globalAffairs",
@@ -605,10 +771,16 @@
           "nationalDefence",
           "publicSafety",
           "publicServicesProcurement",
-          "transport"
+          "transport",
+          "treasuryBoard",
+          "employmentWorkforce",
+          "fisheriesOceans",
+          "energyNaturalResources",
+          "veteransAffairs",
+          "parliament"
         ],
-        "selectedTotal": 99360,
-        "remainingOtherExpenses": 40654
+        "selectedTotal": 124365,
+        "remainingOtherExpenses": 15649
       },
       "officialTotalExpenses": 521425
     },
@@ -787,12 +959,63 @@
           "otherExpenses": 11747,
           "publicDebtCharges": 0,
           "totalExpenses": 11748
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 111814,
+          "otherTransfersAsPublished": 8453,
+          "otherExpenses": 10057,
+          "publicDebtCharges": 0,
+          "totalExpenses": 130324
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries and Oceans",
+          "nameFr": "Pêches et Océans",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 703,
+          "otherExpenses": 1417,
+          "publicDebtCharges": 0,
+          "totalExpenses": 2120
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Energy and Natural Resources",
+          "nameFr": "Énergie et Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3276,
+          "otherExpenses": 3417,
+          "publicDebtCharges": 1,
+          "totalExpenses": 6694
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 56,
+          "otherExpenses": 490,
+          "publicDebtCharges": 0,
+          "totalExpenses": 546
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 952,
+          "publicDebtCharges": 0,
+          "totalExpenses": 954
         }
       ],
       "proposedOperatingSplit": {
         "parent": 130454,
         "selectedIds": [
           "agricultureAgriFood",
+          "canadianHeritage",
           "crownIndigenousRelations",
           "environmentClimate",
           "globalAffairs",
@@ -805,10 +1028,16 @@
           "nationalDefence",
           "publicSafety",
           "publicServicesProcurement",
-          "transport"
+          "transport",
+          "treasuryBoard",
+          "employmentWorkforce",
+          "fisheriesOceans",
+          "energyNaturalResources",
+          "veteransAffairs",
+          "parliament"
         ],
-        "selectedTotal": 88886,
-        "remainingOtherExpenses": 41568
+        "selectedTotal": 120817,
+        "remainingOtherExpenses": 9637
       },
       "officialTotalExpenses": 547299
     },
@@ -987,12 +1216,63 @@
           "otherExpenses": 5519,
           "publicDebtCharges": 0,
           "totalExpenses": 5520
+        },
+        {
+          "id": "employmentWorkforce",
+          "name": "Employment and Workforce Development",
+          "nameFr": "Emploi et Développement de la main-d'œuvre",
+          "majorTransfers": 119474,
+          "otherTransfersAsPublished": 12866,
+          "otherExpenses": 6381,
+          "publicDebtCharges": 0,
+          "totalExpenses": 138721
+        },
+        {
+          "id": "fisheriesOceans",
+          "name": "Fisheries and Oceans",
+          "nameFr": "Pêches et Océans",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 873,
+          "otherExpenses": 2700,
+          "publicDebtCharges": 0,
+          "totalExpenses": 3573
+        },
+        {
+          "id": "energyNaturalResources",
+          "name": "Energy and Natural Resources",
+          "nameFr": "Énergie et Ressources naturelles",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 3510,
+          "otherExpenses": 2897,
+          "publicDebtCharges": 1,
+          "totalExpenses": 6408
+        },
+        {
+          "id": "veteransAffairs",
+          "name": "Veterans Affairs",
+          "nameFr": "Anciens Combattants",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 67,
+          "otherExpenses": 432,
+          "publicDebtCharges": 0,
+          "totalExpenses": 499
+        },
+        {
+          "id": "parliament",
+          "name": "Parliament",
+          "nameFr": "Parlement",
+          "majorTransfers": 0,
+          "otherTransfersAsPublished": 2,
+          "otherExpenses": 980,
+          "publicDebtCharges": 0,
+          "totalExpenses": 982
         }
       ],
       "proposedOperatingSplit": {
         "parent": 131041,
         "selectedIds": [
           "agricultureAgriFood",
+          "canadianHeritage",
           "crownIndigenousRelations",
           "environmentClimate",
           "globalAffairs",
@@ -1005,10 +1285,16 @@
           "nationalDefence",
           "publicSafety",
           "publicServicesProcurement",
-          "transport"
+          "transport",
+          "treasuryBoard",
+          "employmentWorkforce",
+          "fisheriesOceans",
+          "energyNaturalResources",
+          "veteransAffairs",
+          "parliament"
         ],
-        "selectedTotal": 85593,
-        "remainingOtherExpenses": 45448
+        "selectedTotal": 108105,
+        "remainingOtherExpenses": 22936
       },
       "officialTotalExpenses": 565728
     }
