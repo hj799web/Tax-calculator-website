@@ -5,6 +5,15 @@ export const FISCAL_SCHEMA_VERSION = 3;
 export const FISCAL_DATA_VINTAGE = federalActuals.sourceVintage;
 export const PORTFOLIO_DETAIL_REVISION = portfolioExpenses.detailRevision;
 export const DEFAULT_FISCAL_YEAR = 2026;
+
+export function isCompatibleFiscalPayload(saved) {
+  return Boolean(
+    saved
+    && saved.schemaVersion === FISCAL_SCHEMA_VERSION
+    && saved.dataVintage === FISCAL_DATA_VINTAGE
+    && saved.portfolioDetailRevision === PORTFOLIO_DETAIL_REVISION
+  );
+}
 export const RELATIVE_FACTOR_MIN = 0;
 export const RELATIVE_FACTOR_MAX = 2;
 export const RELATIVE_FACTOR_NEUTRAL = 1;

@@ -2527,6 +2527,7 @@
       "message": "Cette fonction est temporairement désactivée jusqu'à ce qu'elle puisse utiliser la base fiscale officielle sans hypothèses non étayées."
     },
     "legacyStateReplace": "Remplacer le budget enregistré",
+    "sharedBudgetLegacyConfirm": "Appliquer ce budget partagé remplacera le budget enregistré selon l’ancien modèle. Continuer?",
     "portfolioExplorer": {
       "title": "Dépenses historiques par portefeuille",
       "intro": "Ces totaux officiels par portefeuille sont une vue historique des mêmes dépenses. Ils ne s’ajoutent pas au budget simulé.",

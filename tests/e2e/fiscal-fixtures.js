@@ -1,7 +1,7 @@
 const official = require('../fiscal/official-reference-2026-11-06.json');
 const portfolio = require('../fiscal/portfolio-expenses-reference.json');
 
-const SCHEMA = { v: '3', vintage: official.sourceVintage };
+const SCHEMA = { v: '3', vintage: official.sourceVintage, detail: portfolio.detailRevision };
 
 function billions(millions) {
   return millions / 1000;

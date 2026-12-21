@@ -966,7 +966,7 @@ const financeMinisterErrorMessage = ref('');
 // Preview first: opening a link must not overwrite a recipient's autosaved budget.
 watch(() => route.query, query => {
   const hasBudget = (route.meta.isSharedBudget && ('year' in query || 'v' in query)) || Object.keys(query).some(key =>
-    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt', 'v', 'vintage'].includes(key));
+    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt', 'v', 'vintage', 'detail'].includes(key));
   isSharedBudget.value = hasBudget;
   sharedBudgetData.value = hasBudget ? parseSharedBudgetParams(query) : null;
   showSharedBudgetModal.value = hasBudget;
@@ -1135,7 +1135,16 @@ const getBadgeExplanationByName = (name) => {
 // No longer needed, logic replaced by sharedBudget.js utility
 
 const handleApplySharedBudget = () => {
-  if (sharedBudgetData.value) applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
+  if (!sharedBudgetData.value) return;
+  if (budgetStore.legacySavePreserved) {
+    const confirmed = window.confirm(t(
+      'simulator.sharedBudgetLegacyConfirm',
+      'Applying this shared budget will replace the saved budget from the previous simulator model. Continue?'
+    ));
+    if (!confirmed) return;
+  }
+  applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
+  closeSharedBudget();
 };
 
 // Both Apply and Cancel close the preview. Drop the share parameters so a

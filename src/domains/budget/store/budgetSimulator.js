@@ -10,6 +10,8 @@ import {
   DEFAULT_FISCAL_YEAR,
   FISCAL_DATA_VINTAGE,
   FISCAL_SCHEMA_VERSION,
+  PORTFOLIO_DETAIL_REVISION,
+  isCompatibleFiscalPayload,
   RELATIVE_FACTOR_MAX,
   RELATIVE_FACTOR_MIN,
   RELATIVE_FACTOR_NEUTRAL,
@@ -696,7 +698,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         storedVersion = null;
       }
       const saved = budgetPersistence.load(null);
-      if (saved && saved.schemaVersion === FISCAL_SCHEMA_VERSION && saved.dataVintage === FISCAL_DATA_VINTAGE) {
+      if (isCompatibleFiscalPayload(saved)) {
         this.restoreFromSavedState(saved);
       } else {
         if (saved || (storedVersion && storedVersion !== '2.0')) {
@@ -1566,6 +1568,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return {
         schemaVersion: FISCAL_SCHEMA_VERSION,
         dataVintage: FISCAL_DATA_VINTAGE,
+        portfolioDetailRevision: PORTFOLIO_DETAIL_REVISION,
         currentYear: this.currentYear,
         revenueSources,
         spendingCategories,
@@ -1609,7 +1612,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         validInputs = false;
         return false;
       };
-      if (saved.schemaVersion !== FISCAL_SCHEMA_VERSION || saved.dataVintage !== FISCAL_DATA_VINTAGE) {
+      if (!isCompatibleFiscalPayload(saved)) {
         validInputs = false;
       }
       const year = this.availableFiscalYears.some(option => option.value === saved.currentYear)

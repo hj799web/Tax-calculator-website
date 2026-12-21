@@ -1294,6 +1294,7 @@
       "message": "This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions."
     },
     "legacyStateReplace": "Replace saved budget",
+    "sharedBudgetLegacyConfirm": "Applying this shared budget will replace the saved budget from the previous simulator model. Continue?",
     "portfolioExplorer": {
       "title": "Historical portfolio spending",
       "intro": "These official portfolio totals are a historical view of the same spending. They are not added to the simulated budget.",

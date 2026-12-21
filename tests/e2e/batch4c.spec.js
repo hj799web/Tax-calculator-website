@@ -96,6 +96,100 @@ test('schema-2 saves stay stored until the user replaces them', async ({ simulat
   await page.getByRole('button', { name: 'Replace saved budget' }).click();
   const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
   expect(replaced.data.schemaVersion).toBe(3);
+  expect(replaced.data.portfolioDetailRevision).toBe('2026-12-20');
+});
+
+test('schema-3 saves without the current portfolio detail revision stay stored', async ({ simulator: page }) => {
+  await openPanel(page, 'Spending');
+  await page.locator('#spending-oldAgeSecurity').press('PageDown');
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('budget-simulator-state'))
+      ?.data.spendingCategories.majorTransfersToPersons.children.oldAgeSecurity.adjustmentFactor
+  )).toBe(0.8);
+  const currentSave = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(currentSave.data.schemaVersion).toBe(3);
+  expect(currentSave.data.portfolioDetailRevision).toBe('2026-12-20');
+
+  for (const revision of [undefined, '2026-01-01']) {
+    const stale = structuredClone(currentSave);
+    if (revision === undefined) delete stale.data.portfolioDetailRevision;
+    else stale.data.portfolioDetailRevision = revision;
+    await page.evaluate(payload => {
+      localStorage.setItem('budget-simulator-state', JSON.stringify(payload));
+    }, stale);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.legacy-state-notice')).toBeVisible();
+    await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+    expect(stored.data.spendingCategories.majorTransfersToPersons.children.oldAgeSecurity.adjustmentFactor).toBe(0.8);
+    expect(stored.data.portfolioDetailRevision).toBe(revision);
+  }
+});
+
+test('share links missing or mismatching the portfolio detail revision cannot be applied', async ({ simulator: page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify({
+      version: '2.0',
+      timestamp: Date.now(),
+      data: { schemaVersion: 2, dataVintage: '2026-11-06', currentYear: 2026 },
+    }));
+  });
+  const before = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+  const modal = page.locator('.shared-budget-modal');
+  for (const query of [
+    'v=3&vintage=2026-11-06&year=2026&s_oldAgeSecurity=0',
+    'v=3&vintage=2026-11-06&detail=2026-01-01&year=2026&s_oldAgeSecurity=0',
+  ]) {
+    await page.goto(`/#/budget-simulator?${query}`, { waitUntil: 'domcontentloaded' });
+    await expect(modal.getByRole('alert'), query).toContainText('Your budget has not changed');
+    await expect(modal.locator('.apply-button')).toHaveCount(0);
+    await modal.getByRole('button', { name: 'Close modal' }).click();
+    expect(await page.evaluate(() => localStorage.getItem('budget-simulator-state')), query).toBe(before);
+  }
+});
+
+test('applying a shared budget over a preserved legacy save requires confirmation', async ({ simulator: page }) => {
+  const legacy = {
+    version: '2.0',
+    timestamp: Date.now(),
+    data: {
+      schemaVersion: 2,
+      dataVintage: '2026-11-06',
+      currentYear: 2026,
+      spendingCategories: {
+        majorTransfersToGovernments: {
+          children: { healthAndSocialTransfers: { adjustmentFactor: 0 } },
+        },
+      },
+    },
+  };
+  await page.evaluate(payload => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify(payload));
+  }, legacy);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  const before = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+
+  await page.goto('/#/budget-simulator?v=3&vintage=2026-11-06&detail=2026-12-20&year=2026&s_oldAgeSecurity=0', { waitUntil: 'domcontentloaded' });
+  const modal = page.locator('.shared-budget-modal');
+  await expect(modal.getByRole('button', { name: /Apply This Budget/ })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('budget-simulator-state'))).toBe(before);
+
+  page.once('dialog', dialog => dialog.dismiss());
+  await modal.getByRole('button', { name: /Apply This Budget/ }).click();
+  await expect(modal).toBeVisible();
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
+  expect(await page.evaluate(() => localStorage.getItem('budget-simulator-state'))).toBe(before);
+
+  page.once('dialog', dialog => dialog.accept());
+  await modal.getByRole('button', { name: /Apply This Budget/ }).click();
+  await expect(modal).toBeHidden();
+  await expect(page.locator('.legacy-state-notice')).toHaveCount(0);
+  const applied = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(applied.data.schemaVersion).toBe(3);
+  expect(applied.data.portfolioDetailRevision).toBe('2026-12-20');
+  expect(applied.data.spendingCategories.majorTransfersToPersons.children.oldAgeSecurity.adjustmentFactor).toBe(0);
 });
 
 test('schema-2 share links are incompatible and do not rewrite storage', async ({ simulator: page }) => {

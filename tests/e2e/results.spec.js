@@ -119,6 +119,7 @@ test('Copied link reproduces the edited Results totals in another browser contex
   const query = new URLSearchParams(link.hash.split('?')[1]);
   expect(query.get('v')).toBe('3');
   expect(query.get('vintage')).toBe('2026-11-06');
+  expect(query.get('detail')).toBe('2026-12-20');
   expect(query.get('year')).toBe('2026');
   expect(query.get('s_oldAgeSecurity')).toBe('0');
   expect(query.get('s_canadaHealthTransfer')).toBe('0');
@@ -222,6 +223,8 @@ test('Malformed shared controls or years cannot be applied or rewrite a saved bu
   const modal = viewer.locator('.shared-budget-modal');
   for (const query of [
     'year=2024&s_healthcare=0',
+    'v=3&vintage=2026-11-06&year=2026&s_oldAgeSecurity=0',
+    `${shareQuery({ year: '2026', s_oldAgeSecurity: '0' })}`.replace('detail=2026-12-20', 'detail=2026-01-01'),
     shareQuery({ year: '2099', s_oldAgeSecurity: '0' }),
     shareQuery({ year: '2025.5', s_oldAgeSecurity: '0' }),
     `${shareQuery({ year: '2024', s_oldAgeSecurity: '0' })}&year=2026`,
