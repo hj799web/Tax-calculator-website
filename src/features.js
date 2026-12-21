@@ -8,5 +8,10 @@ export const FEATURES = {
   ITEMS_TAB: false,
   // Gate the priorities onboarding quiz
   QUIZ_ONBOARDING: false,
+  // Temporarily disable features that cannot operate on the Batch 4 fiscal model.
+  PRESETS: false,
+  SENTIMENT: false,
+  PROJECTIONS: false,
+  TAX_EXPENDITURES: false,
 };
 

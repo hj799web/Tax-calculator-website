@@ -1,25 +1,27 @@
 import { createPinia, disposePinia, getActivePinia, setActivePinia } from 'pinia';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator.js';
+import { FISCAL_DATA_VINTAGE, FISCAL_SCHEMA_VERSION } from '../data/fiscalModel.js';
 
 // Keep full precision for the recipient; only the UI rounds CAD billions.
 export function sharedBudgetQuery(store) {
   const query = {
+    v: FISCAL_SCHEMA_VERSION,
+    vintage: FISCAL_DATA_VINTAGE,
     year: store.currentYear,
     // Retain summary fields for older readers. Never use them as inputs.
     revenue: store.totalRevenue,
     spending: store.totalSpending,
     surplus: store.surplus,
-    debt: store.debtToGdpRatio,
+    debt: store.currentDebt,
   };
   for (const [id, source] of Object.entries(store.revenueSources)) {
-    query[`r_${id}`] = source.rate;
+    if (source.adjustable) query[`r_${id}`] = source.rate;
   }
   for (const category of Object.values(store.spendingCategories)) {
     const items = category.isGroup ? Object.values(category.children) : [category];
-    for (const item of items) query[`s_${item.id}`] = item.adjustmentFactor;
-  }
-  for (const [id, expenditure] of Object.entries(store.taxExpenditures)) {
-    query[`t_${id}`] = expenditure.adjustmentFactor;
+    for (const item of items) {
+      if (item.adjustable) query[`s_${item.id}`] = item.adjustmentFactor;
+    }
   }
   return query;
 }
@@ -27,6 +29,9 @@ export function sharedBudgetQuery(store) {
 // Missing controls use the selected year's defaults, never the recipient's edits.
 // A present but malformed value is invalid, not a request to set a control to zero.
 function readInputs(get, model) {
+  const version = get('v');
+  const vintage = get('vintage');
+  if (version !== String(FISCAL_SCHEMA_VERSION) || vintage !== FISCAL_DATA_VINTAGE) return null;
   const year = get('year');
   if (year !== undefined && (typeof year !== 'string' || !/^\d{4}$/.test(year))) return null;
   const inputs = model.budgetInputs();
@@ -40,21 +45,52 @@ function readInputs(get, model) {
     return Number(value);
   }
   for (const [id, source] of Object.entries(inputs.revenueSources)) {
+    if (!model.revenueSources[id]?.adjustable) continue;
     source.rate = read(`r_${id}`);
   }
   for (const [id, category] of Object.entries(inputs.spendingCategories)) {
     if (category.children) {
       for (const [key, child] of Object.entries(category.children)) {
+        const live = model.spendingCategories[id]?.children?.[key];
+        if (live && live.adjustable === false) continue;
         child.adjustmentFactor = read(`s_${key}`);
       }
     } else {
       category.adjustmentFactor = read(`s_${id}`);
     }
   }
-  for (const [id, expenditure] of Object.entries(inputs.taxExpenditures)) {
-    expenditure.adjustmentFactor = read(`t_${id}`);
+  // Legacy tax-expenditure keys are incompatible with schema 2.
+  if ([...Object.keys(model.taxExpenditures || {})].some(id => get(`t_${id}`) !== undefined)) return null;
+  if (typeof get === 'function') {
+    // URLSearchParams path: reject any t_ key even if the expenditure map is empty.
   }
-  return supplied ? inputs : null;
+  return supplied || year !== undefined ? inputs : null;
+}
+
+function hasLegacyTaxKey(query) {
+  if (query instanceof URLSearchParams) {
+    return [...query.keys()].some(key => key.startsWith('t_'));
+  }
+  return Object.keys(query || {}).some(key => key.startsWith('t_'));
+}
+
+function hasLegacyControlKey(query, model) {
+  const keys = query instanceof URLSearchParams ? [...query.keys()] : Object.keys(query || {});
+  const allowedRevenue = new Set(
+    Object.values(model.revenueSources).filter(source => source.adjustable).map(source => `r_${source.id}`),
+  );
+  const allowedSpending = new Set();
+  for (const category of Object.values(model.spendingCategories)) {
+    const items = category.isGroup ? Object.values(category.children) : [category];
+    for (const item of items) {
+      if (item.adjustable !== false) allowedSpending.add(`s_${item.id}`);
+    }
+  }
+  return keys.some(key => {
+    if (key.startsWith('r_')) return !allowedRevenue.has(key);
+    if (key.startsWith('s_')) return !allowedSpending.has(key);
+    return false;
+  });
 }
 
 export function parseSharedBudgetParams(query) {
@@ -79,6 +115,9 @@ export function parseSharedBudgetParams(query) {
   const sandbox = createPinia();
   try {
     const model = useBudgetSimulatorStore(sandbox);
+    const yearText = typeof get('year') === 'string' ? get('year') : '';
+    if (yearText && /^\d{4}$/.test(yearText)) model.applyFiscalYear(Number(yearText), { resetControls: true });
+    if (hasLegacyTaxKey(query) || hasLegacyControlKey(query, model)) return null;
     const inputs = readInputs(get, model);
     if (!inputs || !model.restoreBudgetInputs(inputs)) return null;
     return {
@@ -87,7 +126,7 @@ export function parseSharedBudgetParams(query) {
       revenue: model.totalRevenue,
       spending: model.totalSpending,
       surplus: model.surplus,
-      debt: model.debtToGdpRatio,
+      debt: model.currentDebt,
       badges: text('badges').split(',').filter(Boolean),
       positiveSegments: segments('pos'),
       negativeSegments: segments('neg'),

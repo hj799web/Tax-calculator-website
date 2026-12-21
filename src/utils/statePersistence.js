@@ -173,7 +173,7 @@ export class StatePersistence {
 
 // Create persistence instances for different parts of the app
 export const budgetPersistence = new StatePersistence('budget-simulator-state', {
-  version: '1.0',
+  version: '2.0',
   autoSave: true,
   debounceDelay: 1000
 });

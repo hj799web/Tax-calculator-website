@@ -82,12 +82,12 @@
               >
                 {{ change.getChangeIcon() }}
               </i>
-              <span class="change-name">{{ change.itemName }}</span>
+              <span class="change-name">{{ displayChangeName(change) }}</span>
               <span class="change-time">{{ formatTime(change.timestamp) }}</span>
             </div>
             <div class="change-details">
               <div class="change-description">
-                {{ change.description }}
+                {{ displayChangeDescription(change) }}
               </div>
               <div 
                 class="change-amount"
@@ -161,7 +161,7 @@
 <script>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator.js';
-import { useI18n } from '@/i18n';
+import { useI18n, getCategoryName } from '@/i18n';
 
 export default {
   name: 'BudgetChangesBanner',
@@ -192,6 +192,19 @@ export default {
     const translateCategory = (category) => {
       const key = categoryLabelKeys[category];
       return key ? t(key) : category;
+    };
+
+    const displayChangeName = (change) => {
+      const categoryType = change.type === 'revenue' ? 'revenue' : 'spending';
+      return getCategoryName(change.itemId, categoryType) || change.itemName;
+    };
+
+    const displayChangeDescription = (change) => {
+      const name = displayChangeName(change);
+      if (change.itemName && change.description?.startsWith(change.itemName)) {
+        return `${name}${change.description.slice(change.itemName.length)}`;
+      }
+      return change.description;
     };
 
     // Reactive computed properties
@@ -319,7 +332,9 @@ export default {
       clearChanges,
       formatTime,
       formatAmount,
-      translateCategory
+      translateCategory,
+      displayChangeName,
+      displayChangeDescription
     };
   }
 };

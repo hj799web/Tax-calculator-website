@@ -130,10 +130,10 @@
                           
                           <div class="metric">
                             <div class="metric-label">
-                              {{ t('simulator.sharedBudgetDetailModal.metrics.debtToGdp') }}
+                              {{ t('simulator.sharedBudgetDetailModal.metrics.closingDebt', 'Closing accumulated deficit') }}
                             </div>
                             <div class="metric-value">
-                              {{ effectiveDebtToGdpRatio.toFixed(1) }}%
+                              ${{ Number(budgetStore.currentDebt || 0).toFixed(1) }}B
                             </div>
                           </div>
                         </div>
@@ -406,7 +406,7 @@ const previewBudgetData = computed(() => ({
   surplus: effectiveBudgetSurplus.value,
   revenue: effectiveTotalRevenue.value,
   spending: effectiveTotalSpending.value,
-  debt: effectiveDebtToGdpRatio.value,
+  debt: budgetStore.currentDebt,
   badges: props.earnedBadges || effectiveBadges.value.slice(0, 3),
   positiveSegments: props.sentimentScores ? getSentimentSegments(props.sentimentScores, true) : mostPositiveSegments.value,
   negativeSegments: props.sentimentScores ? getSentimentSegments(props.sentimentScores, false) : mostNegativeSegments.value,
@@ -498,7 +498,6 @@ const chartRendered = ref(false);
 const cardType = ref('regular');
 
 const effectiveBudgetSurplus = computed(() => props.budgetSurplus ?? budgetStore.surplus);
-const effectiveDebtToGdpRatio = computed(() => props.debtToGdpRatio ?? budgetStore.debtToGdpRatio);
 const effectiveTotalRevenue = computed(() => props.totalRevenue ?? budgetStore.totalRevenue);
 const effectiveTotalSpending = computed(() => props.totalSpending ?? budgetStore.totalSpending);
 
@@ -798,22 +797,26 @@ function getFilteredCategories() {
   
   try {
     // Filter out group categories and very small allocations
-    const filtered = Object.entries(budgetStore.spendingCategories)
-      .filter(([, cat]) => !cat.isGroup && cat.amount > 0)
-      .map(([id, cat]) => ({
-        id,
-        name: cat.name || id,
-        amount: cat.amount,
-        color: cat.color
-      }))
-      .sort((a, b) => b.amount - a.amount)
-      .slice(0, 6); // Take top 6 categories for visibility
-    
-    if (filtered.length === 0) {
-      return getFallbackCategories();
+    const leaves = [];
+    for (const category of Object.values(budgetStore.spendingCategories)) {
+      const items = category.isGroup ? Object.values(category.children || {}) : [category];
+      for (const item of items) {
+        const amount = item.adjustable === false
+          ? Number(item.baseAmount)
+          : (Number(item.baseAmount) || 0) * (Number(item.adjustmentFactor) || 0);
+        if (!Number.isFinite(amount) || amount === 0) continue;
+        leaves.push({
+          id: item.id,
+          name: item.name || item.id,
+          amount,
+          color: item.color,
+        });
+      }
     }
-    
-    return filtered;
+    const filtered = leaves
+      .sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
+      .slice(0, 6);
+    return filtered.length ? filtered : getFallbackCategories();
   } catch (error) {
     console.error("Error filtering spending categories:", error);
     return getFallbackCategories();

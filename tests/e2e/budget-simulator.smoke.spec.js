@@ -12,7 +12,7 @@ test('Budget Simulator opens and provides usable revenue and spending controls',
 
   const controls = [
     ['Revenue', page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' }).getByRole('slider')],
-    ['Spending', page.locator('#spending-healthcare')],
+    ['Spending', page.locator('#spending-oldAgeSecurity')],
   ];
   for (const [name, slider] of controls) {
     const tab = page.getByRole('tab', { name, exact: true });

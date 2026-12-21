@@ -54,13 +54,18 @@ const MultiYearProjectionsPanel = defineAsyncComponent(() => import('@/domains/b
 const OverviewPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/OverviewPanel.vue'));
 const AnalysisPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/AnalysisPanel.vue'));
 const GoalsPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/GoalsPanel.vue'));
-const PresetsPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/PresetsPanel.vue'));
+const PresetsPanel = defineAsyncComponent(() => FEATURES.PRESETS
+  ? import('@/domains/budget/components/panels/PresetsPanel.vue')
+  : import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
+const UnavailablePanel = defineAsyncComponent(() => import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
 const ItemsPlanList = defineAsyncComponent(() => import('@/domains/budget/components/ItemsPlanList.vue'));
 const BudgetExportPanel = defineAsyncComponent(() => import('@/domains/budget/components/BudgetExportPanel.vue'));
 const ResultsPanel = defineAsyncComponent(() => import('@/domains/budget/components/BudgetResults.vue'));
 const RevenuePanel = defineAsyncComponent(() => import('@/domains/budget/components/RevenuePanel.vue'));
 const SpendingPanel = defineAsyncComponent(() => import('@/domains/budget/components/SpendingPanel.vue'));
-const SentimentPanel = defineAsyncComponent(() => import('@/domains/sentiment/components/SentimentPanel.vue'));
+const SentimentPanel = defineAsyncComponent(() => FEATURES.SENTIMENT
+  ? import('@/domains/sentiment/components/SentimentPanel.vue')
+  : import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
 
 // Concise labels + intuitive grouping to reduce overwhelm
 let panelDefs = [
@@ -69,15 +74,15 @@ let panelDefs = [
 
   { key: 'revenue',     label: 'Revenue',    icon: 'payments',               comp: RevenuePanel,         group: 'adjust' },
   { key: 'spending',    label: 'Spending',   icon: 'account_balance_wallet', comp: SpendingPanel,        group: 'adjust' },
-  { key: 'presets',     label: 'Presets',    icon: 'tune',                   comp: PresetsPanel,         group: 'adjust' },
-  { key: 'assumptions', label: 'Assumptions',icon: 'tune',                   comp: AssumptionsPanel,     group: 'adjust' },
+  { key: 'presets',     label: 'Presets',    icon: 'tune',                   comp: FEATURES.PRESETS ? PresetsPanel : UnavailablePanel, group: 'adjust' },
+  { key: 'assumptions', label: 'Assumptions',icon: 'tune',                   comp: FEATURES.PROJECTIONS ? AssumptionsPanel : UnavailablePanel, group: 'adjust' },
   { key: 'items',       label: 'Items',      icon: 'list_alt',               comp: ItemsPlanList,        group: 'adjust' },
 
   { key: 'results',     label: 'Results',    icon: 'analytics',              comp: ResultsPanel,         group: 'insights' },
   { key: 'analysis',    label: 'Analysis',   icon: 'bar_chart',              comp: AnalysisPanel,        group: 'insights' },
-  { key: 'sentiment',   label: 'Sentiment',  icon: 'sentiment_satisfied',    comp: SentimentPanel,       group: 'insights' },
+  { key: 'sentiment',   label: 'Sentiment',  icon: 'sentiment_satisfied',    comp: FEATURES.SENTIMENT ? SentimentPanel : UnavailablePanel, group: 'insights' },
 
-  { key: 'projections', label: 'Projections',icon: 'stacked_line_chart',     comp: MultiYearProjectionsPanel, group: 'planning' },
+  { key: 'projections', label: 'Projections',icon: 'stacked_line_chart',     comp: FEATURES.PROJECTIONS ? MultiYearProjectionsPanel : UnavailablePanel, group: 'planning' },
   { key: 'export',      label: 'Export',     icon: 'ios_share',              comp: BudgetExportPanel,    group: 'share' },
 ];
 

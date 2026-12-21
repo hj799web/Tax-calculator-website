@@ -5,17 +5,15 @@ test('Simulator panels render without exceptions or unexpected local request fai
 }) => {
   for (const [tab, content] of [
     ['Overview', 'Total Revenue'], ['Revenue', 'Personal Income Tax'],
-    ['Spending', 'Main Categories'], ['Results', 'Budget Results'],
-    ['Goals', 'Enable Budget Goals'], ['Presets', 'Balanced Budget'],
-    ['Assumptions', 'GDP growth'], ['Projections', 'Multi-Year Projections'],
-    ['Sentiment', 'Overall Sensitivity'], ['Analysis', 'Revenue Sources'],
+    ['Spending', 'Major transfers to persons'], ['Results', 'Budget Results'],
+    ['Goals', 'Enable Budget Goals'], ['Presets', 'temporarily disabled'],
+    ['Assumptions', 'temporarily disabled'], ['Projections', 'temporarily disabled'],
+    ['Sentiment', 'temporarily disabled'], ['Analysis', 'Revenue Sources'],
     ['Export', 'Download as PDF'],
   ]) {
     await openPanel(page, tab);
     await expect(page.locator('.panel-body')).toContainText(content);
   }
-  // External services vary by host/network. Preserve their messages in the report,
-  // but gate on application exceptions and local requests. D1 has its own assertion.
   const unexpected = [...diagnostics].filter(entry =>
     /^(exception:|error: \[App Error\])/.test(entry) ||
     (entry.includes(`: ${baseURL}/`) && !/\/js\/(app|vendors)\.js$/.test(entry))
