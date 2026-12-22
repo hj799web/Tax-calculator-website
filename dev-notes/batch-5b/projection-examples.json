@@ -1,0 +1,227 @@
+{
+  "unit": "CAD billions; unrounded computational outputs",
+  "testsPassed": 14,
+  "testNames": [
+    "Neutral published fiscal outlook all five years",
+    "Neutral actual opening anchor and first-year reconciliation",
+    "One-off 10B spending increase",
+    "Recurring 10B spending increase",
+    "Recurring 10B spending reduction",
+    "Explicit annual zero overrides recurring adjustment",
+    "10% first-year PIT increase uses published line",
+    "Zero CHT stays valid",
+    "Surplus reduces incremental debt",
+    "Opening debt interest proxy, no circular first-year charge",
+    "Interest savings signed",
+    "Actuarial gain preserved and source rounding residual explicit",
+    "Source fixture immutable",
+    "Reject invalid inputs, unknown and fixed lines, bounds and missing year"
+  ],
+  "neutral": [
+    {
+      "fiscalYearEnd": 2027,
+      "revenue": 540.3,
+      "totalExpense": 602.6,
+      "signedBalance": -62.3,
+      "closingFederalDebt": 1366.5,
+      "publicDebtCharges": 60.2,
+      "debtToGdpPercent": 39.87452582433615
+    },
+    {
+      "fiscalYearEnd": 2028,
+      "revenue": 564.2,
+      "totalExpense": 626.8,
+      "signedBalance": -62.5,
+      "closingFederalDebt": 1429,
+      "publicDebtCharges": 67.3,
+      "debtToGdpPercent": 40.23085585585586
+    },
+    {
+      "fiscalYearEnd": 2029,
+      "revenue": 581.5,
+      "totalExpense": 639.1,
+      "signedBalance": -57.6,
+      "closingFederalDebt": 1486.6,
+      "publicDebtCharges": 73.8,
+      "debtToGdpPercent": 40.385764737842976
+    },
+    {
+      "fiscalYearEnd": 2030,
+      "revenue": 607.7,
+      "totalExpense": 661.1,
+      "signedBalance": -53.4,
+      "closingFederalDebt": 1540.1,
+      "publicDebtCharges": 78.4,
+      "debtToGdpPercent": 40.253528489283845
+    },
+    {
+      "fiscalYearEnd": 2031,
+      "revenue": 629.1,
+      "totalExpense": 682.1,
+      "signedBalance": -52.9,
+      "closingFederalDebt": 1593,
+      "publicDebtCharges": 85.5,
+      "debtToGdpPercent": 40.075471698113205
+    }
+  ],
+  "examples": {
+    "oneOff10B": {
+      "plan": {
+        "annual": {
+          "2027": {
+            "program": {
+              "otherDirectProgramExpenses": 10
+            }
+          }
+        }
+      },
+      "output": [
+        {
+          "fiscalYearEnd": 2027,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -72.3,
+          "closingFederalDebt": 1376.5,
+          "debtToGdpPercent": 40.166326232856726
+        },
+        {
+          "fiscalYearEnd": 2028,
+          "deltaProgram": 0,
+          "incrementalInterest": 0,
+          "signedBalance": -62.5,
+          "closingFederalDebt": 1439,
+          "debtToGdpPercent": 40.51238738738739
+        },
+        {
+          "fiscalYearEnd": 2029,
+          "deltaProgram": 0,
+          "incrementalInterest": 0,
+          "signedBalance": -57.6,
+          "closingFederalDebt": 1496.6,
+          "debtToGdpPercent": 40.6574300461831
+        },
+        {
+          "fiscalYearEnd": 2030,
+          "deltaProgram": 0,
+          "incrementalInterest": 0,
+          "signedBalance": -53.4,
+          "closingFederalDebt": 1550.1,
+          "debtToGdpPercent": 40.51489806586513
+        },
+        {
+          "fiscalYearEnd": 2031,
+          "deltaProgram": 0,
+          "incrementalInterest": 0,
+          "signedBalance": -52.9,
+          "closingFederalDebt": 1603,
+          "debtToGdpPercent": 40.327044025157235
+        }
+      ]
+    },
+    "recurring10B": {
+      "plan": {
+        "recurring": {
+          "program": {
+            "otherDirectProgramExpenses": 10
+          }
+        }
+      },
+      "output": [
+        {
+          "fiscalYearEnd": 2027,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -72.3,
+          "closingFederalDebt": 1376.5,
+          "debtToGdpPercent": 40.166326232856726
+        },
+        {
+          "fiscalYearEnd": 2028,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -72.5,
+          "closingFederalDebt": 1449,
+          "debtToGdpPercent": 40.79391891891892
+        },
+        {
+          "fiscalYearEnd": 2029,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -67.6,
+          "closingFederalDebt": 1516.6,
+          "debtToGdpPercent": 41.20076066286335
+        },
+        {
+          "fiscalYearEnd": 2030,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -63.4,
+          "closingFederalDebt": 1580.1,
+          "debtToGdpPercent": 41.29900679560899
+        },
+        {
+          "fiscalYearEnd": 2031,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -62.9,
+          "closingFederalDebt": 1643,
+          "debtToGdpPercent": 41.333333333333336
+        }
+      ]
+    },
+    "oneOff10BInterest": {
+      "plan": {
+        "annual": {
+          "2027": {
+            "program": {
+              "otherDirectProgramExpenses": 10
+            }
+          }
+        },
+        "interestMode": "incrementalProxy"
+      },
+      "output": [
+        {
+          "fiscalYearEnd": 2027,
+          "deltaProgram": 10,
+          "incrementalInterest": 0,
+          "signedBalance": -72.3,
+          "closingFederalDebt": 1376.5,
+          "debtToGdpPercent": 40.166326232856726
+        },
+        {
+          "fiscalYearEnd": 2028,
+          "deltaProgram": 0,
+          "incrementalInterest": 0.38,
+          "signedBalance": -62.88,
+          "closingFederalDebt": 1439.38,
+          "debtToGdpPercent": 40.52308558558559
+        },
+        {
+          "fiscalYearEnd": 2029,
+          "deltaProgram": 0,
+          "incrementalInterest": 0.3840600000000001,
+          "signedBalance": -57.98406,
+          "closingFederalDebt": 1497.3640599999999,
+          "debtToGdpPercent": 40.67818690573213
+        },
+        {
+          "fiscalYearEnd": 2030,
+          "deltaProgram": 0,
+          "incrementalInterest": 0.38750616,
+          "signedBalance": -53.78750616,
+          "closingFederalDebt": 1551.2515661599998,
+          "debtToGdpPercent": 40.54499650182958
+        },
+        {
+          "fiscalYearEnd": 2031,
+          "deltaProgram": 0,
+          "incrementalInterest": 0.41260794792000005,
+          "signedBalance": -53.31260794792,
+          "closingFederalDebt": 1604.56417410792,
+          "debtToGdpPercent": 40.36639431718038
+        }
+      ]
+    }
+  }
+}
