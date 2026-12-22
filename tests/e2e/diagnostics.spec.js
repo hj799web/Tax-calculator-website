@@ -7,7 +7,7 @@ test('Simulator panels render without exceptions or unexpected local request fai
     ['Overview', 'Total Revenue'], ['Revenue', 'Personal Income Tax'],
     ['Spending', 'Major transfers to persons'], ['Results', 'Budget Results'],
     ['Goals', 'Enable Budget Goals'], ['Presets', 'temporarily disabled'],
-    ['Assumptions', 'temporarily disabled'], ['Projections', 'temporarily disabled'],
+    ['Assumptions', 'Published economic assumptions'], ['Projections', 'Published forecast'],
     ['Sentiment', 'temporarily disabled'], ['Analysis', 'Revenue Sources'],
     ['Export', 'Download as PDF'],
   ]) {

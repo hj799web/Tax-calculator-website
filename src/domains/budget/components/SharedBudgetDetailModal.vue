@@ -152,6 +152,13 @@
               </div>
             </div>
 
+            <p
+              v-if="budgetData?.projection?.present"
+              class="projection-share-note"
+            >
+              {{ t('simulator.referenceProjection.sharedPlan', 'This link includes an illustrative projection plan. Published forecast totals are not taken from the URL.') }}
+            </p>
+
             <!-- Sentiment Analysis Section -->
             <div
               v-if="FEATURES.SENTIMENT"

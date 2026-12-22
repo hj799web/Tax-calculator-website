@@ -49,8 +49,8 @@ function handleResize() { try { isCompact.value = window.innerWidth < 900; } cat
 onMounted(() => { handleResize(); window.addEventListener('resize', handleResize); });
 onUnmounted(() => { window.removeEventListener('resize', handleResize); });
 
-const AssumptionsPanel = defineAsyncComponent(() => import('@/domains/budget/components/AssumptionsPanel.vue'));
-const MultiYearProjectionsPanel = defineAsyncComponent(() => import('@/domains/budget/components/MultiYearProjectionsPanel.vue'));
+const AssumptionsPanel = defineAsyncComponent(() => import('@/domains/budget/components/ReferenceAssumptionsPanel.vue'));
+const MultiYearProjectionsPanel = defineAsyncComponent(() => import('@/domains/budget/components/ReferenceProjectionsPanel.vue'));
 const OverviewPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/OverviewPanel.vue'));
 const AnalysisPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/AnalysisPanel.vue'));
 const GoalsPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/GoalsPanel.vue'));

@@ -576,11 +576,14 @@ import BudgetChangesBanner from '@/domains/budget/components/BudgetChangesBanner
 import { setPreset } from '@/presets'
 
 import { parseSharedBudgetParams, applySharedBudgetToStore, sharedBudgetQuery } from '@/domains/budget/utils/sharedBudget.js'
+import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js'
 import { handleError } from '@/utils/errorHandler.js'
 
 const route = useRoute();
 const router = useRouter();
 const budgetStore = useBudgetSimulatorStore();
+const projectionStore = useProjectionPlanStore();
+projectionStore.initialize();
 const expandedGroups = ref({
   mainCategories: false,
   otherCategories: false,
@@ -637,7 +640,7 @@ const badgePanelExpanded = ref(true); // Controls whether the badge panel is exp
 const showSocialShareModal = ref(false);
 
 const shareUrl = computed(() => {
-  const { href } = router.resolve({ name: 'shared-budget', query: sharedBudgetQuery(budgetStore) });
+  const { href } = router.resolve({ name: 'shared-budget', query: sharedBudgetQuery(budgetStore, projectionStore) });
   return new URL(href, window.location.href).href;
 });
 const shareTitle = computed(() => {
@@ -1143,7 +1146,7 @@ const handleApplySharedBudget = () => {
     ));
     if (!confirmed) return;
   }
-  applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
+  applySharedBudgetToStore(sharedBudgetData.value, budgetStore, projectionStore);
   closeSharedBudget();
 };
 

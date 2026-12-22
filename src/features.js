@@ -11,7 +11,7 @@ export const FEATURES = {
   // Temporarily disable features that cannot operate on the Batch 4 fiscal model.
   PRESETS: false,
   SENTIMENT: false,
-  PROJECTIONS: false,
+  PROJECTIONS: true,
   TAX_EXPENDITURES: false,
 };
 

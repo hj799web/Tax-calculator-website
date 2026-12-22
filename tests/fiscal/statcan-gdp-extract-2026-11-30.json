@@ -1,0 +1,55 @@
+{
+  "source": "Statistics Canada",
+  "table": "36-10-0699-01",
+  "title": "Gross domestic product, expenditure-based, Canada, annual",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610069901",
+  "download": "https://www150.statcan.gc.ca/n1/tbl/csv/36100699-eng.zip",
+  "releaseDate": "2026-11-30",
+  "retrievedOn": "2026-12-22",
+  "geography": "Canada",
+  "prices": "Current Prices",
+  "estimate": "Gross domestic product at market prices",
+  "vector": "v1592185792",
+  "coordinate": "1.2.30",
+  "unit": "CAD millions",
+  "uom": "Dollars",
+  "scalarFactor": "millions",
+  "note": "Later vintage than FRT 2026-11-06. Do not overwrite published FRT debt-to-GDP ratios or historical actuals with these denominators.",
+  "years": [
+    {
+      "calendarYear": 2021,
+      "nominalGdpMillions": 2535818,
+      "status": null,
+      "vector": "v1592185792",
+      "coordinate": "1.2.30"
+    },
+    {
+      "calendarYear": 2022,
+      "nominalGdpMillions": 2864159,
+      "status": null,
+      "vector": "v1592185792",
+      "coordinate": "1.2.30"
+    },
+    {
+      "calendarYear": 2023,
+      "nominalGdpMillions": 2960570,
+      "status": null,
+      "vector": "v1592185792",
+      "coordinate": "1.2.30"
+    },
+    {
+      "calendarYear": 2024,
+      "nominalGdpMillions": 3109092,
+      "status": null,
+      "vector": "v1592185792",
+      "coordinate": "1.2.30"
+    },
+    {
+      "calendarYear": 2025,
+      "nominalGdpMillions": 3247208,
+      "status": null,
+      "vector": "v1592185792",
+      "coordinate": "1.2.30"
+    }
+  ]
+}
