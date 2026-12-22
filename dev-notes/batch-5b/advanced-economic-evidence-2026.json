@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-22",
+  "status": "Research only; not approved production inputs",
+  "gdp": {
+    "sources": {
+      "primaryTable": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
+      "vintageTableIncome": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043001",
+      "vintageTableExpenditure": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043101",
+      "secondaryQuarterly": "https://durationdesk.com/ca/growth/nominal-gdp/",
+      "imfFred": "https://fred.stlouisfed.org/data/NGDPXDCCAA",
+      "statcan2025Revisions": "https://www150.statcan.gc.ca/n1/pub/13-605-x/2025001/article/00004-eng.htm",
+      "frt": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html"
+    },
+    "series": "StatCan 36-10-0104-01 vector v62305783 as redistributed; quarterly current-price GDP at market prices SAAR, CAD millions; arithmetic mean Q1–Q4",
+    "candidateVintage": "Consistent with November 30, 2026 quarterly release for Q3–Q4 2025 as seen in 36-10-0430-01; FRED last updated December 14, 2026. Full direct vector not retrievable.",
+    "records": [
+      {
+        "fiscalYearEnd": 2022,
+        "calendarYear": 2021,
+        "quarterlyCurrentPriceSAARMillions": [
+          2431388,
+          2488016,
+          2563304,
+          2660564
+        ],
+        "annualCandidateMillions": 2535818,
+        "imfFredAnnualMillions": 2535818,
+        "closingFederalDebtMillions": 1139975,
+        "frtPublishedRatio": 45,
+        "computedCandidateRatio": 44.95492184376008,
+        "roundedCandidateRatio": 45,
+        "matchesFRT": true,
+        "confirmedFRTDenominatorMillions": null
+      },
+      {
+        "fiscalYearEnd": 2023,
+        "calendarYear": 2022,
+        "quarterlyCurrentPriceSAARMillions": [
+          2777840,
+          2898284,
+          2888752,
+          2891760
+        ],
+        "annualCandidateMillions": 2864159,
+        "imfFredAnnualMillions": 2864159,
+        "closingFederalDebtMillions": 1173013,
+        "frtPublishedRatio": 41,
+        "computedCandidateRatio": 40.95488413876464,
+        "roundedCandidateRatio": 41,
+        "matchesFRT": true,
+        "confirmedFRTDenominatorMillions": null
+      },
+      {
+        "fiscalYearEnd": 2024,
+        "calendarYear": 2023,
+        "quarterlyCurrentPriceSAARMillions": [
+          2906028,
+          2934988,
+          2988592,
+          3012672
+        ],
+        "annualCandidateMillions": 2960570,
+        "imfFredAnnualMillions": 2960570,
+        "closingFederalDebtMillions": 1236151,
+        "frtPublishedRatio": 41.7,
+        "computedCandidateRatio": 41.753817677001386,
+        "roundedCandidateRatio": 41.8,
+        "matchesFRT": false,
+        "confirmedFRTDenominatorMillions": null
+      },
+      {
+        "fiscalYearEnd": 2025,
+        "calendarYear": 2024,
+        "quarterlyCurrentPriceSAARMillions": [
+          3040940,
+          3081720,
+          3131040,
+          3182668
+        ],
+        "annualCandidateMillions": 3109092,
+        "imfFredAnnualMillions": 3109092,
+        "closingFederalDebtMillions": 1266484,
+        "frtPublishedRatio": 40.7,
+        "computedCandidateRatio": 40.73485120414578,
+        "roundedCandidateRatio": 40.7,
+        "matchesFRT": true,
+        "confirmedFRTDenominatorMillions": null
+      },
+      {
+        "fiscalYearEnd": 2026,
+        "calendarYear": 2025,
+        "quarterlyCurrentPriceSAARMillions": [
+          3230168,
+          3211784,
+          3259660,
+          3287220
+        ],
+        "annualCandidateMillions": 3247208,
+        "imfFredAnnualMillions": 3247208,
+        "closingFederalDebtMillions": 1306114,
+        "frtPublishedRatio": 40.2,
+        "computedCandidateRatio": 40.222677450905515,
+        "roundedCandidateRatio": 40.2,
+        "matchesFRT": true,
+        "confirmedFRTDenominatorMillions": null
+      }
+    ],
+    "olderStatCanRevisionTable2025": {
+      "unit": "CAD billions rounded to 0.01",
+      "values": {
+        "2022": 2864.16,
+        "2023": 2965.2,
+        "2024": 3108.55
+      }
+    },
+    "partialVintageComparison2025": {
+      "unit": "CAD million SAAR",
+      "source": "36-10-0430-01 income-based vintages",
+      "august28": {
+        "q3": 3260736,
+        "q4": 3284580
+      },
+      "november30": {
+        "q3": 3259660,
+        "q4": 3287220
+      }
+    },
+    "status": "All five annual candidate levels reproduced from quarterly series and agree with IMF/FRED; not the exact FRT vintage. Preserve FRT published ratios and null confirmed denominators until original national vintage obtained; alternative recomputed ratios require clear labels and approval."
+  },
+  "elasticities": {
+    "pit": {
+      "source": "https://www.pbo-dpb.ca/en/publications/RP-2425-019-S--costing-personal-income-tax-changes-role-elasticity-taxable-income--role-elasticite-revenu-imposable-dans-evaluation-couts-modifications-impot",
+      "measure": "Taxable income elasticity with respect to combined marginal net-of-tax rate, not total PIT receipts vs GDP",
+      "pboTypical": 0.1,
+      "pboFourthBracket": 0.2,
+      "finance2010Literature": {
+        "top10Percent": 0.2,
+        "top5Percent": 0.3,
+        "top1PercentRange": [
+          0.62,
+          0.72
+        ]
+      },
+      "productionEligible": false
+    },
+    "smallBusinessCit": {
+      "source": "https://www.pbo-dpb.ca/en/publications/RP-2324-005-S--responsiveness-taxable-income-changes-in-corporate-income-tax-rate-small-businesses--reactivite-revenu-imposable-changements-taux-imposition-revenu-petites-entreprises",
+      "measure": "CCPC taxable income response near small business deduction threshold, combined federal-provincial tax rate",
+      "studyYears": [
+        2008,
+        2019
+      ],
+      "provinceRange": [
+        0.26,
+        1.43
+      ],
+      "exampleFederalSmallBusinessRateIncreasePercentagePoints": 1,
+      "example2019RevenueReductionVsMechanicalPercent": 7.6,
+      "productionEligible": false
+    },
+    "fiscalMultipliers": {
+      "source": "https://www.pbo-dpb.ca/en/additional-analyses--analyses-complementaires/BLOG-2021-013--fiscal-multipliers-fiscal-sensitivities--multiplicateurs-budgetaires-sensibilites-perspectives-financieres",
+      "modelVintage": "2020-09",
+      "unit": "Real GDP impact in dollars per dollar of stimulus by year after shock; policy-specific, not a tax-receipt elasticity",
+      "horizons": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "housing": [
+        1,
+        1.1,
+        1.3,
+        1.5,
+        1.6
+      ],
+      "infrastructure": [
+        0.9,
+        1,
+        1.2,
+        1.3,
+        1.5
+      ],
+      "businessInvestment": [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1.1
+      ],
+      "lowIncomeHouseholds": [
+        0.8,
+        1,
+        1.2,
+        1.3,
+        1.3
+      ],
+      "pitMeasures": [
+        0.2,
+        0.5,
+        0.7,
+        0.9,
+        1
+      ],
+      "citMeasures": [
+        0.1,
+        0.3,
+        0.4,
+        0.5,
+        0.5
+      ],
+      "productionEligible": false
+    },
+    "macroShockSource": "Batch 5A Budget 2026 A1.16–18; category responses to specified shocks at horizons 1,2,4. No extrapolation to statutory tax changes."
+  },
+  "debt": {
+    "asOf": "2026-03-31",
+    "source": "https://www.canada.ca/en/department-finance/corporate/transparency/plans-performance/financial-statements/2026.html",
+    "sourceSection": "Note 9, contractual maturities of unmatured debt by currency; departmental unaudited statements; amounts CAD thousands",
+    "publicAccountsCheck": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s2/efc-cfs-eng.html",
+    "maturityLadder": [
+      {
+        "year": 2027,
+        "domesticFaceValueThousands": 436679780,
+        "foreignFaceValueThousandsCAD": 8409072,
+        "totalFaceValueThousands": 445088852
+      },
+      {
+        "year": 2028,
+        "domesticFaceValueThousands": 166443271,
+        "foreignFaceValueThousandsCAD": 0,
+        "totalFaceValueThousands": 166443271
+      },
+      {
+        "year": 2029,
+        "domesticFaceValueThousands": 78500000,
+        "foreignFaceValueThousandsCAD": 5565600,
+        "totalFaceValueThousands": 84065600
+      },
+      {
+        "year": 2030,
+        "domesticFaceValueThousands": 90898959,
+        "foreignFaceValueThousandsCAD": 9044100,
+        "totalFaceValueThousands": 99943059
+      },
+      {
+        "year": 2031,
+        "domesticFaceValueThousands": 168200000,
+        "foreignFaceValueThousandsCAD": 0,
+        "totalFaceValueThousands": 168200000
+      },
+      {
+        "year": "2032-2065",
+        "domesticFaceValueThousands": 620061562,
+        "foreignFaceValueThousandsCAD": 0,
+        "totalFaceValueThousands": 620061562
+      }
+    ],
+    "totalFaceValueThousands": 1583802344,
+    "departmentCarryingAmountThousands": 1587171480,
+    "consolidatedUnmaturedDebtMillions": 1591648,
+    "consolidatedInterestBearingDebtMillions": 1993369,
+    "closingAccumulatedDeficitMillions": 1306114,
+    "effectiveRatesPercent": {
+      "treasuryBills": 2.38,
+      "domesticMarketableBonds": 2.74,
+      "canadaBills": 3.67,
+      "foreignMarketableBonds": 3.4
+    },
+    "budget2027_28": {
+      "source": "https://www.budget.canada.ca/2026/report-rapport/anx2-en.html",
+      "table": "A2.2",
+      "unit": "CAD billions rounded",
+      "grossBorrowing": 611,
+      "refinancing": 442,
+      "financialRequirement": 169,
+      "domesticBillRefinancing": 284,
+      "domesticBondRefinancing": 153,
+      "foreignRefinancing": 5
+    },
+    "pboBenchmark": {
+      "source": "https://www.pbo-dpb.ca/en/publications/NT-2627-016-S--pbo-assessment-budget-2026-fiscal-anchors-fiscal-sustainability--evaluation-budget-2026-bdpb-cibles-budgetaires-viabilite-financiere",
+      "outlookVintage": "October 2026",
+      "sustainedRateShockBasisPoints": 100,
+      "publicDebtChargeIncreaseBillions": {
+        "year1": 5.1,
+        "year4": 15.8
+      },
+      "balanceChangeBillions": {
+        "year1": -3.2,
+        "year4": -5.9
+      }
+    },
+    "bocSnapshot": {
+      "source": "https://www.bankofcanada.ca/markets/government-securities-auctions/goc-t-bills-bonds-outstanding/",
+      "asOf": "2026-12-18",
+      "reportedBillsCAD": 294000000000,
+      "reportedBondsFaceCAD": 1339956740000,
+      "reportedInflationAdjustmentCAD": 21679386500,
+      "reportedTotalInflationAdjustedCAD": 1655636126500,
+      "note": "Different as-of date; reported subtotals only, not full issue-level reconciliation. Do not use to modify March starting ladder."
+    }
+  }
+}
