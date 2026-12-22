@@ -2,7 +2,7 @@
   <div class="w-full">
     <div class="slider-labels">
       <span>{{ min }}%</span>
-      <span class="current-rate">Current: {{ modelValue }}%</span>
+      <span class="current-rate">Current: {{ displayedPercent }}%</span>
       <span>{{ max }}%</span>
     </div>
     <input 
@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps({
   modelValue: {
@@ -92,6 +92,13 @@ const emit = defineEmits(['update:modelValue']);
 const pct = ref();
 const amount = ref();
 const editing = ref(null);
+const displayedPercent = computed(() => formatPercent(props.modelValue));
+
+function formatPercent(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return value;
+  return Number(number.toFixed(1)).toString();
+}
 
 // Tabbing into the other field can precede the parent's debounced update.
 // Protect only an actual draft; an untouched field must track the new value.

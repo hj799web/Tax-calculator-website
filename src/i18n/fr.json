@@ -1656,7 +1656,11 @@
         "subcategoriesTitle": "Sous-catégories",
         "loansSubTitle": "Sous-catégories de prêts, d'investissements et d'avancées",
         "governmentOperationsIntro": "Les opérations gouvernementales comprennent des fonctions administratives, des transferts et d'autres services gouvernementaux essentiels.",
-        "taxExpendituresIntro": "Ajustez les crédits d'impôt et les déductions pour voir leur impact sur les revenus fédéraux. La réduction des crédits augmente les revenus, tandis que leur expansion diminue les revenus."
+        "taxExpendituresIntro": "Ajustez les crédits d'impôt et les déductions pour voir leur impact sur les revenus fédéraux. La réduction des crédits augmente les revenus, tandis que leur expansion diminue les revenus.",
+        "programIntro": "Les lignes de programmes directs montrent les autres charges de programmes de chaque portefeuille. Ce n’est pas le total historique des dépenses du portefeuille. Le Transfert canadien en matière de santé figure séparément parmi les transferts aux gouvernements.",
+        "programSource": "Sources : Tableaux de référence financiers de Finances Canada, novembre 2026, et Comptes publics du Canada, volume I.",
+        "frtLink": "Tableaux de référence financiers",
+        "publicAccountsLink": "Comptes publics du Canada"
       }
     },
     "cards": {
@@ -1815,7 +1819,10 @@
         "otherTransferPayments": "Autres paiements de transfert",
         "otherDirectProgramExpenses": "Autres charges de programmes directes",
         "publicDebtCharges": "Frais de la dette publique",
-        "netActuarialLosses": "Pertes actuarielles nettes"
+        "netActuarialLosses": "Pertes actuarielles nettes",
+        "canadaHealthTransfer": "Transfert canadien en matière de santé",
+        "canadaSocialTransfer": "Transfert canadien en matière de programmes sociaux",
+        "ops_remainingNet": "Autres charges de programmes restantes"
       },
       "mainIntro": "Ajustez les dépenses pour les principales catégories du budget fédéral. Augmenter les pourcentages accroît les dépenses, les réduire les diminue.",
       "otherIntro": "Ajustez les dépenses pour des catégories budgétaires fédérales supplémentaires. Ces catégories représentent des programmes et des investissements spécialisés.",
@@ -2454,7 +2461,10 @@
         "otherTransferPayments": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
         "otherDirectProgramExpenses": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
         "publicDebtCharges": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
-        "netActuarialLosses": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics."
+        "netActuarialLosses": "Charge fédérale consolidée officielle pour l'exercice choisi, selon la comptabilité d'exercice des Comptes publics.",
+        "canadaHealthTransfer": "Transfert fédéral aux provinces et territoires pour les soins de santé. Ce n’est pas le coût total des soins de santé au Canada.",
+        "canadaSocialTransfer": "Transfert fédéral pour l’éducation postsecondaire, l’aide sociale et les services sociaux, et d’autres fins connexes. Ce n’est pas un montant réservé à l’éducation.",
+        "ops_remainingNet": "Le reste des autres charges de programmes officielles après les portefeuilles retenus. Ce solde demeure fixe."
       },
       "taxExpenditures": {
         "personalIncomeTaxCredits": "Crédits d'impôt et déductions pour les particuliers, y compris le montant personnel de base et les dons de bienfaisance.",
@@ -2484,14 +2494,52 @@
         "employmentInsurancePremiums": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
         "pollutionPricingProceeds": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant.",
         "otherRevenue": "Montant réel fédéral consolidé officiel pour l'exercice choisi. Les postes ajustables utilisent un facteur relatif indexé à 100 % de ce montant."
+      },
+      "portfolioExamples": {
+        "agricultureAgriFood": "Exemples : soutien du revenu agricole, programmes du système alimentaire et recherche agricole. Ces exemples sont illustratifs et peuvent chevaucher d’autres portefeuilles.",
+        "canadianHeritage": "Exemples : institutions culturelles, programmes du patrimoine et langues officielles.",
+        "crownIndigenousRelations": "Exemples : relations découlant des traités, affaires du Nord et processus de revendications. Les revendications et règlements ne sont pas des services de fonctionnement récurrents.",
+        "environmentClimate": "Exemples : services météorologiques, surveillance de l’air et de l’eau, et protection des écosystèmes.",
+        "globalAffairs": "Exemples : missions diplomatiques, services consulaires, commerce et aide internationale.",
+        "health": "Exemples : salubrité des aliments et des médicaments, surveillance des maladies et réglementation en santé publique. Ce montant est distinct du Transfert canadien en matière de santé.",
+        "immigration": "Exemples : traitement des demandes, établissement et citoyenneté. La sécurité frontalière relève de la Sécurité publique.",
+        "indigenousServices": "Exemples : infrastructures et services communautaires pour les Premières Nations, les Inuits et les Métis.",
+        "innovationScienceIndustry": "Exemples : subventions de recherche et programmes industriels. La recherche est aussi menée dans d’autres portefeuilles.",
+        "housingInfrastructureCommunities": "Exemples : programmes de logement, infrastructures communautaires et soutien fédéral connexe.",
+        "justice": "Exemples : administration de la justice, services juridiques et institutions fédérales connexes.",
+        "nationalDefence": "Exemples : état de préparation, soutien militaire et aide en cas de catastrophe. Cette ligne n’est pas le total des dépenses de défense.",
+        "publicSafety": "Exemples : police, services correctionnels, gestion des urgences et sécurité nationale.",
+        "publicServicesProcurement": "Exemples : approvisionnement et services gouvernementaux partagés. Ce n’est pas l’ensemble de la masse salariale fédérale.",
+        "transport": "Exemples : surveillance des transports, sécurité et programmes d’infrastructure connexes.",
+        "treasuryBoard": "Exemples : gestion de la fonction publique et surveillance administrative partagée.",
+        "employmentWorkforce": "Exemples : mesures d’emploi et programmes de main-d’œuvre. Les principaux transferts aux particuliers sont comptés séparément.",
+        "fisheriesOceans": "Exemples : gestion des pêches, protection des océans et services maritimes connexes.",
+        "energyNaturalResources": "Exemples : énergie, forêts, mines et sciences de la Terre.",
+        "veteransAffairs": "Exemples : administration des prestations aux anciens combattants et services de soutien connexes.",
+        "parliament": "Exemples : Chambre des communes, Sénat et administration parlementaire."
       }
     },
-    "legacyStateNotice": "Un budget enregistré selon l'ancien modèle n'a pas pu être restauré. L'exercice choisi commence maintenant à partir des montants réels officiels.",
+    "legacyStateNotice": "Un budget enregistré selon l’ancien modèle est toujours conservé. L’exercice choisi commence maintenant à partir des montants réels officiels. L’ancienne sauvegarde restera jusqu’à ce que vous la réinitialisiez ou la remplaciez.",
     "yearChangeConfirm": "Changer d'exercice annulera les modifications du scénario actuel et chargera les montants réels officiels de cet exercice. Continuer?",
     "projectionsDisabled": "Les projections pluriannuelles sont temporairement désactivées jusqu'à ce que le PIB de l'exercice et les hypothèses de projection soient vérifiés de façon indépendante.",
     "featureUnavailable": {
       "title": "Temporairement indisponible",
       "message": "Cette fonction est temporairement désactivée jusqu'à ce qu'elle puisse utiliser la base fiscale officielle sans hypothèses non étayées."
+    },
+    "legacyStateReplace": "Remplacer le budget enregistré",
+    "sharedBudgetLegacyConfirm": "Appliquer ce budget partagé remplacera le budget enregistré selon l’ancien modèle. Continuer?",
+    "portfolioExplorer": {
+      "title": "Dépenses historiques par portefeuille",
+      "intro": "Ces totaux officiels par portefeuille sont une vue historique des mêmes dépenses. Ils ne s’ajoutent pas au budget simulé.",
+      "comparability": "Les noms et les limites des portefeuilles changent selon l’exercice; ces chiffres ne forment donc pas une série à champ constant.",
+      "unavailable": "Indisponible",
+      "portfolio": "Portefeuille",
+      "total": "Total des dépenses historiques",
+      "otherExpenses": "Autres charges de programmes",
+      "majorTransfers": "Principaux transferts",
+      "otherTransfers": "Autres transferts",
+      "debtCharges": "Frais de la dette",
+      "transferNote": "Les autres transferts de ce tableau peuvent chevaucher des montants déjà comptés ailleurs. Ils sont présentés seulement pour le contexte historique."
     }
   },
   "budgetResults": {
@@ -2760,8 +2808,8 @@
   },
   "chaosWarning": "Indignation populaire : système de recettes en chaos !",
   "description": {
-      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
-      "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les projections pluriannuelles, les ratios dette/PIB, les préréglages et les calculs de sentiment sont temporairement désactivés jusqu'à ce qu'ils puissent utiliser des hypothèses vérifiées."
+    "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
+    "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les projections pluriannuelles, les ratios dette/PIB, les préréglages et les calculs de sentiment sont temporairement désactivés jusqu'à ce qu'ils puissent utiliser des hypothèses vérifiées."
   },
   "categories": {
     "revenue": {

@@ -1,12 +1,13 @@
 import { createPinia, disposePinia, getActivePinia, setActivePinia } from 'pinia';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator.js';
-import { FISCAL_DATA_VINTAGE, FISCAL_SCHEMA_VERSION } from '../data/fiscalModel.js';
+import { FISCAL_DATA_VINTAGE, FISCAL_SCHEMA_VERSION, PORTFOLIO_DETAIL_REVISION } from '../data/fiscalModel.js';
 
 // Keep full precision for the recipient; only the UI rounds CAD billions.
 export function sharedBudgetQuery(store) {
   const query = {
     v: FISCAL_SCHEMA_VERSION,
     vintage: FISCAL_DATA_VINTAGE,
+    detail: PORTFOLIO_DETAIL_REVISION,
     year: store.currentYear,
     // Retain summary fields for older readers. Never use them as inputs.
     revenue: store.totalRevenue,
@@ -31,7 +32,12 @@ export function sharedBudgetQuery(store) {
 function readInputs(get, model) {
   const version = get('v');
   const vintage = get('vintage');
-  if (version !== String(FISCAL_SCHEMA_VERSION) || vintage !== FISCAL_DATA_VINTAGE) return null;
+  const detail = get('detail');
+  if (
+    version !== String(FISCAL_SCHEMA_VERSION)
+    || vintage !== FISCAL_DATA_VINTAGE
+    || detail !== PORTFOLIO_DETAIL_REVISION
+  ) return null;
   const year = get('year');
   if (year !== undefined && (typeof year !== 'string' || !/^\d{4}$/.test(year))) return null;
   const inputs = model.budgetInputs();
@@ -147,6 +153,7 @@ export function applySharedBudgetToStore(sharedData, budgetStore) {
   budgetStore.autoBalanceActive = false;
   budgetStore.simpleAutoBalanceActive = false;
   budgetStore.activePreset = null;
+  budgetStore.replaceLegacySave();
   budgetStore.restoreBudgetInputs(sharedData.inputs);
   budgetStore.updateBadges();
   budgetStore.recalculateTotals();

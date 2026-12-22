@@ -1,8 +1,19 @@
 import federalActuals from './federalActuals2026.json';
+import portfolioExpenses from './portfolioExpenses2026.json';
 
-export const FISCAL_SCHEMA_VERSION = 2;
+export const FISCAL_SCHEMA_VERSION = 3;
 export const FISCAL_DATA_VINTAGE = federalActuals.sourceVintage;
+export const PORTFOLIO_DETAIL_REVISION = portfolioExpenses.detailRevision;
 export const DEFAULT_FISCAL_YEAR = 2026;
+
+export function isCompatibleFiscalPayload(saved) {
+  return Boolean(
+    saved
+    && saved.schemaVersion === FISCAL_SCHEMA_VERSION
+    && saved.dataVintage === FISCAL_DATA_VINTAGE
+    && saved.portfolioDetailRevision === PORTFOLIO_DETAIL_REVISION
+  );
+}
 export const RELATIVE_FACTOR_MIN = 0;
 export const RELATIVE_FACTOR_MAX = 2;
 export const RELATIVE_FACTOR_NEUTRAL = 1;
@@ -37,7 +48,8 @@ export const SPENDING_GROUPS = [
     id: 'majorTransfersToGovernments',
     color: '#F56565',
     children: [
-      { id: 'healthAndSocialTransfers', adjustable: true, color: '#F56565' },
+      { id: 'canadaHealthTransfer', adjustable: true, color: '#F56565' },
+      { id: 'canadaSocialTransfer', adjustable: true, color: '#E53E3E' },
       { id: 'fiscalArrangements', adjustable: true, color: '#E53E3E' },
       { id: 'earlyLearningChildCareTransfers', adjustable: true, color: '#DD6B20' },
       { id: 'otherIntergovernmentalTransfers', adjustable: true, color: '#C05621' },
@@ -56,9 +68,7 @@ export const SPENDING_GROUPS = [
   {
     id: 'directProgramExpensesGroup',
     color: '#ED64A6',
-    children: [
-      { id: 'otherDirectProgramExpenses', adjustable: true, color: '#ED64A6' },
-    ],
+    children: [],
   },
 ];
 
@@ -75,6 +85,21 @@ export function millionsToBillions(value) {
 export function getYearRecord(year, dataset = federalActuals) {
   return dataset.years.find(entry => entry.year === Number(year)) || null;
 }
+
+export function getPortfolioYear(year, dataset = portfolioExpenses) {
+  return dataset.years.find(entry => entry.year === Number(year)) || null;
+}
+
+export function operatingLeafId(portfolioId) {
+  return `ops_${portfolioId}`;
+}
+
+const OPERATING_COLORS = [
+  '#DB2777', '#BE185D', '#9D174D', '#C026D3', '#A21CAF', '#7E22CE',
+  '#6D28D9', '#4F46E5', '#4338CA', '#2563EB', '#1D4ED8', '#0369A1',
+  '#0F766E', '#0F766E', '#B45309', '#C2410C', '#9A3412', '#7C2D12',
+  '#334155', '#475569', '#1E293B',
+];
 
 export function availableFiscalYears(dataset = federalActuals) {
   return dataset.years
@@ -125,6 +150,58 @@ export function validateFederalActuals(dataset = federalActuals) {
     }
     previousClose = year.closingFederalDebt;
   }
+  errors.push(...validatePortfolioExpenses(dataset));
+  return errors;
+}
+
+export function validatePortfolioExpenses(frtDataset = federalActuals, detail = portfolioExpenses) {
+  const errors = [];
+  if (detail.sourceVintage !== frtDataset.sourceVintage) {
+    errors.push('Portfolio detail vintage does not match the fiscal snapshot');
+  }
+  if (!Array.isArray(detail.years) || detail.years.length !== 5) {
+    errors.push('Expected five portfolio-detail years');
+  }
+  if (!Array.isArray(detail.selectedIds) || detail.selectedIds.length !== 21) {
+    errors.push('Expected 21 selected portfolios');
+  }
+  for (const year of detail.years || []) {
+    const frt = getYearRecord(year.year, frtDataset);
+    if (!frt) {
+      errors.push(`Missing fiscal snapshot for ${year.fiscalYear}`);
+      continue;
+    }
+    if (year.canadaHealthTransfer + year.canadaSocialTransfer !== year.healthAndSocialTransfersParent) {
+      errors.push(`${year.fiscalYear} CHT + CST does not equal the health-and-social parent`);
+    }
+    if (year.healthAndSocialTransfersParent !== frt.expense.healthAndSocialTransfers) {
+      errors.push(`${year.fiscalYear} health-and-social parent does not match the fiscal snapshot`);
+    }
+    const ids = year.ministries.map(row => row.id);
+    if (ids.join() !== detail.selectedIds.join()) {
+      errors.push(`${year.fiscalYear} portfolio order does not match the selected IDs`);
+    }
+    let selected = 0;
+    for (const row of year.ministries) {
+      const sum = row.majorTransfers + row.otherTransfersAsPublished + row.otherExpenses + row.publicDebtCharges;
+      if (sum !== row.totalExpenses) {
+        errors.push(`${year.fiscalYear} ${row.id} components ${sum} != ${row.totalExpenses}`);
+      }
+      selected += row.otherExpenses;
+    }
+    if (selected !== year.selectedOtherExpenses) {
+      errors.push(`${year.fiscalYear} selected other expenses mismatch`);
+    }
+    if (selected + year.remainingOtherExpenses !== year.otherDirectProgramExpensesParent) {
+      errors.push(`${year.fiscalYear} selected other expenses + residual does not equal the parent`);
+    }
+    if (year.otherDirectProgramExpensesParent !== frt.expense.otherDirectProgramExpenses) {
+      errors.push(`${year.fiscalYear} other-direct-program parent does not match the fiscal snapshot`);
+    }
+    if (year.officialTotalExpenses !== frt.totalExpense) {
+      errors.push(`${year.fiscalYear} official total expenses do not match the fiscal snapshot`);
+    }
+  }
   return errors;
 }
 
@@ -167,7 +244,7 @@ function createSpendingLeaf(meta, millions) {
   const actual = millionsToBillions(millions);
   return {
     id: meta.id,
-    name: meta.id,
+    name: meta.displayNameEn || meta.id,
     adjustable: meta.adjustable,
     actualAmount: actual,
     actualMillions: millions,
@@ -175,22 +252,62 @@ function createSpendingLeaf(meta, millions) {
     adjustmentFactor: RELATIVE_FACTOR_NEUTRAL,
     reported: true,
     color: meta.color,
+    displayNameEn: meta.displayNameEn || null,
+    displayNameFr: meta.displayNameFr || null,
+    exampleKey: meta.exampleKey || null,
     // Reserved for later verified, mutually exclusive subcategories.
     children: {},
     subcategoriesVerified: false,
   };
 }
 
-export function createSpendingCategories(year, dataset = federalActuals) {
+function governmentTransferMillions(record, detail, id) {
+  if (id === 'canadaHealthTransfer') return detail.canadaHealthTransfer;
+  if (id === 'canadaSocialTransfer') return detail.canadaSocialTransfer;
+  return leafAmount(record, 'expense', id);
+}
+
+function createOperatingLeaves(detail) {
+  const children = {};
+  detail.ministries.forEach((row, index) => {
+    const id = operatingLeafId(row.id);
+    children[id] = createSpendingLeaf({
+      id,
+      adjustable: row.otherExpenses > 0,
+      color: OPERATING_COLORS[index % OPERATING_COLORS.length],
+      displayNameEn: `${row.name} — other program expenses`,
+      displayNameFr: `${row.nameFr} — autres charges de programmes`,
+      exampleKey: row.id,
+    }, row.otherExpenses);
+  });
+  children.ops_remainingNet = createSpendingLeaf({
+    id: 'ops_remainingNet',
+    adjustable: false,
+    color: '#9D174D',
+    displayNameEn: 'Remaining other program expenses',
+    displayNameFr: 'Autres charges de programmes restantes',
+  }, detail.remainingOtherExpenses);
+  return children;
+}
+
+export function createSpendingCategories(year, dataset = federalActuals, detailDataset = portfolioExpenses) {
   const record = getYearRecord(year, dataset);
+  const detail = getPortfolioYear(year, detailDataset);
   if (!record) throw new Error(`Unknown fiscal year ${year}`);
+  if (!detail) throw new Error(`Missing portfolio detail for fiscal year ${year}`);
   const categories = {};
   for (const group of SPENDING_GROUPS) {
     const children = {};
-    for (const child of group.children) {
-      const millions = leafAmount(record, 'expense', child.id);
-      if (millions === null || millions === undefined) continue;
-      children[child.id] = createSpendingLeaf(child, millions);
+    if (group.id === 'directProgramExpensesGroup') {
+      Object.assign(children, createOperatingLeaves(detail));
+    } else {
+      for (const child of group.children) {
+        const millions = group.id === 'majorTransfersToGovernments'
+          ? governmentTransferMillions(record, detail, child.id)
+          : leafAmount(record, 'expense', child.id);
+        if (millions === null || millions === undefined) continue;
+        children[child.id] = createSpendingLeaf(child, millions);
+      }
     }
     categories[group.id] = {
       id: group.id,
@@ -275,4 +392,4 @@ export function isNeutralFactor(value) {
   return Math.abs(Number(value) - RELATIVE_FACTOR_NEUTRAL) < 1e-9;
 }
 
-export { federalActuals };
+export { federalActuals, portfolioExpenses };

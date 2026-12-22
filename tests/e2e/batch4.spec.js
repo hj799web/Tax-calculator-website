@@ -184,7 +184,7 @@ test('Analysis shows signed spending amounts and translated category labels', as
   expect(amountBox.x).toBeGreaterThanOrEqual(0);
 });
 
-test('a schema-2 share preview ignores supplied totals and applies only after consent', async ({ simulator: page }) => {
+test('a schema-3 share preview ignores supplied totals and applies only after consent', async ({ simulator: page }) => {
   const query = shareQuery({
     year: '2022',
     s_oldAgeSecurity: '0',

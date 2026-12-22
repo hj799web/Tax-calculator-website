@@ -108,6 +108,21 @@
           >
             <div class="other-categories-info">
               <p>{{ i18nText('simulator.controls.spending.otherIntro', 'These groups follow the Fiscal Reference Tables. Adjustable lines use a relative factor. Signed historical offsets stay fixed.') }}</p>
+              <p>{{ i18nText('simulator.controls.spending.programIntro', 'Direct program lines show other program expenses for each portfolio. They are not the portfolio’s total historical spending. Canada Health Transfer is listed separately with transfers to governments.') }}</p>
+              <p class="source-caption">
+                {{ i18nText('simulator.controls.spending.programSource', 'Sources: Finance Canada Fiscal Reference Tables, November 2026, and Public Accounts of Canada Volume I.') }}
+                <a
+                  href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ i18nText('simulator.controls.spending.frtLink', 'Fiscal Reference Tables') }}</a>
+                ·
+                <a
+                  href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/index-eng.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ i18nText('simulator.controls.spending.publicAccountsLink', 'Public Accounts of Canada') }}</a>
+              </p>
             </div>
             <div class="other-categories-grid">
               <div
@@ -163,12 +178,18 @@
                       class="subcategory-item"
                     >
                       <div class="subcategory-header">
-                        <h4>{{ localizedName(child.id, 'spending', child.name) }}</h4>
+                        <h4>{{ localizedName(child.id, 'spending', child.name, child) }}</h4>
+                        <p
+                          v-if="child.exampleKey"
+                          class="portfolio-example"
+                        >
+                          {{ localizedDescription(child.exampleKey, 'portfolioExamples', '') }}
+                        </p>
                         <div class="subcategory-base">
                           {{ i18nText('simulator.controls.common.base', 'Base:') }} ${{ formatAmount(child.baseAmount) }}B
                           <CategoryInfo
-                            :name="localizedName(child.id, 'spending', child.name)"
-                            :description="localizedDescription(child.id, 'spending', child.description || '')"
+                            :name="localizedName(child.id, 'spending', child.name, child)"
+                            :description="localizedDescription(child.exampleKey || child.id, child.exampleKey ? 'portfolioExamples' : 'spending', child.description || '')"
                             :base-amount="child.baseAmount"
                             :current-setting="validSpendingFactors[child.id]"
                             @show-tooltip="showTooltip"
@@ -566,10 +587,15 @@ const emit = defineEmits([
 
 // Use store for additional data if needed
 const budgetStore = useBudgetSimulatorStore();
-const { t } = useI18n();
-
-const localizedName = (id, type = 'spending', fallback = '') =>
-  getCategoryName(id, type) || fallback || id
+const { t, locale } = useI18n();
+const localizedName = (id, type = 'spending', fallback = '', item = null) => {
+  if (item?.displayNameEn || item?.displayNameFr) {
+    return locale.value === 'fr'
+      ? (item.displayNameFr || item.displayNameEn)
+      : (item.displayNameEn || item.displayNameFr);
+  }
+  return getCategoryName(id, type) || fallback || id;
+};
 const localizedDescription = (id, type = 'spending', fallback = '') =>
   getCategoryDescription(id, type) || fallback
 
@@ -755,7 +781,10 @@ function formatAmount(amount) {
   if (amount === undefined || amount === null || isNaN(amount)) {
     return '0.0';
   }
-  const decimals = Math.abs(amount) < 0.05 ? 3 : 1;
+  const oneDecimal = Number(amount.toFixed(1));
+  const decimals = Math.abs(amount) < 0.05 || (Math.abs(amount) < 1 && Math.abs(amount - oneDecimal) >= 0.0005)
+    ? 3
+    : 1;
   return amount.toFixed(decimals);
 }
 
@@ -948,6 +977,10 @@ function hideTooltip() {
   margin-bottom: 1.3rem;
 }
 
+.subcategories-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
 .tax-expenditure-item,
 .main-category-item,
 .other-category-item,
@@ -1017,6 +1050,23 @@ function hideTooltip() {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+.subcategory-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.subcategory-header h4 {
+  line-height: 1.3;
+}
+
+.subcategory-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .tooltip-container {
@@ -1487,6 +1537,22 @@ function hideTooltip() {
 .spending-item:hover {
   background: #edf2f7;
   transform: translateY(-1px);
+}
+
+.source-caption,
+.portfolio-example {
+  margin: 0.35rem 0 0;
+  color: #4a5568;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.portfolio-example {
+  margin: 0;
+}
+
+.source-caption a {
+  color: #2b6cb0;
 }
 
 .item-info {

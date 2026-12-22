@@ -360,8 +360,6 @@ const applyBudget = () => {
   try {
     // Emit event to parent component to handle the budget application
     emit('apply-budget', props.budgetData);
-    // Close the modal
-    emit('update:modelValue', false);
   } catch (error) {
     handleError(error, (msg) => errorMessage.value = msg);
   }

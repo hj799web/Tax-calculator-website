@@ -129,7 +129,7 @@ test('B2: tabbing through the unchanged amount field preserves a percentage edit
 
 for (const [category, base, group] of [
   ['oldAgeSecurity', current.oasBillions, 'Major transfers to persons'],
-  ['healthAndSocialTransfers', current.healthBillions, 'Other consolidated expenses'],
+  ['canadaHealthTransfer', current.chtBillions, 'Other consolidated expenses'],
 ]) {
   const zeroSpending = async page => {
     const initial = await overview(page);
@@ -146,7 +146,7 @@ for (const [category, base, group] of [
       : before - base;
     await expect(subtotal).toContainText(`$${remaining.toFixed(1)}B`);
     const changed = await overview(page);
-    expect(changed.spending).toBeCloseTo(initial.spending - base, 1);
+    expect(changed.spending).toBe(Number((current.spendingBillions - base).toFixed(1)));
     expect(changed.revenue).toBe(initial.revenue);
     return tile;
   };

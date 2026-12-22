@@ -173,7 +173,7 @@ export default {
   },
   setup(props) {
     const budgetStore = useBudgetSimulatorStore();
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
     const isCollapsed = ref(false);
     const activeCategory = ref('All');
 
@@ -194,9 +194,27 @@ export default {
       return key ? t(key) : category;
     };
 
+    const findSpendingItem = (itemId) => {
+      for (const category of Object.values(budgetStore.spendingCategories || {})) {
+        if (category.id === itemId) return category;
+        const child = category.children?.[itemId]
+          || Object.values(category.children || {}).find(entry => entry.id === itemId);
+        if (child) return child;
+      }
+      return null;
+    };
+
     const displayChangeName = (change) => {
       const categoryType = change.type === 'revenue' ? 'revenue' : 'spending';
-      return getCategoryName(change.itemId, categoryType) || change.itemName;
+      const translated = getCategoryName(change.itemId, categoryType);
+      if (translated) return translated;
+      const item = findSpendingItem(change.itemId);
+      if (item?.displayNameEn || item?.displayNameFr) {
+        return locale.value === 'fr'
+          ? (item.displayNameFr || item.displayNameEn)
+          : (item.displayNameEn || item.displayNameFr);
+      }
+      return change.itemName;
     };
 
     const displayChangeDescription = (change) => {
@@ -293,12 +311,7 @@ export default {
       return `${Math.floor(diff / 86400000)}d ago`;
     };
 
-    const formatAmount = (amount) => {
-      if (amount >= 1000) {
-        return (amount / 1000).toFixed(1) + 'T';
-      }
-      return amount.toFixed(1);
-    };
+    const formatAmount = (amount) => amount.toFixed(1);
 
     // Lifecycle
     onMounted(() => {

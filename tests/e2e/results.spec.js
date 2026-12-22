@@ -117,11 +117,12 @@ test('Copied link reproduces the edited Results totals in another browser contex
   await editBudget(page);
   const { link, revenue, spending, amount: surplus, debt } = await copyBudget(page, 'Surplus');
   const query = new URLSearchParams(link.hash.split('?')[1]);
-  expect(query.get('v')).toBe('2');
+  expect(query.get('v')).toBe('3');
   expect(query.get('vintage')).toBe('2026-11-06');
+  expect(query.get('detail')).toBe('2026-12-20');
   expect(query.get('year')).toBe('2026');
   expect(query.get('s_oldAgeSecurity')).toBe('0');
-  expect(query.get('s_healthAndSocialTransfers')).toBe('0');
+  expect(query.get('s_canadaHealthTransfer')).toBe('0');
   expect(Number(query.get('surplus'))).toBeCloseTo(Number(query.get('revenue')) - Number(query.get('spending')), 8);
   const recipient = await browser.newPage();
   try {
@@ -137,7 +138,7 @@ test('Copied link reproduces the edited Results totals in another browser contex
     await recipient.reload({ waitUntil: 'domcontentloaded' });
     await openPanel(recipient, 'Spending');
     await expect(recipient.locator('#spending-oldAgeSecurity')).toHaveValue('0');
-    await expect(recipient.locator('#spending-healthAndSocialTransfers')).toHaveValue('0');
+    await expect(recipient.locator('#spending-canadaHealthTransfer')).toHaveValue('0');
   } finally {
     await recipient.close();
   }
@@ -222,12 +223,14 @@ test('Malformed shared controls or years cannot be applied or rewrite a saved bu
   const modal = viewer.locator('.shared-budget-modal');
   for (const query of [
     'year=2024&s_healthcare=0',
+    'v=3&vintage=2026-11-06&year=2026&s_oldAgeSecurity=0',
+    `${shareQuery({ year: '2026', s_oldAgeSecurity: '0' })}`.replace('detail=2026-12-20', 'detail=2026-01-01'),
     shareQuery({ year: '2099', s_oldAgeSecurity: '0' }),
     shareQuery({ year: '2025.5', s_oldAgeSecurity: '0' }),
     `${shareQuery({ year: '2024', s_oldAgeSecurity: '0' })}&year=2026`,
     shareQuery({ r_gst: 'NaN' }),
     shareQuery({ r_personalIncomeTax: '2.1', s_oldAgeSecurity: '1' }),
-    shareQuery({ s_healthAndSocialTransfers: '-1' }),
+    shareQuery({ s_canadaHealthTransfer: '-1' }),
     shareQuery({ s_oldAgeSecurity: '' }),
     shareQuery({ year: '', s_oldAgeSecurity: '1' }),
     shareQuery({ year: '2026', s_unknown: '0' }),
@@ -247,7 +250,7 @@ test('Malformed shared controls or years cannot be applied or rewrite a saved bu
   }
 });
 
-test('Partial schema-2 links use model defaults, not recipient edits or supplied totals', async ({ simulator: page }) => {
+test('Partial schema-3 links use model defaults, not recipient edits or supplied totals', async ({ simulator: page }) => {
   await editBudget(page);
   const viewer = await page.context().newPage();
   const modal = viewer.locator('.shared-budget-modal');
@@ -272,7 +275,7 @@ test('Partial schema-2 links use model defaults, not recipient edits or supplied
   await modal.getByRole('button', { name: /Apply This Budget/ }).click();
   await expect(modal).toBeHidden();
   await openPanel(viewer, 'Spending');
-  await expect(viewer.locator('#spending-healthAndSocialTransfers')).toHaveValue('100');
+  await expect(viewer.locator('#spending-canadaHealthTransfer')).toHaveValue('100');
   await expect(viewer.locator('.tax-expenditure-item .percentage-input')).toHaveCount(0);
 });
 
@@ -287,12 +290,11 @@ test('Results: Auto-Balance closes the default deficit', async ({ simulator: pag
 test('Auto-Balance stops at relative-factor limits and leaves any residual deficit', async ({ simulator: page }) => {
   await openPanel(page, 'Spending');
   const sliders = page.locator('.spending-card input[type=range]');
-  await expect(sliders).toHaveCount(9);
+  await expect(sliders).toHaveCount(30);
   for (const slider of await sliders.all()) {
     await slider.press('End');
     await expect(slider).toHaveValue('200');
   }
-  const spending = page.locator('.budget-totals .spending');
   await openPanel(page, 'Results');
   await page.getByRole('checkbox', { name: 'Auto-Balance Budget' }).check();
   await expect(page.locator('.budget-totals .revenue')).not.toHaveText(current.revenue, { timeout: 3000 });
@@ -308,14 +310,16 @@ test('Auto-Balance stops at relative-factor limits and leaves any residual defic
     expect(rate).toBe(200);
   }
   const parseDisplayed = text => {
-    const match = text.match(/\$(-?[\d,.]+)([BT])/);
+    const match = text.match(/\$(-?[\d,.]+)B/);
     expect(match, text).not.toBeNull();
-    const value = Number(match[1].replaceAll(',', ''));
-    return match[2] === 'T' ? value * 1000 : value;
+    return Number(match[1].replaceAll(',', ''));
   };
+  await openPanel(page, 'Results');
+  const revenueItem = page.locator('.result-item').filter({ hasText: 'Total Revenue' });
+  const spendingItem = page.locator('.result-item').filter({ hasText: 'Total Spending' });
   const [revenue, spent] = await Promise.all([
-    page.locator('.budget-totals .revenue').innerText(),
-    spending.innerText(),
+    revenueItem.locator('.font-medium').innerText(),
+    spendingItem.locator('.font-medium').first().innerText(),
   ]);
   expect(parseDisplayed(spent)).toBeGreaterThan(parseDisplayed(revenue));
 });
@@ -335,8 +339,8 @@ test('Auto-Balance follows new spending only while enabled', async ({ simulator:
   await expect(auto).toBeChecked();
   await auto.uncheck();
   await openPanel(page, 'Spending');
-  await page.locator('#spending-healthAndSocialTransfers').press('End');
-  const afterHealth = `$${(current.spendingBillions + current.oasBillions + current.healthBillions).toFixed(1)}B`;
+  await page.locator('#spending-canadaHealthTransfer').press('End');
+  const afterHealth = `$${(current.spendingBillions + current.oasBillions + current.chtBillions).toFixed(1)}B`;
   await expect(page.locator('.budget-totals .spending')).toHaveText(afterHealth);
   await openPanel(page, 'Results');
   await expect(auto).not.toBeChecked();
@@ -369,13 +373,13 @@ async function editBudget(page) {
   await rate.fill('110');
   await rate.blur();
   await openPanel(page, 'Spending');
-  for (const id of ['oldAgeSecurity', 'healthAndSocialTransfers']) {
+  for (const id of ['oldAgeSecurity', 'canadaHealthTransfer']) {
     const slider = page.locator(`#spending-${id}`);
     await slider.press('Home');
     await expect(slider).toHaveValue('0');
   }
   const revenue = current.revenueBillions + current.pitBillions * 0.1;
-  const spending = current.spendingBillions - current.oasBillions - current.healthBillions;
+  const spending = current.spendingBillions - current.oasBillions - current.chtBillions;
   await openPanel(page, 'Results');
   await expect(page.locator('.budget-totals .spending')).toHaveText(`$${spending.toFixed(1)}B`);
   await expect(page.locator('.budget-totals .revenue')).toHaveText(`$${revenue.toFixed(1)}B`);
@@ -394,6 +398,6 @@ test('Save and reload retain zero spending and relative revenue factors', async 
     .locator('.percentage-input')).toHaveValue('110');
   await openPanel(page, 'Spending');
   await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('0');
-  await expect(page.locator('#spending-healthAndSocialTransfers')).toHaveValue('0');
+  await expect(page.locator('#spending-canadaHealthTransfer')).toHaveValue('0');
   await expect(page.locator('.tax-expenditure-item .percentage-input')).toHaveCount(0);
 });

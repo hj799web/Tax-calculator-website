@@ -106,7 +106,12 @@ function leafAmount(child) {
   return (Number(child.baseAmount) || 0) * (Number(child.adjustmentFactor) || 0);
 }
 
-function localizedSpendingName(id, fallback = '') {
+function localizedSpendingName(id, fallback = '', item = null) {
+  if (item?.displayNameEn || item?.displayNameFr) {
+    return locale.value === 'fr'
+      ? (item.displayNameFr || item.displayNameEn)
+      : (item.displayNameEn || item.displayNameFr);
+  }
   return getCategoryName(id, 'spending') || fallback || id;
 }
 
@@ -128,7 +133,7 @@ const categories = computed(() => {
       if (amount === 0) continue;
       result.push({
         id: child.id,
-        name: localizedSpendingName(child.id, child.name),
+        name: localizedSpendingName(child.id, child.name, child),
         amount,
         color: child.color
       });
