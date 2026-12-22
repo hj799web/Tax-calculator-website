@@ -1,0 +1,68 @@
+{
+  "researchOnly": true,
+  "testsPassed": 11,
+  "testNames": [
+    "Zero rate shock leaves incremental costs zero",
+    "First-year midyear domestic refinancing exposure",
+    "Second-year cumulative refinancing exposure",
+    "Fifth-year cumulative original domestic maturity principal",
+    "Negative shock mirrors positive",
+    "No refinancing more than opening domestic principal",
+    "Invalid shocks rejected",
+    "Published GDP shock endpoints",
+    "Published inflation shock endpoints",
+    "Published rate shock endpoints",
+    "Unpublished horizons explicitly unavailable"
+  ],
+  "existingDomesticRefinancingPlus100Bp": [
+    {
+      "fiscalYearEnd": 2027,
+      "maturingOriginalDomesticDebtBillions": 436.67978,
+      "cumulativeRefinancedOriginalDebtBillions": 436.67978,
+      "averageRepricedExposureBillions": 218.33989,
+      "incrementalAnnualCostBillions": 2.1833989000000003
+    },
+    {
+      "fiscalYearEnd": 2028,
+      "maturingOriginalDomesticDebtBillions": 166.443271,
+      "cumulativeRefinancedOriginalDebtBillions": 603.123051,
+      "averageRepricedExposureBillions": 519.9014155,
+      "incrementalAnnualCostBillions": 5.199014155
+    },
+    {
+      "fiscalYearEnd": 2029,
+      "maturingOriginalDomesticDebtBillions": 78.5,
+      "cumulativeRefinancedOriginalDebtBillions": 681.623051,
+      "averageRepricedExposureBillions": 642.373051,
+      "incrementalAnnualCostBillions": 6.42373051
+    },
+    {
+      "fiscalYearEnd": 2030,
+      "maturingOriginalDomesticDebtBillions": 90.898959,
+      "cumulativeRefinancedOriginalDebtBillions": 772.52201,
+      "averageRepricedExposureBillions": 727.0725305000001,
+      "incrementalAnnualCostBillions": 7.270725305000002
+    },
+    {
+      "fiscalYearEnd": 2031,
+      "maturingOriginalDomesticDebtBillions": 168.2,
+      "cumulativeRefinancedOriginalDebtBillions": 940.72201,
+      "averageRepricedExposureBillions": 856.62201,
+      "incrementalAnnualCostBillions": 8.5662201
+    }
+  ],
+  "pboBenchmark": {
+    "source": "https://www.pbo-dpb.ca/en/publications/NT-2627-016-S--pbo-assessment-budget-2026-fiscal-anchors-fiscal-sustainability--evaluation-budget-2026-bdpb-cibles-budgetaires-viabilite-financiere",
+    "outlookVintage": "October 2026",
+    "sustainedRateShockBasisPoints": 100,
+    "publicDebtChargeIncreaseBillions": {
+      "year1": 5.1,
+      "year4": 15.8
+    },
+    "balanceChangeBillions": {
+      "year1": -3.2,
+      "year4": -5.9
+    }
+  },
+  "note": "The outputs cover only existing domestic maturity exposure under half-year timing and full rollover. They intentionally do not reproduce total official public debt charges."
+}
