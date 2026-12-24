@@ -159,10 +159,11 @@ for (const [category, base, group] of [
     expect(values).toEqual([0, 0, 0]);
   });
 
-  test(`B4: projections stay disabled after a full ${category} cut to zero`, async ({ simulator: page }) => {
+  test(`B4: a full ${category} cut to zero does not rewrite the published forecast`, async ({ simulator: page }) => {
     await zeroSpending(page);
     await openPanel(page, 'Projections');
-    await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
+    await expect(page.locator('.reference-proj-table')).toContainText('Published forecast');
+    await expect(page.locator('.reference-proj-table tbody tr').first()).toContainText('Deficit $62.3B');
     await expect(page.locator('.proj-table')).toHaveCount(0);
   });
 }

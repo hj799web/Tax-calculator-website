@@ -1,9 +1,11 @@
 import { createPinia, disposePinia, getActivePinia, setActivePinia } from 'pinia';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator.js';
 import { FISCAL_DATA_VINTAGE, FISCAL_SCHEMA_VERSION, PORTFOLIO_DETAIL_REVISION } from '../data/fiscalModel.js';
+import { parseProjectionShare, projectionShareQuery } from './projectionPlan.js';
+import economicReference from '../data/economicReference2026.json';
 
 // Keep full precision for the recipient; only the UI rounds CAD billions.
-export function sharedBudgetQuery(store) {
+export function sharedBudgetQuery(store, projectionStore = null) {
   const query = {
     v: FISCAL_SCHEMA_VERSION,
     vintage: FISCAL_DATA_VINTAGE,
@@ -15,6 +17,7 @@ export function sharedBudgetQuery(store) {
     surplus: store.surplus,
     debt: store.currentDebt,
   };
+  if (projectionStore) Object.assign(query, projectionShareQuery(projectionStore.plan));
   for (const [id, source] of Object.entries(store.revenueSources)) {
     if (source.adjustable) query[`r_${id}`] = source.rate;
   }
@@ -126,6 +129,8 @@ export function parseSharedBudgetParams(query) {
     if (hasLegacyTaxKey(query) || hasLegacyControlKey(query, model)) return null;
     const inputs = readInputs(get, model);
     if (!inputs || !model.restoreBudgetInputs(inputs)) return null;
+    const projection = parseProjectionShare(query, economicReference);
+    if (projection === null) return null;
     return {
       inputs: model.budgetInputs(),
       fiscalYear: model.formattedFiscalYear,
@@ -133,6 +138,7 @@ export function parseSharedBudgetParams(query) {
       spending: model.totalSpending,
       surplus: model.surplus,
       debt: model.currentDebt,
+      projection,
       badges: text('badges').split(',').filter(Boolean),
       positiveSegments: segments('pos'),
       negativeSegments: segments('neg'),
@@ -148,7 +154,7 @@ export function parseSharedBudgetParams(query) {
   }
 }
 
-export function applySharedBudgetToStore(sharedData, budgetStore) {
+export function applySharedBudgetToStore(sharedData, budgetStore, projectionStore = null) {
   // Only the fully resolved preview snapshot crosses into the recipient's store.
   budgetStore.autoBalanceActive = false;
   budgetStore.simpleAutoBalanceActive = false;
@@ -157,4 +163,7 @@ export function applySharedBudgetToStore(sharedData, budgetStore) {
   budgetStore.restoreBudgetInputs(sharedData.inputs);
   budgetStore.updateBadges();
   budgetStore.recalculateTotals();
+  if (projectionStore && sharedData.projection?.present) {
+    projectionStore.applySharedPlan(sharedData.projection);
+  }
 }

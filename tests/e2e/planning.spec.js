@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 const { snapshot, shareQuery } = require('./fiscal-fixtures');
 
 const current = snapshot(2026);
@@ -307,23 +307,36 @@ test.describe('Goals', () => {
   });
 });
 
-test('projection balances and debt roll forward stay disabled without invented GDP', async ({ simulator: page }) => {
+test('published forecast stays distinct from historical actuals and uses published GDP', async ({ simulator: page }) => {
   await openPanel(page, 'Projections');
-  await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
+  await expect(page.locator('.reference-projections')).toContainText('Historical actual');
+  await expect(page.locator('.reference-projections')).toContainText('Published forecast');
+  await expect(page.locator('.reference-proj-table')).toBeVisible();
   await expect(page.locator('.proj-table')).toHaveCount(0);
+  const first = page.locator('.reference-proj-table tbody tr').first();
+  await expect(first).toContainText('2026-27');
+  await expect(first).toContainText('Published forecast');
+  await expect(first).toContainText('$1366.5B');
+  await expect(first).toContainText('$3427B');
+  await expect(first).toContainText('39.9%');
 });
 
-test('shortened horizon does not invent GDP growth while projections are disabled', async ({ simulator: page }) => {
+test('assumptions show the published reference path without custom macro controls', async ({ simulator: page }) => {
   await openPanel(page, 'Assumptions');
-  await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
+  await expect(page.locator('.reference-assumptions')).toContainText('Published economic assumptions');
+  await expect(page.locator('.reference-assumptions')).toContainText('stay disabled');
   await expect(page.locator('.assumptions')).toHaveCount(0);
+  await expect(page.locator('.reference-assumptions')).toContainText('Unavailable');
 });
 
 test('debt/GDP retains precision until formatted as a percentage', async ({ simulator: page }) => {
-  knownIssue('P1');
   await openPanel(page, 'Projections');
-  const cells = page.locator('.proj-table tbody tr').first().getByRole('cell');
-  await expect(cells).toHaveCount(7);
-  const [, gdp, , , , debt, ratio] = await cells.allInnerTexts();
-  expect(parseFloat(ratio)).toBeCloseTo(100 * Number(debt) / Number(gdp), 1);
+  const cells = page.locator('.reference-proj-table tbody tr').first().locator('td');
+  await expect(cells).toHaveCount(8);
+  const gdp = Number((await cells.nth(6).innerText()).replace(/[^0-9.]/g, ''));
+  const debt = Number((await cells.nth(5).innerText()).replace(/[^0-9.]/g, ''));
+  const ratio = Number((await cells.nth(7).innerText()).replace(/[^0-9.]/g, ''));
+  expect(ratio).toBeCloseTo(100 * 1366.5 / 3427, 1);
+  expect(gdp).toBe(3427);
+  expect(debt).toBeCloseTo(1366.5, 1);
 });
