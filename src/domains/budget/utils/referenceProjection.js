@@ -148,7 +148,12 @@ export function projectReference(data, plan = emptyProjectionPlan()) {
     const result = {
       fiscalYearEnd: year,
       calendarYear: year - 1,
-      kind: (deltaRevenue === 0 && deltaProgram === 0 && incrementalInterest === 0)
+      kind: (
+        deltaRevenue === 0
+        && deltaProgram === 0
+        && incrementalInterest === 0
+        && Math.abs(debtDelta) < 1e-12
+      )
         ? 'publishedForecast'
         : 'illustrativePlan',
       revenue,

@@ -4,14 +4,17 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { projectReference, publishedShockValue } from '../../src/domains/budget/utils/referenceProjection.js';
 import {
+  isEmptyPlan,
   parseProjectionShare,
   previewHistoricalCarryForward,
   projectionPayload,
   projectionShareQuery,
+  setInterestMode,
   setPlanDelta,
   validateProjectionPayload,
 } from '../../src/domains/budget/utils/projectionPlan.js';
 import { validateEconomicReference, validateStatcanGdp } from '../../src/domains/budget/data/projectionModel.js';
+import { historicalGdpComparison } from '../../src/domains/budget/utils/gdpComparison.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const statcan = JSON.parse(readFileSync(join(root, 'src/domains/budget/data/statcanNominalGdp20261130.json'), 'utf8'));
@@ -57,6 +60,11 @@ assert.equal(oneOff[0].closingFederalDebt, 1376.5);
 assert.equal(oneOff[4].closingFederalDebt, 1603);
 assert.equal(oneOff[1].deltaProgram, 0);
 assert.equal(oneOff[0].kind, 'illustrativePlan');
+assert.equal(oneOff[1].kind, 'illustrativePlan');
+assert.equal(oneOff[4].kind, 'illustrativePlan');
+assert.equal(oneOff[1].debtDelta, 10);
+assert.equal(oneOff[1].closingFederalDebt, 1439);
+assert.notEqual(Number(oneOff[1].debtToGdpPercent.toFixed(1)), 40.2);
 
 const recurringUp = projectReference(appData, { recurring: { program: { otherDirectProgramExpenses: 10 } } });
 assert.equal(recurringUp[4].closingFederalDebt, 1643);
@@ -115,12 +123,24 @@ const plan = setPlanDelta({}, {
 }, appData);
 assert.equal(validateProjectionPayload(projectionPayload(plan), appData).annual['2027'].program.otherDirectProgramExpenses, 10);
 assert.equal(validateProjectionPayload({ ...projectionPayload(plan), interestMode: 'incrementalProxy' }, appData), null);
+assert.equal(validateProjectionPayload({ ...projectionPayload(plan), extra: true }, appData), null);
+assert.equal(validateProjectionPayload({ ...projectionPayload(plan), plan: undefined }, appData), null);
 assert.equal(validateProjectionPayload({ ...projectionPayload(plan), forecastVintage: '2020-01-01' }, appData), null);
+
+const proxyPlan = setInterestMode(plan, 'incrementalProxy', appData);
+assert.equal(proxyPlan.interestMode, 'incrementalProxy');
+assert.equal(validateProjectionPayload(projectionPayload(proxyPlan), appData).interestMode, 'incrementalProxy');
+assert.equal(isEmptyPlan({ interestMode: 'incrementalProxy', recurring: {}, annual: {} }), false);
+assert.equal(isEmptyPlan({ recurring: {}, annual: { 2027: { program: { otherDirectProgramExpenses: 0 } } } }), false);
 
 const share = projectionShareQuery(plan);
 assert.equal(parseProjectionShare(share, appData).plan.annual['2027'].program.otherDirectProgramExpenses, 10);
 assert.equal(parseProjectionShare({ ...share, pr_r_otherTaxes: '1' }, appData), null);
 assert.equal(parseProjectionShare({ pv: '1' }, appData), null);
+const proxyShare = projectionShareQuery(proxyPlan);
+assert.equal(proxyShare.pi, 'incrementalProxy');
+assert.equal(parseProjectionShare(proxyShare, appData).plan.interestMode, 'incrementalProxy');
+assert.equal(parseProjectionShare({ ...proxyShare, pi: 'fullRefi' }, appData), null);
 
 const historicalStore = {
   currentYear: 2026,
@@ -148,7 +168,18 @@ const historicalStore = {
 const preview = previewHistoricalCarryForward(historicalStore, appData);
 assert.equal(preview.allowed, true);
 assert.equal(Number(preview.mapped.revenue.personalIncomeTax.toFixed(6)), Number((247.735 * 0.1).toFixed(6)));
+assert.equal(preview.lines[0].id, 'personalIncomeTax');
+assert.equal(Number(preview.lines[0].delta.toFixed(6)), Number((247.735 * 0.1).toFixed(6)));
+assert.equal(preview.years[0].kind, 'illustrativePlan');
+assert.equal(preview.openingDebtUnchanged, 1306.114);
 assert.deepEqual(preview.unsupported, ['fiscalArrangements']);
 assert.equal(previewHistoricalCarryForward({ ...historicalStore, currentYear: 2025 }, appData).allowed, false);
+
+const comparison = historicalGdpComparison(actuals.years, statcan.years);
+const year2024 = comparison.find(year => year.fiscalYearEnd === 2024);
+assert.equal(year2024.publishedDebtToGdpPercent, 41.7);
+assert.equal(Number(year2024.recomputedDebtToGdpPercent.toFixed(4)), 41.7538);
+assert.equal(Number(year2024.recomputedDebtToGdpPercent.toFixed(1)), 41.8);
+assert.equal(comparison.find(year => year.fiscalYearEnd === 2026).publishedDebtToGdpPercent, 40.2);
 
 console.log('reference projection mathematical checks passed');

@@ -5,6 +5,7 @@ import {
   DIRECT_REVENUE_CARRY,
   FORECAST_VINTAGE,
   FORECAST_YEARS,
+  INTEREST_MODE_PROXY,
   INTEREST_MODE_REFERENCE,
   PROJECTION_MODEL_REVISION,
   PROJECTION_SCHEMA_VERSION,
@@ -13,7 +14,32 @@ import {
 } from '../data/projectionModel.js';
 import { emptyProjectionPlan, projectReference } from './referenceProjection.js';
 
+const ALLOWED_INTEREST_MODES = [INTEREST_MODE_REFERENCE, INTEREST_MODE_PROXY];
+const PAYLOAD_KEYS = [
+  'projectionSchemaVersion',
+  'forecastVintage',
+  'modelRevision',
+  'fiscalVintage',
+  'portfolioDetailRevision',
+  'interestMode',
+  'plan',
+];
+const PLAN_KEYS = ['recurring', 'annual', 'interestMode'];
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function hasOnlyKeys(object, allowed) {
+  return isObject(object) && Object.keys(object).every(key => allowed.includes(key));
+}
+
+function normalizedInterestMode(mode) {
+  return ALLOWED_INTEREST_MODES.includes(mode) ? mode : null;
+}
+
 function clonePlan(plan) {
+  const interestMode = normalizedInterestMode(plan?.interestMode) || INTEREST_MODE_REFERENCE;
   return {
     recurring: {
       revenue: { ...(plan.recurring?.revenue || {}) },
@@ -25,32 +51,39 @@ function clonePlan(plan) {
         program: { ...(edits.program || {}) },
       }]),
     ),
-    interestMode: INTEREST_MODE_REFERENCE,
+    interestMode,
   };
 }
 
 export function isEmptyPlan(plan) {
+  if ((normalizedInterestMode(plan?.interestMode) || INTEREST_MODE_REFERENCE) !== INTEREST_MODE_REFERENCE) {
+    return false;
+  }
   const recurring = plan?.recurring || {};
   const annual = plan?.annual || {};
-  const hasValues = object => Object.values(object || {}).some(value => value !== 0);
-  if (hasValues(recurring.revenue) || hasValues(recurring.program)) return false;
-  return !Object.values(annual).some(edits => hasValues(edits.revenue) || hasValues(edits.program));
+  const hasKeys = object => Object.keys(object || {}).length > 0;
+  if (hasKeys(recurring.revenue) || hasKeys(recurring.program)) return false;
+  return !Object.values(annual).some(edits => hasKeys(edits.revenue) || hasKeys(edits.program));
 }
 
 export function validateProjectionPayload(saved, data) {
-  if (!saved || typeof saved !== 'object') return null;
+  if (!hasOnlyKeys(saved, PAYLOAD_KEYS)) return null;
   if (
     saved.projectionSchemaVersion !== PROJECTION_SCHEMA_VERSION
     || saved.forecastVintage !== FORECAST_VINTAGE
     || saved.modelRevision !== PROJECTION_MODEL_REVISION
     || saved.fiscalVintage !== '2026-11-06'
     || saved.portfolioDetailRevision !== PORTFOLIO_DETAIL_REVISION
-    || saved.interestMode !== INTEREST_MODE_REFERENCE
+    || !normalizedInterestMode(saved.interestMode)
   ) {
     return null;
   }
+  if (!hasOnlyKeys(saved.plan, PLAN_KEYS)) return null;
+  if (saved.plan.interestMode !== undefined && saved.plan.interestMode !== saved.interestMode) return null;
+  if (saved.plan.recurring !== undefined && !hasOnlyKeys(saved.plan.recurring, ['revenue', 'program'])) return null;
+  if (saved.plan.annual !== undefined && !isObject(saved.plan.annual)) return null;
   try {
-    const plan = clonePlan(saved.plan || emptyProjectionPlan());
+    const plan = clonePlan({ ...saved.plan, interestMode: saved.interestMode });
     projectReference(data, plan);
     return plan;
   } catch (error) {
@@ -59,15 +92,25 @@ export function validateProjectionPayload(saved, data) {
 }
 
 export function projectionPayload(plan) {
+  const cloned = clonePlan(plan || emptyProjectionPlan());
   return {
     projectionSchemaVersion: PROJECTION_SCHEMA_VERSION,
     forecastVintage: FORECAST_VINTAGE,
     modelRevision: PROJECTION_MODEL_REVISION,
     fiscalVintage: '2026-11-06',
     portfolioDetailRevision: PORTFOLIO_DETAIL_REVISION,
-    interestMode: INTEREST_MODE_REFERENCE,
-    plan: clonePlan(plan || emptyProjectionPlan()),
+    interestMode: cloned.interestMode,
+    plan: cloned,
   };
+}
+
+export function setInterestMode(plan, interestMode, data) {
+  const nextMode = normalizedInterestMode(interestMode);
+  if (!nextMode) throw new Error('Invalid interest mode');
+  const next = clonePlan(plan || emptyProjectionPlan());
+  next.interestMode = nextMode;
+  projectReference(data, next);
+  return next;
 }
 
 export function factorDelta(actualBillions, factor) {
@@ -92,12 +135,14 @@ function leafActual(store, collection, id) {
   return undefined;
 }
 
-export function previewHistoricalCarryForward(store, data) {
+export function previewHistoricalCarryForward(store, data, interestMode = INTEREST_MODE_REFERENCE) {
   if (Number(store.currentYear) !== 2026) {
     return {
       allowed: false,
       reason: 'historicalYear',
       mapped: { revenue: {}, program: {} },
+      lines: [],
+      years: [],
       unsupported: [],
     };
   }
@@ -147,25 +192,33 @@ export function previewHistoricalCarryForward(store, data) {
   const plan = {
     recurring: mapped,
     annual: {},
-    interestMode: INTEREST_MODE_REFERENCE,
+    interestMode: interestMode === INTEREST_MODE_PROXY ? INTEREST_MODE_PROXY : INTEREST_MODE_REFERENCE,
   };
 
   let valid = true;
   let error = null;
+  let years = [];
   try {
-    projectReference(data, plan);
+    years = projectReference(data, plan);
   } catch (caught) {
     valid = false;
     error = caught.message;
   }
 
+  const lines = [
+    ...Object.entries(mapped.revenue).map(([id, delta]) => ({ type: 'revenue', id, delta })),
+    ...Object.entries(mapped.program).map(([id, delta]) => ({ type: 'program', id, delta })),
+  ];
+
   return {
     allowed: true,
     mapped,
+    lines,
     unsupported,
     valid,
     error,
     plan,
+    years,
     openingDebtUnchanged: data.historical.find(year => year.fiscalYearEnd === 2026).closingFederalDebtMillions / 1000,
   };
 }
@@ -200,7 +253,7 @@ export function projectionShareQuery(plan) {
     pv: PROJECTION_SCHEMA_VERSION,
     fv: FORECAST_VINTAGE,
     mr: PROJECTION_MODEL_REVISION,
-    pi: INTEREST_MODE_REFERENCE,
+    pi: clonePlan(plan).interestMode,
   };
   for (const [id, value] of Object.entries(plan.recurring?.revenue || {})) query[`pr_r_${id}`] = value;
   for (const [id, value] of Object.entries(plan.recurring?.program || {})) query[`pr_p_${id}`] = value;
@@ -237,12 +290,13 @@ export function parseProjectionShare(query, data) {
     String(get('pv')) !== String(PROJECTION_SCHEMA_VERSION)
     || String(get('fv')) !== FORECAST_VINTAGE
     || String(get('mr')) !== PROJECTION_MODEL_REVISION
-    || String(get('pi')) !== INTEREST_MODE_REFERENCE
+    || !normalizedInterestMode(String(get('pi')))
   ) {
     return null;
   }
 
   const plan = emptyProjectionPlan();
+  plan.interestMode = String(get('pi'));
   plan.recurring = { revenue: {}, program: {} };
   for (const key of projectionKeys) {
     if (SHARE_PREFIXES.includes(key)) continue;

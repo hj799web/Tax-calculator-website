@@ -51,8 +51,12 @@
         {{ t('simulator.referenceProjection.planTitle', 'Illustrative plan') }}
       </p>
       <p v-if="planStore.hasEdits">
+        2026-27 {{ formatBalance(planFirst.signedBalance) }}
+        ·
         2030-31 {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
         {{ formatAmount(planLast.closingFederalDebt) }}
+        ·
+        {{ planLast.debtToGdpPercent.toFixed(1) }}%
       </p>
     </section>
   </div>
@@ -72,6 +76,7 @@ onMounted(() => planStore.initialize());
 const deficit = computed(() => Number(budget.totalSpending || 0) - Number(budget.totalRevenue || 0));
 const publishedFirst = computed(() => planStore.publishedYears[0]);
 const publishedLast = computed(() => planStore.publishedYears[4]);
+const planFirst = computed(() => planStore.years[0]);
 const planLast = computed(() => planStore.years[4]);
 const publishedRatio = computed(() => {
   const ratio = budget.publishedDebtToGdpRatio;

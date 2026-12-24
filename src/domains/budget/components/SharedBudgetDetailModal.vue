@@ -152,12 +152,42 @@
               </div>
             </div>
 
-            <p
+            <div
               v-if="budgetData?.projection?.present"
-              class="projection-share-note"
+              class="projection-share-preview"
             >
-              {{ t('simulator.referenceProjection.sharedPlan', 'This link includes an illustrative projection plan. Published forecast totals are not taken from the URL.') }}
-            </p>
+              <p class="projection-share-note">
+                {{ t('simulator.referenceProjection.sharedPlan', 'This link includes an illustrative projection plan. Published forecast totals are not taken from the URL.') }}
+              </p>
+              <p class="projection-share-note">
+                {{ budgetData.projection.plan.interestMode === 'incrementalProxy'
+                  ? t('simulator.referenceProjection.proxyLimitation', 'The optional incremental interest proxy is an illustrative sensitivity. Existing public debt charges stay on the published path. Only opening cumulative incremental debt bears the published 10-year rate. There is no same-year feedback, and maturity structure is omitted.')
+                  : t('simulator.referenceProjection.interestNote', 'Additional borrowing interest is not included. Public debt charges follow the published path.') }}
+              </p>
+              <table class="shared-projection-table">
+                <thead>
+                  <tr>
+                    <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
+                    <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
+                    <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
+                    <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
+                    <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="year in sharedProjectionYears"
+                    :key="year.fiscalYearEnd"
+                  >
+                    <td>{{ year.fiscalYearEnd - 1 }}-{{ String(year.fiscalYearEnd).slice(-2) }}</td>
+                    <td>{{ year.kind === 'illustrativePlan' ? t('simulator.referenceProjection.planTitle', 'Illustrative plan') : t('simulator.referenceProjection.forecastTitle', 'Published forecast') }}</td>
+                    <td>{{ year.signedBalance >= 0 ? t('simulator.referenceProjection.surplus', 'Surplus') : t('simulator.referenceProjection.deficit', 'Deficit') }} ${{ Math.abs(year.signedBalance).toFixed(1) }}B</td>
+                    <td>${{ year.closingFederalDebt.toFixed(1) }}B</td>
+                    <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <!-- Sentiment Analysis Section -->
             <div
@@ -303,6 +333,8 @@ import { computed, ref } from 'vue';
 import { handleError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
 import { FEATURES } from '@/features.js';
+import economicReference from '@/domains/budget/data/economicReference2026.json';
+import { projectReference } from '@/domains/budget/utils/referenceProjection.js';
 
 const { t } = useI18n();
 
@@ -318,6 +350,11 @@ const props = defineProps({
 });
 
 // Create a dynamic style for the header based on party color
+const sharedProjectionYears = computed(() => {
+  if (!props.budgetData?.projection?.present) return [];
+  return projectReference(economicReference, props.budgetData.projection.plan);
+});
+
 const partyHeaderStyle = computed(() => {
   if (props.budgetData?.partyColor) {
     return {
@@ -713,6 +750,28 @@ const applyBudget = () => {
   font-style: italic;
   background-color: #f7fafc;
   border-radius: 8px;
+}
+
+.projection-share-preview {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 1.5rem;
+}
+.projection-share-note {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.5;
+}
+.shared-projection-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.shared-projection-table th,
+.shared-projection-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 /* Budget Highlights Styles */

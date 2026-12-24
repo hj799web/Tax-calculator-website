@@ -7,9 +7,11 @@ import {
   previewHistoricalCarryForward,
   projectionPayload,
   projectionShareQuery,
+  setInterestMode as setPlanInterestMode,
   setPlanDelta,
   validateProjectionPayload,
 } from '../utils/projectionPlan.js';
+import { INTEREST_MODE_PROXY, INTEREST_MODE_REFERENCE } from '../data/projectionModel.js';
 
 const STORAGE_KEY = 'budget-projection-plan';
 
@@ -84,11 +86,26 @@ export const useProjectionPlanStore = defineStore('projectionPlan', {
       this.notice = '';
       this.persist();
     },
+    setInterestMode(enabled) {
+      try {
+        this.plan = setPlanInterestMode(
+          this.plan,
+          enabled ? INTEREST_MODE_PROXY : INTEREST_MODE_REFERENCE,
+          economicReference,
+        );
+        this.notice = '';
+        this.persist();
+        return true;
+      } catch (error) {
+        this.notice = error.message;
+        return false;
+      }
+    },
     previewCarryForward(budgetStore) {
-      return previewHistoricalCarryForward(budgetStore, economicReference);
+      return previewHistoricalCarryForward(budgetStore, economicReference, this.plan.interestMode);
     },
     applyCarryForward(budgetStore, { omitUnsupported = false } = {}) {
-      const preview = previewHistoricalCarryForward(budgetStore, economicReference);
+      const preview = previewHistoricalCarryForward(budgetStore, economicReference, this.plan.interestMode);
       if (!preview.allowed) {
         this.notice = preview.reason;
         return false;
