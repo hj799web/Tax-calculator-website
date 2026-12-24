@@ -1,0 +1,112 @@
+{
+  "status": "research only",
+  "unit": "CAD millions",
+  "fiscalYearEnd": 2026,
+  "examples": [
+    {
+      "request": {
+        "kind": "actual"
+      },
+      "revenueMillions": 526412,
+      "expenseMillions": 565728,
+      "balanceMillions": -39316,
+      "closingDebtMillions": 1306114,
+      "changedFactors": [],
+      "changedLeafCount": 0
+    },
+    {
+      "request": {
+        "kind": "balance",
+        "targetBalanceMillions": 0,
+        "revenueShare": 1
+      },
+      "revenueMillions": 565728,
+      "expenseMillions": 565728,
+      "balanceMillions": 0,
+      "closingDebtMillions": 1266798,
+      "changedFactors": [
+        1.082918557762068
+      ],
+      "changedLeafCount": 8
+    },
+    {
+      "request": {
+        "kind": "balance",
+        "targetBalanceMillions": 0,
+        "revenueShare": 0
+      },
+      "revenueMillions": 526412,
+      "expenseMillions": 526412,
+      "balanceMillions": 0,
+      "closingDebtMillions": 1266798,
+      "changedFactors": [
+        0.917975807494753
+      ],
+      "changedLeafCount": 30
+    },
+    {
+      "request": {
+        "kind": "balance",
+        "targetBalanceMillions": 0,
+        "revenueShare": 0.5
+      },
+      "revenueMillions": 546070,
+      "expenseMillions": 546069.9999999999,
+      "balanceMillions": 1.1641532182693481e-10,
+      "closingDebtMillions": 1266798,
+      "changedFactors": [
+        1.041459278881034,
+        0.9589879037473765
+      ],
+      "changedLeafCount": 38
+    },
+    {
+      "request": {
+        "kind": "balance",
+        "targetBalanceMillions": 10000,
+        "revenueShare": 0.5
+      },
+      "revenueMillions": 551070,
+      "expenseMillions": 541070,
+      "balanceMillions": 10000,
+      "closingDebtMillions": 1256798,
+      "changedFactors": [
+        1.0520044205233765,
+        0.9485565027267682
+      ],
+      "changedLeafCount": 38
+    },
+    {
+      "request": {
+        "kind": "singleLine",
+        "side": "revenue",
+        "id": "personalIncomeTax",
+        "deltaMillions": -10000
+      },
+      "revenueMillions": 516412,
+      "expenseMillions": 565728,
+      "balanceMillions": -49316,
+      "closingDebtMillions": 1316114,
+      "changedFactors": [
+        0.9596342866369306
+      ],
+      "changedLeafCount": 1
+    },
+    {
+      "request": {
+        "kind": "singleLine",
+        "side": "spending",
+        "id": "canadaHealthTransfer",
+        "deltaMillions": 10000
+      },
+      "revenueMillions": 526412,
+      "expenseMillions": 575728,
+      "balanceMillions": -49316,
+      "closingDebtMillions": 1316114,
+      "changedFactors": [
+        1.182942446306392
+      ],
+      "changedLeafCount": 1
+    }
+  ]
+}
