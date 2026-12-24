@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-23",
+  "status": "Research metadata only; no respondent-level estimates published; no completed election-proposal extraction",
+  "electoralCommitments": {
+    "coverageSource": "https://www.oecd.org/en/publications/2026/02/oecd-review-of-the-canadian-parliamentary-budget-office_0a054f34/full-report/component-6.html",
+    "latestPboReport": "https://www.pbo-dpb.ca/en/publications/ADM-2627-001-S--202526-report-activities-office-parliamentary-budget-officer--compte-rendu-activites-2025-2026-bureau-directrice-parlementaire-budget",
+    "elections": [
+      {
+        "year": 2019,
+        "number": 43,
+        "completedRequests": 200,
+        "publishedCostings": 115
+      },
+      {
+        "year": 2021,
+        "number": 44,
+        "completedRequests": 130,
+        "publishedCostings": 72
+      },
+      {
+        "year": 2025,
+        "number": 45,
+        "completedRequests": 92,
+        "publishedCostings": 60
+      }
+    ],
+    "archive": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45",
+    "framework": "https://www.pbo-dpb.ca/en/elections/45/analyses--analyses/framework--cadre",
+    "expectedPublishedRecords": 247,
+    "initialTarget": 60,
+    "extractedRecords": 0,
+    "note": "Counts are reported at source vintage, not an assertion that every archived URL currently exists or that 247 are unique policies. Archive listing did not render individual records in retrieval tool. Obtain full dated archive, preserve corrections/versions, independently reconcile counts and original costing schedules. Do not infer support or platform totals from submission counts."
+  },
+  "publicOpinion": {
+    "dataset": "2021 Canadian Election Study",
+    "authors": [
+      "Laura B. Stephenson",
+      "Allison Harell",
+      "Daniel Rubenson",
+      "Peter John Loewen"
+    ],
+    "doi": "https://doi.org/10.7910/DVN/XBZHKC",
+    "alternateArchive": "https://doi.org/10.5683/SP3/MMXTFC",
+    "codebook": "https://www.cnes.community/wp-content/uploads/2024/10/2021-Canadian-Election-Study-Technical-Report-and-Codebook-v2.pdf",
+    "codebookDate": "2023-11-01",
+    "codebookPrintedPages": {
+      "weights": 4,
+      "spending": "90–95"
+    },
+    "fieldDates": {
+      "campaignStart": "2021-08-17",
+      "campaignEnd": "2021-09-19",
+      "postElectionStart": "2021-09-23",
+      "postElectionEnd": "2021-10-04"
+    },
+    "campaignSample": 20968,
+    "restrictedCampaignSample": 19009,
+    "postElectionSample": 15069,
+    "mode": "Online panel, Leger Opinion; quotas and raking",
+    "population": "Citizens and permanent residents aged 18+, weighted estimates cover ten provinces only",
+    "primaryWeight": "cps21_weight_general_all",
+    "sensitivityWeight": "cps21_weight_general_restricted",
+    "weightCalibration": "2016 census province, gender, age group, education",
+    "responseCodes": {
+      "1": "less",
+      "2": "same",
+      "3": "more",
+      "4": "dontKnowOrPreferNotToAnswer"
+    },
+    "questions": [
+      {
+        "variable": "cps21_spend_educ",
+        "topic": "education",
+        "mapping": "contextual",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_env",
+        "topic": "environment",
+        "mapping": "contextual",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_defence",
+        "topic": "defence",
+        "mapping": "partial",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_imm_min",
+        "topic": "immigrationAndMinorities",
+        "mapping": "contextual",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_rec_indi",
+        "topic": "indigenousReconciliation",
+        "mapping": "contextual",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_afford_h",
+        "topic": "affordableHousing",
+        "mapping": "contextual",
+        "estimates": null
+      },
+      {
+        "variable": "cps21_spend_nation_c",
+        "topic": "nationalChildcare",
+        "mapping": "partial",
+        "estimates": null
+      }
+    ],
+    "excluded": [
+      {
+        "variable": "cps21_spend_just_law",
+        "reason": "Question wording uses embedded justice_law field; resolve treatment variants and routing first; don't pool differing wordings."
+      }
+    ],
+    "notes": [
+      "Keep combined don't know/prefer not to answer as an explicit response category. Missing responses excluded from valid denominator, separately counted. Positive finite survey weights required; exclude unweighted territories and document exclusions.",
+      "Unweighted respondents and Kish effective sample size are diagnostics; no conventional probability-sampling margin of error for opt-in online panel. Check primary and restricted-weight results; no individual scoring or linking budget edits to opinion estimates.",
+      "Dataverse blocked automated access; Odesi and Borealis not accessible from retrieval tool. Dataset release, file checksum, license/terms and weights must be verified against actual downloaded file. Do not publish estimates until reproduced."
+    ]
+  }
+}
