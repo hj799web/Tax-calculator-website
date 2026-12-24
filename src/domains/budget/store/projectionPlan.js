@@ -3,6 +3,7 @@ import economicReference from '../data/economicReference2026.json';
 import { emptyProjectionPlan, projectReference } from '../utils/referenceProjection.js';
 import {
   isEmptyPlan,
+  carryPreviewIsCurrent,
   parseProjectionShare,
   previewHistoricalCarryForward,
   projectionPayload,
@@ -31,6 +32,7 @@ export const useProjectionPlanStore = defineStore('projectionPlan', {
     plan: emptyProjectionPlan(),
     notice: '',
     initialized: false,
+    carryPreview: null,
   }),
   getters: {
     years(state) {
@@ -60,7 +62,15 @@ export const useProjectionPlanStore = defineStore('projectionPlan', {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(projectionPayload(this.plan)));
     },
     replacePlan(plan) {
-      const validated = validateProjectionPayload(projectionPayload(plan), economicReference);
+      const validated = validateProjectionPayload({
+        projectionSchemaVersion: projectionPayload(emptyProjectionPlan()).projectionSchemaVersion,
+        forecastVintage: projectionPayload(emptyProjectionPlan()).forecastVintage,
+        modelRevision: projectionPayload(emptyProjectionPlan()).modelRevision,
+        fiscalVintage: projectionPayload(emptyProjectionPlan()).fiscalVintage,
+        portfolioDetailRevision: projectionPayload(emptyProjectionPlan()).portfolioDetailRevision,
+        interestMode: plan?.interestMode,
+        plan,
+      }, economicReference);
       if (!validated) {
         this.notice = 'invalid';
         return false;
@@ -84,6 +94,7 @@ export const useProjectionPlanStore = defineStore('projectionPlan', {
     clearPlan() {
       this.plan = emptyProjectionPlan();
       this.notice = '';
+      this.carryPreview = null;
       this.persist();
     },
     setInterestMode(enabled) {
@@ -102,23 +113,45 @@ export const useProjectionPlanStore = defineStore('projectionPlan', {
       }
     },
     previewCarryForward(budgetStore) {
-      return previewHistoricalCarryForward(budgetStore, economicReference, this.plan.interestMode);
-    },
-    applyCarryForward(budgetStore, { omitUnsupported = false } = {}) {
       const preview = previewHistoricalCarryForward(budgetStore, economicReference, this.plan.interestMode);
-      if (!preview.allowed) {
-        this.notice = preview.reason;
+      this.carryPreview = preview.allowed ? preview : null;
+      return preview;
+    },
+    invalidateStaleCarryPreview(budgetStore) {
+      if (!this.carryPreview) return false;
+      if (carryPreviewIsCurrent(this.carryPreview, budgetStore, this.plan.interestMode)) return false;
+      this.carryPreview = null;
+      this.notice = 'staleCarry';
+      return true;
+    },
+    clearCarryPreview() {
+      this.carryPreview = null;
+    },
+    applyCarryForward(budgetStore, confirmedPreview, { omitUnsupported = false, replaceExisting = false } = {}) {
+      if (!carryPreviewIsCurrent(confirmedPreview, budgetStore, this.plan.interestMode)) {
+        this.carryPreview = null;
+        this.notice = 'staleCarry';
         return false;
       }
-      if (preview.unsupported.length && !omitUnsupported) {
+      if (!confirmedPreview.allowed) {
+        this.notice = confirmedPreview.reason;
+        return false;
+      }
+      if (confirmedPreview.unsupported.length && !omitUnsupported) {
         this.notice = 'unsupported';
         return false;
       }
-      if (!preview.valid) {
-        this.notice = preview.error;
+      if (!confirmedPreview.valid) {
+        this.notice = confirmedPreview.error;
         return false;
       }
-      return this.replacePlan(preview.plan);
+      if (!isEmptyPlan(this.plan) && !replaceExisting) {
+        this.notice = 'replacePlan';
+        return false;
+      }
+      const applied = this.replacePlan(confirmedPreview.plan);
+      if (applied) this.carryPreview = null;
+      return applied;
     },
     applySharedPlan(shared) {
       if (!shared?.present) {

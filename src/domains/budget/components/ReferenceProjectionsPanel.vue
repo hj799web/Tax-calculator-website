@@ -237,32 +237,32 @@
         {{ t('simulator.referenceProjection.carryYearNote', 'Select 2025-26 to carry historical edits. Earlier years remain historical exercises.') }}
       </p>
       <div
-        v-if="carryPreview"
+        v-if="planStore.carryPreview"
         class="carry-preview"
       >
         <h4>{{ t('simulator.referenceProjection.carryPreviewTitle', 'Carry-forward preview') }}</h4>
         <p>
           {{ t('simulator.referenceProjection.openingDebtUnchanged', 'Official opening debt stays') }}
-          ${{ carryPreview.openingDebtUnchanged.toFixed(3) }}B
+          ${{ planStore.carryPreview.openingDebtUnchanged.toFixed(3) }}B
         </p>
-        <p v-if="!carryPreview.lines.length">
+        <p v-if="!planStore.carryPreview.lines.length">
           {{ t('simulator.referenceProjection.noMappedCarry', 'No supported 2025-26 dollar changes are available to carry.') }}
         </p>
         <ul v-else>
           <li
-            v-for="line in carryPreview.lines"
+            v-for="line in planStore.carryPreview.lines"
             :key="`${line.type}:${line.id}`"
           >
             {{ t(`simulator.referenceProjection.lines.${line.id}`, line.id) }}:
             {{ formatDelta(line.delta) }}
           </li>
         </ul>
-        <p v-if="carryPreview.unsupported.length">
+        <p v-if="planStore.carryPreview.unsupported.length">
           {{ t('simulator.referenceProjection.unsupportedCarry', 'Some historical edits cannot be mapped to a forecast line.') }}
-          {{ carryPreview.unsupported.join(', ') }}
+          {{ planStore.carryPreview.unsupported.join(', ') }}
         </p>
         <label
-          v-if="carryPreview.unsupported.length"
+          v-if="planStore.carryPreview.unsupported.length"
           class="proxy-toggle"
         >
           <input
@@ -272,13 +272,29 @@
           {{ t('simulator.referenceProjection.omitUnsupportedChoice', 'Omit the unsupported historical edits and carry only the mapped dollar changes') }}
         </label>
         <p
-          v-if="!carryPreview.valid"
+          v-if="!planStore.carryPreview.valid"
           class="error"
         >
-          {{ carryPreview.error }}
+          {{ planStore.carryPreview.error }}
         </p>
+        <p
+          v-if="planStore.hasEdits"
+          class="note"
+        >
+          {{ t('simulator.referenceProjection.replacePlanWarning', 'Confirming carry-forward will replace the current illustrative plan.') }}
+        </p>
+        <label
+          v-if="planStore.hasEdits"
+          class="proxy-toggle"
+        >
+          <input
+            v-model="replaceExisting"
+            type="checkbox"
+          >
+          {{ t('simulator.referenceProjection.replacePlanChoice', 'Replace the current illustrative plan with this carry-forward') }}
+        </label>
         <table
-          v-if="carryPreview.years.length"
+          v-if="planStore.carryPreview.years.length"
           class="carry-preview-table"
         >
           <thead>
@@ -292,7 +308,7 @@
           </thead>
           <tbody>
             <tr
-              v-for="year in carryPreview.years"
+              v-for="year in planStore.carryPreview.years"
               :key="year.fiscalYearEnd"
             >
               <td>{{ label(year.fiscalYearEnd) }}</td>
@@ -324,7 +340,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from '@/i18n';
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator.js';
 import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js';
@@ -338,11 +354,15 @@ import economicReference from '@/domains/budget/data/economicReference2026.json'
 import federalActuals from '@/domains/budget/data/federalActuals2026.json';
 import statcanGdp from '@/domains/budget/data/statcanNominalGdp20261130.json';
 import { historicalGdpComparison } from '@/domains/budget/utils/gdpComparison.js';
+import { carryPreviewIsCurrent } from '@/domains/budget/utils/projectionPlan.js';
 
 const { t } = useI18n();
 const budgetStore = useBudgetSimulatorStore();
 const planStore = useProjectionPlanStore();
-onMounted(() => planStore.initialize());
+onMounted(() => {
+  planStore.initialize();
+  planStore.invalidateStaleCarryPreview(budgetStore);
+});
 
 const historical = economicReference.historical.find(year => year.fiscalYearEnd === 2026);
 const historicalClose = historical.closingFederalDebtMillions / 1000;
@@ -353,8 +373,8 @@ const selectedLine = ref('revenue:personalIncomeTax');
 const scope = ref('recurring');
 const selectedYear = ref(2027);
 const deltaInput = ref('0');
-const carryPreview = ref(null);
 const omitUnsupported = ref(false);
+const replaceExisting = ref(false);
 
 const lines = computed(() => [
   ...ADJUSTABLE_REVENUE_LINES.map(id => ({
@@ -378,14 +398,39 @@ const noticeText = computed(() => {
   if (planStore.notice === 'historicalYear') {
     return t('simulator.referenceProjection.carryYearNote', 'Select 2025-26 to carry historical edits. Earlier years remain historical exercises.');
   }
+  if (planStore.notice === 'staleCarry') {
+    return t('simulator.referenceProjection.staleCarry', 'Historical edits changed after the preview. Preview the carry-forward again before confirming.');
+  }
+  if (planStore.notice === 'replacePlan') {
+    return t('simulator.referenceProjection.replacePlanWarning', 'Confirming carry-forward will replace the current illustrative plan.');
+  }
   return planStore.notice;
 });
 
 const canConfirmCarry = computed(() => {
-  if (!carryPreview.value?.allowed || !carryPreview.value.valid) return false;
-  if (carryPreview.value.unsupported.length && !omitUnsupported.value) return false;
-  return carryPreview.value.lines.length > 0;
+  const preview = planStore.carryPreview;
+  if (!preview?.allowed || !preview.valid) return false;
+  if (!carryPreviewIsCurrent(preview, budgetStore, planStore.plan.interestMode)) return false;
+  if (preview.unsupported.length && !omitUnsupported.value) return false;
+  if (planStore.hasEdits && !replaceExisting.value) return false;
+  return preview.lines.length > 0;
 });
+
+watch(
+  () => [
+    budgetStore.currentYear,
+    planStore.plan.interestMode,
+    budgetStore.revenueSources,
+    budgetStore.spendingCategories,
+  ],
+  () => {
+    if (planStore.invalidateStaleCarryPreview(budgetStore)) {
+      omitUnsupported.value = false;
+      replaceExisting.value = false;
+    }
+  },
+  { deep: true },
+);
 
 function currentLine() {
   return lines.value.find(line => line.id === selectedLine.value) || lines.value[0];
@@ -443,21 +488,26 @@ function showCarryPreview() {
   const preview = planStore.previewCarryForward(budgetStore);
   if (!preview.allowed) {
     planStore.notice = preview.reason;
-    carryPreview.value = null;
+    planStore.clearCarryPreview();
     return;
   }
-  carryPreview.value = preview;
   omitUnsupported.value = false;
+  replaceExisting.value = false;
   planStore.notice = '';
 }
 function confirmCarry() {
   if (!canConfirmCarry.value) return;
-  planStore.applyCarryForward(budgetStore, { omitUnsupported: omitUnsupported.value || !carryPreview.value.unsupported.length });
-  carryPreview.value = null;
+  const applied = planStore.applyCarryForward(budgetStore, planStore.carryPreview, {
+    omitUnsupported: omitUnsupported.value || !planStore.carryPreview.unsupported.length,
+    replaceExisting: replaceExisting.value || !planStore.hasEdits,
+  });
+  if (!applied) return;
+  replaceExisting.value = false;
 }
 function cancelCarry() {
-  carryPreview.value = null;
+  planStore.clearCarryPreview();
   omitUnsupported.value = false;
+  replaceExisting.value = false;
 }
 </script>
 

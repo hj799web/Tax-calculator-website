@@ -34,6 +34,33 @@ function hasOnlyKeys(object, allowed) {
   return isObject(object) && Object.keys(object).every(key => allowed.includes(key));
 }
 
+function isFiniteNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function validateAmountMap(map, allowed) {
+  if (!isObject(map)) return false;
+  return Object.entries(map).every(([key, value]) => allowed.includes(key) && isFiniteNumber(value));
+}
+
+function validateRawEdits(edits) {
+  if (!hasOnlyKeys(edits, ['revenue', 'program'])) return false;
+  if (edits.revenue !== undefined && !validateAmountMap(edits.revenue, ADJUSTABLE_REVENUE_LINES)) return false;
+  if (edits.program !== undefined && !validateAmountMap(edits.program, ADJUSTABLE_PROGRAM_LINES)) return false;
+  return true;
+}
+
+function validateRawPlan(plan, interestMode) {
+  if (!hasOnlyKeys(plan, PLAN_KEYS)) return false;
+  if (!isObject(plan.recurring) || !isObject(plan.annual)) return false;
+  if (plan.interestMode !== undefined && plan.interestMode !== interestMode) return false;
+  if (!validateRawEdits(plan.recurring)) return false;
+  const allowedYears = FORECAST_YEARS.map(String);
+  return Object.entries(plan.annual).every(([year, edits]) => (
+    allowedYears.includes(year) && validateRawEdits(edits)
+  ));
+}
+
 function normalizedInterestMode(mode) {
   return ALLOWED_INTEREST_MODES.includes(mode) ? mode : null;
 }
@@ -70,18 +97,21 @@ export function validateProjectionPayload(saved, data) {
   if (!hasOnlyKeys(saved, PAYLOAD_KEYS)) return null;
   if (
     saved.projectionSchemaVersion !== PROJECTION_SCHEMA_VERSION
+    || typeof saved.projectionSchemaVersion !== 'number'
     || saved.forecastVintage !== FORECAST_VINTAGE
+    || typeof saved.forecastVintage !== 'string'
     || saved.modelRevision !== PROJECTION_MODEL_REVISION
+    || typeof saved.modelRevision !== 'string'
     || saved.fiscalVintage !== '2026-11-06'
+    || typeof saved.fiscalVintage !== 'string'
     || saved.portfolioDetailRevision !== PORTFOLIO_DETAIL_REVISION
+    || typeof saved.portfolioDetailRevision !== 'string'
+    || typeof saved.interestMode !== 'string'
     || !normalizedInterestMode(saved.interestMode)
   ) {
     return null;
   }
-  if (!hasOnlyKeys(saved.plan, PLAN_KEYS)) return null;
-  if (saved.plan.interestMode !== undefined && saved.plan.interestMode !== saved.interestMode) return null;
-  if (saved.plan.recurring !== undefined && !hasOnlyKeys(saved.plan.recurring, ['revenue', 'program'])) return null;
-  if (saved.plan.annual !== undefined && !isObject(saved.plan.annual)) return null;
+  if (!validateRawPlan(saved.plan, saved.interestMode)) return null;
   try {
     const plan = clonePlan({ ...saved.plan, interestMode: saved.interestMode });
     projectReference(data, plan);
@@ -189,10 +219,11 @@ export function previewHistoricalCarryForward(store, data, interestMode = INTERE
     if (Number.isFinite(factor) && factor !== 1) unsupported.push(id);
   }
 
+  const resolvedMode = interestMode === INTEREST_MODE_PROXY ? INTEREST_MODE_PROXY : INTEREST_MODE_REFERENCE;
   const plan = {
     recurring: mapped,
     annual: {},
-    interestMode: interestMode === INTEREST_MODE_PROXY ? INTEREST_MODE_PROXY : INTEREST_MODE_REFERENCE,
+    interestMode: resolvedMode,
   };
 
   let valid = true;
@@ -219,8 +250,46 @@ export function previewHistoricalCarryForward(store, data, interestMode = INTERE
     error,
     plan,
     years,
+    fingerprint: carryForwardFingerprint(store, resolvedMode),
     openingDebtUnchanged: data.historical.find(year => year.fiscalYearEnd === 2026).closingFederalDebtMillions / 1000,
   };
+}
+
+export function carryForwardFingerprint(store, interestMode = INTEREST_MODE_REFERENCE) {
+  const leaves = [];
+  const record = (collection, id) => {
+    leaves.push([
+      collection,
+      id,
+      leafFactor(store, collection, id) ?? null,
+      leafActual(store, collection, id) ?? null,
+    ]);
+  };
+  for (const id of DIRECT_REVENUE_CARRY) record('revenue', id);
+  record('revenue', 'energyTaxes');
+  record('revenue', 'otherExciseTaxes');
+  for (const id of DIRECT_PROGRAM_CARRY) record('program', id);
+  for (const id of UNSUPPORTED_CARRY_LEAVES) {
+    record(id.includes('Tax') ? 'revenue' : 'program', id);
+  }
+  const operating = store.spendingCategories?.directProgramExpensesGroup?.children || {};
+  for (const [id, item] of Object.entries(operating)) {
+    if (!id.startsWith('ops_') || item.adjustable === false) continue;
+    leaves.push(['ops', id, item.adjustmentFactor ?? null, item.actualAmount ?? null]);
+  }
+  return JSON.stringify({
+    currentYear: Number(store.currentYear),
+    interestMode: interestMode === INTEREST_MODE_PROXY ? INTEREST_MODE_PROXY : INTEREST_MODE_REFERENCE,
+    leaves,
+  });
+}
+
+export function carryPreviewIsCurrent(preview, store, interestMode = INTEREST_MODE_REFERENCE) {
+  return Boolean(
+    preview?.allowed
+    && preview.fingerprint
+    && preview.fingerprint === carryForwardFingerprint(store, interestMode),
+  );
 }
 
 export function setPlanDelta(plan, change, data) {

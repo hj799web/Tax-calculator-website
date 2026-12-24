@@ -81,6 +81,43 @@ test('optional incremental interest proxy stays off until selected', async ({ si
   await expect(page.locator('.plan-proj-table tbody tr').nth(1)).toContainText('$0.4B');
 });
 
+test('stale carry-forward previews are invalidated before confirmation', async ({ simulator: page }) => {
+  await openPanel(page, 'Revenue');
+  const pit = page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' });
+  await pit.locator('.percentage-input').fill('110');
+  await pit.locator('.percentage-input').blur();
+  await openPanel(page, 'Projections');
+  await page.getByRole('button', { name: 'Preview and carry 2025-26 edits' }).click();
+  await expect(page.locator('.carry-preview')).toContainText('+$24.774B');
+  await openPanel(page, 'Revenue');
+  await pit.locator('.percentage-input').fill('120');
+  await pit.locator('.percentage-input').blur();
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.carry-preview')).toHaveCount(0);
+  await expect(page.locator('.reference-projections')).toContainText('Historical edits changed after the preview');
+  await expect(page.locator('.plan-proj-table')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Preview and carry 2025-26 edits' }).click();
+  await expect(page.locator('.carry-preview')).toContainText('+$49.547B');
+});
+
+test('carry-forward warns before replacing an existing plan', async ({ simulator: page }) => {
+  await openPanel(page, 'Projections');
+  await page.locator('.reference-projections input[type="number"]').fill('5');
+  await page.getByRole('button', { name: 'Apply change' }).click();
+  await expect(page.locator('.plan-proj-table')).toBeVisible();
+  await openPanel(page, 'Revenue');
+  const pit = page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' });
+  await pit.locator('.percentage-input').fill('110');
+  await pit.locator('.percentage-input').blur();
+  await openPanel(page, 'Projections');
+  await page.getByRole('button', { name: 'Preview and carry 2025-26 edits' }).click();
+  await expect(page.locator('.carry-preview')).toContainText('replace the current illustrative plan');
+  await expect(page.getByRole('button', { name: 'Confirm carry-forward' })).toBeDisabled();
+  await page.getByRole('checkbox', { name: 'Replace the current illustrative plan with this carry-forward' }).check();
+  await page.getByRole('button', { name: 'Confirm carry-forward' }).click();
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $37.5B');
+});
+
 test('revised StatCan GDP stays separate from official FRT ratios', async ({ simulator: page }) => {
   await openPanel(page, 'Projections');
   await expect(page.locator('.statcan-gdp-table')).toContainText('41.7%');

@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { projectReference, publishedShockValue } from '../../src/domains/budget/utils/referenceProjection.js';
 import {
   isEmptyPlan,
+  carryForwardFingerprint,
+  carryPreviewIsCurrent,
   parseProjectionShare,
   previewHistoricalCarryForward,
   projectionPayload,
@@ -126,6 +128,32 @@ assert.equal(validateProjectionPayload({ ...projectionPayload(plan), interestMod
 assert.equal(validateProjectionPayload({ ...projectionPayload(plan), extra: true }, appData), null);
 assert.equal(validateProjectionPayload({ ...projectionPayload(plan), plan: undefined }, appData), null);
 assert.equal(validateProjectionPayload({ ...projectionPayload(plan), forecastVintage: '2020-01-01' }, appData), null);
+assert.equal(validateProjectionPayload({
+  ...projectionPayload(plan),
+  plan: { ...projectionPayload(plan).plan, recurring: { revenue: [], program: {} } },
+}, appData), null);
+assert.equal(validateProjectionPayload({
+  ...projectionPayload(plan),
+  plan: { ...projectionPayload(plan).plan, annual: { 2027: 'bad' } },
+}, appData), null);
+assert.equal(validateProjectionPayload({
+  ...projectionPayload(plan),
+  plan: { annual: {}, interestMode: 'referenceOnly' },
+}, appData), null);
+assert.equal(validateProjectionPayload({
+  ...projectionPayload(plan),
+  plan: {
+    ...projectionPayload(plan).plan,
+    annual: { 2027: { program: { otherDirectProgramExpenses: 10 }, extra: 1 } },
+  },
+}, appData), null);
+assert.equal(validateProjectionPayload({
+  ...projectionPayload(plan),
+  plan: {
+    ...projectionPayload(plan).plan,
+    annual: { 2027: { program: { otherDirectProgramExpenses: '10' } } },
+  },
+}, appData), null);
 
 const proxyPlan = setInterestMode(plan, 'incrementalProxy', appData);
 assert.equal(proxyPlan.interestMode, 'incrementalProxy');
@@ -174,6 +202,24 @@ assert.equal(preview.years[0].kind, 'illustrativePlan');
 assert.equal(preview.openingDebtUnchanged, 1306.114);
 assert.deepEqual(preview.unsupported, ['fiscalArrangements']);
 assert.equal(previewHistoricalCarryForward({ ...historicalStore, currentYear: 2025 }, appData).allowed, false);
+assert.equal(carryPreviewIsCurrent(preview, historicalStore, 'referenceOnly'), true);
+const changedStore = {
+  ...historicalStore,
+  revenueSources: {
+    ...historicalStore.revenueSources,
+    personalIncomeTax: { rate: 1.2, actualAmount: 247.735 },
+  },
+};
+assert.notEqual(carryForwardFingerprint(changedStore), preview.fingerprint);
+assert.equal(carryPreviewIsCurrent(preview, changedStore, 'referenceOnly'), false);
+assert.equal(
+  Number(previewHistoricalCarryForward(changedStore, appData).mapped.revenue.personalIncomeTax.toFixed(6)),
+  Number((247.735 * 0.2).toFixed(6)),
+);
+assert.equal(
+  Number(preview.plan.recurring.revenue.personalIncomeTax.toFixed(6)),
+  Number((247.735 * 0.1).toFixed(6)),
+);
 
 const comparison = historicalGdpComparison(actuals.years, statcan.years);
 const year2024 = comparison.find(year => year.fiscalYearEnd === 2024);
