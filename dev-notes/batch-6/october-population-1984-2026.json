@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "status": "research; provincial official republication of Statistics Canada data, direct bulk file pending",
+  "source": {
+    "table": "17-10-0009-01",
+    "url": "https://www.stats.gov.nl.ca/Statistics/Topics/population/PDF/Quarterly_Pop_Prov.pdf",
+    "publisher": "Newfoundland and Labrador Statistics Agency",
+    "sourceTableDate": "2026-09-23 (text extraction); screenshot page headers differ across cached copies; overlapping national observations compared",
+    "retrievedOn": "2026-12-25"
+  },
+  "method": "October 1 of starting calendar year, fiscal midpoint proxy, persons",
+  "years": [
+    {
+      "fiscalYearEnd": 1984,
+      "referenceDate": "1983-10-01",
+      "population": 25434150
+    },
+    {
+      "fiscalYearEnd": 1985,
+      "referenceDate": "1984-10-01",
+      "population": 25677668
+    },
+    {
+      "fiscalYearEnd": 1986,
+      "referenceDate": "1985-10-01",
+      "population": 25914797
+    },
+    {
+      "fiscalYearEnd": 1987,
+      "referenceDate": "1986-10-01",
+      "population": 26187639
+    },
+    {
+      "fiscalYearEnd": 1988,
+      "referenceDate": "1987-10-01",
+      "population": 26542370
+    },
+    {
+      "fiscalYearEnd": 1989,
+      "referenceDate": "1988-10-01",
+      "population": 26932655
+    },
+    {
+      "fiscalYearEnd": 1990,
+      "referenceDate": "1989-10-01",
+      "population": 27402695
+    },
+    {
+      "fiscalYearEnd": 1991,
+      "referenceDate": "1990-10-01",
+      "population": 27807591
+    },
+    {
+      "fiscalYearEnd": 1992,
+      "referenceDate": "1991-10-01",
+      "population": 28127327
+    },
+    {
+      "fiscalYearEnd": 1993,
+      "referenceDate": "1992-10-01",
+      "population": 28474177
+    },
+    {
+      "fiscalYearEnd": 1994,
+      "referenceDate": "1993-10-01",
+      "population": 28786619
+    },
+    {
+      "fiscalYearEnd": 1995,
+      "referenceDate": "1994-10-01",
+      "population": 29096372
+    },
+    {
+      "fiscalYearEnd": 1996,
+      "referenceDate": "1995-10-01",
+      "population": 29396274
+    },
+    {
+      "fiscalYearEnd": 1997,
+      "referenceDate": "1996-10-01",
+      "population": 29708206
+    },
+    {
+      "fiscalYearEnd": 1998,
+      "referenceDate": "1997-10-01",
+      "population": 29994790
+    },
+    {
+      "fiscalYearEnd": 1999,
+      "referenceDate": "1998-10-01",
+      "population": 30231639
+    },
+    {
+      "fiscalYearEnd": 2000,
+      "referenceDate": "1999-10-01",
+      "population": 30492106
+    },
+    {
+      "fiscalYearEnd": 2001,
+      "referenceDate": "2000-10-01",
+      "population": 30783969
+    },
+    {
+      "fiscalYearEnd": 2002,
+      "referenceDate": "2001-10-01",
+      "population": 31128873
+    },
+    {
+      "fiscalYearEnd": 2003,
+      "referenceDate": "2002-10-01",
+      "population": 31450677
+    },
+    {
+      "fiscalYearEnd": 2004,
+      "referenceDate": "2003-10-01",
+      "population": 31736141
+    },
+    {
+      "fiscalYearEnd": 2005,
+      "referenceDate": "2004-10-01",
+      "population": 32038207
+    },
+    {
+      "fiscalYearEnd": 2006,
+      "referenceDate": "2005-10-01",
+      "population": 32353311
+    },
+    {
+      "fiscalYearEnd": 2007,
+      "referenceDate": "2006-10-01",
+      "population": 32680839
+    },
+    {
+      "fiscalYearEnd": 2008,
+      "referenceDate": "2007-10-01",
+      "population": 33001918
+    },
+    {
+      "fiscalYearEnd": 2009,
+      "referenceDate": "2008-10-01",
+      "population": 33372978
+    },
+    {
+      "fiscalYearEnd": 2010,
+      "referenceDate": "2009-10-01",
+      "population": 33758581
+    },
+    {
+      "fiscalYearEnd": 2011,
+      "referenceDate": "2010-10-01",
+      "population": 34132531
+    },
+    {
+      "fiscalYearEnd": 2012,
+      "referenceDate": "2011-10-01",
+      "population": 34457713
+    },
+    {
+      "fiscalYearEnd": 2013,
+      "referenceDate": "2012-10-01",
+      "population": 34834973
+    },
+    {
+      "fiscalYearEnd": 2014,
+      "referenceDate": "2013-10-01",
+      "population": 35209597
+    },
+    {
+      "fiscalYearEnd": 2015,
+      "referenceDate": "2014-10-01",
+      "population": 35555305
+    },
+    {
+      "fiscalYearEnd": 2016,
+      "referenceDate": "2015-10-01",
+      "population": 35823591
+    },
+    {
+      "fiscalYearEnd": 2017,
+      "referenceDate": "2016-10-01",
+      "population": 36257421
+    },
+    {
+      "fiscalYearEnd": 2018,
+      "referenceDate": "2017-10-01",
+      "population": 36722075
+    },
+    {
+      "fiscalYearEnd": 2019,
+      "referenceDate": "2018-10-01",
+      "population": 37259485
+    },
+    {
+      "fiscalYearEnd": 2020,
+      "referenceDate": "2019-10-01",
+      "population": 37828162
+    },
+    {
+      "fiscalYearEnd": 2021,
+      "referenceDate": "2020-10-01",
+      "population": 38027406
+    },
+    {
+      "fiscalYearEnd": 2022,
+      "referenceDate": "2021-10-01",
+      "population": 38462457
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "referenceDate": "2022-10-01",
+      "population": 39278574
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "referenceDate": "2023-10-01",
+      "population": 40439108
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "referenceDate": "2024-10-01",
+      "population": 41373096
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "referenceDate": "2025-10-01",
+      "population": 41723923
+    }
+  ],
+  "review": {
+    "coverage": 43,
+    "priorOverlap": 14,
+    "priorOverlapDifferences": [],
+    "added": 29
+  }
+}
