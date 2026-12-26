@@ -296,9 +296,28 @@
       "label": "GST/HST new housing rebate for all buyers",
       "sourceId": "EL-45-1025502-P",
       "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1025502-P",
-      "idStatus": "index/search identified; verify individual page before release",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
       "implementationStatus": "unknown",
-      "costing": null
+      "costing": {
+        "topic": "housingTax",
+        "annual": [
+          1784,
+          1916,
+          1961,
+          2035,
+          2082
+        ],
+        "total": 9779,
+        "policy": "Full GST/federal HST rebate for all new-home buyers up to $1.3m from May 1, 2025; removes phase-out, threshold not indexed.",
+        "method": "CMHC market absorption, EPC housing projections and net sales tax rates; no behavioural adjustment.",
+        "uncertainty": "Eligible prices and housing volumes; omitted behavioural responses.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/8986936eb6530a9e0fff2a58b8429259306c89cad190e42d98919d1e5cf68e29",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      }
     },
     {
       "indexOrdinal": 11,
@@ -702,9 +721,52 @@
       "label": "Cancel capital gains inclusion increase",
       "sourceId": "EL-45-1034632-P",
       "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1034632-P",
-      "idStatus": "index/search identified; verify individual page before release",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
       "implementationStatus": "matching_policy_outcome_announced_before_election",
-      "costing": null,
+      "costing": {
+        "topic": "capitalGains",
+        "annual": [
+          1243,
+          2970,
+          3897,
+          4456,
+          4480
+        ],
+        "total": 17045,
+        "policy": "Maintain one-half capital gains inclusion instead of proposed two-thirds for corporations/trusts and individual gains above $250k from January 2026.",
+        "method": "Compare EPC baseline (rise effective 2026) with unchanged inclusion; prior elasticity and timing responses retained, including additional realizations before 2026.",
+        "uncertainty": "Volatility of gains, timing responses, and distribution of corporate dividends affecting PIT/CIT allocation.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/f7df5f3b97a5fc8aed3dbf12bfbe966c27995de5a624cc5f3da158dfaffb74f7",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26",
+        "components": [
+          {
+            "name": "personal income tax",
+            "annual": [
+              719,
+              690,
+              1111,
+              1398,
+              1420
+            ],
+            "total": 5338
+          },
+          {
+            "name": "corporate income tax",
+            "annual": [
+              524,
+              2280,
+              2786,
+              3058,
+              3060
+            ],
+            "total": 11706
+          }
+        ]
+      },
       "implementationEvidence": {
         "asOf": "2026-12-26",
         "eventDate": "2025-03-21",
@@ -800,9 +862,28 @@
       "label": "Double AI institute commercialization funding",
       "sourceId": "EL-45-1040408-P",
       "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1040408-P",
-      "idStatus": "official index link and destination page checked",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
       "implementationStatus": "unknown",
-      "costing": null,
+      "costing": {
+        "topic": "innovation",
+        "annual": [
+          9,
+          12,
+          12,
+          13,
+          13
+        ],
+        "total": 59,
+        "policy": "Double federal commercialization funding to three national AI institutes from July 2025.",
+        "method": "Baseline $4m per institute annually for 2025–26; assumes renewal indexed to inflation after program expiry; first year prorated 75%.",
+        "uncertainty": "Whether institutes incur sufficient qualifying expenses.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/94144c1b7b6dfe997ad4a458437f49048a5c9819b5a04d3b07ceeac0a187003b",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
       "previousSourceId": null
     },
     {
@@ -1166,16 +1247,16 @@
       "Liberal": 13
     },
     "withSourceId": 60,
-    "withCosting": 22,
-    "withVisualCostCheck": 15,
-    "remainingCostings": 38,
+    "withCosting": 25,
+    "withVisualCostCheck": 17,
+    "remainingCostings": 35,
     "notes": [
       "13 missing IDs resolved from official index link targets; one wrong ID (Conservative TFSA) corrected, previously pointed to Green PEI financing. Other prior candidate IDs not all independently verified.",
-      "Original pilot preserved. 17 new costing records carry direct PDF URLs and page-one visual status. Original five costings not independently re-transcribed in this pass.",
+      "Original pilot preserved. 20 new costing records carry direct PDF URLs and page-one visual status. Original five costings not independently re-transcribed in this pass.",
       "Do not sum party proposals or cross-policy estimates; interactions and baseline differences may matter. Record cash and accrual separately. Implementation status refers to documented policy outcome, not attribution or historical fiscal realization."
     ],
-    "newCostings": 17,
+    "newCostings": 20,
     "withImplementationEvidence": 4,
-    "checks": 310
+    "checks": 335
   }
 }
