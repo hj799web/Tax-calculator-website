@@ -716,6 +716,7 @@
         "resetReplaceWarning": "Resetting will replace the current historical adjustments with official actuals.",
         "resetLegacyWarning": "A saved budget from the previous simulator model is still stored. Resetting will replace that save.",
         "resetReplaceChoice": "Replace the current historical adjustments and any preserved legacy save",
+        "resetConsentStale": "The budget, fiscal year, or preserved save changed after reset consent. Confirm reset again before replacing the current budget.",
         "saveBudget": "Save Budget",
         "saved": "Budget saved successfully!",
         "saveFailed": "Budget could not be saved. Check your browser storage settings.",
@@ -1483,6 +1484,7 @@
     "legacyStateReplace": "Replace saved budget",
     "legacyStateReplaceConfirm": "Replace the saved budget from the previous simulator model with the current official actuals?",
     "legacyStateReplaceChoice": "Replace the preserved legacy save",
+    "legacyStateReplaceStale": "The budget, fiscal year, or preserved save changed after replacement consent. Confirm replacement again before replacing the preserved save.",
     "sharedBudgetLegacyConfirm": "Applying this shared budget will replace the saved budget from the previous simulator model. Continue?",
     "portfolioExplorer": {
       "title": "Historical portfolio spending",

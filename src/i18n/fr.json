@@ -2208,6 +2208,7 @@
         "resetReplaceWarning": "La réinitialisation remplacera les ajustements historiques en cours par les montants réels officiels.",
         "resetLegacyWarning": "Un budget enregistré de l’ancien modèle du simulateur est encore conservé. La réinitialisation remplacera cette sauvegarde.",
         "resetReplaceChoice": "Remplacer les ajustements historiques en cours et toute sauvegarde héritée conservée",
+        "resetConsentStale": "Le budget, l’exercice ou la sauvegarde conservée a changé après le consentement à la réinitialisation. Confirmez de nouveau la réinitialisation avant de remplacer le budget en cours.",
         "saveBudget": "Enregistrer le budget",
         "saved": "Budget enregistré avec succès !",
         "saveFailed": "Impossible d’enregistrer le budget. Vérifiez les paramètres de stockage de votre navigateur.",
@@ -2647,6 +2648,7 @@
     "legacyStateReplace": "Remplacer le budget enregistré",
     "legacyStateReplaceConfirm": "Remplacer le budget enregistré de l’ancien modèle par les montants réels officiels actuels?",
     "legacyStateReplaceChoice": "Remplacer la sauvegarde héritée conservée",
+    "legacyStateReplaceStale": "Le budget, l’exercice ou la sauvegarde conservée a changé après le consentement au remplacement. Confirmez de nouveau le remplacement avant de remplacer la sauvegarde conservée.",
     "sharedBudgetLegacyConfirm": "Appliquer ce budget partagé remplacera le budget enregistré selon l’ancien modèle. Continuer?",
     "portfolioExplorer": {
       "title": "Dépenses historiques par portefeuille",
