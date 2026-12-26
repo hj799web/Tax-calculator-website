@@ -2576,12 +2576,14 @@
       "valueOrigin": "Published or derived",
       "origin": {
         "published": "Published official figure",
-        "derived": "Derived Fiscal Insights calculation"
+        "derived": "Derived Fiscal Insights calculation",
+        "unavailable": "Unavailable observation"
       },
       "verification": "Independent verification status",
       "verificationPending": "Arithmetic reconciliation passed; independent source review pending.",
       "units": "Units",
       "unitNote": "Source amounts are nominal CAD millions. Display converts to billions only for reading. GDP ratios are those published by Finance Canada.",
+      "frtIndex": "Fiscal Reference Tables November 2026, table of contents",
       "frt1": "Fiscal Reference Tables 2026, part 1",
       "frt2": "Fiscal Reference Tables 2026, part 2",
       "cpi": "Statistics Canada annual CPI 18-10-0005-01",
@@ -2590,6 +2592,7 @@
         "pctGdp": "This measurement uses the published Finance Canada GDP ratio at source precision. No GDP denominator is reverse-engineered from the rounded ratio.",
         "pctGdpUnavailable": "No published GDP ratio is available for this series. No GDP denominator is estimated or reverse-engineered.",
         "shareOfTotal": "Share of the corresponding published federal revenue or expenditure total is a Fiscal Insights calculation.",
+        "shareUnavailable": "This series is not a share of a revenue or expenditure total. The unavailable share is not a published value.",
         "constant2025": "Constant 2025 dollars use the calendar-year CPI of the year in which the fiscal year begins. This is a research proxy, not an April-March fiscal-year average.",
         "nominalPerResident": "Per-resident amounts use July 1 population of the calendar year in which the fiscal year begins. July population is not spliced with the October midpoint series.",
         "constant2025PerResident": "Constant per-resident amounts use the calendar-year CPI proxy and July 1 population. These are research approximations, not fiscal-year measures."

@@ -421,11 +421,18 @@
           <div>
             <dt>{{ t('evidence.sources.url') }}</dt>
             <dd>
-              <a
-                :href="selectedSource.url"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ selectedSource.url }}</a>
+              <ul class="source-url-list">
+                <li
+                  v-for="href in selectedSource.urls"
+                  :key="href"
+                >
+                  <a
+                    :href="href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ href }}</a>
+                </li>
+              </ul>
             </dd>
           </div>
           <div>
@@ -434,7 +441,26 @@
           </div>
           <div>
             <dt>{{ t('evidence.sources.statcan') }}</dt>
-            <dd>{{ selectedSource.statcanTables.length ? selectedSource.statcanTables.map(item => item.table).join(', ') : t('evidence.sources.statcanNone') }}</dd>
+            <dd>
+              <template v-if="selectedSource.statcanTables.length">
+                <ul class="source-url-list">
+                  <li
+                    v-for="item in selectedSource.statcanTables"
+                    :key="item.table"
+                  >
+                    {{ item.table }}
+                    <a
+                      :href="item.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >{{ item.url }}</a>
+                  </li>
+                </ul>
+              </template>
+              <template v-else>
+                {{ t('evidence.sources.statcanNone') }}
+              </template>
+            </dd>
           </div>
           <div>
             <dt>{{ t('evidence.sources.valueOrigin') }}</dt>
@@ -453,6 +479,13 @@
           {{ localizedMethodology }}
         </p>
         <ul class="source-links">
+          <li>
+            <a
+              href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ t('evidence.sources.frtIndex') }}</a>
+          </li>
           <li>
             <a
               href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html"
@@ -616,6 +649,8 @@ const localizedMethodology = computed(() => {
     parts.push(selectedSeries.value.gdpKey
       ? t('evidence.sources.modeMethodology.pctGdp')
       : t('evidence.sources.modeMethodology.pctGdpUnavailable'));
+  } else if (mode.value === 'shareOfTotal' && selectedSeries.value.correspondingTotal === null) {
+    parts.push(t('evidence.sources.modeMethodology.shareUnavailable'));
   } else if (mode.value !== 'nominal') {
     parts.push(t(`evidence.sources.modeMethodology.${mode.value}`));
   }
@@ -852,7 +887,8 @@ td {
   font-variant-numeric: tabular-nums;
 }
 .break-list,
-.source-links {
+.source-links,
+.source-url-list {
   padding-left: 1.2rem;
 }
 .source-list {

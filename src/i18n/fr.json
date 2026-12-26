@@ -3233,12 +3233,14 @@
       "valueOrigin": "Publié ou dérivé",
       "origin": {
         "published": "Chiffre officiel publié",
-        "derived": "Calcul dérivé de Fiscal Insights"
+        "derived": "Calcul dérivé de Fiscal Insights",
+        "unavailable": "Observation non disponible"
       },
       "verification": "État de la vérification indépendante",
       "verificationPending": "Le rapprochement arithmétique a réussi; l’examen indépendant des sources est en attente.",
       "units": "Unités",
       "unitNote": "Les montants sources sont en millions de dollars canadiens nominaux. L’affichage convertit en milliards uniquement pour la lecture. Les ratios du PIB sont ceux publiés par Finances Canada.",
+      "frtIndex": "Tableaux de référence financiers novembre 2026, table des matières",
       "frt1": "Tableaux de référence financiers 2026, partie 1",
       "frt2": "Tableaux de référence financiers 2026, partie 2",
       "cpi": "Statistique Canada, IPC annuel 18-10-0005-01",
@@ -3247,6 +3249,7 @@
         "pctGdp": "Cette mesure utilise le ratio du PIB publié par Finances Canada à la précision de la source. Aucun dénominateur du PIB n’est reconstitué à partir du ratio arrondi.",
         "pctGdpUnavailable": "Aucun ratio du PIB publié n’est disponible pour cette série. Aucun dénominateur du PIB n’est estimé ni reconstitué.",
         "shareOfTotal": "La part du total fédéral correspondant des revenus ou des dépenses publiés est un calcul de Fiscal Insights.",
+        "shareUnavailable": "Cette série n’est pas une part d’un total de revenus ou de dépenses. La part non disponible n’est pas une valeur publiée.",
         "constant2025": "Les dollars constants de 2025 utilisent l’IPC de l’année civile où commence l’exercice. Il s’agit d’une approximation de recherche, et non d’une moyenne d’avril à mars.",
         "nominalPerResident": "Les montants par résident utilisent la population au 1er juillet de l’année civile où commence l’exercice. La population de juillet n’est pas raccordée à la série du point médian d’octobre.",
         "constant2025PerResident": "Les montants constants par résident utilisent l’approximation civile de l’IPC et la population au 1er juillet. Ce sont des approximations de recherche, et non des mesures de l’exercice."

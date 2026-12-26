@@ -193,8 +193,8 @@ const csv = buildSeriesCsv({
   })),
   sources: {
     institution: 'Finance Canada',
-    tables: '3',
-    url: 'https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html',
+    tables: '6',
+    url: 'https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html#tbl6',
     vintage: '2026-11-06',
     valueOrigin: 'Published official figures',
   },
@@ -207,8 +207,8 @@ assert.match(csv, /unavailable/);
 assert.equal(csv.includes('1984,1983–84,0,'), false);
 assert.match(csv, /source_institution: Finance Canada/);
 assert.match(csv, /source_publication: Finance Canada Fiscal Reference Tables/);
-assert.match(csv, /source_tables: 3/);
-assert.match(csv, /source_url: https:\/\/www.canada.ca\/en\/department-finance\/services\/publications\/fiscal-reference-tables\/2026\/part-1.html/);
+assert.match(csv, /source_tables: 6/);
+assert.match(csv, /source_url: https:\/\/www.canada.ca\/en\/department-finance\/services\/publications\/fiscal-reference-tables\/2026\/part-2.html#tbl6/);
 assert.match(csv, /value_origin: published/);
 assert.match(csv, /verification_status: arithmetic-reconciliation-passed; independent-source-review-pending/);
 assert.match(csv, /series_kind/);
@@ -226,24 +226,61 @@ assert.equal(SERIES_BY_ID['headline.publicDebtCharges'].kind, 'flow');
 const gstSource = sourceForSeries('revenue.gst', 'nominal');
 assert.equal(gstSource.institution, 'Finance Canada');
 assert.equal(gstSource.publication, 'Finance Canada Fiscal Reference Tables');
-assert.deepEqual(gstSource.tables, [3]);
+assert.deepEqual(gstSource.tables, [6]);
 assert.equal(gstSource.valueOrigin, 'published');
 assert.equal(gstSource.vintage, '2026-11-06');
-assert.match(gstSource.url, /part-1/);
+assert.match(gstSource.url, /part-2\.html#tbl6/);
 assert.match(gstSource.methodology, /not historically equivalent to the former federal sales tax/);
+assert.deepEqual(sourceForSeries('headline.revenue', 'nominal').tables, [1]);
+assert.deepEqual(sourceForSeries('headline.closingAccumulatedDeficit', 'nominal').tables, [1]);
+assert.deepEqual(sourceForSeries('headline.publicDebtCharges', 'nominal').tables, [1]);
+assert.deepEqual(sourceForSeries('revenue.personalIncomeTax', 'nominal').tables, [3]);
+assert.deepEqual(sourceForSeries('expense.totalProgramExpenses', 'nominal').tables, [7]);
+assert.deepEqual(sourceForSeries('transfer.persons.oldAgeSecurity', 'nominal').tables, [10]);
+assert.deepEqual(sourceForSeries('transfer.governments.quebecAbatement', 'nominal').tables, [11]);
 const derivedExpense = sourceForSeries('headline.expenditure', 'nominal');
 assert.equal(derivedExpense.valueOrigin, 'derived');
+assert.deepEqual(derivedExpense.tables, [1, 7]);
+assert.equal(derivedExpense.urls.length, 2);
+assert.match(derivedExpense.urls[0], /part-1\.html#tbl1/);
+assert.match(derivedExpense.urls[1], /part-2\.html#tbl7/);
 const proxySource = sourceForSeries('headline.revenue', 'constant2025');
 assert.equal(proxySource.valueOrigin, 'derived');
 assert.equal(proxySource.statcanTables[0].table, '18-10-0005-01');
+assert.match(proxySource.statcanTables[0].url, /pid=1810000501/);
 const populationSource = sourceForSeries('headline.revenue', 'nominalPerResident');
 assert.equal(populationSource.statcanTables[0].table, '17-10-0005-01');
+assert.match(populationSource.statcanTables[0].url, /pid=1710000501/);
 assert.equal(sourceForSeries('headline.revenue', 'pctGdp').valueOrigin, 'published');
-assert.deepEqual(sourceForSeries('headline.revenue', 'pctGdp').tables, [4]);
-assert.equal(sourceForSeries('revenue.gst', 'pctGdp').valueOrigin, 'published');
-assert.deepEqual(sourceForSeries('revenue.gst', 'pctGdp').tables, [3]);
+assert.deepEqual(sourceForSeries('headline.revenue', 'pctGdp').tables, [2]);
+assert.deepEqual(sourceForSeries('revenue.personalIncomeTax', 'pctGdp').tables, [4]);
+assert.deepEqual(sourceForSeries('expense.totalExpense', 'pctGdp').tables, [8]);
+assert.equal(sourceForSeries('revenue.gst', 'pctGdp').valueOrigin, 'unavailable');
+assert.deepEqual(sourceForSeries('revenue.gst', 'pctGdp').tables, [6]);
 assert.match(sourceForSeries('revenue.gst', 'pctGdp').methodology, /No published GDP ratio/);
+assert.equal(sourceForSeries('headline.signedBalance', 'shareOfTotal').valueOrigin, 'unavailable');
+assert.equal(sourceForSeries('revenue.gst', 'shareOfTotal').valueOrigin, 'derived');
+assert.deepEqual(sourceForSeries('revenue.gst', 'shareOfTotal').tables, [6, 3]);
 assert.equal(SERIES.every(item => sourceForSeries(item.id, 'nominal') !== null), true);
+assert.equal(SERIES.every(item => sourceForSeries(item.id, 'nominal').urls.every(url => (
+  url.startsWith('https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-')
+))), true);
+
+const proxyCsv = buildSeriesCsv({
+  seriesId: 'headline.revenue',
+  seriesLabel: 'Total revenue',
+  mode: 'constant2025',
+  rows: [{
+    fiscalYearEnd: 2026,
+    value: observation('headline.revenue', 2026, 'constant2025'),
+    nominalMillions: observation('headline.revenue', 2026, 'nominal'),
+    publishedPctGdp: observation('headline.revenue', 2026, 'pctGdp'),
+  }],
+  kind: 'flow',
+});
+assert.match(proxyCsv, /statcan_tables: 18-10-0005-01 \(calendar-year CPI proxy\) https:\/\/www150.statcan.gc.ca\/t1\/tbl1\/en\/tv.action\?pid=1810000501/);
+assert.match(proxyCsv, /statcan_urls: https:\/\/www150.statcan.gc.ca\/t1\/tbl1\/en\/tv.action\?pid=1810000501/);
+assert.match(proxyCsv, /value_origin: derived/);
 
 assert.equal(octoberPopulation.years.length, 43);
 assert.equal(octoberPopulation.years.every(row => Number.isSafeInteger(row.population)), true);
@@ -312,6 +349,10 @@ assert.equal(typeof en.evidence.compare.signedNote, 'string');
 assert.equal(typeof fr.evidence.compare.signedNote, 'string');
 assert.equal(typeof en.evidence.sources.origin.derived, 'string');
 assert.equal(typeof fr.evidence.sources.origin.derived, 'string');
+assert.equal(en.evidence.sources.origin.unavailable, 'Unavailable observation');
+assert.equal(fr.evidence.sources.origin.unavailable, 'Observation non disponible');
+assert.equal(typeof en.evidence.sources.frtIndex, 'string');
+assert.equal(typeof fr.evidence.sources.frtIndex, 'string');
 assert.equal(typeof en.evidence.sources.publication, 'string');
 assert.equal(typeof fr.evidence.sources.publication, 'string');
 for (const item of SERIES) {

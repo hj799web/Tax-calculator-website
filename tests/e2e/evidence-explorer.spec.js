@@ -54,7 +54,8 @@ test('research preview covers years, measures, breaks, comparison, export, and i
 
   await page.locator('[data-testid="measure-select"]').selectOption('shareOfTotal');
   await page.locator('[data-testid="series-select"]').selectOption('headline.signedBalance');
-  await expect(page.getByText('This series is not a share of a revenue or expenditure total.')).toBeVisible();
+  await expect(page.locator('.mode-notice')).toContainText('This series is not a share of a revenue or expenditure total.');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Unavailable observation');
   await expect(page.locator('.headline-card').filter({ hasText: 'Budgetary balance' })).toContainText('Not reported');
   await expect(page.locator('.headline-card').filter({ hasText: 'Closing accumulated deficit' })).toContainText('Not reported');
   await expect(page.locator('[data-testid="series-table"] tbody tr').first()).toContainText('Not reported');
@@ -64,8 +65,10 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   await page.locator('[data-testid="series-select"]').selectOption('revenue.gst');
   await expect(page.locator('.mode-notice')).toContainText('No published GDP ratio is available for this series.');
   await expect(page.locator('[data-testid="series-table"]')).toContainText('Not reported');
-  await expect(page.locator('[data-testid="series-source"]')).toContainText('3');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('6');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Unavailable observation');
   await expect(page.locator('[data-testid="series-methodology"]')).toContainText('No published GDP ratio is available for this series');
+  await expect(page.locator('[data-testid="series-source"] a[href*="part-2.html#tbl6"]')).toBeVisible();
 
   await page.locator('[data-testid="series-select"]').selectOption('headline.signedBalance');
   await page.locator('[data-testid="measure-select"]').selectOption('nominal');
@@ -106,8 +109,19 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   expect(csv).toContain('Blank cells are unavailable observations');
   expect(csv).toContain('source_institution: Finance Canada');
   expect(csv).toContain('source_publication: Finance Canada Fiscal Reference Tables');
+  expect(csv).toContain('source_tables: 1');
+  expect(csv).toContain('source_url: https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html#tbl1');
   expect(csv).toContain('verification_status: arithmetic-reconciliation-passed; independent-source-review-pending');
   expect(csv).toContain('series_kind: flow');
+
+  await page.locator('[data-testid="measure-select"]').selectOption('constant2025');
+  const proxyDownloadPromise = page.waitForEvent('download');
+  await page.locator('[data-testid="csv-export"]').click();
+  const proxyDownload = await proxyDownloadPromise;
+  const proxyCsv = fs.readFileSync(await proxyDownload.path(), 'utf8');
+  expect(proxyCsv).toContain('statcan_urls: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501');
+  expect(proxyCsv).toContain('18-10-0005-01');
+  await page.locator('[data-testid="measure-select"]').selectOption('nominal');
 
   await expect(page.getByRole('heading', { name: 'Revenue composition' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Spending composition' })).toBeVisible();
@@ -120,8 +134,11 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   await expect(page.locator('[data-testid="series-source"]')).toContainText('Finance Canada Fiscal Reference Tables');
   await expect(page.locator('[data-testid="series-source"]')).toContainText('2026-11-06');
   await expect(page.locator('[data-testid="series-source"]')).toContainText('Published official figure');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('1');
+  await expect(page.locator('[data-testid="series-source"] a[href*="part-1.html#tbl1"]')).toBeVisible();
   await expect(page.locator('[data-testid="series-methodology"]')).toContainText('Published federal budgetary revenue');
   await expect(page.getByText('July 1 population remains the calendar-year measure')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Fiscal Reference Tables November 2026, table of contents' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Fiscal Reference Tables 2026, part 1' })).toBeVisible();
 
   await page.getByRole('button', { name: 'French' }).click();
@@ -129,8 +146,13 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   await expect(page.getByRole('heading', { name: 'Sources et méthodologie' })).toBeVisible();
   await expect(page.locator('[data-testid="series-source"]')).toContainText('Chiffre officiel publié');
   await expect(page.locator('[data-testid="series-source"]')).toContainText('Publication de Finances Canada');
+  await expect(page.locator('[data-testid="series-source"] a[href*="part-1.html#tbl1"]')).toBeVisible();
   await expect(page.locator('[data-testid="series-methodology"]')).toContainText('Revenus budgétaires fédéraux publiés');
   await expect(page.getByText('La population au 1er juillet demeure la mesure civile')).toBeVisible();
+  await page.locator('[data-testid="series-select"]').selectOption('revenue.gst');
+  await page.locator('[data-testid="measure-select"]').selectOption('pctGdp');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Observation non disponible');
+  await expect(page.locator('[data-testid="series-methodology"]')).toContainText('Aucun ratio du PIB publié');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('[data-testid="series-select"]')).toBeVisible();
