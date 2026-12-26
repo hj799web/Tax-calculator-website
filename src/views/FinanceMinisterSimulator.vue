@@ -2,7 +2,7 @@
 <template>
   <div
     class="finance-minister-simulator"
-    :class="{ 'panel-collapsed': !badgePanelExpanded }"
+    :class="{ 'panel-collapsed': FEATURES.BADGES && !badgePanelExpanded }"
   >
     <OnboardingTour v-if="showOnboardingTour" />
     <transition name="quiz-toast">
@@ -43,6 +43,7 @@
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
     <div
+      v-if="FEATURES.BADGES"
       class="fixed-badge-container"
       :class="{ 'collapsed': !badgePanelExpanded }"
     >
@@ -85,7 +86,8 @@
     </div>
     
     <!-- Badge Gallery Modal -->
-    <BadgeGalleryModal 
+    <BadgeGalleryModal
+      v-if="FEATURES.BADGES"
       :is-open="showBadgeGallery" 
       @close="showBadgeGallery = false" 
     />
@@ -151,6 +153,54 @@
         :years="budgetStore.availableFiscalYears"
         @year-selected="selectYear" 
       />
+
+      <!-- Budget changes stay in document flow so they do not cover panel controls. -->
+      <BudgetChangesBanner
+        v-if="!isMobile"
+        :max-recent-changes="10"
+      />
+
+      <div
+        v-if="resetConsentPending"
+        class="reset-consent"
+        role="group"
+        :aria-label="t('simulator.results.actions.resetBudget')"
+      >
+        <p
+          v-if="budgetStore.scenarioIsModified"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+        </p>
+        <p
+          v-if="budgetStore.legacySavePreserved"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+        </p>
+        <label class="consent-toggle">
+          <input
+            v-model="resetReplaceExisting"
+            type="checkbox"
+          >
+          {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+        </label>
+        <div class="reset-consent-actions">
+          <button
+            type="button"
+            :disabled="!resetReplaceExisting"
+            @click="confirmResetBudget"
+          >
+            {{ t('simulator.results.actions.confirmReset', 'Confirm reset') }}
+          </button>
+          <button
+            type="button"
+            @click="cancelResetBudget"
+          >
+            {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
+          </button>
+        </div>
+      </div>
 
       <!-- Panel Navigation (feature-gated) -->
       <div
@@ -315,7 +365,10 @@
         </section>
         
         <!-- Budget Presets Section -->
-        <section class="simulator-card preset-panel-container">
+        <section
+          v-if="FEATURES.PRESETS"
+          class="simulator-card preset-panel-container"
+        >
           <h2
             class="card-title"
             @click="toggleSection('budgetPresets')"
@@ -457,12 +510,6 @@
     </div>
   </div>
 
-  <!-- Budget Changes Banner (hidden on mobile, replaced by bottom sheet) -->
-  <BudgetChangesBanner
-    v-if="!isMobile"
-    :max-recent-changes="10"
-  />
-
   <!-- Social Share Modal -->
   <SocialShareModal
     v-model="showSocialShareModal"
@@ -472,7 +519,7 @@
     :total-spending="budgetStore.totalSpending"
     :share-url="shareUrl"
     :sentiment-scores="sentimentScores"
-    :earned-badges="budgetStore.badges"
+    :earned-badges="FEATURES.BADGES ? budgetStore.badges : []"
     :share-title="shareTitle"
     :fiscal-chaos="sentimentScores?.fiscalChaos || false"
     :is-loading="isModalDataLoading"
@@ -877,12 +924,50 @@ function toggleSimpleAutoBalance(isActive) {
   console.log('Simple auto-balance mode:', isActive ? 'enabled' : 'disabled');
 }
 
-function resetBudget() {
-  budgetStore.resetBudget();
+const resetConsentPending = ref(false);
+const resetReplaceExisting = ref(false);
+
+function resetNeedsConfirmation() {
+  return Boolean(budgetStore.scenarioIsModified || budgetStore.legacySavePreserved);
+}
+
+async function resetBudget() {
+  if (resetNeedsConfirmation()) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    await nextTick();
+    document.querySelector('.reset-consent')?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  applyConfirmedReset();
+}
+
+function confirmResetBudget() {
+  if (!resetConsentPending.value || !resetReplaceExisting.value) return;
+  applyConfirmedReset();
+}
+
+function cancelResetBudget() {
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
+}
+
+function applyConfirmedReset() {
+  const reset = budgetStore.resetBudget({
+    replaceExisting: resetReplaceExisting.value || !resetNeedsConfirmation(),
+  });
+  if (!reset) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    return;
+  }
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
   initializeLocalValues();
 }
 
 function handlePresetApplied(presetKey) {
+  if (!FEATURES.PRESETS) return;
   console.log(`%c[PRESET DEBUG] Applying preset: ${presetKey}`, 'background: #9b59b6; color: white; padding: 2px 5px; border-radius: 3px;');
   
   // Set the active preset first
@@ -1034,7 +1119,7 @@ const applyPreferencesIfNeeded = async () => {
         changeHistoryLength: Array.isArray(budgetStore.changeHistory) ? budgetStore.changeHistory.length : null,
       });
     }
-    if (presetKey && budgetStore.activePreset !== presetKey) {
+    if (FEATURES.PRESETS && presetKey && budgetStore.activePreset !== presetKey) {
       setPreset(presetKey, budgetStore);
     }
 
@@ -2131,6 +2216,48 @@ input:focus, select:focus, textarea:focus {
   border-radius: 6px;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
+}
+
+.reset-consent {
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #2d3748;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.reset-consent .note {
+  margin: 0;
+}
+
+.reset-consent .consent-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions button {
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #2d3748;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.reset-consent-actions button:disabled {
+  color: #6b7280;
+  background: #f9fafb;
+  cursor: not-allowed;
 }
 
 /* Sub Navigation Styles */

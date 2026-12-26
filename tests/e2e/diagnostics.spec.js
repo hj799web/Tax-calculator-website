@@ -6,7 +6,7 @@ test('Simulator panels render without exceptions or unexpected local request fai
   for (const [tab, content] of [
     ['Overview', 'Total Revenue'], ['Revenue', 'Personal Income Tax'],
     ['Spending', 'Major transfers to persons'], ['Results', 'Budget Results'],
-    ['Goals', 'Enable Budget Goals'], ['Presets', 'temporarily disabled'],
+    ['Goals', 'Enable Budget Goals'], ['Presets', 'Educational scenarios'],
     ['Assumptions', 'Published economic assumptions'], ['Projections', 'Published forecast'],
     ['Sentiment', 'temporarily disabled'], ['Analysis', 'Revenue Sources'],
     ['Export', 'Download as PDF'],

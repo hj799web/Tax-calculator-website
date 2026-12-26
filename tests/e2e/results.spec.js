@@ -1,4 +1,4 @@
-const { test, expect, openPanel } = require('./simulator');
+const { test, expect, openPanel, confirmBudgetReset } = require('./simulator');
 const { snapshot, shareQuery } = require('./fiscal-fixtures');
 
 const current = snapshot(2026);
@@ -27,6 +27,7 @@ test('Results: Reset restores default spending', async ({ simulator: page }) => 
   const { spending, baseline } = await cutOldAgeSecurity(page);
   await openPanel(page, 'Results');
   await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await confirmBudgetReset(page);
   await expect(spending).toHaveText(baseline, { timeout: 3000 });
 });
 
@@ -39,6 +40,7 @@ test('Results: Reset disables Auto-Balance and persists the original totals', as
   await auto.check();
   await expect(revenue).not.toHaveText(initialRevenue);
   await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await confirmBudgetReset(page);
   await expect(spending).toHaveText(baseline, { timeout: 3000 });
   await expect(revenue).toHaveText(initialRevenue);
   await expect(auto).not.toBeChecked();
@@ -400,4 +402,102 @@ test('Save and reload retain zero spending and relative revenue factors', async 
   await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('0');
   await expect(page.locator('#spending-canadaHealthTransfer')).toHaveValue('0');
   await expect(page.locator('.tax-expenditure-item .percentage-input')).toHaveCount(0);
+});
+
+async function storageSnapshot(page) {
+  await page.waitForTimeout(700);
+  return page.evaluate(() => ({
+    budget: localStorage.getItem('budget-simulator-state'),
+    projection: localStorage.getItem('budget-projection-plan'),
+  }));
+}
+
+async function applyProjectionEdit(page) {
+  await openPanel(page, 'Projections');
+  await page.locator('.reference-projections select').nth(1).selectOption('annual');
+  await page.locator('.reference-projections input[type="number"]').fill('10');
+  await page.getByRole('button', { name: 'Apply change' }).click();
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+}
+
+test('Results reset keeps ordinary behaviour when no replacement risk exists', async ({ simulator: page }) => {
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
+  await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
+});
+
+test('Results reset protects a preserved legacy save until confirmation', async ({ simulator: page }) => {
+  await applyProjectionEdit(page);
+  await page.evaluate(() => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify({
+      version: '1.0',
+      timestamp: Date.now(),
+      data: { currentYear: 2024, revenueSources: { personalIncomeTax: { rate: 21 } } },
+    }));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  const before = await storageSnapshot(page);
+  const historyBefore = await page.locator('.budget-changes-banner').innerText();
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await expect(page.locator('.reset-consent')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
+  await expect(page.locator('.reset-consent')).toContainText('previous simulator model');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
+  expect(await storageSnapshot(page)).toEqual(before);
+  expect(JSON.parse(before.budget).version).toBe('1.0');
+  expect(await page.locator('.budget-changes-banner').innerText()).toBe(historyBefore);
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await confirmBudgetReset(page);
+  await expect(page.locator('.legacy-state-notice')).toHaveCount(0);
+  const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(replaced.version).not.toBe('1.0');
+});
+
+test('Results reset of modified historical inputs requires confirmation and cancel is non-mutating', async ({ simulator: page }) => {
+  const { spending, baseline, edited } = await cutOldAgeSecurity(page);
+  await waitForAutosave(page);
+  await applyProjectionEdit(page);
+  await openPanel(page, 'Spending');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
+  const before = await storageSnapshot(page);
+  const historyBefore = await page.locator('.budget-changes-banner').innerText();
+  expect(historyBefore).toContain('Old Age Security');
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await expect(page.locator('.reset-consent')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
+  await expect(page.locator('.reset-consent')).toContainText('replace the current historical adjustments');
+  await expect(spending).toHaveText(edited);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(spending).toHaveText(edited);
+  expect(await storageSnapshot(page)).toEqual(before);
+  expect(await page.locator('.budget-changes-banner').innerText()).toBe(historyBefore);
+  await expect(page.locator('.budget-changes-banner')).not.toContainText('Budget Reset');
+  await openPanel(page, 'Spending');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await confirmBudgetReset(page);
+  await expect(spending).toHaveText(baseline, { timeout: 3000 });
+  await openPanel(page, 'Spending');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('100');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
 });

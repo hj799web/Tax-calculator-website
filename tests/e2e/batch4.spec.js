@@ -103,11 +103,11 @@ test('legacy saved state is not restored as relative factors', async ({ simulato
   await expect(page.getByRole('radio', { name: '2025-2026', exact: true })).toBeChecked();
 });
 
-test('unsupported presets and sentiment stay present but disabled', async ({ simulator: page }) => {
-  for (const panel of ['Presets', 'Sentiment']) {
-    await openPanel(page, panel);
-    await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
-  }
+test('educational presets are available and sentiment stays present but disabled', async ({ simulator: page }) => {
+  await openPanel(page, 'Presets');
+  await expect(page.locator('.educational-presets')).toContainText('Educational scenarios');
+  await openPanel(page, 'Sentiment');
+  await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
   await openPanel(page, 'Projections');
   await expect(page.locator('.reference-projections')).toContainText('Published forecast');
   await openPanel(page, 'Assumptions');

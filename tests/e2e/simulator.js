@@ -37,9 +37,17 @@ async function openPanel(page, name) {
   await expect(tab).toHaveAttribute('aria-selected', 'true');
 }
 
+async function confirmBudgetReset(page) {
+  const consent = page.getByRole('checkbox', { name: 'Replace the current historical adjustments with this scenario' });
+  if (await consent.isVisible().catch(() => false)) {
+    await consent.check();
+    await page.getByRole('button', { name: 'Confirm reset' }).click();
+  }
+}
+
 function knownIssue(id) {
   test.info().annotations.push({ type: 'issue', description: id });
   if (!process.env.STRICT_SIMULATOR) test.fail(true, id);
 }
 
-module.exports = { test, expect, openPanel, knownIssue };
+module.exports = { test, expect, openPanel, confirmBudgetReset, knownIssue };

@@ -138,7 +138,10 @@
     </p>
 
     <!-- Badges Section -->
-    <div class="badges-section">
+    <div
+      v-if="FEATURES.BADGES"
+      class="badges-section"
+    >
       <h3 class="section-title">
         Achievements Earned
       </h3>

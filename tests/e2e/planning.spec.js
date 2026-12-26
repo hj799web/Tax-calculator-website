@@ -1,4 +1,4 @@
-const { test, expect, openPanel } = require('./simulator');
+const { test, expect, openPanel, confirmBudgetReset } = require('./simulator');
 const { snapshot, shareQuery } = require('./fiscal-fixtures');
 
 const current = snapshot(2026);
@@ -265,6 +265,7 @@ test.describe('Goals', () => {
     await expect(page.locator('.budget-totals .spending')).toHaveText(`$${(current.spendingBillions - current.oasBillions).toFixed(1)}B`);
     await openPanel(page, 'Results');
     await page.getByRole('button', { name: 'Reset Budget' }).click();
+    await confirmBudgetReset(page);
     await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
     await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
     await expect(page.locator('.budget-totals .deficit')).toHaveText(current.deficit);

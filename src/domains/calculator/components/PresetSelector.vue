@@ -188,7 +188,6 @@ export default {
     },
     resetPreset() {
       this.activePreset = null
-      this.budgetSimulatorStore.resetBudget()
       this.$emit('preset-reset')
     },
     getShortDescription(description) {

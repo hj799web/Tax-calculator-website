@@ -273,7 +273,10 @@
           </button>
           
           <!-- Achievement Badges Section -->
-          <div class="achievement-badges mt-4 pt-3 border-t border-gray-200">
+          <div
+            v-if="FEATURES.BADGES"
+            class="achievement-badges mt-4 pt-3 border-t border-gray-200"
+          >
             <div 
               class="section-header flex items-center justify-between cursor-pointer" 
               @click="showBadges = !showBadges"
@@ -344,6 +347,7 @@ import html2canvas from 'html2canvas';
 import throttle from 'lodash.throttle';
 import { handleComponentError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 // Disable automatic attribute inheritance to prevent warnings
 defineOptions({

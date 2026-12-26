@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { getBudgetBadges } from "@/domains/badges/utils/generateBadgesFromBudget.js";
+import { FEATURES } from "@/features.js";
 import { budgetPersistence } from "@/utils/statePersistence.js";
 import { handleError } from '@/utils/errorHandler.js';
 import { ref, markRaw } from 'vue';
@@ -183,6 +184,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     isCalculating: false,
     isSaving: false,
     isLoading: false,
+    _suspendPersistence: false,
 
     // Badge system state
     sentimentUpdateRequired: false, // Flag for debounced sentiment update
@@ -612,7 +614,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     earnedBadges() {
-      return this.badges;
+      return FEATURES.BADGES ? this.badges : [];
     },
 
     // Optimized revenue sources with shallow reactivity
@@ -1523,7 +1525,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }
     },
     
-    resetBudget() {
+    resetBudget({ replaceExisting = false } = {}) {
+      const needsReplacement = Boolean(this.scenarioIsModified || this.legacySavePreserved);
+      if (needsReplacement && !replaceExisting) return false;
+
       this.disableAutoBalanceModes();
       this.activePreset = null;
       this.badges = [];
@@ -1536,6 +1541,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this.setSentimentUpdateRequired(true);
       this.replaceLegacySave();
       this.syncToLocalStorage();
+      return true;
     },
 
     replaceLegacySave() {
@@ -1577,7 +1583,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     syncToLocalStorage() {
-      if (this.legacySavePreserved) return false;
+      if (this.legacySavePreserved || this._suspendPersistence) return false;
       try {
         this.isSaving = true;
         return budgetPersistence.save({
@@ -1586,7 +1592,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           expandedGroups: this.expandedGroups,
           budgetGoals: this.budgetGoals,
           goalStatus: this.goalStatus,
-          badges: this.badges,
+          badges: FEATURES.BADGES ? this.badges : [],
           lastBadgeUpdate: this.lastBadgeUpdate,
           activePreset: this.activePreset
         });
@@ -1881,6 +1887,12 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     updateBadges({ persist = true } = {}) {
+      if (!FEATURES.BADGES) {
+        this.badges = [];
+        this.lastBadgeUpdate = Date.now();
+        if (persist) this.syncToLocalStorage();
+        return;
+      }
       // Get the budget data in the format expected by the badge engine
       const budgetData = this.budgetDataForBadges;
       
@@ -2128,6 +2140,47 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         0,
         `Applied "${presetLabel}" preset configuration`
       );
+    },
+
+    trackEducationalScenario(request = {}) {
+      const kind = request.kind || 'scenario';
+      const label = kind === 'actual'
+        ? 'Official actuals'
+        : kind === 'balance'
+          ? 'Educational balance scenario'
+          : kind === 'singleLine'
+            ? 'Educational single-line scenario'
+            : 'Educational scenario';
+      this.addBudgetChange(
+        CHANGE_TYPES.PRESET,
+        CHANGE_CATEGORIES.SYSTEM_ACTIONS,
+        `educational_${kind}`,
+        label,
+        0,
+        0,
+        `Applied ${label.toLowerCase()} to the selected official actuals`,
+      );
+    },
+
+    trackRestoredFactorChanges(previousInputs) {
+      if (!previousInputs) return;
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        if (!source.adjustable) continue;
+        const oldRate = previousInputs.revenueSources?.[id]?.rate;
+        if (!Number.isFinite(oldRate) || Math.abs(source.rate - oldRate) < 0.001) continue;
+        this.trackRevenueChange(id, oldRate, source.rate);
+      }
+      for (const category of Object.values(this.spendingCategories)) {
+        const items = category.isGroup ? Object.values(category.children || {}) : [category];
+        for (const item of items) {
+          if (item.adjustable === false) continue;
+          const previous = category.isGroup
+            ? previousInputs.spendingCategories?.[category.id]?.children?.[item.id]?.adjustmentFactor
+            : previousInputs.spendingCategories?.[item.id]?.adjustmentFactor;
+          if (!Number.isFinite(previous) || Math.abs(item.adjustmentFactor - previous) < 0.001) continue;
+          this.trackSpendingChange(item.id, previous, item.adjustmentFactor);
+        }
+      }
     },
 
     trackAutoBalance() {

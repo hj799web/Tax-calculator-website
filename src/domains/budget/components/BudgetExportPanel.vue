@@ -22,7 +22,7 @@
       <ExportCard 
         id="export-summary"
         :budget-title="budgetTitle"
-        :badges="budgetStore.badges || []"
+        :badges="FEATURES.BADGES ? (budgetStore.badges || []) : []"
         :narrative="narrative"
         :total-revenue="budgetStore.totalRevenue"
         :total-spending="budgetStore.totalSpending"
@@ -48,6 +48,7 @@ import { computeSentimentScores } from '@/domains/sentiment/utils/computeSentime
 import ExportCard from './ExportCard.vue'
 import throttle from 'lodash.throttle'
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 // i18n setup
 const { t } = useI18n();

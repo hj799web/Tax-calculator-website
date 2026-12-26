@@ -159,7 +159,10 @@
                           </div>
                           
                           <!-- Top Badges -->
-                          <div class="compact-badges">
+                          <div
+                            v-if="FEATURES.BADGES"
+                            class="compact-badges"
+                          >
                             <div
                               v-for="badge in effectiveBadges.slice(0, 2)"
                               :key="badge.name"
@@ -396,6 +399,7 @@ import BudgetSentimentBadgeCard from '@/domains/badges/components/BudgetSentimen
 import { useBudgetSimulatorStore } from '@/domains/budget';
 import { handleError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 const { t } = useI18n();
 defineEmits(['update:modelValue']);
@@ -407,7 +411,7 @@ const previewBudgetData = computed(() => ({
   revenue: effectiveTotalRevenue.value,
   spending: effectiveTotalSpending.value,
   debt: budgetStore.currentDebt,
-  badges: props.earnedBadges || effectiveBadges.value.slice(0, 3),
+  badges: FEATURES.BADGES ? (props.earnedBadges || effectiveBadges.value.slice(0, 3)) : [],
   positiveSegments: props.sentimentScores ? getSentimentSegments(props.sentimentScores, true) : mostPositiveSegments.value,
   negativeSegments: props.sentimentScores ? getSentimentSegments(props.sentimentScores, false) : mostNegativeSegments.value,
   fiscalChaos: props.fiscalChaos || false
@@ -502,7 +506,7 @@ const effectiveTotalRevenue = computed(() => props.totalRevenue ?? budgetStore.t
 const effectiveTotalSpending = computed(() => props.totalSpending ?? budgetStore.totalSpending);
 
 const effectiveBadges = computed(() => {
-  return props.badges || [];
+  return FEATURES.BADGES ? (props.badges || []) : [];
 });
 
 // Utility functions for sentiment data validation

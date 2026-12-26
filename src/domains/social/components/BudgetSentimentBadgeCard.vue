@@ -35,7 +35,7 @@
 
     <!-- Badges Section -->
     <div
-      v-if="budgetData.badges?.length"
+      v-if="FEATURES.BADGES && budgetData.badges?.length"
       class="badges-section"
     >
       <h4 class="text-lg font-semibold mb-2">
@@ -57,6 +57,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { FEATURES } from '@/features.js';
 
 const props = defineProps({
   budgetData: {

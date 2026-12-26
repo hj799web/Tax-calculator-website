@@ -64,6 +64,6 @@ const { isMobile, open, close } = useMobileDock()
 .panel { height: 100%; }
 
 /* Make banner render inline inside the sheet */
-:deep(.budget-changes-banner) { position: static; top: auto; left: auto; transform: none; width: 100%; max-height: none; box-shadow: none; border: none; }
+:deep(.budget-changes-banner) { position: static; top: auto; left: auto; right: auto; bottom: auto; transform: none; width: 100%; max-height: none; box-shadow: none; border: none; }
 :deep(.budget-changes-banner .banner-content) { max-height: none; }
 </style>

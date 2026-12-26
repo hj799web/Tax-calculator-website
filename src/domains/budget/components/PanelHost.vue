@@ -54,9 +54,15 @@ const MultiYearProjectionsPanel = defineAsyncComponent(() => import('@/domains/b
 const OverviewPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/OverviewPanel.vue'));
 const AnalysisPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/AnalysisPanel.vue'));
 const GoalsPanel = defineAsyncComponent(() => import('@/domains/budget/components/panels/GoalsPanel.vue'));
-const PresetsPanel = defineAsyncComponent(() => FEATURES.PRESETS
-  ? import('@/domains/budget/components/panels/PresetsPanel.vue')
-  : import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
+const PresetsPanel = defineAsyncComponent(() => {
+  if (FEATURES.EDUCATIONAL_PRESETS) {
+    return import('@/domains/budget/components/EducationalPresetsPanel.vue');
+  }
+  if (FEATURES.PRESETS) {
+    return import('@/domains/budget/components/panels/PresetsPanel.vue');
+  }
+  return import('@/domains/budget/components/FeatureUnavailablePanel.vue');
+});
 const UnavailablePanel = defineAsyncComponent(() => import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
 const ItemsPlanList = defineAsyncComponent(() => import('@/domains/budget/components/ItemsPlanList.vue'));
 const BudgetExportPanel = defineAsyncComponent(() => import('@/domains/budget/components/BudgetExportPanel.vue'));
@@ -74,7 +80,7 @@ let panelDefs = [
 
   { key: 'revenue',     label: 'Revenue',    icon: 'payments',               comp: RevenuePanel,         group: 'adjust' },
   { key: 'spending',    label: 'Spending',   icon: 'account_balance_wallet', comp: SpendingPanel,        group: 'adjust' },
-  { key: 'presets',     label: 'Presets',    icon: 'tune',                   comp: FEATURES.PRESETS ? PresetsPanel : UnavailablePanel, group: 'adjust' },
+  { key: 'presets',     label: 'Presets',    icon: 'tune',                   comp: (FEATURES.EDUCATIONAL_PRESETS || FEATURES.PRESETS) ? PresetsPanel : UnavailablePanel, group: 'adjust' },
   { key: 'assumptions', label: 'Assumptions',icon: 'tune',                   comp: FEATURES.PROJECTIONS ? AssumptionsPanel : UnavailablePanel, group: 'adjust' },
   { key: 'items',       label: 'Items',      icon: 'list_alt',               comp: ItemsPlanList,        group: 'adjust' },
 
