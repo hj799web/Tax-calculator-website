@@ -1,0 +1,796 @@
+<template>
+  <div class="electoral-page">
+    <header class="electoral-header">
+      <h1>{{ t('electoral.title') }}</h1>
+      <p class="electoral-lead">
+        {{ t('electoral.lead') }}
+      </p>
+      <MainNavigation />
+      <div
+        class="language-switcher"
+        role="group"
+        :aria-label="t('home.language.switchLabel')"
+      >
+        <button
+          v-for="lng in locales"
+          :key="lng.code"
+          type="button"
+          class="language-button"
+          :class="{ active: currentLocale === lng.code }"
+          @click="setLocale(lng.code)"
+        >
+          {{ t(lng.labelKey) }}
+        </button>
+      </div>
+    </header>
+
+    <p
+      class="electoral-notice"
+      role="note"
+    >
+      {{ t('electoral.independenceNotice') }}
+    </p>
+
+    <fieldset class="electoral-convention">
+      <legend>{{ t('electoral.convention.legend') }}</legend>
+      <label>
+        <input
+          v-model="convention"
+          type="radio"
+          value="cost"
+        >
+        {{ t('electoral.convention.cost') }}
+      </label>
+      <label>
+        <input
+          v-model="convention"
+          type="radio"
+          value="budgetaryImpact"
+        >
+        {{ t('electoral.convention.budgetaryImpact') }}
+      </label>
+      <p>{{ t(`electoral.convention.help.${convention}`) }}</p>
+    </fieldset>
+
+    <div
+      class="electoral-tabs"
+      role="tablist"
+      :aria-label="t('electoral.viewsLabel')"
+    >
+      <button
+        v-for="view in views"
+        :id="`tab-${view}`"
+        :key="view"
+        type="button"
+        role="tab"
+        class="electoral-tab"
+        :aria-selected="activeView === view"
+        :aria-controls="`panel-${view}`"
+        :tabindex="activeView === view ? 0 : -1"
+        @click="activeView = view"
+        @keydown="onTabKeydown($event, view)"
+      >
+        {{ t(`electoral.views.${view}`) }}
+      </button>
+    </div>
+
+    <section
+      v-show="activeView === 'archive'"
+      id="panel-archive"
+      role="tabpanel"
+      aria-labelledby="tab-archive"
+      class="electoral-panel"
+    >
+      <div class="electoral-coverage">
+        <h2>{{ t('electoral.coverage.title') }}</h2>
+        <ul>
+          <li>{{ t('electoral.coverage.indexed', { count: coverage.indexed }) }}</li>
+          <li>{{ t('electoral.coverage.costed', { count: coverage.costed }) }}</li>
+          <li>{{ t('electoral.coverage.pending', { count: coverage.pending }) }}</li>
+          <li>{{ t('electoral.coverage.visual', { count: coverage.visual }) }}</li>
+          <li>{{ t('electoral.coverage.outcomes', { count: coverage.outcomes }) }}</li>
+        </ul>
+      </div>
+
+      <form
+        class="electoral-filters"
+        @submit.prevent
+      >
+        <label>
+          {{ t('electoral.filters.electionYear') }}
+          <select v-model.number="electionYear">
+            <option
+              v-for="election in elections"
+              :key="election.year"
+              :value="election.year"
+              :disabled="election.status !== 'available'"
+            >
+              {{ election.year }}{{ election.status !== 'available' ? ` — ${t('electoral.filters.notImported')}` : '' }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('electoral.filters.party') }}
+          <select v-model="partyFilter">
+            <option value="">{{ t('electoral.filters.all') }}</option>
+            <option
+              v-for="party in parties"
+              :key="party"
+              :value="party"
+            >
+              {{ partyLabel(party) }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('electoral.filters.topic') }}
+          <select v-model="topicFilter">
+            <option value="">{{ t('electoral.filters.all') }}</option>
+            <option
+              v-for="topic in topics"
+              :key="topic"
+              :value="topic"
+            >
+              {{ t(`electoral.topics.${topic}`) }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('electoral.filters.status') }}
+          <select v-model="statusFilter">
+            <option value="">{{ t('electoral.filters.all') }}</option>
+            <option
+              v-for="status in statuses"
+              :key="status"
+              :value="status"
+            >
+              {{ t(`electoral.status.${status}`) }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('electoral.filters.financial') }}
+          <select v-model="financialFilter">
+            <option value="">{{ t('electoral.filters.all') }}</option>
+            <option value="available">{{ t('electoral.filters.financialAvailable') }}</option>
+            <option value="pending">{{ t('electoral.filters.financialPending') }}</option>
+          </select>
+        </label>
+        <label class="electoral-search">
+          {{ t('electoral.filters.keyword') }}
+          <input
+            v-model="keyword"
+            type="search"
+            :placeholder="t('electoral.filters.keywordPlaceholder')"
+          >
+        </label>
+      </form>
+
+      <div class="electoral-toolbar">
+        <p>{{ t('electoral.resultsCount', { count: filteredRecords.length }) }}</p>
+        <button
+          type="button"
+          class="electoral-button"
+          @click="exportFiltered"
+        >
+          {{ t('electoral.exportCsv') }}
+        </button>
+      </div>
+
+      <div class="electoral-table-wrap">
+        <table class="electoral-table">
+          <caption>{{ t('electoral.archiveCaption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                {{ t('electoral.columns.party') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.proposal') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.topic') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.fiveYear') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.status') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.source') }}
+              </th>
+              <th scope="col">
+                {{ t('electoral.columns.open') }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="record in filteredRecords"
+              :key="record.sourceId"
+            >
+              <td>{{ partyLabel(record.party) }}</td>
+              <td>
+                <span>{{ displayLabel(record) }}</span>
+                <span
+                  v-if="!record.costing"
+                  class="electoral-pending"
+                >{{ t('electoral.financialPending') }}</span>
+              </td>
+              <td>{{ t(`electoral.topics.${record.topic}`) }}</td>
+              <td>{{ fiveYearLabel(record) }}</td>
+              <td>{{ t(`electoral.status.${record.implementationStatusUi}`) }}</td>
+              <td>
+                <a
+                  :href="record.sourceUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ record.sourceId }}</a>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="electoral-link-button"
+                  @click="openAnalysis(record.sourceId)"
+                >
+                  {{ t('electoral.openAnalysis') }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      v-show="activeView === 'analysis'"
+      id="panel-analysis"
+      role="tabpanel"
+      aria-labelledby="tab-analysis"
+      class="electoral-panel"
+    >
+      <label>
+        {{ t('electoral.analysis.select') }}
+        <select v-model="analysisId">
+          <option
+            v-for="record in archive.records"
+            :key="record.sourceId"
+            :value="record.sourceId"
+          >
+            {{ partyLabel(record.party) }} — {{ displayLabel(record) }}
+          </option>
+        </select>
+      </label>
+
+      <article
+        v-if="analysisRecord"
+        class="electoral-analysis"
+      >
+        <h2>{{ displayLabel(analysisRecord) }}</h2>
+        <dl class="electoral-dl">
+          <div>
+            <dt>{{ t('electoral.columns.party') }}</dt>
+            <dd>{{ partyLabel(analysisRecord.party) }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('electoral.filters.electionYear') }}</dt>
+            <dd>{{ analysisRecord.electionYear }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('electoral.fields.sourceInstitution') }}</dt>
+            <dd>{{ t('electoral.pbo') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('electoral.fields.documentId') }}</dt>
+            <dd>{{ analysisRecord.sourceId }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('electoral.fields.publishedOn') }}</dt>
+            <dd>{{ formatDate(analysisRecord.publishedOn, currentLocale) }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('electoral.fields.sourceLink') }}</dt>
+            <dd>
+              <a
+                :href="analysisRecord.sourceUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ analysisRecord.sourceUrl }}</a>
+            </dd>
+          </div>
+        </dl>
+
+        <p
+          v-if="currentLocale === 'fr'"
+          class="electoral-notice"
+        >
+          {{ t('electoral.frenchSourceNote') }}
+        </p>
+
+        <template v-if="analysisRecord.costing">
+          <h3>{{ t('electoral.fields.policy') }}</h3>
+          <p>{{ localized(analysisRecord).policy }}</p>
+          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <p>{{ t('electoral.fields.costingPeriod', { start: analysisRecord.costingPeriod[0], end: analysisRecord.costingPeriod[analysisRecord.costingPeriod.length - 1] }) }}</p>
+          <h3>{{ t('electoral.fields.methodology') }}</h3>
+          <p>{{ localized(analysisRecord).method }}</p>
+          <h3>{{ t('electoral.fields.behaviour') }}</h3>
+          <p>{{ behaviourText(analysisRecord) }}</p>
+          <h3>{{ t('electoral.fields.uncertainty') }}</h3>
+          <p>{{ localized(analysisRecord).uncertainty }}</p>
+          <h3>{{ t('electoral.fields.accountingBasis') }}</h3>
+          <p>{{ basisLabel(analysisRecord.costing) }}</p>
+          <h3>{{ t('electoral.fields.baseline') }}</h3>
+          <p>{{ analysisRecord.moneyUnit }}</p>
+          <h3>{{ t('electoral.fields.publishedTotal') }}</h3>
+          <p>{{ fiveYearLabel(analysisRecord) }}</p>
+          <p v-if="analysisRecord.costing.roundingDifference !== 0">
+            {{ t('electoral.fields.rounding', { value: formatSignedMillions(toDisplayAmount(analysisRecord.costing.roundingDifference, convention), currentLocale) }) }}
+          </p>
+          <p v-else>
+            {{ t('electoral.fields.roundingNone') }}
+          </p>
+
+          <ElectoralImpactChart
+            :years="analysisRecord.costingPeriod"
+            :series="analysisSeries"
+            :caption="t('electoral.chart.annualCaption')"
+            :table-caption="t('electoral.chart.annualTable')"
+            :year-label="t('electoral.columns.year')"
+            :unavailable-label="t('electoral.unavailable')"
+            :locale="currentLocale"
+            :y-axis-label="t(`electoral.convention.axis.${convention}`)"
+          />
+
+          <div
+            v-if="analysisRecord.costing.alternativeBasis"
+            class="electoral-cash"
+          >
+            <h3>{{ t('electoral.fields.cashAlternative') }}</h3>
+            <p>{{ t('electoral.fields.cashNote') }}</p>
+            <p>{{ t('electoral.fields.publishedTotal') }}: {{ formatAmount(analysisRecord.costing.alternativeBasis.total) }}</p>
+            <ElectoralImpactChart
+              :years="analysisRecord.costingPeriod"
+              :series="cashSeries"
+              :caption="t('electoral.chart.cashCaption')"
+              :table-caption="t('electoral.chart.cashTable')"
+              :year-label="t('electoral.columns.year')"
+              :unavailable-label="t('electoral.unavailable')"
+              :locale="currentLocale"
+              :y-axis-label="t(`electoral.convention.axis.${convention}`)"
+            />
+          </div>
+
+          <div v-if="analysisRecord.costing.components">
+            <h3>{{ t('electoral.fields.components') }}</h3>
+            <ul>
+              <li
+                v-for="component in analysisRecord.costing.components"
+                :key="component.name"
+              >
+                {{ component.name }}: {{ formatAmount(component.total) }}
+              </li>
+            </ul>
+          </div>
+
+          <p>
+            <a
+              :href="analysisRecord.costing.pdfUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ t('electoral.fields.pdf') }}</a>
+          </p>
+          <p>{{ t('electoral.fields.extraction') }}: {{ analysisRecord.costing.status }}</p>
+          <p>{{ t('electoral.fields.visual') }}: {{ analysisRecord.costing.visual ? t('electoral.yes') : t('electoral.no') }}</p>
+        </template>
+
+        <div
+          v-else
+          class="electoral-incomplete"
+        >
+          <h3>{{ t('electoral.incomplete.title') }}</h3>
+          <ul>
+            <li>{{ t('electoral.incomplete.policy') }}</li>
+            <li>{{ t('electoral.incomplete.annual') }}</li>
+            <li>{{ t('electoral.incomplete.total') }}</li>
+            <li>{{ t('electoral.incomplete.method') }}</li>
+            <li>{{ t('electoral.incomplete.basis') }}</li>
+          </ul>
+        </div>
+
+        <h3>{{ t('electoral.fields.outcome') }}</h3>
+        <p>{{ t(`electoral.status.${analysisRecord.implementationStatusUi}`) }}</p>
+        <p>{{ t('electoral.fields.outcomeDistinction') }}</p>
+        <div v-if="analysisRecord.implementationEvidence">
+          <p>{{ localized(analysisRecord).implementationNote }}</p>
+          <p v-if="analysisRecord.implementationEvidence.law">
+            {{ t('electoral.fields.law') }}: {{ analysisRecord.implementationEvidence.law }}
+          </p>
+          <p>
+            {{ t('electoral.fields.eventDate') }}:
+            {{ formatDate(analysisRecord.implementationEvidence.eventDate, currentLocale) }}
+          </p>
+          <a
+            :href="analysisRecord.implementationEvidence.sourceUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ analysisRecord.implementationEvidence.sourceUrl }}</a>
+        </div>
+        <p v-else>
+          {{ t('electoral.fields.noOutcomeEvidence') }}
+        </p>
+        <p>{{ t('electoral.fields.idStatus') }}: {{ analysisRecord.idStatus }}</p>
+        <p>{{ t('electoral.limitations') }}</p>
+      </article>
+    </section>
+
+    <section
+      v-show="activeView === 'comparison'"
+      id="panel-comparison"
+      role="tabpanel"
+      aria-labelledby="tab-comparison"
+      class="electoral-panel"
+    >
+      <p>{{ t('electoral.comparison.independenceNote') }}</p>
+      <div class="electoral-compare-picks">
+        <label>
+          {{ t('electoral.comparison.left') }}
+          <select v-model="leftId">
+            <option
+              v-for="record in archive.records"
+              :key="`left-${record.sourceId}`"
+              :value="record.sourceId"
+            >
+              {{ partyLabel(record.party) }} — {{ displayLabel(record) }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('electoral.comparison.right') }}
+          <select v-model="rightId">
+            <option
+              v-for="record in archive.records"
+              :key="`right-${record.sourceId}`"
+              :value="record.sourceId"
+            >
+              {{ partyLabel(record.party) }} — {{ displayLabel(record) }}
+            </option>
+          </select>
+        </label>
+      </div>
+      <div class="electoral-suggested">
+        <p>{{ t('electoral.comparison.suggested') }}</p>
+        <button
+          v-for="pair in suggested"
+          :key="pair.id"
+          type="button"
+          class="electoral-button"
+          @click="applySuggested(pair)"
+        >
+          {{ t(`electoral.comparison.pairs.${pair.id}`) }}
+        </button>
+      </div>
+
+      <div
+        v-if="leftRecord && rightRecord"
+        class="electoral-compare-grid"
+      >
+        <article
+          v-for="record in [leftRecord, rightRecord]"
+          :key="record.sourceId"
+          class="electoral-compare-card"
+        >
+          <h2>{{ displayLabel(record) }}</h2>
+          <p>{{ partyLabel(record.party) }} · {{ record.electionYear }}</p>
+          <p>
+            <a
+              :href="record.sourceUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ record.sourceId }}</a>
+          </p>
+          <h3>{{ t('electoral.fields.policy') }}</h3>
+          <p>{{ record.costing ? localized(record).policy : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.eligibility') }}</h3>
+          <p>{{ eligibilityText(record) }}</p>
+          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <p>{{ record.costing ? t('electoral.fields.costingPeriod', { start: record.costingPeriod[0], end: record.costingPeriod[record.costingPeriod.length - 1] }) : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.publishedTotal') }}</h3>
+          <p>{{ fiveYearLabel(record) }}</p>
+          <h3>{{ t('electoral.fields.methodology') }}</h3>
+          <p>{{ record.costing ? localized(record).method : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.uncertainty') }}</h3>
+          <p>{{ record.costing ? localized(record).uncertainty : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.outcome') }}</h3>
+          <p>{{ t(`electoral.status.${record.implementationStatusUi}`) }}</p>
+        </article>
+      </div>
+
+      <ElectoralImpactChart
+        v-if="leftRecord && rightRecord"
+        :years="archive.catalog.years"
+        :series="comparisonSeries"
+        :caption="t('electoral.chart.comparisonCaption')"
+        :table-caption="t('electoral.chart.comparisonTable')"
+        :year-label="t('electoral.columns.year')"
+        :unavailable-label="t('electoral.unavailable')"
+        :locale="currentLocale"
+        :y-axis-label="t(`electoral.convention.axis.${convention}`)"
+      />
+      <p>{{ t('electoral.comparison.methodNote') }}</p>
+    </section>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref } from 'vue'
+import MainNavigation from '@/components/MainNavigation.vue'
+import { useI18n } from '@/i18n'
+import ElectoralImpactChart from '@/domains/electoral/components/ElectoralImpactChart.vue'
+import { SUGGESTED_COMPARISONS } from '@/domains/electoral/classification/policyTopics.js'
+import { buildElectoralCsv, downloadCsv } from '@/domains/electoral/export/csvExport.js'
+import { formatDate, formatSignedMillions } from '@/domains/electoral/format/electoralFormat.js'
+import {
+  displaySeries,
+  publishedFiveYearImpact,
+  toDisplayAmount,
+} from '@/domains/electoral/fiscal/signConvention.js'
+import { listElections, loadElectionArchive, localizeProposal } from '@/domains/electoral/repository.js'
+import { filterProposals, uniqueParties, uniqueTopics } from '@/domains/electoral/search/filterProposals.js'
+import { IMPLEMENTATION_STATUSES } from '@/domains/electoral/status/implementationStatus.js'
+
+const { t, currentLocale, setLocale, locales } = useI18n()
+
+const views = ['archive', 'analysis', 'comparison']
+const activeView = ref('archive')
+const electionYear = ref(2025)
+const partyFilter = ref('')
+const topicFilter = ref('')
+const statusFilter = ref('')
+const financialFilter = ref('')
+const keyword = ref('')
+const convention = ref('cost')
+const analysisId = ref('EL-45-1078606-P')
+const leftId = ref('EL-45-1024567-P')
+const rightId = ref('EL-45-1027764-P')
+const suggested = SUGGESTED_COMPARISONS
+const statuses = IMPLEMENTATION_STATUSES
+const elections = listElections()
+
+const archive = computed(() => loadElectionArchive(electionYear.value))
+const coverage = computed(() => archive.value.coverage || { indexed: 0, costed: 0, pending: 0, visual: 0, outcomes: 0 })
+const parties = computed(() => uniqueParties(archive.value.records))
+const topics = computed(() => uniqueTopics(archive.value.records))
+const filteredRecords = computed(() => filterProposals(archive.value.records, {
+  party: partyFilter.value,
+  topic: topicFilter.value,
+  status: statusFilter.value,
+  financial: financialFilter.value,
+  keyword: keyword.value,
+}))
+
+const analysisRecord = computed(() => archive.value.records.find((record) => record.sourceId === analysisId.value) || archive.value.records[0] || null)
+const leftRecord = computed(() => archive.value.records.find((record) => record.sourceId === leftId.value) || null)
+const rightRecord = computed(() => archive.value.records.find((record) => record.sourceId === rightId.value) || null)
+
+const analysisSeries = computed(() => {
+  if (!analysisRecord.value?.costing) return []
+  return [{
+    id: analysisRecord.value.sourceId,
+    label: displayLabel(analysisRecord.value),
+    values: displaySeries(analysisRecord.value.costing.annual, convention.value),
+  }]
+})
+
+const cashSeries = computed(() => {
+  const cash = analysisRecord.value?.costing?.alternativeBasis
+  if (!cash) return []
+  return [{
+    id: `${analysisRecord.value.sourceId}-cash`,
+    label: t('electoral.fields.cashAlternative'),
+    values: displaySeries(cash.annual, convention.value),
+  }]
+})
+
+const comparisonSeries = computed(() => [leftRecord.value, rightRecord.value].map((record) => ({
+  id: record.sourceId,
+  label: `${partyLabel(record.party)} — ${displayLabel(record)}`,
+  values: record.costing ? displaySeries(record.costing.annual, convention.value) : [null, null, null, null, null],
+})))
+
+function localized(record) {
+  return localizeProposal(record, currentLocale.value).localized
+}
+
+function displayLabel(record) {
+  return localized(record).label
+}
+
+function partyLabel(party) {
+  return t(`electoral.parties.${party}`)
+}
+
+function formatAmount(costAmount) {
+  const displayed = toDisplayAmount(costAmount, convention.value)
+  const formatted = formatSignedMillions(displayed, currentLocale.value)
+  return formatted ?? t('electoral.unavailable')
+}
+
+function fiveYearLabel(record) {
+  if (!record.costing) return t('electoral.unavailable')
+  return formatAmount(publishedFiveYearImpact(record.costing))
+}
+
+function basisLabel(costing) {
+  if (!costing.basis) return t('electoral.fields.basisUnavailable')
+  return t(`electoral.basis.${costing.basis}`)
+}
+
+function behaviourText(record) {
+  const method = record.costing?.method || ''
+  if (/behaviour|behavioral|élasticité|elasticity/i.test(method)) return localized(record).method
+  return t('electoral.fields.behaviourNotDocumented')
+}
+
+function eligibilityText(record) {
+  if (!record.costing) return t('electoral.unavailable')
+  return localized(record).policy
+}
+
+function openAnalysis(sourceId) {
+  analysisId.value = sourceId
+  activeView.value = 'analysis'
+}
+
+function applySuggested(pair) {
+  leftId.value = pair.leftId
+  rightId.value = pair.rightId
+}
+
+function exportFiltered() {
+  const csv = buildElectoralCsv(filteredRecords.value, {
+    convention: convention.value,
+    electionYear: electionYear.value,
+  })
+  downloadCsv(`electoral-evidence-${electionYear.value}-${convention.value}.csv`, csv)
+}
+
+function onTabKeydown(event, view) {
+  const index = views.indexOf(view)
+  if (event.key === 'ArrowRight') {
+    activeView.value = views[(index + 1) % views.length]
+  } else if (event.key === 'ArrowLeft') {
+    activeView.value = views[(index - 1 + views.length) % views.length]
+  }
+}
+</script>
+
+<style scoped>
+.electoral-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #1f2933;
+  background: #fff;
+}
+.electoral-header h1 {
+  margin-bottom: 0.5rem;
+}
+.electoral-lead,
+.electoral-notice,
+.electoral-limitations {
+  color: #3e4c59;
+}
+.electoral-notice {
+  border-left: 3px solid #9aa5b1;
+  padding-left: 0.75rem;
+}
+.language-switcher {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.language-button,
+.electoral-button,
+.electoral-tab,
+.electoral-link-button {
+  border: 1px solid #9aa5b1;
+  background: #f5f7fa;
+  color: #1f2933;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+.language-button.active,
+.electoral-tab[aria-selected='true'] {
+  background: #1f2933;
+  color: #fff;
+}
+.language-button:focus,
+.electoral-button:focus,
+.electoral-tab:focus,
+.electoral-link-button:focus,
+select:focus,
+input:focus,
+a:focus {
+  outline: 3px solid #3e4c59;
+  outline-offset: 2px;
+}
+.electoral-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.electoral-filters,
+.electoral-compare-picks,
+.electoral-suggested,
+.electoral-toolbar,
+.electoral-convention {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.electoral-filters label,
+.electoral-compare-picks label,
+.electoral-analysis label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 12rem;
+}
+.electoral-search {
+  flex: 1 1 16rem;
+}
+.electoral-table-wrap {
+  overflow-x: auto;
+}
+.electoral-table,
+.electoral-dl {
+  width: 100%;
+}
+.electoral-table th,
+.electoral-table td {
+  border-bottom: 1px solid #d9e2ec;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.electoral-pending {
+  display: block;
+  color: #52606d;
+  font-size: 0.9rem;
+}
+.electoral-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.electoral-dl dt {
+  font-weight: 600;
+}
+.electoral-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.electoral-compare-card {
+  border: 1px solid #d9e2ec;
+  padding: 1rem;
+}
+.electoral-incomplete {
+  border: 1px solid #d9e2ec;
+  padding: 1rem;
+  background: #f5f7fa;
+}
+@media (max-width: 720px) {
+  .electoral-filters label,
+  .electoral-compare-picks label {
+    min-width: 100%;
+  }
+  .electoral-chart-canvas {
+    height: 220px;
+  }
+}
+</style>

@@ -1,0 +1,65 @@
+# Electoral Evidence Explorer
+
+Batch 6F.1. Read-only archive of Parliamentary Budget Officer electoral costings. This domain is independent of the tax calculator, budget simulator and projection model.
+
+## Architecture
+
+| Concern | Location |
+| --- | --- |
+| Source datasets | `src/domains/electoral/data/` |
+| Election registry | `src/domains/electoral/data/election-registry.json` |
+| Schema validation | `src/domains/electoral/schema/validateCatalog.js` |
+| Policy classification | `src/domains/electoral/classification/policyTopics.js` |
+| Fiscal calculations | `src/domains/electoral/fiscal/signConvention.js` |
+| Search and filtering | `src/domains/electoral/search/filterProposals.js` |
+| Implementation status | `src/domains/electoral/status/implementationStatus.js` |
+| Source attribution and loading | `src/domains/electoral/repository.js` |
+| Localization of research summaries | `src/domains/electoral/localization/researchSummaries.js` |
+| CSV export | `src/domains/electoral/export/csvExport.js` |
+| Interface | `src/views/ElectoralEvidenceView.vue` |
+
+The explorer uses static, versioned JSON. It does not call a database server or an external runtime API.
+
+## Datasets
+
+- Primary source: `pbo-2025-catalog-expanded.json` (schema version 2, election 45 / 2025).
+- Provenance only: `pbo-2025-catalog-pilot.json` (schema version 1). The pilot is retained and is not the published archive.
+- Research validator: `validate-pbo-2025-expanded.mjs`.
+
+The Canadian Election Study catalog is research metadata only. Private CES data and public-opinion scores are not imported.
+
+## Sign convention
+
+Source amounts use the PBO cost convention: a positive cost worsens the budgetary balance; a negative cost improves it. The interface toggle converts displayed amounts to budgetary impact by reversing the sign. Published cumulative totals are never recalculated from rounded annual figures. Missing estimates stay unavailable and are never shown as zero.
+
+Cash and accrual estimates are stored and displayed separately. Component costings and interaction effects remain attached to the parent record.
+
+## Feature flag
+
+`ELECTORAL_EVIDENCE_EXPLORER` is `false` by default. Public navigation does not link to the explorer while the flag is off.
+
+For local review, open `/#/electoral-evidence?preview=electoral` while running the development server. Production builds ignore the preview query.
+
+Political presets, subjective badges and sentiment scoring remain disabled.
+
+## Importing another election or additional costings
+
+1. Add a versioned catalog JSON under `src/domains/electoral/data/` using the same record fields: `indexOrdinal`, `party`, `publishedOn`, `label`, `sourceId`, `sourceUrl`, `idStatus`, `implementationStatus`, `costing`.
+2. Keep annual estimates in nominal CAD millions for the original costing years. Record the published total separately from the sum of annual figures, including any rounding difference.
+3. Leave `costing` as `null` when extraction is pending. Do not insert zeros.
+4. Require `implementationEvidence.sourceUrl` for every status other than `unknown`.
+5. Register the election in `election-registry.json` with `status: "available"` and the dataset filename.
+6. Extend `loadElectionArchive` to select the catalog by election year. The archive, analysis and comparison views already key off election year and source ID.
+7. Add French interface translations for new paraphrased labels and research summaries. Do not invent official French PBO titles.
+8. Run `node src/domains/electoral/data/validate-pbo-2025-expanded.mjs` for the 2025 catalog, then the electoral unit tests.
+
+2019 and 2021 are registered as `not-imported` so later catalogs can be added without changing the route structure.
+
+## Limitations
+
+- 35 of 60 indexed 2025 proposals still have pending financial extraction.
+- Five completed costings do not record an accounting basis in the extracted record.
+- Eight completed costings have PDF text checks without a successful page-one screenshot.
+- Implementation evidence exists for four records only. Legislative enactment is not treated as operational implementation or as an actual fiscal outcome.
+- Official French PBO titles and costing text were not transcribed. French labels in the interface are translations of research paraphrases.
+- Individual PBO page identities remain subject to the catalog `idStatus` notes.

@@ -40,6 +40,13 @@
                 >
                   {{ t('home.nav.simulator') }}
                 </router-link>
+                <router-link
+                  v-if="electoralAvailable"
+                  :to="{ path: '/electoral-evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+                  class="nav-link"
+                >
+                  {{ t('home.nav.electoral') }}
+                </router-link>
                 <a
                   href="https://www.canada.ca/en/revenue-agency.html"
                   target="_blank"
@@ -329,6 +336,7 @@ import { useYearStore } from '@/domains/calculator/store/year.js'
 import ErrorBoundary from '@/components/ErrorBoundary.vue'
 import Tabs from '@/components/Tabs.vue'
 import { useI18n } from '@/i18n'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 // Lazy load heavy components for better initial page load
 const CalculatorView = defineAsyncComponent({
@@ -389,6 +397,7 @@ export default {
   setup() {
     const yearStore = useYearStore()
     const { t, locale } = useI18n()
+    const electoralAvailable = useElectoralEvidenceAccess()
     const locales = [
       { code: 'en', labelKey: 'home.language.english' },
       { code: 'fr', labelKey: 'home.language.french' }
@@ -474,6 +483,7 @@ export default {
       currentLocale,
       setLocale,
       yearSelectorNote,
+      electoralAvailable,
       t,
       toggleBudgetCategories,
       toggleFAQs

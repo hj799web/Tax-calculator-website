@@ -2,6 +2,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { createSafeImport } from '@/utils/chunkLoader.js'
 import { FEATURES } from '@/features.js'
+import { isElectoralEvidenceEnabled } from '@/domains/electoral/access.js'
 // Route-level lazy loading with loading states for better mobile performance
 
 const routes = [
@@ -44,6 +45,15 @@ const routes = [
     path: '/terms-of-service',
     name: 'terms-of-service',
     component: createSafeImport(() => import('../views/TermsOfServiceView.vue'), 'terms')
+  },
+  {
+    path: '/electoral-evidence',
+    name: 'electoral-evidence',
+    component: createSafeImport(() => import('../views/ElectoralEvidenceView.vue'), 'electoral-evidence'),
+    beforeEnter: (to, from, next) => {
+      if (isElectoralEvidenceEnabled(to.query)) next()
+      else next({ name: 'home' })
+    }
   }
 ]
 

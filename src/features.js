@@ -18,5 +18,7 @@ export const FEATURES = {
   BADGES: false,
   PROJECTIONS: true,
   TAX_EXPENDITURES: false,
+  // Read-only PBO electoral archive. Keep off until owner review.
+  ELECTORAL_EVIDENCE_EXPLORER: false,
 };
 

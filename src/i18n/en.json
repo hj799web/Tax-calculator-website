@@ -93,6 +93,7 @@
       "home": "Home",
       "howItWorks": "How It Works",
       "simulator": "Try the Budget Simulator",
+      "electoral": "Electoral Evidence",
       "cra": "CRA"
     },
     "alt": {
@@ -2411,5 +2412,186 @@
     "title": "Budget Changes",
     "ariaLabel": "Budget changes",
     "closeAria": "Close"
+  },
+  "electoral": {
+    "title": "Electoral Evidence Explorer",
+    "lead": "Read-only archive of Parliamentary Budget Officer costings for Canadian federal election proposals.",
+    "independenceNotice": "These figures are historical PBO estimates. They are not applied to the tax calculator, budget simulator or projection model, and they are not party platform totals.",
+    "viewsLabel": "Explorer views",
+    "views": {
+      "archive": "Proposal archive",
+      "analysis": "Policy analysis",
+      "comparison": "Side-by-side comparison"
+    },
+    "coverage": {
+      "title": "Research coverage",
+      "indexed": "{count} indexed proposals",
+      "costed": "{count} detailed financial costings",
+      "pending": "{count} proposals with pending financial extraction",
+      "visual": "{count} visually checked costing records",
+      "outcomes": "{count} records with documented policy outcome evidence"
+    },
+    "filters": {
+      "electionYear": "Election year",
+      "notImported": "not imported",
+      "party": "Political party",
+      "topic": "Policy topic",
+      "status": "Implementation status",
+      "financial": "Financial data",
+      "financialAvailable": "Detailed costing available",
+      "financialPending": "Financial extraction pending",
+      "keyword": "Keyword search",
+      "keywordPlaceholder": "Search proposal, party or document ID",
+      "all": "All"
+    },
+    "convention": {
+      "legend": "Sign convention",
+      "cost": "Fiscal cost",
+      "budgetaryImpact": "Budgetary impact",
+      "help": {
+        "cost": "Positive fiscal cost worsens the budgetary balance. Negative fiscal cost improves it.",
+        "budgetaryImpact": "Positive budgetary impact improves the budgetary balance. Negative budgetary impact worsens it."
+      },
+      "axis": {
+        "cost": "Fiscal cost, CAD millions",
+        "budgetaryImpact": "Budgetary impact, CAD millions"
+      }
+    },
+    "resultsCount": "{count} proposals shown",
+    "exportCsv": "Export filtered CSV",
+    "archiveCaption": "Indexed electoral proposals",
+    "columns": {
+      "party": "Party",
+      "proposal": "Proposal",
+      "topic": "Policy topic",
+      "fiveYear": "Five-year fiscal impact",
+      "status": "Implementation status",
+      "source": "PBO source",
+      "open": "Analysis",
+      "year": "Year"
+    },
+    "financialPending": "Financial estimate unavailable",
+    "openAnalysis": "Open analysis",
+    "unavailable": "Unavailable",
+    "yes": "Yes",
+    "no": "No",
+    "pbo": "Office of the Parliamentary Budget Officer",
+    "frenchSourceNote": "French labels and summaries are interface translations of research paraphrases. Official French PBO titles and costing text were not transcribed.",
+    "analysis": {
+      "select": "Select a proposal"
+    },
+    "fields": {
+      "sourceInstitution": "Source institution",
+      "documentId": "PBO document identifier",
+      "publishedOn": "Publication date",
+      "sourceLink": "Original source link",
+      "policy": "Proposal description and parameters",
+      "schedule": "Implementation schedule",
+      "costingPeriod": "Costing period {start} to {end}",
+      "methodology": "Estimation methodology",
+      "behaviour": "Behavioural assumptions",
+      "behaviourNotDocumented": "No separate behavioural assumption is documented beyond the methodology note.",
+      "uncertainty": "Principal sources of uncertainty",
+      "accountingBasis": "Accounting basis",
+      "basisUnavailable": "Accounting basis not recorded in the extracted record",
+      "baseline": "Original costing baseline",
+      "publishedTotal": "Published cumulative fiscal impact",
+      "rounding": "Published rounding difference: {value} CAD millions. The published total is not recalculated from annual figures.",
+      "roundingNone": "Published total matches the sum of annual estimates.",
+      "cashAlternative": "Cash accounting estimates",
+      "cashNote": "Cash estimates are reported separately from accrual estimates and are not combined.",
+      "components": "Component costings and interaction effects",
+      "pdf": "Original costing PDF",
+      "extraction": "Extraction and verification status",
+      "visual": "Visual check completed",
+      "outcome": "Documented policy outcome",
+      "outcomeDistinction": "Legislative enactment is distinct from operational implementation and from actual fiscal outcomes. PBO figures remain historical estimates.",
+      "law": "Legislation",
+      "eventDate": "Documented event date",
+      "noOutcomeEvidence": "Implementation status has not yet been researched. No outcome source is recorded.",
+      "idStatus": "Document identification status",
+      "eligibility": "Eligibility conditions, where documented"
+    },
+    "incomplete": {
+      "title": "Incomplete record",
+      "policy": "Policy parameters and implementation schedule: unavailable",
+      "annual": "Annual fiscal impact: unavailable",
+      "total": "Published cumulative fiscal impact: unavailable",
+      "method": "Estimation methodology and uncertainty: unavailable",
+      "basis": "Accounting basis: unavailable"
+    },
+    "limitations": "Research limitations: partial costing extraction, incomplete visual checks, and implementation review limited to documented sources. Do not sum proposals into party totals.",
+    "chart": {
+      "annualCaption": "Annual fiscal impact",
+      "annualTable": "Annual fiscal impact table",
+      "cashCaption": "Annual cash estimates",
+      "cashTable": "Annual cash estimates table",
+      "comparisonCaption": "Annual fiscal impact comparison",
+      "comparisonTable": "Annual comparison table"
+    },
+    "comparison": {
+      "independenceNote": "Select two proposals independently. A shared topic does not mean the proposals are equivalent.",
+      "left": "First proposal",
+      "right": "Second proposal",
+      "suggested": "Related comparisons",
+      "methodNote": "Methodological differences, uncertainty and documented outcomes are shown for each proposal. Chart scales are shared.",
+      "pairs": {
+        "pit-reductions": "Liberal and Conservative income tax reductions",
+        "housing-gst": "Liberal and Conservative housing GST rebates",
+        "disability-benefit": "Green and NDP disability benefit expansions",
+        "oil-gas-deductions": "Bloc and Green oil and gas deduction reforms"
+      }
+    },
+    "parties": {
+      "Green": "Green",
+      "Bloc": "Bloc Québécois",
+      "Conservative": "Conservative",
+      "NDP": "NDP",
+      "Liberal": "Liberal"
+    },
+    "status": {
+      "unknown": "Unknown or not yet researched",
+      "announced": "Announced",
+      "legislativelyEnacted": "Legislatively enacted",
+      "partiallyImplemented": "Partially implemented",
+      "fullyImplemented": "Fully implemented",
+      "modified": "Modified",
+      "withdrawn": "Withdrawn",
+      "predatingElection": "Matching policy outcome predating the election"
+    },
+    "basis": {
+      "accrual": "Accrual",
+      "cash": "Cash"
+    },
+    "topics": {
+      "guaranteedIncome": "Guaranteed income",
+      "disabilityBenefit": "Disability benefit",
+      "corporateCapitalTax": "Corporate capital tax",
+      "canadaHealthTransfer": "Canada Health Transfer",
+      "seniorsBenefits": "Seniors benefits",
+      "resourceTax": "Resource taxation",
+      "retirementSavings": "Retirement savings",
+      "governmentOperations": "Government operations",
+      "housingTax": "Housing tax",
+      "personalIncomeTax": "Personal income tax",
+      "mentalHealth": "Mental health",
+      "wealthTax": "Wealth tax",
+      "capitalGains": "Capital gains",
+      "innovation": "Innovation",
+      "defence": "Defence",
+      "corporateDeductions": "Corporate deductions",
+      "financialTransactionTax": "Financial transaction tax",
+      "employmentTraining": "Employment training",
+      "housing": "Housing programs",
+      "alcoholDuty": "Alcohol duty",
+      "infrastructure": "Infrastructure",
+      "taxAdministration": "Tax administration",
+      "environment": "Environment",
+      "corporateIncomeTax": "Corporate income tax",
+      "digitalServicesTax": "Digital services tax",
+      "governmentFinancing": "Government financing",
+      "labour": "Labour",
+      "unclassified": "Unclassified"
+    }
   }
 }
