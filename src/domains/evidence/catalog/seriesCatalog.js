@@ -20,6 +20,7 @@ export const DEFINITION_BREAKS = Object.freeze([
     seriesIds: ['revenue.gst', 'revenue.historicalSalesTax', 'revenue.otherTaxesAndDuties'],
     fromYear: 1991,
     toYear: 1992,
+    impliesEquivalence: false,
   },
   {
     id: 'chst',
@@ -32,18 +33,21 @@ export const DEFINITION_BREAKS = Object.freeze([
     ],
     fromYear: 1997,
     toYear: 2001,
+    impliesEquivalence: false,
   },
   {
     id: 'chtCst',
     seriesIds: ['transfer.governments.healthAndSocialTransfers'],
     fromYear: 2005,
     toYear: 2005,
+    impliesEquivalence: false,
   },
   {
     id: 'actuarial',
     seriesIds: ['expense.netActuarialLosses', 'expense.directProgramExpenses', 'headline.expenditure'],
     fromYear: 2009,
     toYear: 2009,
+    impliesEquivalence: false,
   },
   {
     id: 'pandemic',
@@ -55,6 +59,7 @@ export const DEFINITION_BREAKS = Object.freeze([
     ],
     fromYear: 2020,
     toYear: 2025,
+    impliesEquivalence: false,
   },
   {
     id: 'signedAdjustments',
@@ -66,6 +71,7 @@ export const DEFINITION_BREAKS = Object.freeze([
     ],
     fromYear: 1984,
     toYear: 2026,
+    impliesEquivalence: false,
   },
 ]);
 

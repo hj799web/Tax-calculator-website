@@ -75,6 +75,13 @@ export function measureValue({
   throw new Error(`Unknown measurement mode: ${mode}`);
 }
 
+export function measurementAvailable(series, mode) {
+  if (!series) return false;
+  if (mode === 'pctGdp') return series.gdpKey !== null;
+  if (mode === 'shareOfTotal') return series.correspondingTotal !== null;
+  return true;
+}
+
 export function displayUnit(mode) {
   if (mode === 'nominal') return 'CAD millions, nominal';
   if (mode === 'constant2025') return 'CAD millions, calendar-2025 purchasing power, calendar-year proxy';

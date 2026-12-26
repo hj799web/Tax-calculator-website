@@ -2470,7 +2470,9 @@
       "absolute": "Absolute change",
       "percent": "Percentage change",
       "points": "Percentage-point change",
-      "note": "Percentage change is omitted when values cross zero or change sign. GDP shares use percentage-point changes."
+      "note": "Percentage change is omitted when values cross zero or change sign. GDP shares use percentage-point changes.",
+      "signedNote": "The selected values include zero or opposite signs. The absolute change is reported, and the percentage change is left unavailable.",
+      "stockNote": "This comparison is for a March 31 stock. It is not an annual fiscal flow."
     },
     "composition": {
       "title": "Composition in {year}",
@@ -2554,27 +2556,102 @@
       }
     },
     "breaks": {
-      "gst": "The GST and the former sales tax are distinct series. Both are reported in 1990–91. Blank cells before or after that transition are not zeros.",
-      "chst": "The Canada Health and Social Transfer began in 1996–97 and replaced the Canada Assistance Plan, education support, and insurance and medical care. Small signed residual amounts remain in the transition years.",
-      "chtCst": "From April 2004 the published combined column includes the Canada Health Transfer and the Canada Social Transfer. It is not a standalone health-spending series. The two transfers are not transcribed separately in this dataset.",
-      "actuarial": "Net actuarial losses are reported separately from 2008–09. Earlier amounts were included in direct program expenses and remain unreported rather than zero.",
-      "pandemic": "Temporary COVID-19 worker support is reported separately from 2019–20 through 2023–24, including signed recoveries. From 2024–25 those amounts are included in other transfers and are no longer reported separately.",
-      "signedAdjustments": "Signed accounting adjustments, the Quebec abatement, and recoveries are reported values. A negative amount is not a missing observation."
+      "gst": "The GST and the former federal sales tax are distinct series. Both are reported in 1990–91. They are not historically equivalent, and blank cells before or after that transition are not zeros.",
+      "chst": "The Canada Health and Social Transfer began in 1996–97 and replaced the Canada Assistance Plan, education support, and insurance and medical care. Those predecessor programs are not equivalent to the later combined transfer. Small signed residual amounts remain in the transition years.",
+      "chtCst": "From April 2004 the published combined column includes the Canada Health Transfer and the Canada Social Transfer. It is not a standalone health-spending series, and the two transfers are not equivalent to each other or to the earlier CHST column. They are not transcribed separately in this dataset.",
+      "actuarial": "Net actuarial losses are reported separately from 2008–09. Earlier amounts were included in direct program expenses. The later separate line is not a continuation of a previously published actuarial series, and earlier blanks are unreported rather than zero.",
+      "pandemic": "Temporary COVID-19 worker support is reported separately from 2019–20 through 2023–24, including signed recoveries. From 2024–25 those amounts are included in other transfers. The later combined transfer line is not equivalent to the earlier separately reported pandemic series.",
+      "signedAdjustments": "Signed accounting adjustments, the Quebec abatement, pollution-pricing recoveries, and negative balances are reported values. A negative amount is not a missing observation and is not converted to a positive flow."
     },
     "sources": {
       "title": "Sources and methodology",
       "institution": "Source institution",
+      "publication": "Finance Canada publication",
       "tables": "Original tables",
       "tableList": "Fiscal Reference Tables 1, 2, 3, 4, 6, 7, 8, 10 and 11; CPI 18-10-0005-01; population 17-10-0005-01",
+      "url": "Original source URL",
       "vintage": "Release vintage",
+      "statcan": "Statistics Canada tables",
+      "statcanNone": "No Statistics Canada table is used for this measurement.",
+      "valueOrigin": "Published or derived",
+      "origin": {
+        "published": "Published official figure",
+        "derived": "Derived Fiscal Insights calculation"
+      },
+      "verification": "Independent verification status",
+      "verificationPending": "Arithmetic reconciliation passed; independent source review pending.",
       "units": "Units",
       "unitNote": "Source amounts are nominal CAD millions. Display converts to billions only for reading. GDP ratios are those published by Finance Canada.",
       "frt1": "Fiscal Reference Tables 2026, part 1",
       "frt2": "Fiscal Reference Tables 2026, part 2",
       "cpi": "Statistics Canada annual CPI 18-10-0005-01",
       "methodology": "Methodology",
+      "modeMethodology": {
+        "pctGdp": "This measurement uses the published Finance Canada GDP ratio at source precision. No GDP denominator is reverse-engineered from the rounded ratio.",
+        "pctGdpUnavailable": "No published GDP ratio is available for this series. No GDP denominator is estimated or reverse-engineered.",
+        "shareOfTotal": "Share of the corresponding published federal revenue or expenditure total is a Fiscal Insights calculation.",
+        "constant2025": "Constant 2025 dollars use the calendar-year CPI of the year in which the fiscal year begins. This is a research proxy, not an April-March fiscal-year average.",
+        "nominalPerResident": "Per-resident amounts use July 1 population of the calendar year in which the fiscal year begins. July population is not spliced with the October midpoint series.",
+        "constant2025PerResident": "Constant per-resident amounts use the calendar-year CPI proxy and July 1 population. These are research approximations, not fiscal-year measures."
+      },
+      "seriesMethodology": {
+        "headline": {
+          "revenue": "Published federal budgetary revenue from Finance Canada Fiscal Reference Tables.",
+          "expenditure": "Derived as published revenue minus the published signed budgetary balance, then reconciled to reported program expenses, public debt charges and separately reported actuarial losses where available.",
+          "signedBalance": "Published signed budgetary balance. A surplus is positive and a deficit is negative.",
+          "closingAccumulatedDeficit": "Published closing accumulated deficit, a stock at March 31. Accounting revisions mean the stock cannot always be reconstructed from past annual balances.",
+          "publicDebtCharges": "Published public debt charges, an annual flow distinct from the accumulated-deficit stock."
+        },
+        "revenue": {
+          "totalRevenue": "Published total budgetary revenue.",
+          "totalTaxRevenue": "Published total tax revenue.",
+          "personalIncomeTax": "Published personal income tax revenue.",
+          "corporateIncomeTax": "Published corporate income tax revenue.",
+          "nonResidentIncomeTax": "Published non-resident income tax revenue.",
+          "otherTaxesAndDuties": "Published other taxes and duties, including GST and the former federal sales tax as distinct lines.",
+          "gst": "Published goods and services tax. Blank cells before the GST was reported are unavailable, not zero. The GST is not historically equivalent to the former federal sales tax.",
+          "historicalSalesTax": "Published former federal sales tax. This series is not equivalent to the GST.",
+          "customsDuties": "Published customs import duties.",
+          "energyTaxes": "Published energy taxes.",
+          "otherExciseTaxes": "Published other excise taxes and duties.",
+          "eiPremiums": "Published employment insurance premium revenue.",
+          "pollutionPricingProceeds": "Published pollution pricing proceeds, including signed amounts where reported.",
+          "otherRevenue": "Published other revenue."
+        },
+        "expense": {
+          "totalExpense": "Derived as published revenue minus the published signed budgetary balance, then reconciled to reported expense totals.",
+          "totalProgramExpenses": "Published total program expenses.",
+          "majorTransfersToPersons": "Published major transfers to persons.",
+          "majorTransfersToGovernments": "Published major transfers to other levels of government.",
+          "pollutionPricingReturned": "Published pollution pricing proceeds returned.",
+          "directProgramExpenses": "Published direct program expenses, including other transfer payments. Net actuarial losses are included here before they were separately reported.",
+          "netActuarialLosses": "Published net actuarial losses from 2008-09. Earlier years remain unreported rather than zero. The later separate line is not a continuation of a previously published actuarial series.",
+          "publicDebtCharges": "Published public debt charges."
+        },
+        "transfer": {
+          "persons": {
+            "oldAgeSecurity": "Published Old Age Security transfers.",
+            "familyAllowanceChildrensBenefits": "Published family allowance and children's benefits. Program definitions changed over the historical span.",
+            "employmentInsuranceAndSupport": "Published employment insurance and support measures.",
+            "covidWorkerSupport": "Published COVID-19 worker support, including signed recoveries. From 2024-25 the amounts are included in other transfers and are no longer reported separately. The later combined line is not equivalent to the earlier pandemic series.",
+            "heatingRelief": "Published heating expense relief, separately reported only in 2000-01 and 2001-02 in this window."
+          },
+          "governments": {
+            "healthAndSocialTransfers": "Published combined health and social transfer column. From April 2004 this includes the Canada Health Transfer and the Canada Social Transfer. The two transfers are not transcribed separately and are not equivalent to each other or to the earlier combined column.",
+            "fiscalArrangements": "Published fiscal arrangements. This column is broader than equalization.",
+            "insuranceMedicalCare": "Published insurance and medical care transfers before the Canada Health and Social Transfer. Later residual amounts are transition values, not a continuing equivalent series.",
+            "educationSupport": "Published education support transfers before the Canada Health and Social Transfer. Later residual amounts are transition values, not a continuing equivalent series.",
+            "canadaAssistancePlan": "Published Canada Assistance Plan transfers before the Canada Health and Social Transfer. Later residual amounts are transition values, not a continuing equivalent series.",
+            "earlyLearningChildCareTransfers": "Published early learning and child care transfers.",
+            "otherIntergovernmentalTransfers": "Published other intergovernmental transfers.",
+            "quebecAbatement": "Published Quebec abatement, a signed fiscal adjustment."
+          }
+        }
+      },
       "publishedVsCalculated": "Published nominal amounts and GDP ratios are transcribed official figures. Shares of totals, constant dollars, and per-resident amounts are Fiscal Insights calculations. Total expenditure is derived as revenue minus the signed balance and reconciled to reported charges.",
       "limitations": "No fiscal-year GDP denominator, real GDP, or unemployment rate is available for the full span. Those indicators remain unreported. Calendar-year proxies do not replace April-to-March averages.",
+      "populationSeparation": "July 1 population remains the calendar-year measure used by the research per-resident proxy. The 43-year October midpoint series is retained separately as research-only data pending direct Statistics Canada verification. The two series are not spliced.",
+      "macroArchitecture": "The data architecture reserves April-March average CPI, October midpoint population, fiscal-year nominal GDP, fiscal-year real GDP, and calendar-year unemployment. Missing observations stay unavailable and are not estimated.",
       "noCausation": "These figures describe published fiscal results. They do not establish political causation.",
       "reserved": "Electoral commitments and public opinion are not part of this release. No private Canadian Election Study data are imported."
     }

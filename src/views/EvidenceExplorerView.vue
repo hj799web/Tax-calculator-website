@@ -257,6 +257,19 @@
         <p class="muted">
           {{ t('evidence.compare.note') }}
         </p>
+        <p
+          v-if="comparison.valid && comparison.reason === 'signed-or-zero-observation'"
+          class="muted"
+          data-testid="signed-change-note"
+        >
+          {{ t('evidence.compare.signedNote') }}
+        </p>
+        <p
+          v-if="selectedSeries.kind === 'stock'"
+          class="muted"
+        >
+          {{ t('evidence.compare.stockNote') }}
+        </p>
       </section>
 
       <section
@@ -389,24 +402,56 @@
         <h2 id="sources-heading">
           {{ t('evidence.sources.title') }}
         </h2>
-        <dl class="source-list">
+        <dl
+          class="source-list"
+          data-testid="series-source"
+        >
           <div>
             <dt>{{ t('evidence.sources.institution') }}</dt>
-            <dd>Finance Canada; Statistics Canada for research-only price and population proxies</dd>
+            <dd>{{ selectedSource.institution }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('evidence.sources.publication') }}</dt>
+            <dd>{{ selectedSource.publication }}</dd>
           </div>
           <div>
             <dt>{{ t('evidence.sources.tables') }}</dt>
-            <dd>{{ t('evidence.sources.tableList') }}</dd>
+            <dd>{{ selectedSource.tables.join(', ') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('evidence.sources.url') }}</dt>
+            <dd>
+              <a
+                :href="selectedSource.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ selectedSource.url }}</a>
+            </dd>
           </div>
           <div>
             <dt>{{ t('evidence.sources.vintage') }}</dt>
-            <dd>2026-11-06</dd>
+            <dd>{{ selectedSource.vintage }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('evidence.sources.statcan') }}</dt>
+            <dd>{{ selectedSource.statcanTables.length ? selectedSource.statcanTables.map(item => item.table).join(', ') : t('evidence.sources.statcanNone') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('evidence.sources.valueOrigin') }}</dt>
+            <dd>{{ t(`evidence.sources.origin.${selectedSource.valueOrigin}`) }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('evidence.sources.verification') }}</dt>
+            <dd>{{ t('evidence.sources.verificationPending') }}</dd>
           </div>
           <div>
             <dt>{{ t('evidence.sources.units') }}</dt>
             <dd>{{ t('evidence.sources.unitNote') }}</dd>
           </div>
         </dl>
+        <p data-testid="series-methodology">
+          {{ localizedMethodology }}
+        </p>
         <ul class="source-links">
           <li>
             <a
@@ -433,6 +478,8 @@
         <h3>{{ t('evidence.sources.methodology') }}</h3>
         <p>{{ t('evidence.sources.publishedVsCalculated') }}</p>
         <p>{{ t('evidence.sources.limitations') }}</p>
+        <p>{{ t('evidence.sources.populationSeparation') }}</p>
+        <p>{{ t('evidence.sources.macroArchitecture') }}</p>
         <p>{{ t('evidence.sources.noCausation') }}</p>
         <p>{{ t('evidence.sources.reserved') }}</p>
       </section>
@@ -465,7 +512,7 @@ import {
   isPopulationModeAvailable,
   rememberResearchPreview,
 } from '@/domains/evidence/access.js';
-import { getSeriesObservation, getSeriesRows } from '@/domains/evidence/repository.js';
+import { getSeriesObservation, getSeriesRows, getSeriesSource } from '@/domains/evidence/repository.js';
 import { comparePeriods, isValidComparisonPeriod } from '@/domains/evidence/utils/historicalComparisons.js';
 import { buildSeriesCsv } from '@/domains/evidence/utils/historicalExport.js';
 import {
@@ -553,14 +600,27 @@ const inspectedObservation = computed(() => getSeriesObservation(seriesId.value,
 const inspectedDisplay = computed(() => formatMeasuredValue(inspectedObservation.value?.value ?? null, mode.value, locale.value));
 
 const headlineCards = computed(() => HEADLINE_SERIES_IDS.map(id => {
-  const observation = getSeriesObservation(id, inspectYear.value, mode.value === 'shareOfTotal' && SERIES_BY_ID[id].correspondingTotal === null ? 'nominal' : mode.value);
+  const observation = getSeriesObservation(id, inspectYear.value, mode.value);
   return {
     id,
     label: seriesLabel(id),
-    value: formatMeasuredValue(observation.value, mode.value === 'shareOfTotal' && SERIES_BY_ID[id].correspondingTotal === null ? 'nominal' : mode.value, locale.value),
+    value: formatMeasuredValue(observation.value, mode.value, locale.value),
     meta: SERIES_BY_ID[id].kind === 'stock' ? t('evidence.headline.stock') : t('evidence.headline.flow'),
   };
 }));
+
+const selectedSource = computed(() => getSeriesSource(seriesId.value, mode.value));
+const localizedMethodology = computed(() => {
+  const parts = [t(`evidence.sources.seriesMethodology.${seriesId.value}`)];
+  if (mode.value === 'pctGdp') {
+    parts.push(selectedSeries.value.gdpKey
+      ? t('evidence.sources.modeMethodology.pctGdp')
+      : t('evidence.sources.modeMethodology.pctGdpUnavailable'));
+  } else if (mode.value !== 'nominal') {
+    parts.push(t(`evidence.sources.modeMethodology.${mode.value}`));
+  }
+  return parts.join(' ');
+});
 
 const startObservation = computed(() => getSeriesObservation(seriesId.value, startYear.value, mode.value) || { value: null });
 const endObservation = computed(() => getSeriesObservation(seriesId.value, endYear.value, mode.value) || { value: null });
@@ -636,18 +696,16 @@ function downloadCsv() {
     seriesLabel: seriesLabel(seriesId.value),
     mode: mode.value,
     rows: tableRows.value,
+    kind: selectedSeries.value.kind,
     sources: {
-      institution: 'Finance Canada, Fiscal Reference Tables',
-      tables: '1, 2, 3, 4, 6, 7, 8, 10, 11',
-      url: 'https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html',
-      vintage: '2026-11-06',
-      valueOrigin: mode.value === 'nominal' || mode.value === 'pctGdp'
-        ? 'Published official figures, except derived total expenditure and shares of totals'
-        : 'Fiscal Insights calculation from published nominal amounts',
+      institution: selectedSource.value.institution,
+      publication: selectedSource.value.publication,
+      tables: selectedSource.value.tables.join(', '),
+      url: selectedSource.value.url,
+      vintage: selectedSource.value.vintage,
+      valueOrigin: selectedSource.value.valueOrigin,
     },
-    methodology: proxyMode.value
-      ? 'Calendar-year CPI and July 1 population proxies. These are not exact fiscal-year measures.'
-      : 'Nominal amounts remain in source units internally. Display rounding does not change stored values.',
+    methodology: selectedSource.value.methodology,
   });
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);

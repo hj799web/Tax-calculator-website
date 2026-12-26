@@ -2,14 +2,30 @@ import history from './data/federal-history-1984-2026.json';
 import categories from './data/federal-category-history-1984-2026.json';
 import transfers from './data/federal-transfer-history-1984-2026.json';
 import indicators from './data/historical-economic-indicators-1984-2026.json';
+import octoberPopulationResearch from './data/october-population-1984-2026.json';
 import { SERIES_BY_ID } from './catalog/seriesCatalog.js';
+import { sourceForSeries } from './catalog/sourceCatalog.js';
 import { buildHistoricalIndex, correspondingTotal } from './utils/buildHistoricalIndex.js';
 import { measureValue } from './utils/historicalMeasures.js';
+import { buildMacroArchitecture } from './utils/macroArchitecture.js';
 
 const index = buildHistoricalIndex({ history, categories, transfers, indicators });
+const macroArchitecture = buildMacroArchitecture({ indicators, octoberPopulationResearch });
 
 export function getHistoricalIndex() {
   return index;
+}
+
+export function getMacroArchitecture() {
+  return macroArchitecture;
+}
+
+export function getOctoberPopulationResearch() {
+  return octoberPopulationResearch;
+}
+
+export function getSeriesSource(seriesId, mode) {
+  return sourceForSeries(seriesId, mode);
 }
 
 export function getYearRecord(fiscalYearEnd) {
@@ -38,6 +54,7 @@ export function getSeriesObservation(seriesId, fiscalYearEnd, mode) {
     publishedPctGdp: observation.publishedPctGdp,
     kind: series.kind,
     calendarProxy: mode === 'constant2025' || mode === 'nominalPerResident' || mode === 'constant2025PerResident',
+    source: sourceForSeries(seriesId, mode),
   };
 }
 

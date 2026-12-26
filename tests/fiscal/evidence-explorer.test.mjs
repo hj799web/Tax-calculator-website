@@ -11,9 +11,11 @@ import {
   breaksForSeries,
 } from '../../src/domains/evidence/catalog/seriesCatalog.js';
 import { buildHistoricalIndex, correspondingTotal } from '../../src/domains/evidence/utils/buildHistoricalIndex.js';
-import { measureValue, normalizeAmount } from '../../src/domains/evidence/utils/historicalMeasures.js';
+import { measureValue, measurementAvailable, normalizeAmount } from '../../src/domains/evidence/utils/historicalMeasures.js';
 import { comparePeriods, isValidComparisonPeriod } from '../../src/domains/evidence/utils/historicalComparisons.js';
 import { buildSeriesCsv } from '../../src/domains/evidence/utils/historicalExport.js';
+import { sourceForSeries } from '../../src/domains/evidence/catalog/sourceCatalog.js';
+import { aprilMarchAverageCpi, assertSeparatePopulationSeries, buildMacroArchitecture } from '../../src/domains/evidence/utils/macroArchitecture.js';
 import { FEATURES } from '../../src/features.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -22,7 +24,9 @@ const history = load('federal-history-1984-2026.json');
 const categories = load('federal-category-history-1984-2026.json');
 const transfers = load('federal-transfer-history-1984-2026.json');
 const indicators = load('historical-economic-indicators-1984-2026.json');
+const octoberPopulation = load('october-population-1984-2026.json');
 const index = buildHistoricalIndex({ history, categories, transfers, indicators });
+const macro = buildMacroArchitecture({ indicators, octoberPopulationResearch: octoberPopulation });
 
 function observation(seriesId, year, mode) {
   const record = index.byYear.get(year);
@@ -201,6 +205,92 @@ assert.match(csv, /units: CAD millions, nominal/);
 assert.match(csv, /1984,1983–84,,,/);
 assert.match(csv, /unavailable/);
 assert.equal(csv.includes('1984,1983–84,0,'), false);
+assert.match(csv, /source_institution: Finance Canada/);
+assert.match(csv, /source_publication: Finance Canada Fiscal Reference Tables/);
+assert.match(csv, /source_tables: 3/);
+assert.match(csv, /source_url: https:\/\/www.canada.ca\/en\/department-finance\/services\/publications\/fiscal-reference-tables\/2026\/part-1.html/);
+assert.match(csv, /value_origin: published/);
+assert.match(csv, /verification_status: arithmetic-reconciliation-passed; independent-source-review-pending/);
+assert.match(csv, /series_kind/);
+assert.match(csv, /methodology: Blank cells are unavailable observations./);
+
+assert.equal(measurementAvailable(SERIES_BY_ID['headline.signedBalance'], 'shareOfTotal'), false);
+assert.equal(measurementAvailable(SERIES_BY_ID['headline.closingAccumulatedDeficit'], 'shareOfTotal'), false);
+assert.equal(measurementAvailable(SERIES_BY_ID['revenue.gst'], 'pctGdp'), false);
+assert.equal(observation('headline.signedBalance', 2026, 'shareOfTotal'), null);
+assert.equal(observation('headline.closingAccumulatedDeficit', 2026, 'pctGdp') !== null, true);
+assert.equal(SERIES_BY_ID['headline.closingAccumulatedDeficit'].kind, 'stock');
+assert.equal(SERIES_BY_ID['headline.signedBalance'].kind, 'flow');
+assert.equal(SERIES_BY_ID['headline.publicDebtCharges'].kind, 'flow');
+
+const gstSource = sourceForSeries('revenue.gst', 'nominal');
+assert.equal(gstSource.institution, 'Finance Canada');
+assert.equal(gstSource.publication, 'Finance Canada Fiscal Reference Tables');
+assert.deepEqual(gstSource.tables, [3]);
+assert.equal(gstSource.valueOrigin, 'published');
+assert.equal(gstSource.vintage, '2026-11-06');
+assert.match(gstSource.url, /part-1/);
+assert.match(gstSource.methodology, /not historically equivalent to the former federal sales tax/);
+const derivedExpense = sourceForSeries('headline.expenditure', 'nominal');
+assert.equal(derivedExpense.valueOrigin, 'derived');
+const proxySource = sourceForSeries('headline.revenue', 'constant2025');
+assert.equal(proxySource.valueOrigin, 'derived');
+assert.equal(proxySource.statcanTables[0].table, '18-10-0005-01');
+const populationSource = sourceForSeries('headline.revenue', 'nominalPerResident');
+assert.equal(populationSource.statcanTables[0].table, '17-10-0005-01');
+assert.equal(sourceForSeries('headline.revenue', 'pctGdp').valueOrigin, 'published');
+assert.deepEqual(sourceForSeries('headline.revenue', 'pctGdp').tables, [4]);
+assert.equal(sourceForSeries('revenue.gst', 'pctGdp').valueOrigin, 'published');
+assert.deepEqual(sourceForSeries('revenue.gst', 'pctGdp').tables, [3]);
+assert.match(sourceForSeries('revenue.gst', 'pctGdp').methodology, /No published GDP ratio/);
+assert.equal(SERIES.every(item => sourceForSeries(item.id, 'nominal') !== null), true);
+
+assert.equal(octoberPopulation.years.length, 43);
+assert.equal(octoberPopulation.years.every(row => Number.isSafeInteger(row.population)), true);
+assert.match(octoberPopulation.status, /research-only/);
+assert.equal(indicators.years.filter(row => row.october1Population !== null).length, 14);
+assert.equal(macro.years.length, 43);
+assert.equal(assertSeparatePopulationSeries(macro), true);
+assert.equal(macro.displayedPopulationMeasure, 'july1Population');
+assert.equal(macro.displayedInflationMeasure, 'calendarAnnualCpi');
+assert.equal(macro.byYear.get(1984).july1Population, 25366451);
+assert.equal(macro.byYear.get(1984).october1PopulationResearch, 25434150);
+assert.notEqual(macro.byYear.get(1984).july1Population, macro.byYear.get(1984).october1PopulationResearch);
+assert.equal(macro.byYear.get(1984).october1PopulationPublished, null);
+assert.equal(macro.byYear.get(1984).aprilMarchAverageCpi, null);
+assert.equal(macro.byYear.get(2023).aprilMarchAverageCpi !== null, true);
+assert.equal(aprilMarchAverageCpi(indicators.monthlyCpi, 1984), null);
+assert.equal(macro.years.every(row => row.fiscalNominalGdpMillions === null), true);
+assert.equal(macro.years.every(row => row.fiscalRealGdpMillions === null), true);
+assert.equal(macro.years.every(row => row.unemploymentRate === null), true);
+assert.equal(observation('headline.expenditure', 1984, 'nominalPerResident') !== null, true);
+
+const signedBalanceChange = comparePeriods({
+  startYear: 2014,
+  endYear: 2015,
+  startValue: 1900,
+  endValue: -550,
+  mode: 'nominal',
+  kind: 'flow',
+});
+assert.equal(signedBalanceChange.percentChange, null);
+assert.equal(signedBalanceChange.reason, 'signed-or-zero-observation');
+assert.equal(signedBalanceChange.absoluteChange, -2450);
+
+const stockChange = comparePeriods({
+  startYear: 1984,
+  endYear: 2026,
+  startValue: 157252,
+  endValue: observation('headline.closingAccumulatedDeficit', 2026, 'nominal'),
+  mode: 'nominal',
+  kind: 'stock',
+});
+assert.equal(stockChange.stockOrFlow, 'stock');
+assert.ok(stockChange.absoluteChange > 0);
+
+assert.equal(breaksForSeries('revenue.historicalSalesTax', 1984, 2026).every(item => item.impliesEquivalence === false), true);
+assert.equal(breaksForSeries('transfer.governments.canadaAssistancePlan', 1984, 2026).some(item => item.id === 'chst'), true);
+assert.equal(breaksForSeries('revenue.pollutionPricingProceeds', 1984, 2026).some(item => item.id === 'signedAdjustments'), true);
 
 const parentIds = SERIES.filter(item => item.children.length).map(item => item.id);
 assert.ok(parentIds.includes('revenue.totalTaxRevenue'));
@@ -216,5 +306,25 @@ for (const item of SERIES) {
 }
 assert.equal(en.home.nav.evidence, 'Evidence Explorer');
 assert.equal(fr.home.nav.evidence, 'Explorateur historique');
+assert.equal(typeof en.evidence.sources.populationSeparation, 'string');
+assert.equal(typeof fr.evidence.sources.populationSeparation, 'string');
+assert.equal(typeof en.evidence.compare.signedNote, 'string');
+assert.equal(typeof fr.evidence.compare.signedNote, 'string');
+assert.equal(typeof en.evidence.sources.origin.derived, 'string');
+assert.equal(typeof fr.evidence.sources.origin.derived, 'string');
+assert.equal(typeof en.evidence.sources.publication, 'string');
+assert.equal(typeof fr.evidence.sources.publication, 'string');
+for (const item of SERIES) {
+  const read = (messages) => item.id.split('.').reduce((acc, key) => acc?.[key], messages.evidence.sources.seriesMethodology);
+  assert.equal(typeof read(en), 'string');
+  assert.equal(typeof read(fr), 'string');
+}
+assert.match(fr.evidence.sources.seriesMethodology.revenue.gst, /TPS/);
+assert.match(en.evidence.sources.modeMethodology.pctGdpUnavailable, /No published GDP ratio/);
+assert.match(en.evidence.breaks.gst, /not historically equivalent/);
+assert.match(fr.evidence.breaks.gst, /pas historiquement équivalentes/);
+assert.match(en.evidence.breaks.chtCst, /not equivalent/);
+assert.match(en.evidence.breaks.actuarial, /not a continuation/);
+assert.match(en.evidence.breaks.pandemic, /not equivalent/);
 
 console.log('Evidence explorer unit checks passed');

@@ -29,13 +29,15 @@ export function comparePeriods({ startYear, endYear, startValue, endValue, mode,
     percentChange = 100 * absoluteChange / Math.abs(startValue);
   }
 
+  const signedOrZero = startValue === 0 || endValue === 0 || !sameSign(startValue, endValue);
   return {
     valid: true,
-    reason: null,
+    reason: !ratioMode && signedOrZero ? 'signed-or-zero-observation' : null,
     absoluteChange,
     percentChange,
     percentagePointChange: ratioMode ? absoluteChange : null,
     kind,
+    stockOrFlow: kind === 'stock' ? 'stock' : 'flow',
   };
 }
 

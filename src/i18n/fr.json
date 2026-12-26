@@ -3127,7 +3127,9 @@
       "absolute": "Variation absolue",
       "percent": "Variation en pourcentage",
       "points": "Variation en points de pourcentage",
-      "note": "La variation en pourcentage n’est pas calculée lorsque les valeurs traversent zéro ou changent de signe. Les parts du PIB utilisent des points de pourcentage."
+      "note": "La variation en pourcentage n’est pas calculée lorsque les valeurs traversent zéro ou changent de signe. Les parts du PIB utilisent des points de pourcentage.",
+      "signedNote": "Les valeurs choisies comprennent zéro ou des signes opposés. La variation absolue est indiquée, et la variation en pourcentage demeure non disponible.",
+      "stockNote": "Cette comparaison porte sur un stock au 31 mars. Ce n’est pas un flux fiscal annuel."
     },
     "composition": {
       "title": "Composition en {year}",
@@ -3211,27 +3213,102 @@
       }
     },
     "breaks": {
-      "gst": "La TPS et l’ancienne taxe de vente sont des séries distinctes. Les deux sont déclarées en 1990-91. Les cellules vides avant ou après cette transition ne sont pas des zéros.",
-      "chst": "Le Transfert canadien en matière de santé et de programmes sociaux a commencé en 1996-97 et a remplacé le Régime d’assistance publique du Canada, l’aide à l’éducation et l’assurance et les soins médicaux. De petits montants résiduels signés demeurent pendant la transition.",
-      "chtCst": "À partir d’avril 2004, la colonne combinée publiée comprend le Transfert canadien en matière de santé et le Transfert canadien en matière de programmes sociaux. Ce n’est pas une série autonome de dépenses de santé. Les deux transferts ne sont pas transcrits séparément dans ce jeu de données.",
-      "actuarial": "Les pertes actuarielles nettes sont déclarées séparément à partir de 2008-09. Auparavant, elles étaient incluses dans les charges de programmes directes et restent non déclarées plutôt que nulles.",
-      "pandemic": "Le soutien temporaire aux travailleurs lié à la COVID-19 est déclaré séparément de 2019-20 à 2023-24, y compris des recouvrements signés. À partir de 2024-25, ces montants sont inclus dans d’autres transferts et ne sont plus déclarés séparément.",
-      "signedAdjustments": "Les rajustements comptables signés, l’abattement du Québec et les recouvrements sont des valeurs déclarées. Un montant négatif n’est pas une observation manquante."
+      "gst": "La TPS et l’ancienne taxe de vente fédérale sont des séries distinctes. Les deux sont déclarées en 1990-91. Elles ne sont pas historiquement équivalentes, et les cellules vides avant ou après cette transition ne sont pas des zéros.",
+      "chst": "Le Transfert canadien en matière de santé et de programmes sociaux a commencé en 1996-97 et a remplacé le Régime d’assistance publique du Canada, l’aide à l’éducation et l’assurance et les soins médicaux. Ces programmes antérieurs ne sont pas équivalents au transfert combiné ultérieur. De petits montants résiduels signés demeurent pendant la transition.",
+      "chtCst": "À partir d’avril 2004, la colonne combinée publiée comprend le Transfert canadien en matière de santé et le Transfert canadien en matière de programmes sociaux. Ce n’est pas une série autonome de dépenses de santé, et les deux transferts ne sont équivalents ni l’un à l’autre ni à l’ancienne colonne du TCSPS. Ils ne sont pas transcrits séparément dans ce jeu de données.",
+      "actuarial": "Les pertes actuarielles nettes sont déclarées séparément à partir de 2008-09. Auparavant, elles étaient incluses dans les charges de programmes directes. La ligne distincte ultérieure n’est pas la continuation d’une série actuarielle déjà publiée, et les blancs antérieurs restent non déclarés plutôt que nuls.",
+      "pandemic": "Le soutien temporaire aux travailleurs lié à la COVID-19 est déclaré séparément de 2019-20 à 2023-24, y compris des recouvrements signés. À partir de 2024-25, ces montants sont inclus dans d’autres transferts. La ligne combinée ultérieure n’est pas équivalente à l’ancienne série pandémique déclarée séparément.",
+      "signedAdjustments": "Les rajustements comptables signés, l’abattement du Québec, les recouvrements de tarification de la pollution et les soldes négatifs sont des valeurs déclarées. Un montant négatif n’est pas une observation manquante et n’est pas converti en flux positif."
     },
     "sources": {
       "title": "Sources et méthodologie",
       "institution": "Institution source",
+      "publication": "Publication de Finances Canada",
       "tables": "Tableaux d’origine",
       "tableList": "Tableaux de référence financiers 1, 2, 3, 4, 6, 7, 8, 10 et 11; IPC 18-10-0005-01; population 17-10-0005-01",
+      "url": "URL de la source originale",
       "vintage": "Millésime de publication",
+      "statcan": "Tableaux de Statistique Canada",
+      "statcanNone": "Aucun tableau de Statistique Canada n’est utilisé pour cette mesure.",
+      "valueOrigin": "Publié ou dérivé",
+      "origin": {
+        "published": "Chiffre officiel publié",
+        "derived": "Calcul dérivé de Fiscal Insights"
+      },
+      "verification": "État de la vérification indépendante",
+      "verificationPending": "Le rapprochement arithmétique a réussi; l’examen indépendant des sources est en attente.",
       "units": "Unités",
       "unitNote": "Les montants sources sont en millions de dollars canadiens nominaux. L’affichage convertit en milliards uniquement pour la lecture. Les ratios du PIB sont ceux publiés par Finances Canada.",
       "frt1": "Tableaux de référence financiers 2026, partie 1",
       "frt2": "Tableaux de référence financiers 2026, partie 2",
       "cpi": "Statistique Canada, IPC annuel 18-10-0005-01",
       "methodology": "Méthodologie",
+      "modeMethodology": {
+        "pctGdp": "Cette mesure utilise le ratio du PIB publié par Finances Canada à la précision de la source. Aucun dénominateur du PIB n’est reconstitué à partir du ratio arrondi.",
+        "pctGdpUnavailable": "Aucun ratio du PIB publié n’est disponible pour cette série. Aucun dénominateur du PIB n’est estimé ni reconstitué.",
+        "shareOfTotal": "La part du total fédéral correspondant des revenus ou des dépenses publiés est un calcul de Fiscal Insights.",
+        "constant2025": "Les dollars constants de 2025 utilisent l’IPC de l’année civile où commence l’exercice. Il s’agit d’une approximation de recherche, et non d’une moyenne d’avril à mars.",
+        "nominalPerResident": "Les montants par résident utilisent la population au 1er juillet de l’année civile où commence l’exercice. La population de juillet n’est pas raccordée à la série du point médian d’octobre.",
+        "constant2025PerResident": "Les montants constants par résident utilisent l’approximation civile de l’IPC et la population au 1er juillet. Ce sont des approximations de recherche, et non des mesures de l’exercice."
+      },
+      "seriesMethodology": {
+        "headline": {
+          "revenue": "Revenus budgétaires fédéraux publiés, tirés des Tableaux de référence financiers de Finances Canada.",
+          "expenditure": "Dérivées comme les revenus publiés moins le solde budgétaire signé publié, puis rapprochées des charges de programmes, des frais de la dette publique et des pertes actuarielles déclarées séparément lorsqu’elles sont disponibles.",
+          "signedBalance": "Solde budgétaire signé publié. Un surplus est positif et un déficit est négatif.",
+          "closingAccumulatedDeficit": "Déficit accumulé de clôture publié, un stock au 31 mars. Les révisions comptables font que le stock ne peut pas toujours être reconstitué à partir des soldes annuels antérieurs.",
+          "publicDebtCharges": "Frais de la dette publique publiés, un flux annuel distinct du stock de déficit accumulé."
+        },
+        "revenue": {
+          "totalRevenue": "Revenus budgétaires totaux publiés.",
+          "totalTaxRevenue": "Total des revenus fiscaux publiés.",
+          "personalIncomeTax": "Revenus publiés de l’impôt sur le revenu des particuliers.",
+          "corporateIncomeTax": "Revenus publiés de l’impôt sur le revenu des sociétés.",
+          "nonResidentIncomeTax": "Revenus publiés de l’impôt sur le revenu des non-résidents.",
+          "otherTaxesAndDuties": "Autres taxes et droits publiés, y compris la TPS et l’ancienne taxe de vente fédérale comme lignes distinctes.",
+          "gst": "Taxe sur les produits et services publiée. Les cellules vides avant la déclaration de la TPS sont non disponibles, et non nulles. La TPS n’est pas historiquement équivalente à l’ancienne taxe de vente fédérale.",
+          "historicalSalesTax": "Ancienne taxe de vente fédérale publiée. Cette série n’est pas équivalente à la TPS.",
+          "customsDuties": "Droits de douane à l’importation publiés.",
+          "energyTaxes": "Taxes sur l’énergie publiées.",
+          "otherExciseTaxes": "Autres taxes et droits d’accise publiés.",
+          "eiPremiums": "Revenus publiés des cotisations d’assurance-emploi.",
+          "pollutionPricingProceeds": "Produits publiés de la tarification de la pollution, y compris les montants signés lorsqu’ils sont déclarés.",
+          "otherRevenue": "Autres revenus publiés."
+        },
+        "expense": {
+          "totalExpense": "Dérivées comme les revenus publiés moins le solde budgétaire signé publié, puis rapprochées des totaux de dépenses déclarés.",
+          "totalProgramExpenses": "Total des charges de programmes publié.",
+          "majorTransfersToPersons": "Principaux transferts aux particuliers publiés.",
+          "majorTransfersToGovernments": "Principaux transferts aux autres ordres de gouvernement publiés.",
+          "pollutionPricingReturned": "Produits publiés de la tarification de la pollution retournés.",
+          "directProgramExpenses": "Charges de programmes directes publiées, y compris d’autres paiements de transfert. Les pertes actuarielles nettes y sont incluses avant d’être déclarées séparément.",
+          "netActuarialLosses": "Pertes actuarielles nettes publiées à partir de 2008-09. Les années antérieures restent non déclarées plutôt que nulles. La ligne distincte ultérieure n’est pas la continuation d’une série actuarielle déjà publiée.",
+          "publicDebtCharges": "Frais de la dette publique publiés."
+        },
+        "transfer": {
+          "persons": {
+            "oldAgeSecurity": "Transferts publiés de la Sécurité de la vieillesse.",
+            "familyAllowanceChildrensBenefits": "Allocations familiales et prestations pour enfants publiées. Les définitions des programmes ont changé au cours de la période historique.",
+            "employmentInsuranceAndSupport": "Assurance-emploi et mesures de soutien publiées.",
+            "covidWorkerSupport": "Soutien publié aux travailleurs lié à la COVID-19, y compris des recouvrements signés. À partir de 2024-25, ces montants sont inclus dans d’autres transferts et ne sont plus déclarés séparément. La ligne combinée ultérieure n’est pas équivalente à l’ancienne série pandémique.",
+            "heatingRelief": "Aide publiée pour les frais de chauffage, déclarée séparément seulement en 2000-01 et 2001-02 dans cette période."
+          },
+          "governments": {
+            "healthAndSocialTransfers": "Colonne combinée publiée des transferts en matière de santé et de programmes sociaux. À partir d’avril 2004, elle comprend le Transfert canadien en matière de santé et le Transfert canadien en matière de programmes sociaux. Les deux transferts ne sont pas transcrits séparément et ne sont équivalents ni l’un à l’autre ni à l’ancienne colonne combinée.",
+            "fiscalArrangements": "Arrangements fiscaux publiés. Cette colonne est plus large que la péréquation.",
+            "insuranceMedicalCare": "Transferts publiés d’assurance et de soins médicaux avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "educationSupport": "Transferts publiés d’aide à l’éducation avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "canadaAssistancePlan": "Transferts publiés du Régime d’assistance publique du Canada avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "earlyLearningChildCareTransfers": "Transferts publiés pour l’apprentissage et la garde des jeunes enfants.",
+            "otherIntergovernmentalTransfers": "Autres transferts intergouvernementaux publiés.",
+            "quebecAbatement": "Abattement du Québec publié, un rajustement fiscal signé."
+          }
+        }
+      },
       "publishedVsCalculated": "Les montants nominaux et les ratios du PIB publiés sont des chiffres officiels transcrits. Les parts des totaux, les dollars constants et les montants par résident sont des calculs de Fiscal Insights. Les dépenses totales sont dérivées des revenus moins le solde signé et rapprochées des charges déclarées.",
       "limitations": "Aucun dénominateur du PIB, PIB réel ou taux de chômage de l’exercice n’est disponible pour l’ensemble de la période. Ces indicateurs restent non déclarés. Les approximations civiles ne remplacent pas les moyennes d’avril à mars.",
+      "populationSeparation": "La population au 1er juillet demeure la mesure civile utilisée par l’approximation de recherche par résident. La série de 43 ans au point médian d’octobre est conservée séparément comme donnée de recherche seulement, en attendant la vérification directe auprès de Statistique Canada. Les deux séries ne sont pas raccordées.",
+      "macroArchitecture": "L’architecture des données réserve l’IPC moyen d’avril à mars, la population au point médian d’octobre, le PIB nominal de l’exercice, le PIB réel de l’exercice et le chômage de l’année civile. Les observations manquantes restent non disponibles et ne sont pas estimées.",
       "noCausation": "Ces figures décrivent des résultats fiscaux publiés. Elles n’établissent pas de causalité politique.",
       "reserved": "Les engagements électoraux et l’opinion publique ne font pas partie de cette version. Aucune donnée privée de l’Étude électorale canadienne n’est importée."
     }
