@@ -685,6 +685,8 @@
         "title": "Actions",
         "shareBudget": "Share Budget",
         "resetBudget": "Reset Budget",
+        "confirmReset": "Confirm reset",
+        "cancelReset": "Cancel",
         "saveBudget": "Save Budget",
         "saved": "Budget saved successfully!",
         "saveFailed": "Budget could not be saved. Check your browser storage settings.",

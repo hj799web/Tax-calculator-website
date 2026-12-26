@@ -160,6 +160,48 @@
         :max-recent-changes="10"
       />
 
+      <div
+        v-if="resetConsentPending"
+        class="reset-consent"
+        role="group"
+        :aria-label="t('simulator.results.actions.resetBudget')"
+      >
+        <p
+          v-if="budgetStore.scenarioIsModified"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+        </p>
+        <p
+          v-if="budgetStore.legacySavePreserved"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+        </p>
+        <label class="consent-toggle">
+          <input
+            v-model="resetReplaceExisting"
+            type="checkbox"
+          >
+          {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+        </label>
+        <div class="reset-consent-actions">
+          <button
+            type="button"
+            :disabled="!resetReplaceExisting"
+            @click="confirmResetBudget"
+          >
+            {{ t('simulator.results.actions.confirmReset', 'Confirm reset') }}
+          </button>
+          <button
+            type="button"
+            @click="cancelResetBudget"
+          >
+            {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
+          </button>
+        </div>
+      </div>
+
       <!-- Panel Navigation (feature-gated) -->
       <div
         v-if="FEATURES.PANEL_NAV"
@@ -882,8 +924,45 @@ function toggleSimpleAutoBalance(isActive) {
   console.log('Simple auto-balance mode:', isActive ? 'enabled' : 'disabled');
 }
 
-function resetBudget() {
-  budgetStore.resetBudget();
+const resetConsentPending = ref(false);
+const resetReplaceExisting = ref(false);
+
+function resetNeedsConfirmation() {
+  return Boolean(budgetStore.scenarioIsModified || budgetStore.legacySavePreserved);
+}
+
+async function resetBudget() {
+  if (resetNeedsConfirmation()) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    await nextTick();
+    document.querySelector('.reset-consent')?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  applyConfirmedReset();
+}
+
+function confirmResetBudget() {
+  if (!resetConsentPending.value || !resetReplaceExisting.value) return;
+  applyConfirmedReset();
+}
+
+function cancelResetBudget() {
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
+}
+
+function applyConfirmedReset() {
+  const reset = budgetStore.resetBudget({
+    replaceExisting: resetReplaceExisting.value || !resetNeedsConfirmation(),
+  });
+  if (!reset) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    return;
+  }
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
   initializeLocalValues();
 }
 
@@ -2137,6 +2216,48 @@ input:focus, select:focus, textarea:focus {
   border-radius: 6px;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
+}
+
+.reset-consent {
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #2d3748;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.reset-consent .note {
+  margin: 0;
+}
+
+.reset-consent .consent-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions button {
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #2d3748;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.reset-consent-actions button:disabled {
+  color: #6b7280;
+  background: #f9fafb;
+  cursor: not-allowed;
 }
 
 /* Sub Navigation Styles */

@@ -2189,6 +2189,8 @@
         "title": "Actions",
         "shareBudget": "Partager le budget",
         "resetBudget": "Réinitialiser le budget",
+        "confirmReset": "Confirmer la réinitialisation",
+        "cancelReset": "Annuler",
         "saveBudget": "Enregistrer le budget",
         "saved": "Budget enregistré avec succès !",
         "saveFailed": "Impossible d’enregistrer le budget. Vérifiez les paramètres de stockage de votre navigateur.",

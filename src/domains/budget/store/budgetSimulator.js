@@ -1525,7 +1525,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }
     },
     
-    resetBudget() {
+    resetBudget({ replaceExisting = false } = {}) {
+      const needsReplacement = Boolean(this.scenarioIsModified || this.legacySavePreserved);
+      if (needsReplacement && !replaceExisting) return false;
+
       this.disableAutoBalanceModes();
       this.activePreset = null;
       this.badges = [];
@@ -1538,6 +1541,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       this.setSentimentUpdateRequired(true);
       this.replaceLegacySave();
       this.syncToLocalStorage();
+      return true;
     },
 
     replaceLegacySave() {
