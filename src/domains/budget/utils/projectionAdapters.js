@@ -25,11 +25,11 @@ export function makeBaseSnapshotFromStore(budgetStore) {
       for (const [childKey, child] of Object.entries(cat.children)) {
         // Skip if child is not a plain category
         if (!child || child.isGroup) continue;
-        const amt = Number(child?.baseAmount || 0) * Number(child?.adjustmentFactor || 1);
+        const amt = Number(child.baseAmount ?? 0) * Number(child.adjustmentFactor ?? 1);
         spendingByCategory[childKey] = to2(amt);
       }
     } else if (cat && !cat.isGroup) {
-      const amt = Number(cat?.baseAmount || 0) * Number(cat?.adjustmentFactor || 1);
+      const amt = Number(cat.baseAmount ?? 0) * Number(cat.adjustmentFactor ?? 1);
       spendingByCategory[key] = to2(amt);
     }
   }

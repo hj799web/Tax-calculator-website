@@ -57,7 +57,7 @@
     
     <!-- Badge Highlight (if available) -->
     <div
-      v-if="badges && badges.length > 0"
+      v-if="FEATURES.BADGES && badges && badges.length > 0"
       class="badge-highlight"
     >
       <div class="badge-item">
@@ -141,6 +141,7 @@
 
 <script>
 import { useI18n } from '@/i18n'
+import { FEATURES } from '@/features.js'
 
 export default {
   name: 'StoryCard',
@@ -182,7 +183,7 @@ export default {
   },
   setup() {
     const { t } = useI18n()
-    return { t }
+    return { t, FEATURES }
   },
   computed: {
     topRevenue() {

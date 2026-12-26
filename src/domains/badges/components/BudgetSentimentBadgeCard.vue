@@ -35,16 +35,32 @@
             </div>
           </div>
         </div>
+        <div
+          v-if="Number.isFinite(budgetData.spending)"
+          class="metric-card"
+        >
+          <div class="metric-icon">
+            <span class="material-icons">trending_down</span>
+          </div>
+          <div class="metric-content">
+            <div class="metric-label">
+              {{ t('simulator.results.tabs.spending') }}
+            </div>
+            <div class="metric-value">
+              ${{ formatCurrency(budgetData.spending) }}B
+            </div>
+          </div>
+        </div>
         <div class="metric-card">
           <div class="metric-icon">
             <span class="material-icons">account_balance</span>
           </div>
           <div class="metric-content">
             <div class="metric-label">
-              Debt-to-GDP
+              Closing accumulated deficit
             </div>
             <div class="metric-value">
-              {{ budgetData.debt.toFixed(1) }}%
+              ${{ Number(budgetData.debt || 0).toFixed(1) }}B
             </div>
           </div>
         </div>
@@ -52,7 +68,10 @@
     </div>
 
     <!-- Sentiment Analysis Section -->
-    <div class="sentiment-section">
+    <div
+      v-if="FEATURES.SENTIMENT"
+      class="sentiment-section"
+    >
       <h3 class="section-title">
         Budget Impact Analysis
       </h3>
@@ -111,9 +130,18 @@
         No sentiment data available for this budget.
       </div>
     </div>
+    <p
+      v-else
+      class="no-data-message"
+    >
+      {{ t('simulator.featureUnavailable.message', 'This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions.') }}
+    </p>
 
     <!-- Badges Section -->
-    <div class="badges-section">
+    <div
+      v-if="FEATURES.BADGES"
+      class="badges-section"
+    >
       <h3 class="section-title">
         Achievements Earned
       </h3>
@@ -150,6 +178,10 @@
 </template>
 
 <script setup>
+import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
+
+const { t } = useI18n();
 // eslint-disable-next-line no-unused-vars
 defineProps({
   budgetData: {
@@ -158,9 +190,8 @@ defineProps({
   }
 });
 
-const formatCurrency = (value) => {
-  return Math.abs(value).toFixed(1);
-};
+const currency = new Intl.NumberFormat('en-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const formatCurrency = value => currency.format(Math.abs(value));
 const formatSegmentScore = (score) => {
   if (typeof score !== 'number' || isNaN(score)) return '0.0';
   return score.toFixed(1);

@@ -2,7 +2,7 @@
 <template>
   <div
     class="finance-minister-simulator"
-    :class="{ 'panel-collapsed': !badgePanelExpanded }"
+    :class="{ 'panel-collapsed': FEATURES.BADGES && !badgePanelExpanded }"
   >
     <OnboardingTour v-if="showOnboardingTour" />
     <transition name="quiz-toast">
@@ -18,6 +18,7 @@
     </transition>
     <!-- Public Sentiment Banner (includes fiscal chaos warning when needed) -->
     <CollapsibleSentimentBanner
+      v-if="FEATURES.SENTIMENT"
       :emoji="groupSentimentEmoji"
       :score="groupSentimentScore"
       :label="groupSentimentLabel"
@@ -25,9 +26,24 @@
       :fiscal-chaos="fiscalChaos"
       @update:selected-groups="selectedGroups = $event"
     />
+    <div
+      v-if="budgetStore.legacyStateNotice"
+      class="legacy-state-notice"
+      role="status"
+    >
+      <p>{{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model is still stored. The selected year now starts from official actuals. Your previous save will stay until you reset or replace it.') }}</p>
+      <button
+        type="button"
+        class="legacy-replace-button"
+        @click="budgetStore.replaceLegacySave(); budgetStore.syncToLocalStorage()"
+      >
+        {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
+      </button>
+    </div>
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
     <div
+      v-if="FEATURES.BADGES"
       class="fixed-badge-container"
       :class="{ 'collapsed': !badgePanelExpanded }"
     >
@@ -70,7 +86,8 @@
     </div>
     
     <!-- Badge Gallery Modal -->
-    <BadgeGalleryModal 
+    <BadgeGalleryModal
+      v-if="FEATURES.BADGES"
       :is-open="showBadgeGallery" 
       @close="showBadgeGallery = false" 
     />
@@ -131,17 +148,72 @@
       </p>
 
       <!-- Year Selector -->
-      <YearSelector 
-        :current-year="currentYear" 
+      <YearSelector
+        :current-year="budgetStore.currentYear"
+        :years="budgetStore.availableFiscalYears"
         @year-selected="selectYear" 
       />
+
+      <!-- Budget changes stay in document flow so they do not cover panel controls. -->
+      <BudgetChangesBanner
+        v-if="!isMobile"
+        :max-recent-changes="10"
+      />
+
+      <div
+        v-if="resetConsentPending"
+        class="reset-consent"
+        role="group"
+        :aria-label="t('simulator.results.actions.resetBudget')"
+      >
+        <p
+          v-if="budgetStore.scenarioIsModified"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+        </p>
+        <p
+          v-if="budgetStore.legacySavePreserved"
+          class="note"
+        >
+          {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+        </p>
+        <label class="consent-toggle">
+          <input
+            v-model="resetReplaceExisting"
+            type="checkbox"
+          >
+          {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+        </label>
+        <div class="reset-consent-actions">
+          <button
+            type="button"
+            :disabled="!resetReplaceExisting"
+            @click="confirmResetBudget"
+          >
+            {{ t('simulator.results.actions.confirmReset', 'Confirm reset') }}
+          </button>
+          <button
+            type="button"
+            @click="cancelResetBudget"
+          >
+            {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
+          </button>
+        </div>
+      </div>
 
       <!-- Panel Navigation (feature-gated) -->
       <div
         v-if="FEATURES.PANEL_NAV"
         class="mb-4"
       >
-        <PanelHost />
+        <PanelHost
+          :simple-auto-balance-active="budgetStore.simpleAutoBalanceActive"
+          @reset-budget="resetBudget"
+          @save-budget="saveBudget"
+          @share-budget="openSocialShareModal"
+          @toggle-simple-auto-balance="toggleSimpleAutoBalance"
+        />
       </div>
 
       <!-- Sub Navigation Bar -->
@@ -293,7 +365,10 @@
         </section>
         
         <!-- Budget Presets Section -->
-        <section class="simulator-card preset-panel-container">
+        <section
+          v-if="FEATURES.PRESETS"
+          class="simulator-card preset-panel-container"
+        >
           <h2
             class="card-title"
             @click="toggleSection('budgetPresets')"
@@ -435,21 +510,16 @@
     </div>
   </div>
 
-  <!-- Budget Changes Banner (hidden on mobile, replaced by bottom sheet) -->
-  <BudgetChangesBanner
-    v-if="!isMobile"
-    :max-recent-changes="10"
-  />
-
   <!-- Social Share Modal -->
   <SocialShareModal
     v-model="showSocialShareModal"
-    :budget-surplus="budgetSurplus"
-    :debt-to-gdp-ratio="debtToGdpRatio"
-    :total-revenue="totalRevenue"
-    :total-spending="totalSpending"
+    :budget-surplus="budgetStore.surplus"
+    :debt-to-gdp-ratio="budgetStore.debtToGdpRatio"
+    :total-revenue="budgetStore.totalRevenue"
+    :total-spending="budgetStore.totalSpending"
+    :share-url="shareUrl"
     :sentiment-scores="sentimentScores"
-    :earned-badges="budgetStore.badges"
+    :earned-badges="FEATURES.BADGES ? budgetStore.badges : []"
     :share-title="shareTitle"
     :fiscal-chaos="sentimentScores?.fiscalChaos || false"
     :is-loading="isModalDataLoading"
@@ -457,8 +527,9 @@
 
   <!-- Shared Budget Detail Modal -->
   <SharedBudgetDetailModal
-    v-model="showSharedBudgetModal"
+    :model-value="showSharedBudgetModal"
     :budget-data="sharedBudgetData"
+    @update:model-value="closeSharedBudget"
     @apply-budget="handleApplySharedBudget"
   />
 
@@ -551,13 +622,15 @@ import AchievementBadge from '@/domains/badges/components/AchievementBadge.vue'
 import BudgetChangesBanner from '@/domains/budget/components/BudgetChangesBanner.vue'
 import { setPreset } from '@/presets'
 
-import { parseSharedBudgetParams, applySharedBudgetToStore } from '@/domains/budget/utils/sharedBudget.js'
+import { parseSharedBudgetParams, applySharedBudgetToStore, sharedBudgetQuery } from '@/domains/budget/utils/sharedBudget.js'
+import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js'
 import { handleError } from '@/utils/errorHandler.js'
 
 const route = useRoute();
 const router = useRouter();
 const budgetStore = useBudgetSimulatorStore();
-const currentYear = ref(budgetStore.currentYear);
+const projectionStore = useProjectionPlanStore();
+projectionStore.initialize();
 const expandedGroups = ref({
   mainCategories: false,
   otherCategories: false,
@@ -613,18 +686,26 @@ const badgePanelExpanded = ref(true); // Controls whether the badge panel is exp
 // Social share modal state
 const showSocialShareModal = ref(false);
 
-// Computed properties for social share modal with null checks
-const budgetSurplus = computed(() => budgetStore.fiscalIndicators?.surplus || 0);
-const debtToGdpRatio = computed(() => budgetStore.fiscalIndicators?.debtToGdpRatio || 0);
-const totalRevenue = computed(() => budgetStore.fiscalIndicators?.totalRevenue || 0);
-const totalSpending = computed(() => budgetStore.fiscalIndicators?.totalSpending || 0);
+const shareUrl = computed(() => {
+  const { href } = router.resolve({ name: 'shared-budget', query: sharedBudgetQuery(budgetStore, projectionStore) });
+  return new URL(href, window.location.href).href;
+});
 const shareTitle = computed(() => {
-  const surplus = budgetSurplus.value;
+  const surplus = budgetStore.surplus;
   const surplusType = surplus > 0 ? t('simulator.shareTitleSurplus') : t('simulator.shareTitleDeficit');
   return `${t('simulator.shareTitle')} ${surplusType} ${t('simulator.shareTitleAmount')} $${Math.abs(surplus).toFixed(1)}B`;
 });
 
 const sentimentScores = computed(() => {
+  if (!FEATURES.SENTIMENT) {
+    return {
+      overall: 3,
+      provinces: {},
+      sectors: {},
+      demographics: {},
+      fiscalChaos: false
+    };
+  }
   // Robust validation for budgetData and revenueMix
   const data = budgetStore.budgetData;
   if (!data || typeof data !== 'object' || !data.revenueMix || typeof data.revenueMix !== 'object') {
@@ -727,8 +808,17 @@ const fallbackGovOpsSorter = (a, b) => {
 };
 
 function selectYear(year) {
-  currentYear.value = year;
+  if (year === budgetStore.currentYear) return;
+  if (budgetStore.scenarioIsModified) {
+    const confirmed = window.confirm(t(
+      'simulator.yearChangeConfirm',
+      'Changing the fiscal year will discard the current scenario edits and load that year’s official actuals. Continue?'
+    ));
+    if (!confirmed) return;
+  }
   budgetStore.setCurrentYear(year);
+  budgetStore.syncToLocalStorage();
+  budgetStore.recalculateTotals();
   initializeLocalValues();
 }
 
@@ -773,11 +863,11 @@ const sortedGovOpsChildren = computed(() => {
 function initializeLocalValues() {
   Object.values(budgetStore.spendingCategories).forEach(category => {
     if (!category.isGroup) {
-      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor || 1) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round((category.adjustmentFactor ?? 1) * 100);
     } else if (category.children) {
-      spendingFactors.value[category.id] = Math.round(budgetStore.getGroupFactor(category.id) * 100) || 100;
+      spendingFactors.value[category.id] = Math.round((budgetStore.getGroupFactor(category.id) ?? 1) * 100);
       Object.values(category.children).forEach(child => {
-        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor || 1) * 100) || 100;
+        spendingFactors.value[child.id] = Math.round((child.adjustmentFactor ?? 1) * 100);
       });
     }
   });
@@ -834,12 +924,50 @@ function toggleSimpleAutoBalance(isActive) {
   console.log('Simple auto-balance mode:', isActive ? 'enabled' : 'disabled');
 }
 
-function resetBudget() {
-  budgetStore.resetBudget();
+const resetConsentPending = ref(false);
+const resetReplaceExisting = ref(false);
+
+function resetNeedsConfirmation() {
+  return Boolean(budgetStore.scenarioIsModified || budgetStore.legacySavePreserved);
+}
+
+async function resetBudget() {
+  if (resetNeedsConfirmation()) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    await nextTick();
+    document.querySelector('.reset-consent')?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  applyConfirmedReset();
+}
+
+function confirmResetBudget() {
+  if (!resetConsentPending.value || !resetReplaceExisting.value) return;
+  applyConfirmedReset();
+}
+
+function cancelResetBudget() {
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
+}
+
+function applyConfirmedReset() {
+  const reset = budgetStore.resetBudget({
+    replaceExisting: resetReplaceExisting.value || !resetNeedsConfirmation(),
+  });
+  if (!reset) {
+    resetConsentPending.value = true;
+    resetReplaceExisting.value = false;
+    return;
+  }
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
   initializeLocalValues();
 }
 
 function handlePresetApplied(presetKey) {
+  if (!FEATURES.PRESETS) return;
   console.log(`%c[PRESET DEBUG] Applying preset: ${presetKey}`, 'background: #9b59b6; color: white; padding: 2px 5px; border-radius: 3px;');
   
   // Set the active preset first
@@ -856,8 +984,8 @@ function handlePresetApplied(presetKey) {
 }
 
 function saveBudget() {
-  budgetStore.syncToLocalStorage();
-  alert('Budget saved successfully!');
+  const saved = budgetStore.syncToLocalStorage();
+  alert(t(saved ? 'simulator.results.actions.saved' : 'simulator.results.actions.saveFailed'));
 }
 
 function updateGoalStatus(statusData) {
@@ -918,34 +1046,19 @@ const FEATURES_ENABLED = {
 // Add refs for loading state and shared budget modal
 const isModalDataLoading = ref(false);
 const showSharedBudgetModal = ref(false);
-const sharedBudgetData = ref({}); // will hold the parsed shared budget data
+const sharedBudgetData = ref(null);
 const isSharedBudget = ref(false);
 const financeMinisterErrorMessage = ref('');
 
 
-// ...
-
-// Parse shared budget parameters from the URL and apply them to the store
-const parseAndApplySharedBudget = async () => {
-  // Get query parameters from the router
-  const query = route.query;
-  
-  // Only proceed if this is a shared budget link
-  if ('surplus' in query || 'revenue' in query || 'debt' in query) {
-    isSharedBudget.value = true;
-    console.log('Detected shared budget link with query params:', query);
-    
-    // Parse all shared data from URL
-    const sharedData = parseSharedBudgetParams(query);
-    sharedBudgetData.value = sharedData;
-    
-    // Sync sliders to store (sets revenue/spending factors)
-    await applySharedBudgetToStore(sharedData, budgetStore);
-    
-    // Show the shared budget detail modal immediately
-    showSharedBudgetModal.value = true;
-  }
-};
+// Preview first: opening a link must not overwrite a recipient's autosaved budget.
+watch(() => route.query, query => {
+  const hasBudget = (route.meta.isSharedBudget && ('year' in query || 'v' in query)) || Object.keys(query).some(key =>
+    /^(r_|s_|t_)/.test(key) || ['revenue', 'spending', 'surplus', 'debt', 'v', 'vintage', 'detail'].includes(key));
+  isSharedBudget.value = hasBudget;
+  sharedBudgetData.value = hasBudget ? parseSharedBudgetParams(query) : null;
+  showSharedBudgetModal.value = hasBudget;
+}, { immediate: true });
 
 const DEBUG_QUIZ_APPLY = true;
 
@@ -1006,7 +1119,7 @@ const applyPreferencesIfNeeded = async () => {
         changeHistoryLength: Array.isArray(budgetStore.changeHistory) ? budgetStore.changeHistory.length : null,
       });
     }
-    if (presetKey && budgetStore.activePreset !== presetKey) {
+    if (FEATURES.PRESETS && presetKey && budgetStore.activePreset !== presetKey) {
       setPreset(presetKey, budgetStore);
     }
 
@@ -1109,16 +1222,24 @@ const getBadgeExplanationByName = (name) => {
 
 // No longer needed, logic replaced by sharedBudget.js utility
 
-// Handle applying a shared budget from the modal
-const handleApplySharedBudget = async () => {
-  // Re-apply the shared budget data to the store (in case user wants to make it active)
-  if (sharedBudgetData.value) {
-    await applySharedBudgetToStore(sharedBudgetData.value, budgetStore);
-    // Optionally recalculate badges, sentiment, etc.
-    budgetStore.recalculateTotals();
-    budgetStore.updateBadges();
+const handleApplySharedBudget = () => {
+  if (!sharedBudgetData.value) return;
+  if (budgetStore.legacySavePreserved) {
+    const confirmed = window.confirm(t(
+      'simulator.sharedBudgetLegacyConfirm',
+      'Applying this shared budget will replace the saved budget from the previous simulator model. Continue?'
+    ));
+    if (!confirmed) return;
   }
+  applySharedBudgetToStore(sharedBudgetData.value, budgetStore, projectionStore);
+  closeSharedBudget();
+};
+
+// Both Apply and Cancel close the preview. Drop the share parameters so a
+// subsequent panel change or reload cannot reopen a dismissed link.
+const closeSharedBudget = () => {
   showSharedBudgetModal.value = false;
+  router.replace({ query: { panel: route.query.panel } });
 };
 
 // Improved function to ensure budget data is loaded before showing the social share modal
@@ -1136,34 +1257,7 @@ async function openSocialShareModal() {
     // Ensure sentiment scores are updated
     budgetStore.triggerSentimentUpdate();
     
-    // Extra validation to ensure we have valid budget data
-    if (!budgetStore.totalRevenue || budgetStore.totalRevenue <= 0) {
-      console.warn("Invalid total revenue detected. Budget data may not be complete.");
-    }
-    
-    if (!budgetStore.totalSpending || budgetStore.totalSpending <= 0) {
-      console.warn("Invalid total spending detected. Budget data may not be complete.");
-    }
-    
-    // Check for fiscal chaos
-    const isFiscalChaos = sentimentScores.value?.fiscalChaos || false;
-
-    // Log data for debugging with a snapshot of the latest store values
-    const shareSnapshot = {
-      surplus: budgetStore.surplus || 0,
-      debtToGDP: budgetStore.fiscalIndicators?.debtToGdpRatio || 0,
-      revenue: budgetStore.totalRevenue || 0,
-      spending: budgetStore.totalSpending || 0,
-      sentimentScores: sentimentScores.value,
-      fiscalChaos: isFiscalChaos
-    };
-
-    console.log("Budget data prepared for social share:", shareSnapshot);
-    
-    // Artificial delay to ensure all reactive state has updated
-    await new Promise(resolve => setTimeout(resolve, 50));
-    
-    // Then open the modal
+    await nextTick();
     showSocialShareModal.value = true;
   } catch (error) {
     handleError(error, (msg) => financeMinisterErrorMessage.value = msg);
@@ -1182,7 +1276,6 @@ watch(shouldApplyPrefill, async (next) => {
 });
 
 onMounted(async () => {
-  await parseAndApplySharedBudget();
   await applyPreferencesIfNeeded();
   initializeLocalValues();
 });
@@ -2101,6 +2194,70 @@ input:focus, select:focus, textarea:focus {
 
 .site-logo:hover {
   transform: scale(1.05);
+}
+
+.legacy-state-notice {
+  margin: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #2d3748;
+}
+
+.legacy-state-notice p {
+  margin: 0 0 0.5rem;
+}
+
+.legacy-replace-button {
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #2d3748;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.reset-consent {
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #2d3748;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.reset-consent .note {
+  margin: 0;
+}
+
+.reset-consent .consent-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reset-consent-actions button {
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #2d3748;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.reset-consent-actions button:disabled {
+  color: #6b7280;
+  background: #f9fafb;
+  cursor: not-allowed;
 }
 
 /* Sub Navigation Styles */

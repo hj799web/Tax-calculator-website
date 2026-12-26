@@ -1,17 +1,30 @@
 import { defineStore } from "pinia";
 import { getBudgetBadges } from "@/domains/badges/utils/generateBadgesFromBudget.js";
+import { FEATURES } from "@/features.js";
 import { budgetPersistence } from "@/utils/statePersistence.js";
 import { handleError } from '@/utils/errorHandler.js';
 import { ref, markRaw } from 'vue';
 import { budgetValidationSchemas } from '@/utils/storeValidation.js';
 import { wrapStoreAction } from '@/utils/storeActionWrapper.js';
 import { debounce } from 'lodash-es';
-import { getCategoryName } from '@/i18n';
+import {
+  DEFAULT_FISCAL_YEAR,
+  FISCAL_DATA_VINTAGE,
+  FISCAL_SCHEMA_VERSION,
+  PORTFOLIO_DETAIL_REVISION,
+  isCompatibleFiscalPayload,
+  RELATIVE_FACTOR_MAX,
+  RELATIVE_FACTOR_MIN,
+  RELATIVE_FACTOR_NEUTRAL,
+  availableFiscalYears as fiscalYearOptions,
+  createFiscalState,
+  isNeutralFactor,
+  revenueLeafAmount,
+  spendingLeafAmount,
+} from '../data/fiscalModel.js';
 
-// Helper function to get translated category names
-const getTranslatedName = (categoryId, categoryType = 'spending') => {
-  return getCategoryName(categoryId, categoryType);
-};
+// Goal status and goal Auto-Balance both treat a gap within $0.05B as achieved.
+export const GOAL_ACHIEVEMENT_TOLERANCE = 0.05;
 
 // Change types for categorization
 const CHANGE_TYPES = {
@@ -101,7 +114,7 @@ class ChangeRecord {
     
     if (this.type === CHANGE_TYPES.REVENUE) {
       // FIXED: Use rate values for percentage description
-      return `${this.itemName} rate ${changeDirection} by ${Math.abs(this.amount).toFixed(1)}%`;
+      return `${this.itemName} relative factor ${changeDirection} by ${Math.abs(this.amount).toFixed(1)}%`;
     } else if (this.type === CHANGE_TYPES.SPENDING) {
       // FIXED: Use factor values for percentage description  
       return `${this.itemName} ${changeDirection} by ${Math.abs(this.amount).toFixed(1)}%`;
@@ -171,6 +184,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     isCalculating: false,
     isSaving: false,
     isLoading: false,
+    _suspendPersistence: false,
 
     // Badge system state
     sentimentUpdateRequired: false, // Flag for debounced sentiment update
@@ -184,554 +198,26 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     // Auto-balance configuration
     autoBalanceConfig: {
       revenueToSpendingRatio: 0.5, // 50% revenue / 50% spending (0.5 means 50/50 split)
-      minSpendingFactor: 0.1,      // Minimum spending factor (10% of original)
-      maxSpendingFactor: 2.0,      // Maximum spending factor (200% of original)
+      minSpendingFactor: RELATIVE_FACTOR_MIN,
+      maxSpendingFactor: RELATIVE_FACTOR_MAX,
       prioritizePIT: true,         // Whether to prioritize Personal Income Tax adjustments
     },
     _isRecalculating: false, // Reentrancy guard
+    _isBalancing: false,
 
-    // Revenue sources with base values, rates, and year-specific rates
-    revenueSources: {
-      personalIncomeTax: {
-        id: "personalIncomeTax",
-        name: getTranslatedName("personalIncomeTax", "revenue"),
-        rate: 21,
-        base: 10, // $10B per 1%
-        amount: 210, // $210B
-        adjustedAmount: 210,
-        rateByYear: {
-          2022: 20,
-          2023: 20.5,
-          2024: 21,
-          2025: 21.5,
-          2026: 22,
-        },
-        minRate: 0,
-        maxRate: 50,
-        description:
-          "Controls the average effective personal income tax rate across all brackets.",
-        note: "Personal income tax is the largest source of federal revenue.",
-        linkedExpenditures: ["personalTaxCredits", "taxDeferrals"],
-        expenditureImpact: 0,
-        color: "#4299E1", // blue-500
-      },
-      corporateIncomeTax: {
-        id: "corporateIncomeTax",
-        name: getTranslatedName("corporateIncomeTax", "revenue"),
-        rate: 15,
-        base: 5.33, // ~$5.33B per 1%
-        amount: 80, // $80B
-        adjustedAmount: 80,
-        rateByYear: {
-          2022: 14,
-          2023: 14.5,
-          2024: 15,
-          2025: 15.5,
-          2026: 16,
-        },
-        minRate: 0,
-        maxRate: 40,
-        description: "Reflects business contributions via corporate taxes.",
-        note: "Corporate income tax is levied on business profits.",
-        linkedExpenditures: ["corporateTaxExpenditures"],
-        expenditureImpact: 0,
-        color: "#48BB78", // green-500
-      },
-      gst: {
-        id: "gst",
-        name: getTranslatedName("gstHst", "revenue"),
-        rate: 5,
-        base: 10, // $10B per 1%
-        amount: 50, // $50B
-        adjustedAmount: 50,
-        rateByYear: {
-          2022: 5,
-          2023: 5,
-          2024: 5,
-          2025: 5,
-          2026: 5,
-        },
-        minRate: 0,
-        maxRate: 25,
-        description: "Consumption-based tax, commonly 5% in Canada.",
-        note: "The Goods and Services Tax (GST) is a 5% federal sales tax.",
-        linkedExpenditures: ["gstExpenditures"],
-        expenditureImpact: 0,
-        color: "#ED8936", // orange-500
-      },
-      exciseTaxes: {
-        id: "exciseTaxes",
-        name: getTranslatedName("exciseTaxes", "revenue"),
-        rate: 2.5,
-        base: 4.8, // $4.8B per 1%
-        amount: 12, // $12B
-        adjustedAmount: 12,
-        rateByYear: {
-          2022: 2.3,
-          2023: 2.4,
-          2024: 2.5,
-          2025: 2.6,
-          2026: 2.7,
-        },
-        minRate: 0,
-        maxRate: 25,
-        description: "Fuel, tobacco, and alcohol excise.",
-        note: "Fuel, tobacco, and alcohol taxes.",
-        color: "#9F7AEA", // purple-500
-      },
-      carbonPricing: {
-        id: "carbonPricing",
-        name: getTranslatedName("carbonPricing", "revenue"),
-        rate: 1,
-        base: 8, // $8B per 1%
-        amount: 8, // $8B
-        adjustedAmount: 8,
-        rateByYear: {
-          2022: 0.8,
-          2023: 0.9,
-          2024: 1,
-          2025: 1.1,
-          2026: 1.2,
-        },
-        minRate: 0,
-        maxRate: 10,
-        description: "Levy on carbon emissions.",
-        note: "Levy on carbon emissions.",
-        color: "#38B2AC", // teal-500
-      },
-      eiPremiums: {
-        id: "eiPremiums",
-        name: getTranslatedName("employmentInsurancePremiums", "revenue"),
-        rate: 1.35,
-        base: 20, // $20B per 1%
-        amount: 27, // $27B
-        adjustedAmount: 27,
-        rateByYear: {
-          2022: 1.3,
-          2023: 1.32,
-          2024: 1.35,
-          2025: 1.38,
-          2026: 1.4,
-        },
-        minRate: 0,
-        maxRate: 10,
-        description: "Payroll contributions from employers and employees.",
-        note: "Contributions from employers and employees.",
-        color: "#667EEA", // indigo-500
-      },
-      customsDuties: {
-        id: "customsDuties",
-        name: getTranslatedName("customsAndImportDuties", "revenue"),
-        rate: 1,
-        base: 6, // $6B per 1%
-        amount: 6, // $6B
-        adjustedAmount: 6,
-        rateByYear: {
-          2022: 0.9,
-          2023: 0.95,
-          2024: 1,
-          2025: 1.05,
-          2026: 1.1,
-        },
-        minRate: 0,
-        maxRate: 20,
-        description: "Tariffs on imported goods.",
-        note: "Tariffs on imported goods.",
-        color: "#F56565", // red-500
-      },
-      crownProfits: {
-        id: "crownProfits",
-        name: getTranslatedName("crownCorporationProfits", "revenue"),
-        rate: 2.5,
-        base: 2.4, // $2.4B per 1%
-        amount: 6, // $6B
-        adjustedAmount: 6,
-        rateByYear: {
-          2022: 2.3,
-          2023: 2.4,
-          2024: 2.5,
-          2025: 2.6,
-          2026: 2.7,
-        },
-        minRate: 0,
-        maxRate: 10,
-        description:
-          "Annual profits from corporations like Canada Post and EDC.",
-        note: "Profits from entities like Canada Post or EDC.",
-        color: "#F687B3", // pink-500
-      },
-      nonTaxRevenue: {
-        id: "nonTaxRevenue",
-        name: getTranslatedName("otherNonTaxRevenues", "revenue"),
-        rate: 3,
-        base: 10, // $10B per 1%
-        amount: 30, // $30B
-        adjustedAmount: 30,
-        rateByYear: {
-          2022: 2.8,
-          2023: 2.9,
-          2024: 3,
-          2025: 3.1,
-          2026: 3.2,
-        },
-        minRate: 0,
-        maxRate: 20,
-        description: "Licenses, fees, and investment income.",
-        note: "Income from licenses, fees, and investments.",
-        color: "#FC8181", // red-400
-      },
-      resourceRoyalties: {
-        id: "resourceRoyalties",
-        name: getTranslatedName("resourceRoyalties", "revenue"),
-        rate: 1,
-        base: 5, // $5B per 1%
-        amount: 5, // $5B
-        adjustedAmount: 5,
-        rateByYear: {
-          2022: 0.8,
-          2023: 0.9,
-          2024: 1,
-          2025: 1.1,
-          2026: 1.2,
-        },
-        minRate: 0,
-        maxRate: 10,
-        description: "Oil, gas, and mineral royalties.",
-        note: "Oil, gas, and mineral royalties (volatile).",
-        color: "#B794F4", // purple-400
-      },
-    },
-
-    // Spending categories including groups and standalone categories
-    spendingCategories: {
-      healthcare: {
-        id: "healthcare",
-        name: getTranslatedName("healthcareCht", "spending"),
-        baseAmount: 50.4, // $50.4B (Canada Health Transfer)
-        adjustmentFactor: 1,
-        description:
-          "Canada Health Transfer to provinces and territories for healthcare services.",
-        color: "#F56565", // red-500
-      },
-      education: {
-        id: "education",
-        name: getTranslatedName("education", "spending"),
-        baseAmount: 12.0, // $12.0B (federal programs, transfers, research support)
-        adjustmentFactor: 1,
-        description:
-          "Federal education supports including transfers, grants, and learning programs.",
-        color: "#3182CE", // blue-600
-      },
-      seniors: {
-        id: "seniors",
-        name: getTranslatedName("supportForSeniors", "spending"),
-        baseAmount: 76.0, // $76.0B (OAS, GIS, Allowances)
-        adjustmentFactor: 1,
-        description:
-          "Old Age Security, Guaranteed Income Supplement, and other senior support programs.",
-        color: "#4299E1", // blue-500
-      },
-      childrenFamilies: {
-        id: "childrenFamilies",
-        name: getTranslatedName("childrenAndFamilies", "spending"),
-        baseAmount: 26.3, // $26.3B (Canada Child Benefit)
-        adjustmentFactor: 1,
-        description:
-          "Canada Child Benefit and other family support programs.",
-        color: "#48BB78", // green-500
-      },
-      indigenousServices: {
-        id: "indigenousServices",
-        name: getTranslatedName("indigenousServices", "spending"),
-        baseAmount: 35.5, // $35.5B (ISC & CIRNAC)
-        adjustmentFactor: 1,
-        description:
-          "Services, infrastructure, and reconciliation efforts for Indigenous communities.",
-        color: "#ED8936", // orange-500
-      },
-      employmentInsurance: {
-        id: "employmentInsurance",
-        name: getTranslatedName("employmentInsurance", "spending"),
-        baseAmount: 23.1, // $23.1B (Employment Insurance and Other Benefits)
-        adjustmentFactor: 1,
-        description:
-          "Benefits for unemployed workers, parental leave, and skills training.",
-        color: "#9F7AEA", // purple-500
-      },
-      defensePublicSafety: {
-        id: "defensePublicSafety",
-        name: getTranslatedName("defensePublicSafety", "spending"),
-        baseAmount: 32.6, // $32.6B (DND, RCMP, CBSA)
-        adjustmentFactor: 1,
-        description:
-          "Military, RCMP, border services, and other security agencies.",
-        color: "#38B2AC", // teal-500
-      },
-      // Loans, Investments & Advances group
-      loansInvestments: {
-        id: "loansInvestments",
-        name: getTranslatedName("loansInvestmentsAdvances", "spending"),
-        isGroup: true,
-        isExpanded: false,
-        color: "#ECC94B", // yellow-500
-        children: {
-          studentLoans: {
-            id: "studentLoans",
-            name: getTranslatedName("studentLoans", "spending.subcategories"),
-            baseAmount: 24.0, // $24.0B (Canada Student Financial Assistance Program)
-            adjustmentFactor: 1,
-            description: "Financial assistance for post-secondary education.",
-            color: "#ECC94B", // yellow-500
-          },
-          agricultureLoans: {
-            id: "agricultureLoans",
-            name: getTranslatedName("agricultureLoans", "spending.subcategories"),
-            baseAmount: 0.162, // $0.162B (AgriRecovery and other programs)
-            adjustmentFactor: 1,
-            description: "Support for farmers and agricultural businesses.",
-            color: "#ECC94B", // yellow-500
-          },
-          internationalDevelopment: {
-            id: "internationalDevelopment",
-            name: getTranslatedName("internationalDevelopment", "spending.subcategories"),
-            baseAmount: 53.0, // $53.0B (International development loans and grants)
-            adjustmentFactor: 1,
-            description: "Foreign aid and development assistance.",
-            color: "#ECC94B", // yellow-500
-          },
-          businessInnovation: {
-            id: "businessInnovation",
-            name: getTranslatedName("businessInnovation", "spending.subcategories"),
-            baseAmount: 0.6, // $0.6B (Innovation and infrastructure projects)
-            adjustmentFactor: 1,
-            description:
-              "Loans and investments to support business growth and innovation.",
-            color: "#ED64A6", // pink-500
-          },
-          defenseSector: {
-            id: "defenseSector",
-            name: getTranslatedName("defenseSector", "spending.subcategories"),
-            baseAmount: 1.45, // $1.45B (Defense sector loans and investments)
-            adjustmentFactor: 1,
-            description:
-              "Investments in defense equipment and technology.",
-            color: "#ECC94B", // yellow-500
-          },
-          economicDevelopment: {
-            id: "economicDevelopment",
-            name: getTranslatedName("economicDevelopment", "spending.subcategories"),
-            baseAmount: 0.5, // $0.5B (Regional development programs)
-            adjustmentFactor: 1,
-            description:
-              "Regional development programs and initiatives.",
-            color: "#ECC94B", // yellow-500
-          },
-        },
-      },
-      // Government Operations group
-      governmentOperations: {
-        id: "governmentOperations",
-        name: getTranslatedName("governmentOperations", "spending"),
-        isGroup: true,
-        isExpanded: false,
-        color: "#ED64A6", // pink-500
-        children: {
-          transportationInfrastructure: {
-            id: "transportationInfrastructure",
-            name: getTranslatedName("transportationInfrastructure", "spending.subcategories"),
-            baseAmount: 15.0, // $15.0B
-            adjustmentFactor: 1,
-            description:
-              "Investments in national transportation infrastructure, including roadways, bridges, ports, and rail systems.",
-            color: "#ED64A6", // pink-500
-          },
-          environmentalPrograms: {
-            id: "environmentalPrograms",
-            name: getTranslatedName("environmentalPrograms", "spending.subcategories"),
-            baseAmount: 8.0, // $8.0B
-            adjustmentFactor: 1,
-            description:
-              "Funds dedicated to climate change initiatives, conservation efforts, and environmental protection.",
-            color: "#ED64A6", // pink-500
-          },
-          publicSafetyEmergency: {
-            id: "publicSafetyEmergency",
-            name: getTranslatedName("publicSafetyAndEmergencyPreparedness", "spending.subcategories"),
-            baseAmount: 9.0, // $9.0B
-            adjustmentFactor: 1,
-            description:
-              "Funding for national security agencies to respond to emergencies and public safety threats.",
-            color: "#ED64A6", // pink-500
-          },
-          governmentBuildings: {
-            id: "governmentBuildings",
-            name: getTranslatedName("governmentBuildingsAndProperties", "spending.subcategories"),
-            baseAmount: 7.0, // $7.0B
-            adjustmentFactor: 1,
-            description:
-              "Maintenance and construction of government buildings for essential services.",
-            color: "#ED64A6", // pink-500
-          },
-          researchInnovation: {
-            id: "researchInnovation",
-            name: getTranslatedName("researchAndInnovation", "spending.subcategories"),
-            baseAmount: 10.0, // $10.0B
-            adjustmentFactor: 1,
-            description:
-              "Investments in research and development across sectors for scientific advances.",
-            color: "#ED64A6", // pink-500
-          },
-          digitalGovernment: {
-            id: "digitalGovernment",
-            name: getTranslatedName("digitalGovernmentAndItInfrastructure", "spending.subcategories"),
-            baseAmount: 5.0, // $5.0B
-            adjustmentFactor: 1,
-            description:
-              "Modernizing federal digital services and IT infrastructure.",
-            color: "#ED64A6", // pink-500
-          },
-          federalEmployeeSalaries: {
-            id: "federalEmployeeSalaries",
-            name: getTranslatedName("federalEmployeeSalariesAndBenefits", "spending.subcategories"),
-            baseAmount: 35.0, // $35.0B
-            adjustmentFactor: 1,
-            description:
-              "Salaries, pensions, and benefits for federal employees.",
-            color: "#ED64A6", // pink-500
-          },
-          legalJusticeSystem: {
-            id: "legalJusticeSystem",
-            name: getTranslatedName("legalAndJusticeSystem", "spending.subcategories"),
-            baseAmount: 5.0, // $5.0B
-            adjustmentFactor: 1,
-            description:
-              "Supports the national legal and justice system.",
-            color: "#ED64A6", // pink-500
-          },
-          indigenousServicesOps: {
-            id: "indigenousServicesOps",
-            name: getTranslatedName("indigenousServicesOperationalExpenses", "spending.subcategories"),
-            baseAmount: 4.0, // $4.0B
-            adjustmentFactor: 1,
-            description:
-              "Operational costs for Indigenous Services Canada.",
-            color: "#ED64A6", // pink-500
-          },
-          culturalHeritage: {
-            id: "culturalHeritage",
-            name: getTranslatedName("culturalAndHeritagePrograms", "spending.subcategories"),
-            baseAmount: 2.0, // $2.0B
-            adjustmentFactor: 1,
-            description:
-              "Funding for national cultural institutions and heritage preservation.",
-            color: "#ED64A6", // pink-500
-          },
-          scientificResearch: {
-            id: "scientificResearch",
-            name: getTranslatedName("scientificResearchDevelopment", "spending.subcategories"),
-            baseAmount: 5.0, // $5.0B
-            adjustmentFactor: 1,
-            description:
-              "Funding for scientific research across various sectors.",
-            color: "#ED64A6", // pink-500
-          },
-          diplomaticRepresentation: {
-            id: "diplomaticRepresentation",
-            name: getTranslatedName("diplomaticAndInternationalRepresentation", "spending.subcategories"),
-            baseAmount: 5.0, // $5.0B
-            adjustmentFactor: 1,
-            description:
-              "Operational costs of Global Affairs Canada and diplomatic missions.",
-            color: "#ED64A6", // pink-500
-          },
-        },
-      },
-    },
-
-    // Fixed costs that cannot be adjusted by users
-    fixedCosts: {
-      debtServicing: {
-        id: "debtServicing",
-        name: getTranslatedName("debtServicing", "spending"),
-        amount: 47.3, // $47.3B (Public Debt Charges)
-        description: "Interest payments on the federal debt (fixed cost).",
-        color: "#667EEA", // indigo-500
-      },
-    },
-
-    // Tax Expenditures / Tax Credits
-    taxExpenditures: {
-      personalTaxCredits: {
-        id: "personalTaxCredits",
-        name: getTranslatedName("personalIncomeTaxCredits", "spending"),
-        baseAmount: 120, // $120B gross base
-        netAmount: 102, // $102B net (adjusted for interaction)
-        interactionFactor: 0.85, // 15% interaction adjustment
-        adjustmentFactor: 0, // Default neutral adjustment
-        minAdjustment: -100,
-        maxAdjustment: 100,
-        description:
-          "Tax credits and deductions for individuals, including the basic personal amount and charitable donations.",
-        linkedRevenueSource: "personalIncomeTax",
-        tooltip:
-          "Reducing personal tax credits increases revenue; increasing credits reduces revenue.",
-        color: "#3182CE", // blue-600
-      },
-      corporateTaxExpenditures: {
-        id: "corporateTaxExpenditures",
-        name: getTranslatedName("corporateTaxExpenditures", "spending"),
-        baseAmount: 25, // $25B gross base
-        netAmount: 23.75, // $23.75B net (adjusted for interaction)
-        interactionFactor: 0.95, // 5% interaction adjustment
-        adjustmentFactor: 0,
-        minAdjustment: -100,
-        maxAdjustment: 100,
-        description:
-          "Tax credits and deductions for businesses, including R&D credits and small business deductions.",
-        linkedRevenueSource: "corporateIncomeTax",
-        tooltip:
-          "Reducing corporate tax expenditures increases revenue; increasing them reduces revenue.",
-        color: "#2C7A7B", // teal-700
-      },
-      gstExpenditures: {
-        id: "gstExpenditures",
-        name: getTranslatedName("gstHstExpenditures", "taxExpenditures"),
-        baseAmount: 22, // $22B gross base
-        netAmount: 22, // $22B net (no interaction adjustment)
-        interactionFactor: 1,
-        adjustmentFactor: 0,
-        minAdjustment: -100,
-        maxAdjustment: 100,
-        description:
-          "GST/HST exemptions and zero-rated items including basic groceries and prescription drugs.",
-        linkedRevenueSource: "gst",
-        tooltip:
-          "Reducing GST/HST expenditures increases revenue; increasing them reduces revenue.",
-        color: "#DD6B20", // orange-700
-      },
-      taxDeferrals: {
-        id: "taxDeferrals",
-        name: getTranslatedName("deferralsRrspRppTfsa", "taxExpenditures"),
-        baseAmount: 33, // $33B gross base
-        netAmount: 24, // $24B net (adjusted for long-term impact)
-        interactionFactor: 0.73,
-        adjustmentFactor: 0,
-        minAdjustment: -100,
-        maxAdjustment: 100,
-        description:
-          "Tax-advantaged savings accounts including RRSPs, Registered Pension Plans, and TFSA.",
-        linkedRevenueSource: "personalIncomeTax",
-        tooltip:
-          "Reducing tax deferrals increases short-term revenue; increasing them reduces current revenue.",
-        color: "#805AD5", // purple-600
-      },
-    },
+    // Canonical fiscal snapshot for the selected year. Amounts are CAD billions.
+    ...createFiscalState(DEFAULT_FISCAL_YEAR),
+    taxExpenditures: {},
+    legacyStateNotice: false,
+    legacySavePreserved: false,
 
     // Budget goals and goal status
     budgetGoals: {
-      enabled: true,
-      revenueTarget: 400, // Target revenue in billions
-      deficitTarget: 30, // Target deficit in billions
+      enabled: false,
+      revenueTarget: null,
+      deficitTarget: null,
+      targetRevenue: null,
+      targetDeficit: null,
     },
     goalStatus: {
       revenue: {
@@ -748,8 +234,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       },
     },
 
-    // Current fiscal year
-    currentYear: 2024,
+    // Current fiscal year. 2026 is fiscal year 2025-2026.
+    currentYear: DEFAULT_FISCAL_YEAR,
     
     // Reactive trigger for spending updates
     lastSpendingUpdate: Date.now(),
@@ -769,13 +255,9 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       consumptionTaxes: true,
       otherRevenues: true,
       mainCategories: true,
-      otherCategories: false,
+      otherCategories: true,
       governmentOperations: false,
-      taxExpenditures: true,
-    },
-    fiscalIndicators: {
-      gdp: 2500, // $2.5 trillion (2024 estimate)
-      debt: 1173, // $1.173 trillion (2024 estimate)
+      taxExpenditures: false,
     },
 
     // Performance optimization - debounced calculation
@@ -794,26 +276,34 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     availableFiscalYears() {
-      return Object.keys(this.revenueSources.personalIncomeTax.rateByYear)
-        .map((year) => parseInt(year))
-        .sort()
-        .map((year) => ({
-          value: year,
-          label: `${year - 1}-${year}`,
-        }));
+      return fiscalYearOptions();
+    },
+
+    scenarioIsModified() {
+      const revenueEdited = Object.values(this.revenueSources).some(source =>
+        source.adjustable && !isNeutralFactor(source.rate));
+      const spendingEdited = Object.values(this.spendingCategories).some(category => {
+        const items = category.isGroup ? Object.values(category.children || {}) : [category];
+        return items.some(item => item.adjustable && !isNeutralFactor(item.adjustmentFactor));
+      });
+      return revenueEdited || spendingEdited;
     },
 
     currentDebt() {
-      // Add the current year's deficit (if any) to the base debt
-      const baseDebt = this.fiscalIndicators?.debt || 0;
-      const deficit = this.surplus < 0 ? Math.abs(this.surplus) : 0;
-      return baseDebt + deficit;
+      // Simulated closing accumulated deficit, anchored to the published actual.
+      const actualClose = Number(this.fiscalIndicators?.closingDebt) || 0;
+      const actualBalance = Number(this.fiscalIndicators?.actualSignedBalance) || 0;
+      return actualClose + actualBalance - this.surplus;
     },
 
     debtToGdpRatio() {
-      const gdp = this.fiscalIndicators?.gdp || 0;
-      const debt = this.currentDebt || 0;
-      return gdp && gdp > 0 ? (debt / gdp) * 100 : 0;
+      // Exact fiscal-year GDP is unresolved. Do not invent a simulated ratio.
+      return null;
+    },
+
+    publishedDebtToGdpRatio() {
+      const ratio = this.fiscalIndicators?.publishedClosingDebtToGdpPercent;
+      return Number.isFinite(ratio) ? ratio : null;
     },
 
     // Unified getter for all consumers (sentiment, badges, export, etc.)
@@ -877,22 +367,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     baselineRevenue() {
-      const defaultRates = {
-        personalIncomeTax: 21,
-        corporateIncomeTax: 15,
-        gst: 5,
-        exciseTaxes: 2.5,
-        carbonPricing: 1,
-        eiPremiums: 1.35,
-        customsDuties: 1,
-        crownProfits: 2.5,
-        nonTaxRevenue: 3,
-        resourceRoyalties: 1,
-      };
-
-      return Object.entries(this.revenueSources).reduce(
-        (total, [id, source]) =>
-          total + source.base * (defaultRates[id] || source.rate),
+      return Object.values(this.revenueSources).reduce(
+        (total, source) => total + (Number(source.actualAmount) || 0),
         0
       );
     },
@@ -907,89 +383,90 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
     // Category totals for revenue sources
     incomeTaxTotal() {
-      // Personal Income Tax + Corporate Income Tax
-      const personalIncomeTax = Number(this.revenueSources.personalIncomeTax?.adjustedAmount) || 0;
-      const corporateIncomeTax = Number(this.revenueSources.corporateIncomeTax?.adjustedAmount) || 0;
-      return personalIncomeTax + corporateIncomeTax;
+      return ['personalIncomeTax', 'corporateIncomeTax', 'nonResidentIncomeTax']
+        .reduce((total, id) => total + (Number(this.revenueSources[id]?.adjustedAmount) || 0), 0);
     },
     
     consumptionTaxTotal() {
-      // GST/HST + Excise Taxes + Carbon Pricing + Customs Duties
-      const gst = Number(this.revenueSources.gst?.adjustedAmount) || 0;
-      const exciseTaxes = Number(this.revenueSources.exciseTaxes?.adjustedAmount) || 0;
-      const carbonPricing = Number(this.revenueSources.carbonPricing?.adjustedAmount) || 0;
-      const customsDuties = Number(this.revenueSources.customsDuties?.adjustedAmount) || 0;
-      return gst + exciseTaxes + carbonPricing + customsDuties;
+      return ['gst', 'energyTaxes', 'otherExciseTaxes', 'customsDuties']
+        .reduce((total, id) => total + (Number(this.revenueSources[id]?.adjustedAmount) || 0), 0);
     },
     
     otherRevenueTotal() {
-      // EI Premiums + Crown Corporation Profits + Resource Royalties + Non-Tax Revenue
-      const eiPremiums = Number(this.revenueSources.eiPremiums?.adjustedAmount) || 0;
-      const crownProfits = Number(this.revenueSources.crownProfits?.adjustedAmount) || 0;
-      const resourceRoyalties = Number(this.revenueSources.resourceRoyalties?.adjustedAmount) || 0;
-      const nonTaxRevenue = Number(this.revenueSources.nonTaxRevenue?.adjustedAmount) || 0;
-      return eiPremiums + crownProfits + resourceRoyalties + nonTaxRevenue;
+      return ['eiPremiums', 'pollutionPricingProceeds', 'otherRevenue']
+        .reduce((total, id) => total + (Number(this.revenueSources[id]?.adjustedAmount) || 0), 0);
     },
     
     totalRevenue() {
-      // Sum of all category totals
-      return this.incomeTaxTotal + this.consumptionTaxTotal + this.otherRevenueTotal;
+      return Object.values(this.revenueSources).reduce(
+        (total, source) => total + (Number(source.adjustedAmount) || 0),
+        0
+      );
+    },
+
+    spendingLeaves() {
+      const leaves = [];
+      for (const category of Object.values(this.spendingCategories)) {
+        if (category.isGroup) leaves.push(...Object.values(category.children || {}));
+        else leaves.push(category);
+      }
+      return leaves;
     },
 
     mainCategoriesSpending() {
-      const mains = Object.values(this.spendingCategories).filter(
-        (cat) => !cat.isGroup
-      );
-      return mains.reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
+      const group = this.spendingCategories.majorTransfersToPersons;
+      return Object.values(group?.children || {}).reduce(
+        (total, cat) => total + spendingLeafAmount(cat),
         0
       );
     },
 
     loansInvestmentsSpending() {
-      const children = this.spendingCategories.loansInvestments.children;
-      return Object.values(children).reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
-        0
-      );
+      return 0;
     },
 
     governmentOperationsSpending() {
-      const children = this.spendingCategories.governmentOperations.children;
-      return Object.values(children).reduce(
-        (total, cat) => total + cat.baseAmount * cat.adjustmentFactor,
-        0
-      );
+      return 0;
     },
 
     otherCategoriesTotal() {
-      return this.loansInvestmentsSpending + this.governmentOperationsSpending;
+      const personIds = new Set(Object.keys(this.spendingCategories.majorTransfersToPersons?.children || {}));
+      return this.spendingLeaves
+        .filter(leaf => !personIds.has(leaf.id))
+        .reduce((total, cat) => total + spendingLeafAmount(cat), 0);
     },
 
     totalSpending() {
-      return this.mainCategoriesSpending + this.otherCategoriesTotal + this.fixedCostsTotal;
+      return this.spendingLeaves.reduce((total, cat) => total + spendingLeafAmount(cat), 0)
+        + this.fixedCostsTotal;
     },
 
     fixedCostsTotal() {
-      return Object.values(this.fixedCosts).reduce(
-        (total, cost) => total + cost.amount,
+      return ['publicDebtCharges', 'netActuarialLosses'].reduce(
+        (total, id) => total + (Number(this.fixedCosts[id]?.amount) || 0),
         0
       );
     },
 
     debtServicing() {
-      return this.fixedCosts.debtServicing?.amount || 0;
+      return this.fixedCosts.publicDebtCharges?.amount || this.fixedCosts.debtServicing?.amount || 0;
+    },
+
+    actuarialLosses() {
+      return this.fixedCosts.netActuarialLosses?.amount || 0;
     },
 
     revenueGoalStatus() {
-      if (!this.budgetGoals.enabled || !this.budgetGoals.targetRevenue) {
+      const target = this.budgetGoals.targetRevenue ?? this.budgetGoals.revenueTarget;
+      if (!this.budgetGoals.enabled || !Number.isFinite(target)) {
         return null;
       }
       return this.goalStatus.revenue;
     },
 
     deficitGoalStatus() {
-      if (!this.budgetGoals.enabled || this.budgetGoals.targetDeficit === null) {
+      const target = this.budgetGoals.targetDeficit ?? this.budgetGoals.deficitTarget;
+      if (!this.budgetGoals.enabled || !Number.isFinite(target)) {
         return null;
       }
       return this.goalStatus.deficit;
@@ -1017,7 +494,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return (groupId) => {
         const children = this.getGroupChildren(groupId);
         return children.reduce(
-          (total, child) => total + child.baseAmount * child.adjustmentFactor,
+          (total, child) => total + spendingLeafAmount(child),
           0
         );
       };
@@ -1026,7 +503,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     getGroupBaseTotal() {
       return (groupId) => {
         const children = this.getGroupChildren(groupId);
-        return children.reduce((total, child) => total + child.baseAmount, 0);
+        return children.reduce((total, child) => total + (Number(child.baseAmount) || 0), 0);
       };
     },
 
@@ -1137,7 +614,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     earnedBadges() {
-      return this.badges;
+      return FEATURES.BADGES ? this.badges : [];
     },
 
     // Optimized revenue sources with shallow reactivity
@@ -1215,41 +692,32 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       return true;
     },
     initializeStore() {
-      // Initialize with default values if not already loaded
-      if (!this.loadFromLocalStorage()) {
-        // Initialize revenue sources immutably
-        const initialRevenueSources = {};
-        for (const sourceId in this.revenueSources) {
-          const source = this.revenueSources[sourceId];
-          initialRevenueSources[sourceId] = {
-            ...source,
-            amount: source.base * source.rate,
-            adjustedAmount: source.base * source.rate,
-            expenditureImpact: 0
-          };
-        }
-        this.revenueSources = initialRevenueSources;
-
-        // Initialize tax expenditures immutably
-        const initialExpenditures = {};
-        for (const expId in this.taxExpenditures) {
-          const exp = this.taxExpenditures[expId];
-          initialExpenditures[expId] = {
-            ...exp,
-            adjustment: exp.baseAdjustment || 0,
-            revenueImpact: 0
-          };
-        }
-        this.taxExpenditures = initialExpenditures;
-
-        // Update all revenue sources to account for tax expenditure impacts
-        for (const sourceId in this.revenueSources) {
-          this.updateRevenueSourceAdjustedAmount(sourceId);
-        }
-
-        // Save initial state
-        this.syncToLocalStorage();
+      let storedVersion = null;
+      try {
+        const raw = localStorage.getItem('budget-simulator-state');
+        storedVersion = raw ? JSON.parse(raw)?.version : null;
+      } catch (error) {
+        storedVersion = null;
       }
+      const saved = budgetPersistence.load(null);
+      if (isCompatibleFiscalPayload(saved)) {
+        this.restoreFromSavedState(saved);
+      } else {
+        if (saved || (storedVersion && storedVersion !== '2.0')) {
+          this.legacyStateNotice = true;
+          this.legacySavePreserved = true;
+        }
+        const savedYear = this.availableFiscalYears.some(option => option.value === saved?.currentYear)
+          ? saved.currentYear
+          : DEFAULT_FISCAL_YEAR;
+        this.applyFiscalYear(savedYear, { resetControls: true });
+        this.rebuildBudgetAmounts();
+      }
+
+      // Keep goal aliases consistent after restore, including a zero deficit target.
+      // Do not write a blank startup save: opening a shared link must leave the
+      // recipient's storage untouched until they apply the preview.
+      this.restoreSavedGoals();
 
       // Initialize change history
       this.changeHistory = [];
@@ -1264,60 +732,81 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }, 150); // 150ms delay for smooth UX
     },
     
-    // Load budget data from localStorage
-    loadFromLocalStorage() {
-      try {
-        const storedData = localStorage.getItem("budgetSimulator");
-        if (storedData) {
-          // Optionally, parse and restore any desired parts of the state:
-          const parsedData = JSON.parse(storedData);
-          this.activePreset = parsedData.activePreset || null;
-          
-          // Restore fixed costs if they exist in storage
-          if (parsedData.fixedCosts) {
-            this.fixedCosts = { ...this.fixedCosts, ...parsedData.fixedCosts };
-          }
-          
-          // If you want to restore other properties, you can set them here:
-          // e.g., this.badges = parsedData.badges || [];
-          console.log("Loaded budget from localStorage:", parsedData);
-          return true;
-        }
-        return false;
-      } catch (error) {
-        console.error("Error loading budget from localStorage:", error);
-        return false;
-      }
-    },
-  
-    setCurrentYear(year) {
-      // Update revenue sources immutably with year-specific rates
-      const updatedSources = {};
-      for (const sourceId in this.revenueSources) {
-        const source = this.revenueSources[sourceId];
-        if (source.rateByYear && source.rateByYear[year] !== undefined) {
-          updatedSources[sourceId] = {
-            ...source,
-            rate: source.rateByYear[year],
-            amount: source.base * source.rateByYear[year],
-            adjustedAmount: source.base * source.rateByYear[year]
-          };
-        } else {
-          updatedSources[sourceId] = source;
-        }
-      }
-
-      // Update state immutably
+    applyFiscalYear(year, { resetControls = true } = {}) {
+      if (!this.availableFiscalYears.some(option => option.value === year)) return false;
+      const snapshot = createFiscalState(year);
+      const previousRevenue = this.revenueSources;
+      const previousSpending = this.spendingCategories;
       this.currentYear = year;
-      this.revenueSources = updatedSources;
-
-      // Update adjusted amounts for all sources
-      for (const sourceId in this.revenueSources) {
-        this.updateRevenueSourceAdjustedAmount(sourceId);
+      this.revenueSources = snapshot.revenueSources;
+      this.spendingCategories = snapshot.spendingCategories;
+      this.fixedCosts = snapshot.fixedCosts;
+      this.fiscalIndicators = snapshot.fiscalIndicators;
+      if (!resetControls) {
+        for (const [id, source] of Object.entries(this.revenueSources)) {
+          const previous = previousRevenue[id];
+          if (source.adjustable && previous && Number.isFinite(previous.rate)) {
+            source.rate = previous.rate;
+            source.adjustmentFactor = previous.rate;
+          }
+        }
+        for (const [groupId, group] of Object.entries(this.spendingCategories)) {
+          const previousGroup = previousSpending[groupId];
+          for (const [id, child] of Object.entries(group.children || {})) {
+            const previous = previousGroup?.children?.[id];
+            if (child.adjustable && previous && Number.isFinite(previous.adjustmentFactor)) {
+              child.adjustmentFactor = previous.adjustmentFactor;
+            }
+          }
+        }
       }
-
-      // Signal update
+      this.rebuildBudgetAmounts();
+      if (resetControls) this.clearChangeHistory();
       this.lastUpdate = Date.now();
+      return true;
+    },
+
+    disableAutoBalanceModes() {
+      this.autoBalanceActive = false;
+      this.simpleAutoBalanceActive = false;
+    },
+
+    setCurrentYear(year) {
+      // A year change loads that year's official actuals. Leaving either
+      // Auto-Balance mode on would immediately rewrite those actuals.
+      this.disableAutoBalanceModes();
+      this.applyFiscalYear(year, { resetControls: true });
+    },
+
+    adjustableRevenueIds() {
+      return [
+        'personalIncomeTax',
+        'corporateIncomeTax',
+        'nonResidentIncomeTax',
+        'gst',
+        'energyTaxes',
+        'otherExciseTaxes',
+        'customsDuties',
+        'eiPremiums',
+      ];
+    },
+
+    applyRevenueTowardTarget(targetRevenue) {
+      if (!Number.isFinite(targetRevenue)) return;
+      let guard = 0;
+      while (Math.abs(this.totalRevenue - targetRevenue) > 1e-8 && guard < 16) {
+        guard += 1;
+        const gap = targetRevenue - this.totalRevenue;
+        const source = this.adjustableRevenueIds()
+          .map(id => this.revenueSources[id])
+          .filter(item => item?.adjustable && item.base > 0)
+          .filter(item => (gap > 0 ? item.rate < item.maxRate : item.rate > item.minRate))
+          .sort((a, b) => b.base - a.base)[0];
+        if (!source) break;
+        const before = this.totalRevenue;
+        this.setRevenueRate(source.id, source.rate + gap / source.base);
+        if (Math.abs(this.totalRevenue - before) < 1e-12) break;
+      }
     },
 
     toggleGroupExpansion(groupId) {
@@ -1343,8 +832,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         devWarn(`Revenue source not found: ${sourceId}`);
         return false;
       }
+      if (source.adjustable === false) {
+        return false;
+      }
       
-      // Clamp the rate to valid range if min/max are defined
+      // Clamp the relative factor to the approved 0% to 200% range.
       let clampedRate = newRate;
       if (source.minRate !== undefined) {
         clampedRate = Math.max(source.minRate, clampedRate);
@@ -1353,15 +845,11 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         clampedRate = Math.min(source.maxRate, clampedRate);
       }
       
-      // Skip update if rate hasn't actually changed (lowered threshold for better tracking)
-      if (Math.abs(source.rate - clampedRate) < 0.001) {
-        console.log('%c[CHANGE DEBUG] Rate change too small, skipping:', 'background: #f39c12; color: white; padding: 2px 5px;', {
-          sourceId,
-          oldRate: source.rate,
-          newRate: clampedRate,
-          diff: Math.abs(source.rate - clampedRate),
-          threshold: 0.001
-        });
+      // Keep enough factor precision for Auto-Balance to close gaps within $0.05B.
+      // A 0.001 factor skip is about $0.25B on personal income tax.
+      const previousAmount = revenueLeafAmount(source);
+      const nextAmount = (Number(source.base) || 0) * clampedRate;
+      if (Math.abs(source.rate - clampedRate) < 1e-12 && Math.abs(nextAmount - previousAmount) < 1e-12) {
         return true;
       }
       
@@ -1381,7 +869,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       
       // Update the rate and recalculate the amount
       updatedSource.rate = clampedRate;
-      updatedSource.amount = updatedSource.base * updatedSource.rate;
+      updatedSource.adjustmentFactor = clampedRate;
+      updatedSource.amount = revenueLeafAmount(updatedSource);
       
       // Special logging for carbon tax to help diagnose issues
       if (sourceId === 'carbonPricing') {
@@ -1390,13 +879,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         devLog(`Updating revenue source ${sourceId} rate from ${source.rate} to ${clampedRate}`);
       }
       
-      // Update the rate history for the current year
-      if (updatedSource.rateByYear) {
-        updatedSource.rateByYear = { ...updatedSource.rateByYear };
-        updatedSource.rateByYear[this.currentYear] = clampedRate;
-      }
-      
-      // Update the revenue source reactively
+      // rateByYear is the comparison baseline, not a history of simulated edits.
       this.revenueSources = {
         ...this.revenueSources,
         [sourceId]: updatedSource
@@ -1410,8 +893,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       
       // Only perform additional updates if not in batch mode
       if (!this.isBatchUpdateInProgress) {
-        // Use debounced recalculation for better performance
-        this.recalculateTotals();
+        // An in-progress recalculation already updates goals, badges and storage.
+        if (!this._isRecalculating) this.recalculateTotals();
         
         // Update the reactive triggers to force component updates
         this.lastRevenueSourceUpdate = Date.now();
@@ -1482,10 +965,14 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     updateSpendingFactor(categoryId, factor) {
       let found = false;
       let oldFactor = 1;
+      const numericFactor = Number(factor);
+      if (!Number.isFinite(numericFactor)) return;
+      factor = Math.max(RELATIVE_FACTOR_MIN, Math.min(RELATIVE_FACTOR_MAX, numericFactor));
       
       // Find the category and get old factor
       Object.values(this.spendingCategories).forEach((cat) => {
         if (cat.id === categoryId && !cat.isGroup) {
+          if (cat.adjustable === false) return;
           oldFactor = cat.adjustmentFactor;
           found = true;
           cat.adjustmentFactor = factor;
@@ -1498,6 +985,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           .forEach((group) => {
             const child = Object.values(group.children).find((c) => c.id === categoryId);
             if (child) {
+              if (child.adjustable === false) return;
               oldFactor = child.adjustmentFactor;
               found = true;
               child.adjustmentFactor = factor;
@@ -1535,6 +1023,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       );
       if (group && group.isGroup && group.children) {
         Object.values(group.children).forEach((child) => {
+          if (child.adjustable === false) return;
           child.adjustmentFactor = factor;
         });
         // Only update timestamps if not in batch mode
@@ -1549,30 +1038,46 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }
     },
 
+    finiteGoal(value) {
+      return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    },
+
+    currentGoalTargets() {
+      return {
+        revenue: this.finiteGoal(this.budgetGoals.targetRevenue ?? this.budgetGoals.revenueTarget),
+        deficit: this.finiteGoal(this.budgetGoals.targetDeficit ?? this.budgetGoals.deficitTarget),
+      };
+    },
+
     updateBudgetGoals(goals) {
       if (goals.enabled !== undefined) this.budgetGoals.enabled = goals.enabled;
-      if (goals.revenueTarget !== undefined)
-        this.budgetGoals.revenueTarget = goals.revenueTarget;
-      if (goals.deficitTarget !== undefined)
-        this.budgetGoals.deficitTarget = goals.deficitTarget;
+      const revenue = goals.targetRevenue !== undefined ? goals.targetRevenue : goals.revenueTarget;
+      const deficit = goals.targetDeficit !== undefined ? goals.targetDeficit : goals.deficitTarget;
+      if (revenue !== undefined) {
+        this.budgetGoals.revenueTarget = this.finiteGoal(revenue);
+        this.budgetGoals.targetRevenue = this.budgetGoals.revenueTarget;
+      }
+      if (deficit !== undefined) {
+        this.budgetGoals.deficitTarget = this.finiteGoal(deficit);
+        this.budgetGoals.targetDeficit = this.budgetGoals.deficitTarget;
+      }
+    },
+
+    restoreSavedGoals() {
+      const saved = budgetPersistence.load(null);
+      if (saved?.budgetGoals) this.updateBudgetGoals(saved.budgetGoals);
     },
 
     updateGoalStatus(statusData = {}) {
-      const revenueGoal = this.budgetGoals.revenueTarget || 0;
+      const { revenue: revenueGoal, deficit: deficitGoal } = this.currentGoalTargets();
       const currentRevenue = this.totalRevenue || 0;
-      const revenueStatus =
-        revenueGoal > 0 ? (currentRevenue / revenueGoal) * 100 : 100;
-
-      const deficitGoal = this.budgetGoals.deficitTarget || 0;
-      const currentDeficit = this.surplus < 0 ? Math.abs(this.surplus) : 0;
-      const deficitStatus =
-        deficitGoal > 0
-          ? currentDeficit <= deficitGoal
-            ? 100
-            : (deficitGoal / currentDeficit) * 100
-          : currentDeficit === 0
-          ? 100
-          : 0;
+      const currentDeficit = this.totalSpending - currentRevenue;
+      const revenueStatus = revenueGoal === null
+        ? 0
+        : Math.abs(currentRevenue - revenueGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : (revenueGoal === 0 ? 0 : (currentRevenue / revenueGoal) * 100);
+      const deficitStatus = deficitGoal === null
+        ? 0
+        : Math.abs(currentDeficit - deficitGoal) <= GOAL_ACHIEVEMENT_TOLERANCE ? 100 : 0;
 
       this.goalStatus = {
         revenue: statusData.revenue || revenueStatus,
@@ -1581,195 +1086,77 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
     },
 
     autoBalanceBudget() {
-      // Prevent recursive calls
-      if (this._isRecalculating) {
-        console.log('Avoiding recursive auto-balance call');
-        return;
-      }
-      
+      const tolerance = 1e-8; // Ignore floating-point residue in CAD billions.
+      if (this._isBalancing || this.surplus >= -tolerance) return;
+      this._isBalancing = true;
       try {
-        this._isRecalculating = true;
-        
-        // Calculate the current deficit
-        const currentDeficit = this.totalSpending - this.totalRevenue;
-        
-        // If there's no deficit or a surplus, no need to balance
-        if (currentDeficit <= 0) {
-          console.log('Budget already balanced or in surplus');
-          return;
-        }
-        
-        console.log(`Attempting to balance budget. Current deficit: $${currentDeficit.toFixed(1)}B`);
-        
         // Define priority order for revenue sources to adjust
-        const prioritySourceIds = [
-          'personalIncomeTax',  // First choice: adjust personal income tax
-          'corporateIncomeTax', // Second choice: adjust corporate income tax
-          'gst',                // Third choice: adjust GST
-          'carbonPricing',      // Fourth choice: adjust carbon pricing
-          'exciseTaxes',        // Fifth choice: adjust excise taxes
-          'customsDuties',      // Sixth choice: adjust customs duties
-          'resourceRoyalties',  // Seventh choice: adjust resource royalties
-          'nonTaxRevenue'       // Eighth choice: adjust non-tax revenue
-        ];
+        const prioritySourceIds = this.adjustableRevenueIds();
         
-        // Filter to get only available and adjustable revenue sources
-        const adjustableSources = prioritySourceIds
-          .map(id => ({
-            id,
-            ...this.revenueSources[id]
-          }))
-          .filter(source => source && source.base > 0 && source.rate < (source.maxRate || 100));
-        
-        if (adjustableSources.length === 0) {
-          console.log('No adjustable revenue sources found');
-          return;
+        // Retain the existing 70% first-choice rule, then use remaining capacity
+        // in descending order. Fixed historical revenue lines stay unchanged.
+        const capacity = source => source.base * source.maxRate - source.adjustedAmount;
+        const sources = prioritySourceIds
+          .map(id => this.revenueSources[id])
+          .filter(source => source?.adjustable && source.base > 0 && Number.isFinite(source.maxRate)
+            && source.rate < source.maxRate && capacity(source) > 0);
+        const preferred = sources.find(source => capacity(source) >= -this.surplus * 0.7);
+        sources.sort((a, b) => {
+          if (a === preferred) return -1;
+          if (b === preferred) return 1;
+          return capacity(b) - capacity(a);
+        });
+
+        for (const source of sources) {
+          // Read the actual gap after each clamped edit, not the requested increase.
+          const deficit = -this.surplus;
+          if (deficit <= tolerance) break;
+          const target = (source.adjustedAmount + deficit) / source.base;
+          this.setRevenueRate(source.id, Math.min(source.maxRate, target));
         }
-        
-        // Calculate how much deficit remains to be covered
-        let remainingDeficit = currentDeficit;
-        let adjustedSources = [];
-        
-        // First try to adjust one major source if it can cover most of the deficit
-        for (const source of adjustableSources) {
-          // Calculate how much additional revenue this source can generate
-          const currentRevenue = source.amount;
-          const maxPossibleRevenue = source.base * (source.maxRate || 100);
-          const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-          
-          // If this source alone can cover at least 70% of the deficit, use it
-          if (additionalRevenuePotential >= remainingDeficit * 0.7) {
-            // Calculate the new rate needed to cover the deficit
-            const rateIncrease = remainingDeficit / source.base;
-            const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-            
-            console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-            
-            // Update the revenue source rate
-            this.setRevenueRate(source.id, newRate);
-            adjustedSources.push(source.name);
-            
-            // The deficit is now covered
-            remainingDeficit = 0;
-            break;
-          }
-        }
-        
-        // If we still have a deficit, adjust multiple sources
-        if (remainingDeficit > 0) {
-          // Sort sources by their potential to generate additional revenue
-          adjustableSources.sort((a, b) => {
-            const aPotential = a.base * ((a.maxRate || 100) - a.rate);
-            const bPotential = b.base * ((b.maxRate || 100) - b.rate);
-            return bPotential - aPotential; // Sort in descending order
-          });
-          
-          // Adjust sources one by one until the deficit is covered
-          for (const source of adjustableSources) {
-            // Skip sources we've already adjusted
-            if (adjustedSources.includes(source.name)) continue;
-            
-            // Calculate how much additional revenue this source can generate
-            const currentRevenue = source.amount;
-            const maxPossibleRevenue = source.base * (source.maxRate || 100);
-            const additionalRevenuePotential = maxPossibleRevenue - currentRevenue;
-            
-            // If this source can help reduce the deficit
-            if (additionalRevenuePotential > 0) {
-              // Determine how much of the remaining deficit this source should cover
-              const deficitToCover = Math.min(remainingDeficit, additionalRevenuePotential);
-              
-              // Calculate the new rate needed
-              const rateIncrease = deficitToCover / source.base;
-              const newRate = Math.min(source.rate + rateIncrease, source.maxRate || 100);
-              
-              console.log(`Adjusting ${source.name} rate from ${source.rate.toFixed(1)}% to ${newRate.toFixed(1)}%`);
-              
-              // Update the revenue source rate
-              this.setRevenueRate(source.id, newRate);
-              adjustedSources.push(source.name);
-              
-              // Update the remaining deficit
-              remainingDeficit -= deficitToCover;
-              
-              // If we've covered the deficit, we can stop
-              if (remainingDeficit <= 0.1) break;
-            }
-          }
-        }
-        
-        // Signal update
-        this.lastUpdate = Date.now();
-        
-        if (adjustedSources.length > 0) {
-          console.log(`Budget auto-balanced by adjusting ${adjustedSources.length} revenue source(s): ${adjustedSources.join(', ')}`);
-          // Track auto-balance activity
-          this.trackAutoBalance();
-        } else {
-          console.log('Could not auto-balance the budget with available revenue sources');
-        }
-      } catch (e) {
-        console.error('Error in autoBalanceBudget:', e);
+        this.applyRevenueTowardTarget(this.totalSpending);
+        if (Math.abs(this.surplus) <= GOAL_ACHIEVEMENT_TOLERANCE) this.trackAutoBalance();
       } finally {
-        // Reset the reentrancy guard
-        this._isRecalculating = false;
+        this._isBalancing = false;
       }
     },
 
     toggleAutoBalance(active) {
       // Update the store state
       this.autoBalanceActive = active;
+      if (active) this.simpleAutoBalanceActive = false;
 
-      // Diagnostic logging
+      const { revenue, deficit } = this.currentGoalTargets();
       console.log('[AutoBalance] toggleAutoBalance called with:', {
         active,
         goalsEnabled: this.budgetGoals.enabled,
-        targetDeficit: this.budgetGoals.targetDeficit
+        targetRevenue: revenue,
+        targetDeficit: deficit
       });
 
-      // Make sure budget goals are enabled when auto-balance is activated
       if (active && !this.budgetGoals.enabled) {
         this.budgetGoals.enabled = true;
       }
 
-      // If auto-balance is now enabled, balance the budget
       if (this.autoBalanceActive) {
-        // If goals are enabled but targetDeficit is null/undefined, default to zero
-        if (this.budgetGoals.enabled && (this.budgetGoals.targetDeficit === null || this.budgetGoals.targetDeficit === undefined)) {
-          console.log('[AutoBalance] budgetGoals.targetDeficit was not set; defaulting to 0');
-          this.budgetGoals.targetDeficit = 0;
+        if (revenue === null && deficit === null) {
+          this.autoBalanceActive = false;
+          return;
         }
-        if (this.budgetGoals.enabled && this.budgetGoals.targetDeficit !== null && this.budgetGoals.targetDeficit !== undefined) {
-          console.log("[AutoBalance] Using goal-based auto-balance (target deficit mode)");
-          const feedback = this.autoBalanceBudgetForGoal();
-          if (feedback && feedback.message) {
-            console.log(`[AutoBalance] Result: ${feedback.message}`);
-          }
-        } else {
-          console.log("[AutoBalance] Using standard auto-balance (no target deficit)");
-          this.autoBalanceBudget();
+        const feedback = this.autoBalanceBudgetForGoal();
+        if (feedback && feedback.message) {
+          console.log(`[AutoBalance] Result: ${feedback.message}`);
         }
       }
     },
 
     toggleSimpleAutoBalance(active) {
-      // Update the simple auto-balance state
       this.simpleAutoBalanceActive = active;
-
-      // Diagnostic logging
-      console.log('[SimpleAutoBalance] toggleSimpleAutoBalance called with:', {
-        active,
-        currentDeficit: this.totalSpending - this.totalRevenue,
-        totalRevenue: this.totalRevenue,
-        totalSpending: this.totalSpending
-      });
-
-      // If simple auto-balance is now enabled, balance the budget immediately
-      if (this.simpleAutoBalanceActive) {
-        console.log("[SimpleAutoBalance] Using direct auto-balance (no goals)");
-        console.log(`[SimpleAutoBalance] Current state: Revenue=${this.totalRevenue}B, Spending=${this.totalSpending}B, Deficit=${this.totalSpending - this.totalRevenue}B`);
+      if (active) {
+        this.autoBalanceActive = false;
         this.autoBalanceBudget();
       }
+      this.syncToLocalStorage();
     },
 
     /**
@@ -1785,42 +1172,53 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         revenueGap: 0
       };
       
+      if (this._goalBalanceInProgress) return feedback;
+      this._goalBalanceInProgress = true;
+      let batchStarted = false;
       try {
-        this.beginBatchUpdate();
+        batchStarted = this.beginBatchUpdate();
         
         // Ensure budget goals are enabled
         this.budgetGoals.enabled = true;
-        
-        // Set default target deficit if not set
-        if (this.budgetGoals.targetDeficit === null || this.budgetGoals.targetDeficit === undefined) {
-          this.budgetGoals.targetDeficit = 0;
-        }
-        
-        // Calculate revenue adjustment needed
-        let revenueAdjustmentNeeded = 0;
-        if (this.budgetGoals.targetRevenue !== null && this.budgetGoals.targetRevenue !== undefined) {
-          revenueAdjustmentNeeded = this.budgetGoals.targetRevenue - this.totalRevenue;
-          feedback.revenueGap = Math.abs(revenueAdjustmentNeeded);
-        }
-        
-        // Calculate deficit adjustment needed
-        const targetDeficit = this.budgetGoals.targetDeficit;
+
+        const { revenue: targetRevenue, deficit: targetDeficit } = this.currentGoalTargets();
         const currentDeficit = this.totalSpending - this.totalRevenue;
-        const deficitAdjustmentNeeded = currentDeficit - targetDeficit;
+        const revenueAdjustmentNeeded = targetRevenue === null ? 0 : targetRevenue - this.totalRevenue;
+        const deficitAdjustmentNeeded = targetDeficit === null ? 0 : currentDeficit - targetDeficit;
+        feedback.revenueGap = Math.abs(revenueAdjustmentNeeded);
         feedback.deficitGap = Math.abs(deficitAdjustmentNeeded);
-        
-        // If we have both targets, prioritize revenue target
-        const adjustmentNeeded = this.budgetGoals.targetRevenue !== null ? 
-          revenueAdjustmentNeeded : deficitAdjustmentNeeded;
+
+        // Revenue-only goals move revenue to the target. Deficit goals change
+        // revenue so spending - revenue matches the target. When both are set,
+        // they are compatible only if the revenue target also produces the deficit.
+        let adjustmentNeeded = 0;
+        if (targetRevenue !== null && targetDeficit !== null) {
+          // Revenue adjustments can satisfy both goals only when the revenue
+          // target also produces the deficit target. Otherwise follow the
+          // revenue goal and judge achievement from the resulting figures.
+          adjustmentNeeded = revenueAdjustmentNeeded;
+        } else if (targetRevenue !== null) {
+          adjustmentNeeded = revenueAdjustmentNeeded;
+        } else if (targetDeficit !== null) {
+          adjustmentNeeded = deficitAdjustmentNeeded;
+        } else {
+          feedback.message = 'Set a revenue or deficit goal before auto-balancing';
+          return feedback;
+        }
         
         devLog(`Need to adjust revenue by $${adjustmentNeeded.toFixed(1)}B to reach target`);
         
         // If we're already close enough, don't adjust
-        if (Math.abs(adjustmentNeeded) < 0.1) {
-          devLog('Already at target, no adjustment needed');
-          feedback.success = true;
-          feedback.achieved = true;
-          feedback.message = 'Already at target';
+        if (Math.abs(adjustmentNeeded) <= GOAL_ACHIEVEMENT_TOLERANCE) {
+          const currentRevenue = this.totalRevenue;
+          const latestDeficit = this.totalSpending - currentRevenue;
+          const revenueMet = targetRevenue === null || Math.abs(currentRevenue - targetRevenue) <= GOAL_ACHIEVEMENT_TOLERANCE;
+          const deficitMet = targetDeficit === null || Math.abs(latestDeficit - targetDeficit) <= GOAL_ACHIEVEMENT_TOLERANCE;
+          feedback.achieved = revenueMet && deficitMet;
+          feedback.success = feedback.achieved;
+          feedback.message = feedback.achieved
+            ? 'Already at target'
+            : 'Auto-balance could not meet every active goal with revenue adjustments alone.';
           return feedback;
         }
         
@@ -1828,11 +1226,12 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         const mainRevenueSources = [
           'personalIncomeTax',
           'corporateIncomeTax',
+          'nonResidentIncomeTax',
           'gst',
-          'exciseTaxes',
-          'carbonPricing',
+          'energyTaxes',
+          'otherExciseTaxes',
+          'customsDuties',
           'eiPremiums',
-          'customsDuties'
         ];
         
         // Filter to those that exist and have a valid base value
@@ -1841,7 +1240,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
             id,
             ...this.revenueSources[id]
           }))
-          .filter(source => source && source.base > 0);
+          .filter(source => source && source.adjustable && source.base > 0);
         
         if (adjustableSources.length === 0) {
           feedback.success = false;
@@ -1850,46 +1249,32 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         }
         
         // Use the adjustRevenueProportionally helper method
-        const result = this.adjustRevenueProportionally(adjustmentNeeded, adjustableSources);
-        
-        if (!result.success) {
-          feedback.success = false;
-          feedback.message = result.message || 'Failed to adjust revenue sources';
-          return feedback;
-        }
-        
-        // Check if we achieved the target
+        this.adjustRevenueProportionally(adjustmentNeeded, adjustableSources);
+
+        const impliedRevenueTarget = targetRevenue !== null
+          ? targetRevenue
+          : this.totalSpending - targetDeficit;
+        this.applyRevenueTowardTarget(impliedRevenueTarget);
+
+        // Check if we achieved the target from the resulting figures, not from
+        // the helper's 80% adjustment heuristic.
         const finalRevenue = this.totalRevenue;
         const finalDeficit = this.totalSpending - finalRevenue;
         
         // Check revenue target achievement
-        if (this.budgetGoals.targetRevenue !== null) {
-          const revenueGap = Math.abs(finalRevenue - this.budgetGoals.targetRevenue);
-          const revenueThreshold = this.budgetGoals.targetRevenue * 0.05; // 5% threshold
-          feedback.achieved = revenueGap <= revenueThreshold;
-          
-          if (!feedback.achieved) {
-            feedback.success = false;
-            feedback.message = `Auto-balance could not reach the revenue target (off by $${revenueGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
-            devWarn(`[AutoBalance] Could not reach revenue target. Gap: $${revenueGap.toFixed(2)}B`);
-          } else {
-            feedback.success = true;
-            feedback.message = 'Auto-balance succeeded in reaching revenue target.';
-          }
+        const revenueGap = targetRevenue === null ? 0 : Math.abs(finalRevenue - targetRevenue);
+        const deficitGap = targetDeficit === null ? 0 : Math.abs(finalDeficit - targetDeficit);
+        feedback.revenueGap = revenueGap;
+        feedback.deficitGap = deficitGap;
+        const revenueMet = targetRevenue === null || revenueGap <= GOAL_ACHIEVEMENT_TOLERANCE;
+        const deficitMet = targetDeficit === null || deficitGap <= GOAL_ACHIEVEMENT_TOLERANCE;
+        feedback.achieved = revenueMet && deficitMet;
+        feedback.success = feedback.achieved;
+        if (!feedback.achieved) {
+          feedback.message = `Auto-balance could not reach the goal (revenue gap $${revenueGap.toFixed(2)}B, deficit gap $${deficitGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
+          devWarn(`[AutoBalance] ${feedback.message}`);
         } else {
-          // Check deficit target achievement
-          const deficitGap = Math.abs(finalDeficit - targetDeficit);
-          const thresholdAchieved = 0.5; // $0.5B threshold for considering goal achieved
-          feedback.achieved = deficitGap <= thresholdAchieved;
-          
-          if (!feedback.achieved) {
-            feedback.success = false;
-            feedback.message = `Auto-balance could not reach the deficit target (off by $${deficitGap.toFixed(2)}B). Some sliders may be at their min/max bounds.`;
-            devWarn(`[AutoBalance] Could not reach deficit target. Gap: $${deficitGap.toFixed(2)}B`);
-          } else {
-            feedback.success = true;
-            feedback.message = 'Auto-balance succeeded in reaching deficit target.';
-          }
+          feedback.message = 'Auto-balance reached the active goal.';
         }
         
         return feedback;
@@ -1899,7 +1284,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         console.error(feedback.message);
         return feedback;
       } finally {
-        this.completeBatchUpdate();
+        if (batchStarted) this.completeBatchUpdate();
+        this._goalBalanceInProgress = false;
       }
     },
 
@@ -2061,10 +1447,9 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       
       try {
         // Find all non-group spending categories
-        const adjustableCategories = Object.entries(this.spendingCategories)
-          // eslint-disable-next-line no-unused-vars
-          .filter(([id, category]) => !category.isGroup && category.baseAmount > 0)
-          .map(([id, category]) => ({ id, category }));
+        const adjustableCategories = this.spendingLeaves
+          .filter(category => category.adjustable && category.baseAmount > 0)
+          .map(category => ({ id: category.id, category }));
         
         if (adjustableCategories.length === 0) {
           return {
@@ -2140,382 +1525,168 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       }
     },
     
-    resetBudget() {
-      devLog('Starting budget reset...');
-      
-      // Track the reset
-      this.trackBudgetReset();
-      
-      // Store the current auto-balance state to log it
-      const wasAutoBalanceActive = this.autoBalanceActive;
-      if (wasAutoBalanceActive) {
-        devLog('Auto-Balance was active - disabling it for reset');
-      }
-      
-      // Disable auto-balance first to prevent it from interfering with the reset
-      // This must happen before any other changes
-      this.autoBalanceActive = false;
-      
-      // Reset active preset
+    resetBudget({ replaceExisting = false } = {}) {
+      const needsReplacement = Boolean(this.scenarioIsModified || this.legacySavePreserved);
+      if (needsReplacement && !replaceExisting) return false;
+
+      this.disableAutoBalanceModes();
       this.activePreset = null;
-      
-      // Clear badges
       this.badges = [];
-      
-      // Ensure currentYear is set to the default value
-      if (!this.currentYear) {
-        this.currentYear = 2024;
-      }
-      
-      // Skip automatic recalculation to ensure we maintain exact values
-      this._isRecalculating = true; // Prevent recursive calls
-      
-      try {
-        // Define exact original values for all revenue sources
-        const sources = {
-          // Income Taxes: 290B total (210 + 80)
-          personalIncomeTax: { rate: 21, amount: 210, adjustedAmount: 210 },
-          corporateIncomeTax: { rate: 15, amount: 80, adjustedAmount: 80 },
-          
-          // Consumption Taxes: 76B total (50 + 12 + 8 + 6)
-          gst: { rate: 5, amount: 50, adjustedAmount: 50 },
-          exciseTaxes: { rate: 2.5, amount: 12, adjustedAmount: 12 },
-          carbonPricing: { rate: 1, amount: 8, adjustedAmount: 8 },
-          customsDuties: { rate: 1, amount: 6, adjustedAmount: 6 },
-          
-          // Other Revenue: 68B total (27 + 6 + 5 + 30)
-          eiPremiums: { rate: 1.35, amount: 27, adjustedAmount: 27 },
-          crownProfits: { rate: 2.5, amount: 6, adjustedAmount: 6 },
-          resourceRoyalties: { rate: 1, amount: 5, adjustedAmount: 5 },
-          nonTaxRevenue: { rate: 3, amount: 30, adjustedAmount: 30 }
-        };
-        
-        // Calculate expected total dynamically instead of hardcoding it
-        const expectedTotal = Object.values(sources).reduce((total, source) => total + source.amount, 0);
-        devLog(`Expected total revenue after reset: ${expectedTotal}B`);
+      this.lastBadgeUpdate = Date.now();
 
-        // Create a new shallow copy of revenue sources to maintain reactivity
-        const resetSources = { ...this.revenueSources };
-        
-        // Reset each revenue source individually to preserve all properties
-        Object.keys(sources).forEach(sourceId => {
-          if (resetSources[sourceId]) {
-            const source = sources[sourceId];
-            
-            // Create a shallow copy of each source to maintain reactivity
-            resetSources[sourceId] = {
-              ...resetSources[sourceId],
-              rate: source.rate,
-              amount: source.amount,
-              adjustedAmount: source.adjustedAmount,
-              expenditureImpact: 0
-            };
-            
-            devLog(`Reset ${sourceId} to rate: ${source.rate}, amount: ${source.amount}B`);
-          } else {
-            devWarn(`Revenue source ${sourceId} does not exist and cannot be reset`);
-          }
-        });
-        
-        // Apply the immutable update to revenue sources
-        this.revenueSources = resetSources;
-        
-        // Reset spending categories immutably
-        const resetCategories = {};
-        for (const catId in this.spendingCategories) {
-          const cat = this.spendingCategories[catId];
-          if (!cat.isGroup) {
-            resetCategories[catId] = { ...cat, adjustmentFactor: 1 };
-          } else if (cat.children) {
-            const resetChildren = {};
-            for (const childId in cat.children) {
-              resetChildren[childId] = { ...cat.children[childId], adjustmentFactor: 1 };
-            }
-            resetCategories[catId] = { ...cat, children: resetChildren };
-          }
-        }
-        this.spendingCategories = resetCategories;
-        
-        // Fixed costs remain unchanged during reset
-        // (debt servicing is not user-adjustable)
-        
-        // Reset expanded groups immutably
-        this.expandedGroups = {
-          incomeTaxes: true,
-          consumptionTaxes: true,
-          otherRevenues: true,
-          mainCategories: true,
-          otherCategories: false,
-          governmentOperations: false,
-          taxExpenditures: true,
-        };
-        
-        // Handle CPP Premiums if they exist in the store but not in our defaults
-        if (this.revenueSources.cppPremiums) {
-          devLog('CPP Premiums found in store but not in defaults - setting to zero');
-          // Update immutably
-          this.revenueSources = {
-            ...this.revenueSources,
-            cppPremiums: {
-              ...this.revenueSources.cppPremiums,
-              rate: 0,
-              amount: 0,
-              adjustedAmount: 0,
-              expenditureImpact: 0
-            }
-          };
-        }
-        
-        // Now perform a controlled recalculation
-        this.recalculateTotals();
-        
-        // Verify the total revenue is correct
-        const actualTotal = this.totalRevenue;
-        
-        devLog(`Total revenue after reset: ${actualTotal}B (expected: ${expectedTotal}B)`);
-        
-        // Ensure badges remain empty after recalculation
-        this.badges = [];
-        this.lastBadgeUpdate = Date.now();
-        
-        // Force a UI update for all revenue sources
-        this.lastRevenueSourceUpdate = Date.now();
-        
-        // Double-check that auto-balance is still disabled
-        // This is critical when auto-balance was active before reset
-        if (this.autoBalanceActive) {
-          devWarn('Auto-balance was re-enabled during reset - forcing it off again');
-          this.autoBalanceActive = false;
-        }
-        
-        // Double-check totals one more time
-        const finalTotal = this.totalRevenue;
-        if (Math.abs(finalTotal - expectedTotal) > 0.5) {
-          devWarn(`Final revenue check: ${finalTotal}B doesn't match expected ${expectedTotal}B`);
-          // Force direct correction of any discrepancy immutably
-          const correction = expectedTotal - finalTotal;
-          
-          this.revenueSources = {
-            ...this.revenueSources,
-            personalIncomeTax: {
-              ...this.revenueSources.personalIncomeTax,
-              amount: this.revenueSources.personalIncomeTax.amount + correction,
-              adjustedAmount: this.revenueSources.personalIncomeTax.adjustedAmount + correction,
-              rate: (this.revenueSources.personalIncomeTax.amount + correction) / this.revenueSources.personalIncomeTax.base
-            }
-          };
-          
-          devLog(`Applied final correction of ${correction}B to personal income tax`);
-        }
-      } finally {
-        this._isRecalculating = false;
-      }
-
-      // Signal reset complete
-      this.lastUpdate = Date.now();
-
-      // Sync to localStorage
+      this.applyFiscalYear(this.currentYear, { resetControls: true });
+      this.rebuildBudgetAmounts();
+      this.recalculateTotals();
+      this.trackBudgetReset();
+      this.setSentimentUpdateRequired(true);
+      this.replaceLegacySave();
       this.syncToLocalStorage();
+      return true;
+    },
 
-      console.log('Budget reset to initial state with badges cleared');
-      console.log('Total Revenue after reset:', this.totalRevenue);
+    replaceLegacySave() {
+      this.legacySavePreserved = false;
+      this.legacyStateNotice = false;
+    },
+
+    // Plain, complete input snapshot for persistence and explicit share application.
+    budgetInputs() {
+      const revenueSources = {};
+      const spendingCategories = {};
+      const taxExpenditures = {};
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        revenueSources[id] = { rate: source.rate };
+      }
+      for (const [id, category] of Object.entries(this.spendingCategories)) {
+        if (category.isGroup) {
+          const children = {};
+          for (const [key, child] of Object.entries(category.children)) {
+            children[key] = { adjustmentFactor: child.adjustmentFactor };
+          }
+          spendingCategories[id] = { children };
+        } else {
+          spendingCategories[id] = { adjustmentFactor: category.adjustmentFactor };
+        }
+      }
+      for (const [id, expenditure] of Object.entries(this.taxExpenditures)) {
+        taxExpenditures[id] = { adjustmentFactor: expenditure.adjustmentFactor };
+      }
+      return {
+        schemaVersion: FISCAL_SCHEMA_VERSION,
+        dataVintage: FISCAL_DATA_VINTAGE,
+        portfolioDetailRevision: PORTFOLIO_DETAIL_REVISION,
+        currentYear: this.currentYear,
+        revenueSources,
+        spendingCategories,
+        taxExpenditures,
+      };
     },
 
     syncToLocalStorage() {
+      if (this.legacySavePreserved || this._suspendPersistence) return false;
       try {
         this.isSaving = true;
-        
-        const budgetData = {
-          revenueSources: {},
-          spendingCategories: {},
-          taxExpenditures: {},
-          fixedCosts: this.fixedCosts, // Include fixed costs in storage
+        return budgetPersistence.save({
+          ...this.budgetInputs(),
+          simpleAutoBalanceActive: this.simpleAutoBalanceActive,
           expandedGroups: this.expandedGroups,
-          currentYear: this.currentYear,
           budgetGoals: this.budgetGoals,
           goalStatus: this.goalStatus,
-          badges: this.badges,
+          badges: FEATURES.BADGES ? this.badges : [],
           lastBadgeUpdate: this.lastBadgeUpdate,
           activePreset: this.activePreset
-        };
-
-        for (const sourceId in this.revenueSources) {
-          budgetData.revenueSources[sourceId] = {
-            rate: this.revenueSources[sourceId].rate,
-          };
-        }
-
-        for (const catId in this.spendingCategories) {
-          budgetData.spendingCategories[catId] = {
-            adjustmentFactor: this.spendingCategories[catId].adjustmentFactor,
-          };
-        }
-
-        for (const expId in this.taxExpenditures) {
-          budgetData.taxExpenditures[expId] = {
-            adjustmentFactor: this.taxExpenditures[expId].adjustmentFactor,
-          };
-        }
-
-        // Use the enhanced state persistence utility
-        budgetPersistence.save(budgetData);
-        
-        console.log("Successfully saved budget to localStorage using enhanced persistence");
+        });
       } catch (error) {
         console.error("Error saving budget to localStorage:", error);
+        return false;
       } finally {
         this.isSaving = false;
       }
     },
 
-    // Enhanced state persistence methods
-    autoSaveState() {
-      try {
-        const stateToSave = {
-          revenueSources: this.revenueSources,
-          spendingCategories: this.spendingCategories,
-          taxExpenditures: this.taxExpenditures,
-          currentYear: this.currentYear,
-          expandedGroups: this.expandedGroups,
-          badges: this.badges,
-          activePreset: this.activePreset,
-          lastUpdate: Date.now()
-        };
-        
-        budgetPersistence.autoSave(stateToSave);
-      } catch (error) {
-        console.error('[BudgetStore] Failed to auto-save state:', error);
-      }
+    initializeBudget() {
+      this.initializeStore();
     },
 
-    // Enhanced initialization with loading state
-    async initializeBudget() {
-      this.isLoading = true;
-      try {
-        // Try to load from localStorage first
-        const savedState = budgetPersistence.load();
-        
-        if (savedState) {
-          // Restore state
-          this.restoreFromSavedState(savedState);
-        } else {
-          // Initialize with defaults
-          this.initializeWithDefaults();
+    // Only restore editable inputs. Bases, limits, fixed costs and calculated
+    // amounts always come from the current model, never browser storage.
+    restoreBudgetInputs(saved) {
+      let validInputs = true;
+      const valid = (value, min, max) => {
+        if (value === undefined) return false;
+        if (Number.isFinite(value) && value >= min && value <= max) return true;
+        validInputs = false;
+        return false;
+      };
+      if (!isCompatibleFiscalPayload(saved)) {
+        validInputs = false;
+      }
+      const year = this.availableFiscalYears.some(option => option.value === saved.currentYear)
+        ? saved.currentYear
+        : this.currentYear;
+      if (saved.currentYear !== undefined && year !== saved.currentYear) validInputs = false;
+      this.applyFiscalYear(year, { resetControls: true });
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        const rate = saved.revenueSources?.[id]?.rate;
+        if (!source.adjustable) {
+          source.rate = RELATIVE_FACTOR_NEUTRAL;
+          continue;
         }
-        
-        // Ensure calculations are up to date
-        this.recalculateTotals();
-        
-      } catch (error) {
-        console.error('[BudgetStore] Failed to initialize budget:', error);
-        // Fallback to defaults
-        this.initializeWithDefaults();
-      } finally {
-        this.isLoading = false;
+        source.rate = valid(rate, source.minRate, source.maxRate) ? rate : this.getDefaultRate(id);
+        source.adjustmentFactor = source.rate;
       }
-    },
-
-    // Restore state from saved data
-    restoreFromSavedState(savedState) {
-      if (savedState.revenueSources) {
-        Object.keys(savedState.revenueSources).forEach(sourceId => {
-          if (this.revenueSources[sourceId]) {
-            this.revenueSources[sourceId].rate = savedState.revenueSources[sourceId].rate;
+      const restoreFactor = (category, input) => {
+        const factor = input?.adjustmentFactor;
+        // Manual cuts can go to zero, below the automatic adjustment floor.
+        if (category.adjustable === false) {
+          category.adjustmentFactor = RELATIVE_FACTOR_NEUTRAL;
+          return;
+        }
+        if (valid(factor, 0, this.autoBalanceConfig.maxSpendingFactor)) category.adjustmentFactor = factor;
+      };
+      for (const [id, category] of Object.entries(this.spendingCategories)) {
+        const input = saved.spendingCategories?.[id];
+        if (category.isGroup) {
+          for (const [key, child] of Object.entries(category.children)) {
+            restoreFactor(child, input?.children?.[key]);
           }
-        });
+        } else {
+          restoreFactor(category, input);
+        }
       }
-      
-      if (savedState.spendingCategories) {
-        Object.keys(savedState.spendingCategories).forEach(categoryId => {
-          if (this.spendingCategories[categoryId]) {
-            this.spendingCategories[categoryId].adjustmentFactor = savedState.spendingCategories[categoryId].adjustmentFactor;
-          }
-        });
+      for (const [id, expenditure] of Object.entries(this.taxExpenditures)) {
+        const factor = saved.taxExpenditures?.[id]?.adjustmentFactor;
+        if (valid(factor, expenditure.minAdjustment, expenditure.maxAdjustment)) {
+          expenditure.adjustmentFactor = factor;
+        }
       }
-      
-      if (savedState.currentYear) {
-        this.currentYear = savedState.currentYear;
-      }
-      
-      if (savedState.expandedGroups) {
-        this.expandedGroups = { ...this.expandedGroups, ...savedState.expandedGroups };
-      }
-      
-      if (savedState.badges) {
-        this.badges = savedState.badges;
-      }
-      
-      if (savedState.activePreset) {
-        this.activePreset = savedState.activePreset;
-      }
+      this.rebuildBudgetAmounts();
+      return validInputs;
     },
 
-    // Initialize with default values
-    initializeWithDefaults() {
-      // Initialize revenue sources immutably
-      const initialRevenueSources = {};
-      for (const sourceId in this.revenueSources) {
-        const source = this.revenueSources[sourceId];
-        initialRevenueSources[sourceId] = {
-          ...source,
-          amount: source.base * source.rate,
-          adjustedAmount: source.base * source.rate,
-          expenditureImpact: 0
-        };
+    restoreFromSavedState(saved) {
+      this.restoreBudgetInputs(saved);
+      for (const id of Object.keys(this.expandedGroups)) {
+        if (typeof saved.expandedGroups?.[id] === 'boolean') this.expandedGroups[id] = saved.expandedGroups[id];
       }
-      this.revenueSources = initialRevenueSources;
-
-      // Initialize tax expenditures immutably
-      const initialExpenditures = {};
-      for (const expId in this.taxExpenditures) {
-        const exp = this.taxExpenditures[expId];
-        initialExpenditures[expId] = {
-          ...exp,
-          adjustment: exp.baseAdjustment || 0,
-          revenueImpact: 0
-        };
-      }
-      this.taxExpenditures = initialExpenditures;
-
-      // Update all revenue sources to account for tax expenditure impacts
-      for (const sourceId in this.revenueSources) {
-        this.updateRevenueSourceAdjustedAmount(sourceId);
-      }
-
-      // Save initial state
-      this.syncToLocalStorage();
+      if (typeof saved.activePreset === 'string') this.activePreset = saved.activePreset;
+      if (saved.budgetGoals) this.updateBudgetGoals(saved.budgetGoals);
+      this.simpleAutoBalanceActive = saved.simpleAutoBalanceActive === true;
+      // Loading a recipient's budget must not rewrite or renew their save.
+      this.updateBadges({ persist: false });
     },
 
-    getDefaultRate(sourceId) {
-      const source = this.revenueSources[sourceId];
-      if (source && source.rateByYear && source.rateByYear[this.currentYear] !== undefined) {
-        return source.rateByYear[this.currentYear];
+    rebuildBudgetAmounts() {
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        source.amount = revenueLeafAmount(source);
+        this.updateRevenueSourceAdjustedAmount(id);
       }
-      // Fallback defaults
-      switch (sourceId) {
-        case "personalIncomeTax":
-          return 21;
-        case "corporateIncomeTax":
-          return 15;
-        case "gst":
-          return 5;
-        case "exciseTaxes":
-          return 2.5;
-        case "carbonPricing":
-          return 1;
-        case "eiPremiums":
-          return 1.35;
-        case "customsDuties":
-          return 1;
-        case "crownProfits":
-          return 2.5;
-        case "nonTaxRevenue":
-          return 3;
-        case "resourceRoyalties":
-          return 1;
-        default:
-          return 0;
-      }
+      this.lastRevenueSourceUpdate = Date.now();
+      this.lastTaxExpenditureUpdate = Date.now();
+    },
+
+    getDefaultRate() {
+      return RELATIVE_FACTOR_NEUTRAL;
     },
 
     updateTaxExpenditureAdjustment: wrapStoreAction(
@@ -2556,6 +1727,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
 
           // Only update timestamps if not in batch mode
           if (!this.isBatchUpdateInProgress) {
+            if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
             // Signal update
             this.lastUpdate = Date.now();
             this.lastTaxExpenditureUpdate = Date.now();
@@ -2599,20 +1771,10 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
           return;
         }
         
-        // Calculate total impact from all linked tax expenditures with explicit number conversion
-        let totalImpact = 0;
-        Object.values(this.taxExpenditures).forEach(exp => {
-          if (exp.linkedRevenueSource === revSourceId && exp.adjustmentFactor !== undefined) {
-            const netAmount = Number(exp.netAmount) || 0;
-            const adjustmentFactor = Number(exp.adjustmentFactor) || 0;
-            const impact = -1 * netAmount * (adjustmentFactor / 100);
-            totalImpact += isNaN(impact) ? 0 : impact;
-          }
-        });
-        
-        // Update the revenue source immutably with explicit number conversion
-        const sourceAmount = Number(source.amount) || 0;
-        const adjustedAmount = Math.max(0, sourceAmount + totalImpact);
+        // Tax-expenditure coefficients are disabled. Keep signed historical amounts.
+        const totalImpact = 0;
+        const sourceAmount = revenueLeafAmount(source);
+        const adjustedAmount = sourceAmount;
         
         this.revenueSources = {
           ...this.revenueSources,
@@ -2724,7 +1886,13 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       console.log('Reset all tax expenditures to 0');
     },
 
-    updateBadges() {
+    updateBadges({ persist = true } = {}) {
+      if (!FEATURES.BADGES) {
+        this.badges = [];
+        this.lastBadgeUpdate = Date.now();
+        if (persist) this.syncToLocalStorage();
+        return;
+      }
       // Get the budget data in the format expected by the badge engine
       const budgetData = this.budgetDataForBadges;
       
@@ -2750,8 +1918,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       // Force a UI update by triggering a reactive property
       this.$patch({ lastBadgeUpdate: Date.now() });
       
-      // Sync to localStorage
-      this.syncToLocalStorage();
+      if (persist) this.syncToLocalStorage();
     },
     
     // Internal method that performs the actual recalculation
@@ -2774,6 +1941,9 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         this.lastTaxExpenditureUpdate = Date.now();
         this.lastRevenueSourceUpdate = Date.now();
         
+        // Balance before computing status and saving the new totals.
+        if (this.simpleAutoBalanceActive) this.autoBalanceBudget();
+
         // Update the goal status if goals are enabled
         if (this.budgetGoals.enabled) {
           this.updateGoalStatus();
@@ -2784,11 +1954,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         
         // If auto-balance is active, attempt to balance the budget
         if (this.autoBalanceActive) {
-          if (this.budgetGoals.enabled && this.budgetGoals.targetDeficit !== null) {
-            this.autoBalanceBudgetForGoal();
-          } else {
-            this.autoBalanceBudget();
-          }
+          this.autoBalanceBudgetForGoal();
         }
         
         // Check for deficit/surplus limits
@@ -2894,8 +2060,8 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         category,
         sourceId,
         source.name,
-        oldRate,        // Rate for description: "21% to 22%"
-        newRate,        // Rate for description: "21% to 22%"
+        oldRate * 100,  // Relative factor as a percentage of the official actual
+        newRate * 100,
         null,           // Auto-generate description
         dollarImpact    // Dollar impact as separate field
       );
@@ -2910,7 +2076,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
       // Search in main categories
       Object.values(this.spendingCategories).forEach((cat) => {
         if (cat.id === categoryId && !cat.isGroup) {
-          categoryName = cat.name;
+          categoryName = cat.displayNameEn || cat.name;
           baseAmount = cat.baseAmount || 0;  // Get base amount for dollar calculation
           category = SPENDING_CATEGORY_MAP[categoryId] || CHANGE_CATEGORIES.MAIN_SPENDING;
         }
@@ -2922,7 +2088,7 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         .forEach((group) => {
           const child = Object.values(group.children).find((c) => c.id === categoryId);
           if (child) {
-            categoryName = child.name;
+            categoryName = child.displayNameEn || child.name;
             baseAmount = child.baseAmount || 0;  // Get base amount for dollar calculation
             category = SPENDING_CATEGORY_MAP[categoryId] || CHANGE_CATEGORIES.MAIN_SPENDING;
           }
@@ -2974,6 +2140,47 @@ export const useBudgetSimulatorStore = defineStore("budgetSimulator", {
         0,
         `Applied "${presetLabel}" preset configuration`
       );
+    },
+
+    trackEducationalScenario(request = {}) {
+      const kind = request.kind || 'scenario';
+      const label = kind === 'actual'
+        ? 'Official actuals'
+        : kind === 'balance'
+          ? 'Educational balance scenario'
+          : kind === 'singleLine'
+            ? 'Educational single-line scenario'
+            : 'Educational scenario';
+      this.addBudgetChange(
+        CHANGE_TYPES.PRESET,
+        CHANGE_CATEGORIES.SYSTEM_ACTIONS,
+        `educational_${kind}`,
+        label,
+        0,
+        0,
+        `Applied ${label.toLowerCase()} to the selected official actuals`,
+      );
+    },
+
+    trackRestoredFactorChanges(previousInputs) {
+      if (!previousInputs) return;
+      for (const [id, source] of Object.entries(this.revenueSources)) {
+        if (!source.adjustable) continue;
+        const oldRate = previousInputs.revenueSources?.[id]?.rate;
+        if (!Number.isFinite(oldRate) || Math.abs(source.rate - oldRate) < 0.001) continue;
+        this.trackRevenueChange(id, oldRate, source.rate);
+      }
+      for (const category of Object.values(this.spendingCategories)) {
+        const items = category.isGroup ? Object.values(category.children || {}) : [category];
+        for (const item of items) {
+          if (item.adjustable === false) continue;
+          const previous = category.isGroup
+            ? previousInputs.spendingCategories?.[category.id]?.children?.[item.id]?.adjustmentFactor
+            : previousInputs.spendingCategories?.[item.id]?.adjustmentFactor;
+          if (!Number.isFinite(previous) || Math.abs(item.adjustmentFactor - previous) < 0.001) continue;
+          this.trackSpendingChange(item.id, previous, item.adjustmentFactor);
+        }
+      }
     },
 
     trackAutoBalance() {

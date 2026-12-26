@@ -2,7 +2,7 @@
   <div class="w-full">
     <div class="slider-labels">
       <span>{{ min }}%</span>
-      <span class="current-rate">Current: {{ modelValue }}%</span>
+      <span class="current-rate">Current: {{ displayedPercent }}%</span>
       <span>{{ max }}%</span>
     </div>
     <input 
@@ -19,32 +19,32 @@
     <div class="input-controls">
       <div class="input-group">
         <input 
-          type="number" 
           v-model="pct"
+          type="number"
           :min="min"
           :max="max"
           :step="step"
           class="percentage-input"
           :disabled="disabled"
           inputmode="decimal"
-          @focus="focused = 'pct'"
-          @blur="commitPct"
-          @keyup.enter="commitPct"
+          @input="editing = 'pct'"
+          @blur="commitEdit"
+          @keyup.enter="commitEdit"
           @wheel.prevent
         >
         <span class="input-suffix">%</span>
       </div>
       <div class="input-group">
         <input 
-          type="number" 
           v-model="amount"
+          type="number"
           class="amount-input"
           :step="0.1"
           :disabled="disabled"
           inputmode="decimal"
-          @focus="focused = 'amount'"
-          @blur="commitAmount"
-          @keyup.enter="commitAmount"
+          @input="editing = 'amount'"
+          @blur="commitEdit"
+          @keyup.enter="commitEdit"
           @wheel.prevent
         >
         <span class="input-suffix">B</span>
@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps({
   modelValue: {
@@ -89,18 +89,27 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue']);
 
-// Local input state to avoid prop-overwrites while typing
-const pct = ref(String(typeof props.modelValue === 'number' ? props.modelValue : 0));
-const amount = ref(props.baseAmount ? String((props.baseAmount * (props.modelValue || 0)) / 100) : '');
-const focused = ref(null); // 'pct' | 'amount' | null
+const pct = ref();
+const amount = ref();
+const editing = ref(null);
+const displayedPercent = computed(() => formatPercent(props.modelValue));
 
-// Keep local state in sync with prop when not focused
-watch(() => props.modelValue, (v) => {
-  if (focused.value !== 'pct') pct.value = String(v);
-  if (focused.value !== 'amount') {
-    amount.value = props.baseAmount ? String((props.baseAmount * (v || 0)) / 100) : '';
+function formatPercent(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return value;
+  return Number(number.toFixed(1)).toString();
+}
+
+// Tabbing into the other field can precede the parent's debounced update.
+// Protect only an actual draft; an untouched field must track the new value.
+function syncInputs(value) {
+  if (editing.value !== 'pct') pct.value = value;
+  if (editing.value !== 'amount') {
+    amount.value = props.baseAmount ? (props.baseAmount * value) / 100 : '';
   }
-});
+}
+
+watch([() => props.modelValue, () => props.baseAmount], () => syncInputs(props.modelValue), { immediate: true });
 
 function onSliderInput(value) {
   const numValue = Number(value);
@@ -109,21 +118,19 @@ function onSliderInput(value) {
   emit('update:modelValue', clamped);
 }
 
-function commitPct() {
-  const n = Number(pct.value);
-  if (!Number.isFinite(n)) { focused.value = null; return; }
-  const clamped = Math.min(props.max, Math.max(props.min, n));
+function commitEdit() {
+  if (!editing.value) return;
+  const fromAmount = editing.value === 'amount';
+  const input = fromAmount ? amount.value : pct.value;
+  editing.value = null;
+  if (!Number.isFinite(input) || (fromAmount && props.baseAmount <= 0)) {
+    syncInputs(props.modelValue);
+    return;
+  }
+  const percent = fromAmount ? (input / props.baseAmount) * 100 : input;
+  const clamped = Math.min(props.max, Math.max(props.min, percent));
+  syncInputs(clamped);
   emit('update:modelValue', clamped);
-  focused.value = null;
-}
-
-function commitAmount() {
-  const n = Number(amount.value);
-  if (!Number.isFinite(n) || props.baseAmount <= 0) { focused.value = null; return; }
-  const pctFromAmt = (n / props.baseAmount) * 100;
-  const clamped = Math.min(props.max, Math.max(props.min, pctFromAmt));
-  emit('update:modelValue', clamped);
-  focused.value = null;
 }
 </script>
 

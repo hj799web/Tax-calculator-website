@@ -195,18 +195,18 @@
           >
             <span class="result-label">
               <span class="material-icons text-gray-500 mr-1 text-xs">account_balance</span>
-              {{ t('simulator.results.labels.debtToGdpRatio') }}
+              {{ t('simulator.results.labels.closingDebt', 'Closing accumulated deficit') }}
               <span
                 class="info-icon tooltip-container" 
                 style="margin-left: 4px; cursor: pointer;"
-                @mouseenter="showTooltip(t('simulator.results.tooltips.debtToGdpRatio'))"
+                @mouseenter="showTooltip(t('simulator.results.tooltips.closingDebt', 'Simulated closing accumulated deficit, anchored to the published actual for the selected year.'))"
                 @mouseleave="hideTooltip()"
               >
                 â“˜
               </span>
             </span>
             <span class="font-medium text-gray-700 text-sm">
-              {{ budgetStore.debtToGdpRatio.toFixed(1) }}%
+              ${{ Number(budgetStore.currentDebt || 0).toFixed(1) }}B
             </span>
           </div>
           
@@ -273,7 +273,10 @@
           </button>
           
           <!-- Achievement Badges Section -->
-          <div class="achievement-badges mt-4 pt-3 border-t border-gray-200">
+          <div
+            v-if="FEATURES.BADGES"
+            class="achievement-badges mt-4 pt-3 border-t border-gray-200"
+          >
             <div 
               class="section-header flex items-center justify-between cursor-pointer" 
               @click="showBadges = !showBadges"
@@ -344,6 +347,7 @@ import html2canvas from 'html2canvas';
 import throttle from 'lodash.throttle';
 import { handleComponentError } from '@/utils/errorHandler.js';
 import { useI18n } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 // Disable automatic attribute inheritance to prevent warnings
 defineOptions({

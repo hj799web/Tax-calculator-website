@@ -15,7 +15,10 @@
       <h1 style="font-size: 24px; font-weight: 700; color: #1a365d; margin: 0;">
         {{ budgetTitleText }}
       </h1>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div
+        v-if="FEATURES.BADGES && badges.length"
+        style="display: flex; flex-direction: column; gap: 12px;"
+      >
         <div
           v-for="(badge, index) in badges"
           :key="index" 
@@ -303,7 +306,7 @@
             style="border-bottom: 1px solid #e2e8f0;"
           >
             <td style="padding: 12px; color: #1a365d;">
-              {{ category.name }}
+              {{ spendingLabel(category) }}
             </td>
             <td style="padding: 12px; text-align: right; color: #1a365d;">
               {{ formatCurrency(category.baseAmount) }}
@@ -341,7 +344,8 @@
 // Props: budgetTitle, badges, narrative, totalRevenue, totalSpending, surplus, sentimentScores, includeFullBreakdown, budget, formatCurrency, formatPercentageChange
 import { getSentimentEmoji, getSentimentLabel } from '@/domains/sentiment/utils/computeSentimentScores';
 import { computed, getCurrentInstance } from 'vue';
-import { useI18n } from '@/i18n';
+import { useI18n, getCategoryName } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 const props = defineProps({
   budgetTitle: { type: String, default: '' },
@@ -357,7 +361,13 @@ const props = defineProps({
   formatPercentageChange: { type: Function, default: (val) => `${val.toFixed(1)}%` }
 })
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const spendingLabel = (category) => {
+  const translated = getCategoryName(category.id, 'spending');
+  if (translated) return translated;
+  if (locale.value === 'fr') return category.displayNameFr || category.displayNameEn || category.name;
+  return category.displayNameEn || category.displayNameFr || category.name;
+};
 const instance = getCurrentInstance();
 const globalT = instance?.appContext?.config?.globalProperties?.$t || t;
 

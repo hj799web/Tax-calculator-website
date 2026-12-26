@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "status": "Budget 2026 Annex 1 published reference outlook; not a Fiscal Insights prediction",
+  "retrievedOn": "2026-12-21",
+  "fiscalVintage": "2026-11-06",
+  "forecastVintage": "2026-11-05",
+  "source": {
+    "budgetAnnex": "https://www.budget.canada.ca/2026/report-rapport/anx1-en.html",
+    "tables": {
+      "macro": "A1.2, A1.12",
+      "fiscal": "A1.8, A1.9, A1.10",
+      "scenarios": "A1.12, Charts A1.5 and A1.6",
+      "shocks": "A1.16, A1.17, A1.18"
+    },
+    "frt": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html",
+    "annualGDP": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610069901",
+    "quarterlyGDP": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
+    "gdpConvention": "https://library-biblio.parl.ca/staticfiles/PublicWebsite/Home/ResearchPublications/HillStudies/PDF/2016-23-E.pdf#page=13",
+    "pboOctober": "https://www.pbo-dpb.ca/en/publications/RP-2627-011-S--economic-fiscal-outlook-october-2026--perspectives-economiques-financieres-octobre-2026",
+    "pboBudgetReview": "https://www.pbo-dpb.ca/en/publications/NT-2627-018-S--pbo-assessment-budget-2026-economic-fiscal-track--evaluation-budget-2026-bdpb-profil-evolution-economique-financiere"
+  },
+  "unitNotes": "Forecast money CAD billions at published precision (usually 0.1B; nominal GDP rounded to 1B); historical money CAD millions. Rates and ratios in percent. Fiscal-year ending key 2027 denotes 2026\u201327; GDP denominator is calendar 2026. Macro assumptions are calendar-year annual averages, not fiscal-year or end-period rates.",
+  "historical": [
+    {
+      "fiscalYearEnd": 2022,
+      "gdpCalendarYear": 2021,
+      "nominalGdpMillions": null,
+      "closingFederalDebtMillions": 1139975,
+      "closingInterestBearingDebtMillions": 1585035,
+      "publicDebtChargesMillions": 24487,
+      "publishedDebtToGdpPercent": 45
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "gdpCalendarYear": 2022,
+      "nominalGdpMillions": null,
+      "closingFederalDebtMillions": 1173013,
+      "closingInterestBearingDebtMillions": 1616753,
+      "publicDebtChargesMillions": 34955,
+      "publishedDebtToGdpPercent": 41
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "gdpCalendarYear": 2023,
+      "nominalGdpMillions": null,
+      "closingFederalDebtMillions": 1236151,
+      "closingInterestBearingDebtMillions": 1745489,
+      "publicDebtChargesMillions": 47273,
+      "publishedDebtToGdpPercent": 41.7
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "gdpCalendarYear": 2024,
+      "nominalGdpMillions": null,
+      "closingFederalDebtMillions": 1266484,
+      "closingInterestBearingDebtMillions": 1869331,
+      "publicDebtChargesMillions": 53410,
+      "publishedDebtToGdpPercent": 40.7
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "gdpCalendarYear": 2025,
+      "nominalGdpMillions": null,
+      "closingFederalDebtMillions": 1306114,
+      "closingInterestBearingDebtMillions": 1993369,
+      "publicDebtChargesMillions": 53541,
+      "publishedDebtToGdpPercent": 40.2
+    }
+  ],
+  "historicalGDPStatus": "Published FRT debt-to-GDP ratios remain the official historical display. Exact FRT GDP denominators are not stored on the historical actuals. A later Statistics Canada GDP extract is versioned separately.",
+  "baseline": [
+    {
+      "fiscalYearEnd": 2027,
+      "calendarYear": 2026,
+      "revenue": 540.3,
+      "programExpenseExcludingActuarial": 542.7,
+      "publicDebtCharges": 60.2,
+      "netActuarialLossesGains": -0.4,
+      "totalExpense": 602.6,
+      "signedBalance": -62.3,
+      "closingFederalDebt": 1366.5,
+      "publishedDebtToGdpPercent": 39.9,
+      "revenueComponents": {
+        "personalIncomeTax": 258.7,
+        "corporateIncomeTax": 102.7,
+        "nonResidentIncomeTax": 14.8,
+        "gst": 51.5,
+        "customsDuties": 11.1,
+        "combinedOtherExciseTaxesDuties": 7.7,
+        "otherTaxes": 2.7,
+        "eiPremiums": 34.3,
+        "otherRevenueTotal": 56.9
+      },
+      "programExpenseComponents": {
+        "oldAgeSecurity": 89.4,
+        "employmentInsurance": 32.9,
+        "childrensBenefits": 31.2,
+        "canadaHealthTransfer": 57.4,
+        "canadaSocialTransfer": 17.9,
+        "equalization": 27.2,
+        "territorialFormulaFinancing": 5.8,
+        "healthAgreements": 4.3,
+        "earlyLearningChildCare": 10.3,
+        "buildCommunitiesStrongFundCommunityStream": 2.5,
+        "otherFiscalArrangementsNet": -8.5,
+        "otherTransferPaymentsIncludingPollutionReturns": 122.4,
+        "otherDirectProgramExpenses": 150
+      },
+      "derivedRoundingResiduals": {
+        "revenue": -0.1,
+        "programExpense": -0.1,
+        "expense": 0.1,
+        "balance": 0
+      },
+      "derivedDebtReconciliation": -1.914
+    },
+    {
+      "fiscalYearEnd": 2028,
+      "calendarYear": 2027,
+      "revenue": 564.2,
+      "programExpenseExcludingActuarial": 559.3,
+      "publicDebtCharges": 67.3,
+      "netActuarialLossesGains": 0.2,
+      "totalExpense": 626.8,
+      "signedBalance": -62.5,
+      "closingFederalDebt": 1429,
+      "publishedDebtToGdpPercent": 40.2,
+      "revenueComponents": {
+        "personalIncomeTax": 270.8,
+        "corporateIncomeTax": 97.1,
+        "nonResidentIncomeTax": 15,
+        "gst": 57.4,
+        "customsDuties": 13.4,
+        "combinedOtherExciseTaxesDuties": 12.9,
+        "otherTaxes": 1.9,
+        "eiPremiums": 35.5,
+        "otherRevenueTotal": 60.2
+      },
+      "programExpenseComponents": {
+        "oldAgeSecurity": 95.2,
+        "employmentInsurance": 34.3,
+        "childrensBenefits": 32.3,
+        "canadaHealthTransfer": 60.3,
+        "canadaSocialTransfer": 18.5,
+        "equalization": 28.4,
+        "territorialFormulaFinancing": 6.3,
+        "healthAgreements": 4.3,
+        "earlyLearningChildCare": 11,
+        "buildCommunitiesStrongFundCommunityStream": 2.6,
+        "otherFiscalArrangementsNet": -8.6,
+        "otherTransferPaymentsIncludingPollutionReturns": 125.7,
+        "otherDirectProgramExpenses": 149.1
+      },
+      "derivedRoundingResiduals": {
+        "revenue": 0,
+        "programExpense": -0.1,
+        "expense": 0,
+        "balance": 0.1
+      },
+      "derivedDebtReconciliation": 0
+    },
+    {
+      "fiscalYearEnd": 2029,
+      "calendarYear": 2028,
+      "revenue": 581.5,
+      "programExpenseExcludingActuarial": 568.3,
+      "publicDebtCharges": 73.8,
+      "netActuarialLossesGains": -3,
+      "totalExpense": 639.1,
+      "signedBalance": -57.6,
+      "closingFederalDebt": 1486.6,
+      "publishedDebtToGdpPercent": 40.4,
+      "revenueComponents": {
+        "personalIncomeTax": 283.7,
+        "corporateIncomeTax": 97.1,
+        "nonResidentIncomeTax": 15.3,
+        "gst": 59.4,
+        "customsDuties": 8.1,
+        "combinedOtherExciseTaxesDuties": 13,
+        "otherTaxes": 2.1,
+        "eiPremiums": 36.7,
+        "otherRevenueTotal": 66.1
+      },
+      "programExpenseComponents": {
+        "oldAgeSecurity": 99.9,
+        "employmentInsurance": 32.9,
+        "childrensBenefits": 33.5,
+        "canadaHealthTransfer": 62.9,
+        "canadaSocialTransfer": 19,
+        "equalization": 29.6,
+        "territorialFormulaFinancing": 6.7,
+        "healthAgreements": 2.5,
+        "earlyLearningChildCare": 8.2,
+        "buildCommunitiesStrongFundCommunityStream": 2.6,
+        "otherFiscalArrangementsNet": -9,
+        "otherTransferPaymentsIncludingPollutionReturns": 128.6,
+        "otherDirectProgramExpenses": 150.8
+      },
+      "derivedRoundingResiduals": {
+        "revenue": 0,
+        "programExpense": 0.1,
+        "expense": 0,
+        "balance": 0
+      },
+      "derivedDebtReconciliation": 0
+    },
+    {
+      "fiscalYearEnd": 2030,
+      "calendarYear": 2029,
+      "revenue": 607.7,
+      "programExpenseExcludingActuarial": 586.3,
+      "publicDebtCharges": 78.4,
+      "netActuarialLossesGains": -3.6,
+      "totalExpense": 661.1,
+      "signedBalance": -53.4,
+      "closingFederalDebt": 1540.1,
+      "publishedDebtToGdpPercent": 40.3,
+      "revenueComponents": {
+        "personalIncomeTax": 297,
+        "corporateIncomeTax": 100.6,
+        "nonResidentIncomeTax": 15.5,
+        "gst": 62.1,
+        "customsDuties": 8.4,
+        "combinedOtherExciseTaxesDuties": 13,
+        "otherTaxes": 2.1,
+        "eiPremiums": 38.2,
+        "otherRevenueTotal": 70.8
+      },
+      "programExpenseComponents": {
+        "oldAgeSecurity": 104.8,
+        "employmentInsurance": 33.9,
+        "childrensBenefits": 34.6,
+        "canadaHealthTransfer": 65.2,
+        "canadaSocialTransfer": 19.6,
+        "equalization": 30.7,
+        "territorialFormulaFinancing": 7,
+        "healthAgreements": 2.5,
+        "earlyLearningChildCare": 8.5,
+        "buildCommunitiesStrongFundCommunityStream": 2.7,
+        "otherFiscalArrangementsNet": -9.4,
+        "otherTransferPaymentsIncludingPollutionReturns": 129.6,
+        "otherDirectProgramExpenses": 156.6
+      },
+      "derivedRoundingResiduals": {
+        "revenue": 0,
+        "programExpense": 0,
+        "expense": 0,
+        "balance": 0
+      },
+      "derivedDebtReconciliation": 0.1
+    },
+    {
+      "fiscalYearEnd": 2031,
+      "calendarYear": 2030,
+      "revenue": 629.1,
+      "programExpenseExcludingActuarial": 600.2,
+      "publicDebtCharges": 85.5,
+      "netActuarialLossesGains": -3.7,
+      "totalExpense": 682.1,
+      "signedBalance": -52.9,
+      "closingFederalDebt": 1593,
+      "publishedDebtToGdpPercent": 40.1,
+      "revenueComponents": {
+        "personalIncomeTax": 309.3,
+        "corporateIncomeTax": 100.2,
+        "nonResidentIncomeTax": 15.8,
+        "gst": 65.1,
+        "customsDuties": 8.7,
+        "combinedOtherExciseTaxesDuties": 13.1,
+        "otherTaxes": 2.1,
+        "eiPremiums": 39.7,
+        "otherRevenueTotal": 75.2
+      },
+      "programExpenseComponents": {
+        "oldAgeSecurity": 109.5,
+        "employmentInsurance": 35,
+        "childrensBenefits": 35.7,
+        "canadaHealthTransfer": 67.7,
+        "canadaSocialTransfer": 20.2,
+        "equalization": 31.9,
+        "territorialFormulaFinancing": 7.2,
+        "healthAgreements": 2.5,
+        "earlyLearningChildCare": 8.8,
+        "buildCommunitiesStrongFundCommunityStream": 2.8,
+        "otherFiscalArrangementsNet": -9.8,
+        "otherTransferPaymentsIncludingPollutionReturns": 129.2,
+        "otherDirectProgramExpenses": 159.5
+      },
+      "derivedRoundingResiduals": {
+        "revenue": -0.1,
+        "programExpense": 0,
+        "expense": 0.1,
+        "balance": 0.1
+      },
+      "derivedDebtReconciliation": 0
+    }
+  ],
+  "scenarios": {
+    "reference": [
+      {
+        "calendarYear": 2026,
+        "fiscalYearEnd": 2027,
+        "realGdpGrowth": 1,
+        "gdpInflation": 4.6,
+        "nominalGdpGrowth": 5.6,
+        "nominalGdp": 3427,
+        "cpiInflation": 2.8,
+        "treasuryBill3Month": 2.3,
+        "governmentBond10Year": 3.6,
+        "unemployment": 6.6,
+        "deficit": 62.3,
+        "debtToGdp": 39.9
+      },
+      {
+        "calendarYear": 2027,
+        "fiscalYearEnd": 2028,
+        "realGdpGrowth": 1.7,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 3.7,
+        "nominalGdp": 3552,
+        "cpiInflation": 2.2,
+        "treasuryBill3Month": 2.6,
+        "governmentBond10Year": 3.8,
+        "unemployment": 6.2,
+        "deficit": 62.5,
+        "debtToGdp": 40.2
+      },
+      {
+        "calendarYear": 2028,
+        "fiscalYearEnd": 2029,
+        "realGdpGrowth": 2,
+        "gdpInflation": 1.6,
+        "nominalGdpGrowth": 3.6,
+        "nominalGdp": 3681,
+        "cpiInflation": 1.9,
+        "treasuryBill3Month": 2.7,
+        "governmentBond10Year": 3.7,
+        "unemployment": 5.9,
+        "deficit": 57.6,
+        "debtToGdp": 40.4
+      },
+      {
+        "calendarYear": 2029,
+        "fiscalYearEnd": 2030,
+        "realGdpGrowth": 2,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 3.9,
+        "nominalGdp": 3826,
+        "cpiInflation": 2,
+        "treasuryBill3Month": 2.7,
+        "governmentBond10Year": 3.6,
+        "unemployment": 5.9,
+        "deficit": 53.4,
+        "debtToGdp": 40.3
+      },
+      {
+        "calendarYear": 2030,
+        "fiscalYearEnd": 2031,
+        "realGdpGrowth": 1.9,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 3.9,
+        "nominalGdp": 3975,
+        "cpiInflation": 2,
+        "treasuryBill3Month": 2.7,
+        "governmentBond10Year": 3.7,
+        "unemployment": 5.8,
+        "deficit": 52.9,
+        "debtToGdp": 40.1
+      }
+    ],
+    "higherInvestment": [
+      {
+        "calendarYear": 2026,
+        "fiscalYearEnd": 2027,
+        "realGdpGrowth": 1,
+        "gdpInflation": 4.6,
+        "nominalGdpGrowth": 5.6,
+        "nominalGdp": 3428,
+        "cpiInflation": 2.8,
+        "treasuryBill3Month": 2.3,
+        "governmentBond10Year": 3.6,
+        "unemployment": 6.5,
+        "deficit": 62.1,
+        "debtToGdp": 39.9
+      },
+      {
+        "calendarYear": 2027,
+        "fiscalYearEnd": 2028,
+        "realGdpGrowth": 2,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 4,
+        "nominalGdp": 3565,
+        "cpiInflation": 2.2,
+        "treasuryBill3Month": 2.8,
+        "governmentBond10Year": 3.9,
+        "unemployment": 6.1,
+        "deficit": 61.4,
+        "debtToGdp": 40
+      },
+      {
+        "calendarYear": 2028,
+        "fiscalYearEnd": 2029,
+        "realGdpGrowth": 2.3,
+        "gdpInflation": 1.7,
+        "nominalGdpGrowth": 4,
+        "nominalGdp": 3707,
+        "cpiInflation": 1.9,
+        "treasuryBill3Month": 2.9,
+        "governmentBond10Year": 3.8,
+        "unemployment": 5.8,
+        "deficit": 54.9,
+        "debtToGdp": 40
+      },
+      {
+        "calendarYear": 2029,
+        "fiscalYearEnd": 2030,
+        "realGdpGrowth": 2.3,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 4.2,
+        "nominalGdp": 3864,
+        "cpiInflation": 2,
+        "treasuryBill3Month": 2.9,
+        "governmentBond10Year": 3.8,
+        "unemployment": 5.8,
+        "deficit": 49,
+        "debtToGdp": 39.6
+      },
+      {
+        "calendarYear": 2030,
+        "fiscalYearEnd": 2031,
+        "realGdpGrowth": 2.2,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 4.2,
+        "nominalGdp": 4026,
+        "cpiInflation": 2,
+        "treasuryBill3Month": 2.9,
+        "governmentBond10Year": 3.8,
+        "unemployment": 5.7,
+        "deficit": 46.3,
+        "debtToGdp": 39.2
+      }
+    ],
+    "globalSupplyDisruptions": [
+      {
+        "calendarYear": 2026,
+        "fiscalYearEnd": 2027,
+        "realGdpGrowth": 0.9,
+        "gdpInflation": 4.7,
+        "nominalGdpGrowth": 5.6,
+        "nominalGdp": 3428,
+        "cpiInflation": 2.9,
+        "treasuryBill3Month": 2.3,
+        "governmentBond10Year": 3.7,
+        "unemployment": 6.6,
+        "deficit": 62.4,
+        "debtToGdp": 39.9
+      },
+      {
+        "calendarYear": 2027,
+        "fiscalYearEnd": 2028,
+        "realGdpGrowth": 1,
+        "gdpInflation": 2.4,
+        "nominalGdpGrowth": 3.4,
+        "nominalGdp": 3544,
+        "cpiInflation": 2.5,
+        "treasuryBill3Month": 2.7,
+        "governmentBond10Year": 4.1,
+        "unemployment": 6.6,
+        "deficit": 66.1,
+        "debtToGdp": 40.4
+      },
+      {
+        "calendarYear": 2028,
+        "fiscalYearEnd": 2029,
+        "realGdpGrowth": 2.1,
+        "gdpInflation": 1.4,
+        "nominalGdpGrowth": 3.5,
+        "nominalGdp": 3669,
+        "cpiInflation": 1.9,
+        "treasuryBill3Month": 2.6,
+        "governmentBond10Year": 3.9,
+        "unemployment": 6.2,
+        "deficit": 60.4,
+        "debtToGdp": 40.7
+      },
+      {
+        "calendarYear": 2029,
+        "fiscalYearEnd": 2030,
+        "realGdpGrowth": 2.3,
+        "gdpInflation": 1.7,
+        "nominalGdpGrowth": 4,
+        "nominalGdp": 3815,
+        "cpiInflation": 1.9,
+        "treasuryBill3Month": 2.6,
+        "governmentBond10Year": 3.7,
+        "unemployment": 5.9,
+        "deficit": 55.7,
+        "debtToGdp": 40.6
+      },
+      {
+        "calendarYear": 2030,
+        "fiscalYearEnd": 2031,
+        "realGdpGrowth": 2,
+        "gdpInflation": 1.9,
+        "nominalGdpGrowth": 3.9,
+        "nominalGdp": 3965,
+        "cpiInflation": 2,
+        "treasuryBill3Month": 2.7,
+        "governmentBond10Year": 3.7,
+        "unemployment": 5.8,
+        "deficit": 55.1,
+        "debtToGdp": 40.5
+      }
+    ]
+  },
+  "publishedSensitivity": {
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "unit": "CAD billions relative to Budget 2026 reference; signed change",
+    "lowerRealGdpGrowthOneYearOnePercentagePoint": {
+      "personalIncomeTax": [
+        -3.2,
+        -3.3,
+        -3.6
+      ],
+      "corporateIncomeTax": [
+        -0.9,
+        -1.2,
+        -1.3
+      ],
+      "gst": [
+        -0.5,
+        -0.6,
+        -0.6
+      ],
+      "otherTax": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "eiPremiums": [
+        0.3,
+        1.2,
+        1.2
+      ],
+      "otherRevenue": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "totalRevenue": [
+        -4.6,
+        -4.2,
+        -4.7
+      ],
+      "oldAgeSecurity": [
+        0,
+        0,
+        0
+      ],
+      "eiBenefits": [
+        1.2,
+        1.3,
+        1.4
+      ],
+      "childBenefit": [
+        0,
+        0.2,
+        0.2
+      ],
+      "otherProgramExpense": [
+        -0.3,
+        0,
+        -0.6
+      ],
+      "publicDebtCharges": [
+        0.1,
+        0.3,
+        0.7
+      ],
+      "totalExpense": [
+        0.9,
+        1.7,
+        1.7
+      ],
+      "signedBalance": [
+        -5.6,
+        -5.9,
+        -6.4
+      ]
+    },
+    "lowerGdpInflationOneYearOnePercentagePoint": {
+      "personalIncomeTax": [
+        -3.1,
+        -2.9,
+        -2.7
+      ],
+      "corporateIncomeTax": [
+        -0.9,
+        -1.2,
+        -1.3
+      ],
+      "gst": [
+        -0.6,
+        -0.6,
+        -0.6
+      ],
+      "otherTax": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "eiPremiums": [
+        0,
+        -0.1,
+        -0.2
+      ],
+      "otherRevenue": [
+        -0.3,
+        -0.3,
+        -0.3
+      ],
+      "totalRevenue": [
+        -5.1,
+        -5.2,
+        -5.4
+      ],
+      "oldAgeSecurity": [
+        -0.6,
+        -1,
+        -1.1
+      ],
+      "eiBenefits": [
+        -0.1,
+        -0.2,
+        -0.3
+      ],
+      "childBenefit": [
+        0,
+        -0.2,
+        -0.4
+      ],
+      "otherProgramExpense": [
+        -1.3,
+        -1.1,
+        -2.6
+      ],
+      "publicDebtCharges": [
+        -0.6,
+        0.1,
+        0.1
+      ],
+      "totalExpense": [
+        -2.6,
+        -2.4,
+        -4.3
+      ],
+      "signedBalance": [
+        -2.4,
+        -2.9,
+        -1.1
+      ]
+    },
+    "higherAllInterestRatesSustained100BasisPoints": {
+      "totalRevenue": [
+        3.1,
+        4.4,
+        6.8
+      ],
+      "totalExpense": [
+        7.2,
+        10,
+        14.7
+      ],
+      "signedBalance": [
+        -4.1,
+        -5.6,
+        -7.9
+      ]
+    }
+  },
+  "pboIndependentComparison": {
+    "vintage": "2026-10",
+    "scope": "Pre-Budget 2026 policy assumptions; not interchangeable with November reference.",
+    "deficit2026_27": 63.3,
+    "deficit2030_31": 67.8,
+    "closingDebtToGdp2026_27": 40.8,
+    "closingDebtToGdp2030_31": 42.6,
+    "realGrowth2026": 0.9,
+    "realGrowth2027": 1.5,
+    "nominalGrowth2026": 5.6,
+    "nominalGrowth2027": 3.4
+  },
+  "independence": "Independently transcribed from Budget 2026 Annex 1 and FRT 2026; not loaded from the application dataset."
+}

@@ -382,7 +382,7 @@ export const applyUserPrioritiesToBudget = (store, weights, options = {}) => {
     // Rollback: reset to initial state if possible
     if (typeof store.resetBudget === 'function') {
       console.warn('[userPriorities] Rolling back changes');
-      store.resetBudget();
+      store.resetBudget({ replaceExisting: true });
     }
   } finally {
     if (beginBatch && typeof store.completeBatchUpdate === 'function') {
