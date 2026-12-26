@@ -172,3 +172,47 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   expect(budgetAfter).toBe(budgetBefore);
   expect(projectionAfter).toBe(projectionBefore);
 });
+
+test('research preview cannot modify edited simulator inputs or projection plans', async ({ page }) => {
+  await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+
+  await page.getByRole('tab', { name: 'Spending', exact: true }).click();
+  const slider = page.locator('#spending-oldAgeSecurity');
+  await expect(slider).toHaveValue('100');
+  await slider.press('PageDown');
+  await expect(slider).toHaveValue('80');
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('budget-simulator-state'))
+      ?.data.spendingCategories.majorTransfersToPersons.children.oldAgeSecurity.adjustmentFactor
+  )).toBe(0.8);
+
+  await page.getByRole('tab', { name: 'Projections', exact: true }).click();
+  await page.locator('.reference-projections select').nth(1).selectOption('annual');
+  await page.locator('.reference-projections input[type="number"]').fill('10');
+  await page.getByRole('button', { name: 'Apply change' }).click();
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  const budgetBefore = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+  const projectionBefore = await page.evaluate(() => localStorage.getItem('budget-projection-plan'));
+
+  await openExplorer(page);
+  await page.locator('[data-testid="series-select"]').selectOption('headline.signedBalance');
+  await page.locator('[data-testid="measure-select"]').selectOption('pctGdp');
+  await page.locator('[data-testid="start-year"]').selectOption('1997');
+  await page.locator('[data-testid="end-year"]').selectOption('1998');
+  await page.locator('[data-testid="csv-export"]').click();
+
+  expect(await page.evaluate(() => localStorage.getItem('budget-simulator-state'))).toBe(budgetBefore);
+  expect(await page.evaluate(() => localStorage.getItem('budget-projection-plan'))).toBe(projectionBefore);
+
+  await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
+  const tourSkip = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
+  if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
+  await page.getByRole('tab', { name: 'Spending', exact: true }).click();
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
+  await page.getByRole('tab', { name: 'Projections', exact: true }).click();
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+  expect(await page.evaluate(() => localStorage.getItem('budget-simulator-state'))).toBe(budgetBefore);
+  expect(await page.evaluate(() => localStorage.getItem('budget-projection-plan'))).toBe(projectionBefore);
+});
