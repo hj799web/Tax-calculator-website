@@ -21,6 +21,12 @@
       "status": "available",
       "dataset": "pbo-2025-catalog-expanded.json",
       "pilotDataset": "pbo-2025-catalog-pilot.json",
+      "moneyUnit": "nominal CAD millions",
+      "originalBaseline": "Original 2025 EPC baseline for transcribed estimates",
+      "originalBaselineFr": "Scénario de référence original de la PCE 2025 pour les estimations transcrites",
+      "defaultAnalysisId": "EL-45-1078606-P",
+      "defaultLeftId": "EL-45-1024567-P",
+      "defaultRightId": "EL-45-1027764-P",
       "note": "Expanded research catalog is the primary source. The original pilot is retained as provenance."
     }
   ]

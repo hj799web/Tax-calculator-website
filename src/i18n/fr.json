@@ -3134,6 +3134,19 @@
     "no": "Non",
     "pbo": "Bureau du directeur parlementaire du budget",
     "frenchSourceNote": "Les libellés et résumés français sont des traductions d’interface de paraphrases de recherche. Les titres officiels français du DPB et le texte officiel des évaluations n’ont pas été transcrits.",
+    "extraction": {
+      "pdfTextAndScreenshot": "Texte du PDF et capture de la première page vérifiés",
+      "pdfTextScreenshotFailed": "Texte du PDF vérifié; la récupération de la capture de la première page a échoué",
+      "pdfTextScreenshotUnavailable": "Texte du PDF vérifié; capture d’écran non disponible",
+      "pdfTableAndScreenshot": "Texte du tableau PDF et capture d’écran vérifiés",
+      "extractionPending": "Extraction financière en attente"
+    },
+    "idStatus": {
+      "indexSearchIdentified": "Repéré dans l’index ou par recherche; la page individuelle doit encore être vérifiée avant publication",
+      "pdfTitleMatched": "Titre, date et identifiant du PDF concordants; parti tiré de l’index officiel",
+      "officialIndexChecked": "Lien de l’index officiel et page de destination vérifiés",
+      "officialIndexUnavailable": "Cible du lien de l’index officiel; récupération de la page non disponible à la première tentative"
+    },
     "analysis": {
       "select": "Choisir une proposition"
     },
@@ -3143,6 +3156,11 @@
       "publishedOn": "Date de publication",
       "sourceLink": "Lien vers la source originale",
       "policy": "Description et paramètres de la proposition",
+      "translatedResearchSummary": "Résumé de recherche traduit. Ce texte n’est pas le texte officiel du DPB.",
+      "costingPeriodLabel": "Période d’évaluation",
+      "policyDatesNotInferred": "Les dates de mise en œuvre de la politique sont indiquées seulement lorsqu’elles sont documentées dans la description de la proposition. Les dates manquantes ne sont pas déduites.",
+      "moneyUnit": "Unités monétaires",
+      "documentPage": "Page originale du document du DPB",
       "schedule": "Calendrier de mise en œuvre",
       "costingPeriod": "Période d’évaluation de {start} à {end}",
       "methodology": "Méthodologie d’estimation",
@@ -3192,6 +3210,11 @@
       "right": "Deuxième proposition",
       "suggested": "Comparaisons connexes",
       "methodNote": "Les différences méthodologiques, l’incertitude et les résultats documentés sont indiqués pour chaque proposition. Les échelles des graphiques sont communes.",
+      "sameProposal": "La même proposition est choisie des deux côtés. Il ne s’agit pas d’une comparaison de deux mesures différentes.",
+      "neitherCosted": "Aucune des propositions choisies n’a de données financières. Les estimations annuelles et cumulatives ne sont pas disponibles.",
+      "partialCosting": "Une seule proposition choisie a des données financières. L’autre colonne demeure non disponible et les estimations ne sont pas traitées comme une comparaison complète.",
+      "basisDiffers": "Les propositions choisies n’ont pas la même base comptable consignée. Les estimations ne sont pas traitées comme directement comparables.",
+      "cashNotCompared": "La comparaison utilise les estimations publiées principales. Les estimations de caisse présentées séparément ne sont pas combinées aux estimations d’exercice.",
       "pairs": {
         "pit-reductions": "Réductions d’impôt sur le revenu libérale et conservatrice",
         "housing-gst": "Remboursements de TPS sur le logement libéral et conservateur",

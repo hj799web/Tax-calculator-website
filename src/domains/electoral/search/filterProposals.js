@@ -1,9 +1,19 @@
+import { localizedResearch } from '../localization/researchSummaries.js'
+
+export function normalizeSearchText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+}
+
 export function filterProposals(records, filters = {}) {
-  const keyword = String(filters.keyword || '').trim().toLowerCase()
+  const keyword = normalizeSearchText(filters.keyword).trim()
   const party = filters.party || ''
   const topic = filters.topic || ''
   const status = filters.status || ''
   const financial = filters.financial || ''
+  const locale = filters.locale || 'en'
 
   return records.filter((record) => {
     if (party && record.party !== party) return false
@@ -12,17 +22,22 @@ export function filterProposals(records, filters = {}) {
     if (financial === 'available' && !record.costing) return false
     if (financial === 'pending' && record.costing) return false
     if (!keyword) return true
-    const haystack = [
+
+    const english = localizedResearch(record, 'en')
+    const localized = localizedResearch(record, locale)
+    const haystack = normalizeSearchText([
       record.label,
-      record.labelFr,
+      english.label,
+      english.policy,
+      localized.label,
+      localized.policy,
       record.sourceId,
       record.party,
       record.topic,
       record.costing?.policy,
-      record.costing?.policyFr,
       record.implementationStatus,
       record.implementationStatusUi,
-    ].filter(Boolean).join(' ').toLowerCase()
+    ].filter(Boolean).join(' '))
     return haystack.includes(keyword)
   })
 }

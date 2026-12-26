@@ -3,9 +3,6 @@ export const SIGN_CONVENTIONS = {
   budgetaryImpact: 'budgetaryImpact',
 }
 
-export const COSTING_YEARS = [2026, 2027, 2028, 2029, 2030]
-export const MONEY_UNIT = 'nominal CAD millions'
-
 /**
  * Source amounts use the PBO cost convention:
  * positive cost worsens the budgetary balance; negative cost improves it.

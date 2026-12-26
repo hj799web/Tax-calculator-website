@@ -142,6 +142,94 @@ test('French interface and mobile layout remain usable', async ({ page }) => {
   await expect(page.getByLabel('Choisir une proposition')).toBeVisible();
 });
 
+test('French keyword search is accent-insensitive and keeps English and document-ID search', async ({ page }) => {
+  await openExplorer(page);
+  await page.getByRole('button', { name: 'French' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Explorateur de données électorales' })).toBeVisible();
+  await page.getByLabel('Recherche par mot-clé').fill('ile-du-prince-edouard');
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(2);
+  await page.getByLabel('Recherche par mot-clé').fill('défense');
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await page.getByLabel('Recherche par mot-clé').fill('defence');
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await page.getByLabel('Recherche par mot-clé').fill('EL-45-1048889-P');
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+});
+
+test('analysis separates units, baseline, costing period and missing PDF links', async ({ page }) => {
+  await openExplorer(page);
+  await page.getByRole('tab', { name: 'Policy analysis' }).click();
+  await page.getByLabel('Select a proposal').selectOption('EL-45-1049828-P');
+  await expect(page.locator('.electoral-analysis')).toContainText('Monetary units');
+  await expect(page.locator('.electoral-analysis')).toContainText('nominal CAD millions');
+  await expect(page.locator('.electoral-analysis')).toContainText('Original costing baseline');
+  await expect(page.locator('.electoral-analysis')).toContainText('Original 2025 EPC baseline for transcribed estimates');
+  await expect(page.locator('.electoral-analysis')).toContainText('Costing period');
+  await expect(page.locator('.electoral-analysis')).toContainText('Missing dates are not inferred');
+  await expect(page.locator('.electoral-analysis')).toContainText('Accounting basis not recorded in the extracted record');
+  await expect(page.getByRole('link', { name: 'Original costing PDF' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Original PBO document page' })).toHaveAttribute('href', /EL-45-1049828-P/);
+  await expect(page.locator('.electoral-analysis')).toContainText('PDF text checked; screenshot unavailable');
+
+  await page.getByRole('button', { name: 'French' }).click();
+  await expect(page.locator('.electoral-analysis')).toContainText('Résumé de recherche traduit');
+  await expect(page.locator('.electoral-analysis')).toContainText('Texte du PDF vérifié; capture d’écran non disponible');
+  await expect(page.locator('.electoral-analysis')).toContainText('Scénario de référence original de la PCE 2025');
+});
+
+test('comparison handles self-selection, missing costings and accounting basis', async ({ page }) => {
+  await openExplorer(page);
+  await page.getByRole('tab', { name: 'Side-by-side comparison' }).click();
+  await page.getByLabel('First proposal').selectOption('EL-45-1048493-P');
+  await page.getByLabel('Second proposal').selectOption('EL-45-1048493-P');
+  await expect(page.getByText('The same proposal is selected on both sides.')).toBeVisible();
+  await expect(page.getByText('Neither selected proposal has financial data.')).toBeVisible();
+  await expect(page.locator('.electoral-compare-card')).toHaveCount(2);
+  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toHaveCount(0);
+
+  await page.getByLabel('Second proposal').selectOption('EL-45-1027837-P');
+  await expect(page.getByText('Neither selected proposal has financial data.')).toBeVisible();
+
+  await page.getByLabel('Second proposal').selectOption('EL-45-1048889-P');
+  await expect(page.getByText('Only one selected proposal has financial data.')).toBeVisible();
+  await expect(page.locator('.electoral-compare-card').nth(0)).toContainText('Unavailable');
+  await expect(page.locator('.electoral-compare-card').nth(1)).toContainText('Accrual');
+  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toContainText('Unavailable');
+
+  await page.getByRole('button', { name: 'Liberal and Conservative income tax reductions' }).click();
+  await expect(page.locator('.electoral-compare-card').nth(0)).toContainText('Accounting basis');
+  await expect(page.locator('.electoral-compare-card').nth(1)).toContainText('Accounting basis');
+  await expect(page.getByText('Separately reported cash estimates are not mixed with accrual estimates.')).toHaveCount(0);
+
+  await page.getByLabel('First proposal').selectOption('EL-45-1048889-P');
+  await page.getByLabel('Second proposal').selectOption('EL-45-1024567-P');
+  await expect(page.getByText('do not share a recorded accounting basis')).toBeVisible();
+  await expect(page.getByText('Separately reported cash estimates are not mixed with accrual estimates.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'French' }).click();
+  await expect(page.locator('.electoral-compare-card').first()).toContainText('Résumé de recherche traduit');
+});
+
+test('CSV budgetary-impact export keeps rounding identity', async ({ page }) => {
+  await openExplorer(page);
+  await page.getByLabel('Budgetary impact').check();
+  await page.getByLabel('Keyword search').fill('EL-45-1078606-P');
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export filtered CSV' }).click();
+  const download = await downloadPromise;
+  const text = require('node:fs').readFileSync(await download.path(), 'utf8');
+  const row = text.split('\n').find((line) => line.includes('EL-45-1078606-P'));
+  expect(row).toContain('budgetaryImpact');
+  const cells = row.split(',');
+  const yearStart = cells.indexOf('budgetaryImpact') + 2;
+  const annual = cells.slice(yearStart, yearStart + 5).map(Number);
+  const published = Number(cells[yearStart + 5]);
+  const rounding = Number(cells[yearStart + 6]);
+  expect(published - annual.reduce((total, value) => total + value, 0)).toBe(rounding);
+  expect(rounding).toBe(-1);
+});
+
 test('explorer does not change calculator or simulator storage', async ({ page }) => {
   await page.goto('/#/simulator', { waitUntil: 'domcontentloaded' });
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });

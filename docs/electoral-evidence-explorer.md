@@ -8,7 +8,7 @@ Batch 6F.1. Read-only archive of Parliamentary Budget Officer electoral costings
 | --- | --- |
 | Source datasets | `src/domains/electoral/data/` |
 | Election registry | `src/domains/electoral/data/election-registry.json` |
-| Schema validation | `src/domains/electoral/schema/validateCatalog.js` |
+| Schema validation | `src/domains/electoral/schema/validateCatalog.js` (`validateCatalogSchema` is generic; `validateElectionDataset` reads coverage from dataset metadata) |
 | Policy classification | `src/domains/electoral/classification/policyTopics.js` |
 | Fiscal calculations | `src/domains/electoral/fiscal/signConvention.js` |
 | Search and filtering | `src/domains/electoral/search/filterProposals.js` |
@@ -48,10 +48,11 @@ Political presets, subjective badges and sentiment scoring remain disabled.
 2. Keep annual estimates in nominal CAD millions for the original costing years. Record the published total separately from the sum of annual figures, including any rounding difference.
 3. Leave `costing` as `null` when extraction is pending. Do not insert zeros.
 4. Require `implementationEvidence.sourceUrl` for every status other than `unknown`.
-5. Register the election in `election-registry.json` with `status: "available"` and the dataset filename.
-6. Extend `loadElectionArchive` to select the catalog by election year. The archive, analysis and comparison views already key off election year and source ID.
-7. Add French interface translations for new paraphrased labels and research summaries. Do not invent official French PBO titles.
-8. Run `node src/domains/electoral/data/validate-pbo-2025-expanded.mjs` for the 2025 catalog, then the electoral unit tests.
+5. Register the election in `election-registry.json` with `status: "available"`, the dataset filename, monetary unit, original costing baseline and optional default proposal identifiers.
+6. Add the catalog to the dataset map in `repository.js`. Costing periods, source-ID form, CSV year headers and coverage counts are read from the catalog and registry metadata.
+7. Put expected coverage in the catalog `review` block so election-specific integrity checks do not require rewriting the generic schema validator.
+8. Add French interface translations for new paraphrased labels and research summaries. Do not invent official French PBO titles.
+9. Run `node src/domains/electoral/data/validate-pbo-2025-expanded.mjs` for the 2025 catalog, then the electoral unit tests.
 
 2019 and 2021 are registered as `not-imported` so later catalogs can be added without changing the route structure.
 

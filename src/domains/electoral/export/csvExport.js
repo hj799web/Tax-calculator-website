@@ -1,4 +1,4 @@
-import { MONEY_UNIT, publishedFiveYearImpact, toDisplayAmount } from '../fiscal/signConvention.js'
+import { publishedFiveYearImpact, toDisplayAmount } from '../fiscal/signConvention.js'
 
 function csvCell(value) {
   if (value === null || value === undefined) return ''
@@ -7,7 +7,27 @@ function csvCell(value) {
   return text
 }
 
-export function buildElectoralCsv(records, { convention = 'cost', electionYear = 2025 } = {}) {
+function costingYears(records, years) {
+  if (Array.isArray(years) && years.length > 0) return years
+  const fromRecord = records.find((record) => Array.isArray(record.costingPeriod))?.costingPeriod
+  return Array.isArray(fromRecord) ? fromRecord : []
+}
+
+function displayAnnual(annual, years, convention) {
+  return years.map((_, index) => {
+    if (!Array.isArray(annual) || annual[index] === undefined) return null
+    return toDisplayAmount(annual[index], convention)
+  })
+}
+
+export function buildElectoralCsv(records, {
+  convention = 'cost',
+  electionYear,
+  years,
+  moneyUnit,
+} = {}) {
+  const period = costingYears(records, years)
+  const unit = moneyUnit ?? records.find((record) => record.moneyUnit)?.moneyUnit ?? ''
   const headers = [
     'electionYear',
     'indexOrdinal',
@@ -22,18 +42,10 @@ export function buildElectoralCsv(records, { convention = 'cost', electionYear =
     'unit',
     'signConvention',
     'accountingBasis',
-    'year2026',
-    'year2027',
-    'year2028',
-    'year2029',
-    'year2030',
+    ...period.map((year) => `year${year}`),
     'publishedTotal',
     'roundingDifference',
-    'cashYear2026',
-    'cashYear2027',
-    'cashYear2028',
-    'cashYear2029',
-    'cashYear2030',
+    ...period.map((year) => `cashYear${year}`),
     'cashPublishedTotal',
     'implementationStatus',
     'implementationSourceUrl',
@@ -44,13 +56,14 @@ export function buildElectoralCsv(records, { convention = 'cost', electionYear =
 
   const rows = records.map((record) => {
     const costing = record.costing
-    const annual = costing ? costing.annual.map((value) => toDisplayAmount(value, convention)) : [null, null, null, null, null]
+    const annual = costing ? displayAnnual(costing.annual, period, convention) : period.map(() => null)
     const published = costing ? toDisplayAmount(publishedFiveYearImpact(costing), convention) : null
+    const rounding = costing ? toDisplayAmount(costing.roundingDifference, convention) : ''
     const cash = costing?.alternativeBasis
-    const cashAnnual = cash ? cash.annual.map((value) => toDisplayAmount(value, convention)) : [null, null, null, null, null]
+    const cashAnnual = cash ? displayAnnual(cash.annual, period, convention) : period.map(() => null)
     const cashTotal = cash ? toDisplayAmount(cash.total, convention) : null
     return [
-      electionYear,
+      electionYear ?? record.electionYear ?? '',
       record.indexOrdinal,
       record.party,
       record.label,
@@ -60,12 +73,12 @@ export function buildElectoralCsv(records, { convention = 'cost', electionYear =
       record.topic,
       record.classificationSource,
       costing ? 'available' : 'unavailable',
-      MONEY_UNIT,
+      unit,
       convention,
       costing?.basis || '',
       ...annual,
       published,
-      costing ? costing.roundingDifference : '',
+      rounding,
       ...cashAnnual,
       cashTotal,
       record.implementationStatusUi,

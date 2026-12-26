@@ -2477,6 +2477,19 @@
     "no": "No",
     "pbo": "Office of the Parliamentary Budget Officer",
     "frenchSourceNote": "French labels and summaries are interface translations of research paraphrases. Official French PBO titles and costing text were not transcribed.",
+    "extraction": {
+      "pdfTextAndScreenshot": "PDF text and page-one screenshot checked",
+      "pdfTextScreenshotFailed": "PDF text checked; page-one screenshot retrieval failed",
+      "pdfTextScreenshotUnavailable": "PDF text checked; screenshot unavailable",
+      "pdfTableAndScreenshot": "PDF table text and screenshot checked",
+      "extractionPending": "Financial extraction pending"
+    },
+    "idStatus": {
+      "indexSearchIdentified": "Index or search identified; individual page still requires verification before release",
+      "pdfTitleMatched": "PDF title, date and document ID matched; party from the official index",
+      "officialIndexChecked": "Official index link and destination page checked",
+      "officialIndexUnavailable": "Official index link target; page retrieval unavailable at first attempt"
+    },
     "analysis": {
       "select": "Select a proposal"
     },
@@ -2486,6 +2499,11 @@
       "publishedOn": "Publication date",
       "sourceLink": "Original source link",
       "policy": "Proposal description and parameters",
+      "translatedResearchSummary": "Translated research summary. This is not official PBO text.",
+      "costingPeriodLabel": "Costing period",
+      "policyDatesNotInferred": "Policy implementation dates are shown only when documented in the proposal description. Missing dates are not inferred.",
+      "moneyUnit": "Monetary units",
+      "documentPage": "Original PBO document page",
       "schedule": "Implementation schedule",
       "costingPeriod": "Costing period {start} to {end}",
       "methodology": "Estimation methodology",
@@ -2535,6 +2553,11 @@
       "right": "Second proposal",
       "suggested": "Related comparisons",
       "methodNote": "Methodological differences, uncertainty and documented outcomes are shown for each proposal. Chart scales are shared.",
+      "sameProposal": "The same proposal is selected on both sides. This is not a comparison of two different measures.",
+      "neitherCosted": "Neither selected proposal has financial data. Annual and cumulative estimates are unavailable.",
+      "partialCosting": "Only one selected proposal has financial data. The other column remains unavailable and the estimates are not treated as a complete comparison.",
+      "basisDiffers": "The selected proposals do not share a recorded accounting basis. The estimates are not treated as directly comparable.",
+      "cashNotCompared": "Comparison uses the primary published estimates. Separately reported cash estimates are not mixed with accrual estimates.",
       "pairs": {
         "pit-reductions": "Liberal and Conservative income tax reductions",
         "housing-gst": "Liberal and Conservative housing GST rebates",

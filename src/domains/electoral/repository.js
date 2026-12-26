@@ -3,11 +3,19 @@ import pilotCatalog from './data/pbo-2025-catalog-pilot.json'
 import electionRegistry from './data/election-registry.json'
 import { classifyProposal } from './classification/policyTopics.js'
 import { localizedResearch } from './localization/researchSummaries.js'
-import { validateExpandedCatalog } from './schema/validateCatalog.js'
+import { coverageFromCatalog, validateExpandedCatalog } from './schema/validateCatalog.js'
 import { mapImplementationStatus, validateImplementationRecord } from './status/implementationStatus.js'
+
+const DATASETS = {
+  'pbo-2025-catalog-expanded.json': expandedCatalog,
+}
 
 export function listElections() {
   return electionRegistry.elections
+}
+
+export function defaultElectionYear() {
+  return electionRegistry.elections.find((election) => election.status === 'available')?.year ?? null
 }
 
 export function getPilotCatalog() {
@@ -22,12 +30,17 @@ export function getCatalogValidation() {
   return validateExpandedCatalog(expandedCatalog)
 }
 
-function normalizeRecord(record, catalog) {
+function catalogForElection(election) {
+  if (!election?.dataset) return null
+  return DATASETS[election.dataset] || null
+}
+
+function normalizeRecord(record, catalog, election) {
   const classification = classifyProposal(record)
   const status = validateImplementationRecord(record)
   return {
     ...record,
-    electionYear: 2025,
+    electionYear: election.year,
     electionNumber: catalog.election,
     topic: classification.topic,
     classificationSource: classification.classificationSource,
@@ -36,7 +49,9 @@ function normalizeRecord(record, catalog) {
     financialAvailable: Boolean(record.costing),
     sourceInstitution: 'Office of the Parliamentary Budget Officer',
     costingPeriod: catalog.years,
-    moneyUnit: catalog.moneyUnit,
+    moneyUnit: election.moneyUnit || catalog.moneyUnit,
+    originalBaseline: election.originalBaseline || catalog.originalBaseline || null,
+    originalBaselineFr: election.originalBaselineFr || catalog.originalBaselineFr || null,
     signConventionSource: catalog.sign,
     originalIndex: catalog.originalIndex,
     sourceIndex: catalog.sourceIndex,
@@ -44,9 +59,10 @@ function normalizeRecord(record, catalog) {
   }
 }
 
-export function loadElectionArchive(year = 2025) {
+export function loadElectionArchive(year = defaultElectionYear()) {
   const election = electionRegistry.elections.find((entry) => entry.year === Number(year))
-  if (!election || election.status !== 'available') {
+  const catalog = catalogForElection(election)
+  if (!election || election.status !== 'available' || !catalog) {
     return {
       available: false,
       election: election || null,
@@ -54,23 +70,24 @@ export function loadElectionArchive(year = 2025) {
       catalog: null,
     }
   }
-  const records = expandedCatalog.records.map((record) => normalizeRecord(record, expandedCatalog))
+  const records = catalog.records.map((record) => normalizeRecord(record, catalog, election))
+  const coverage = coverageFromCatalog(catalog)
   return {
     available: true,
     election,
     records,
-    catalog: expandedCatalog,
+    catalog,
     coverage: {
-      indexed: records.length,
-      costed: records.filter((record) => record.costing).length,
-      pending: records.filter((record) => !record.costing).length,
-      visual: records.filter((record) => record.costing?.visual === true).length,
-      outcomes: records.filter((record) => record.implementationStatus !== 'unknown').length,
+      indexed: coverage.indexed,
+      costed: coverage.costed,
+      pending: coverage.pending,
+      visual: coverage.visual,
+      outcomes: coverage.outcomes,
     },
   }
 }
 
-export function findProposal(sourceId, year = 2025) {
+export function findProposal(sourceId, year = defaultElectionYear()) {
   return loadElectionArchive(year).records.find((record) => record.sourceId === sourceId) || null
 }
 

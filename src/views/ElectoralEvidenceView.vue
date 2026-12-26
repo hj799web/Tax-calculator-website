@@ -310,9 +310,17 @@
 
         <template v-if="analysisRecord.costing">
           <h3>{{ t('electoral.fields.policy') }}</h3>
+          <p
+            v-if="currentLocale === 'fr'"
+            class="electoral-notice"
+          >
+            {{ t('electoral.fields.translatedResearchSummary') }}
+          </p>
           <p>{{ localized(analysisRecord).policy }}</p>
-          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <h3>{{ t('electoral.fields.costingPeriodLabel') }}</h3>
           <p>{{ t('electoral.fields.costingPeriod', { start: analysisRecord.costingPeriod[0], end: analysisRecord.costingPeriod[analysisRecord.costingPeriod.length - 1] }) }}</p>
+          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <p>{{ t('electoral.fields.policyDatesNotInferred') }}</p>
           <h3>{{ t('electoral.fields.methodology') }}</h3>
           <p>{{ localized(analysisRecord).method }}</p>
           <h3>{{ t('electoral.fields.behaviour') }}</h3>
@@ -321,8 +329,10 @@
           <p>{{ localized(analysisRecord).uncertainty }}</p>
           <h3>{{ t('electoral.fields.accountingBasis') }}</h3>
           <p>{{ basisLabel(analysisRecord.costing) }}</p>
-          <h3>{{ t('electoral.fields.baseline') }}</h3>
+          <h3>{{ t('electoral.fields.moneyUnit') }}</h3>
           <p>{{ analysisRecord.moneyUnit }}</p>
+          <h3>{{ t('electoral.fields.baseline') }}</h3>
+          <p>{{ baselineLabel(analysisRecord) }}</p>
           <h3>{{ t('electoral.fields.publishedTotal') }}</h3>
           <p>{{ fiveYearLabel(analysisRecord) }}</p>
           <p v-if="analysisRecord.costing.roundingDifference !== 0">
@@ -374,14 +384,21 @@
             </ul>
           </div>
 
-          <p>
+          <p v-if="validPdfUrl(analysisRecord.costing.pdfUrl)">
             <a
               :href="analysisRecord.costing.pdfUrl"
               target="_blank"
               rel="noopener noreferrer"
             >{{ t('electoral.fields.pdf') }}</a>
           </p>
-          <p>{{ t('electoral.fields.extraction') }}: {{ analysisRecord.costing.status }}</p>
+          <p v-else>
+            <a
+              :href="analysisRecord.sourceUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ t('electoral.fields.documentPage') }}</a>
+          </p>
+          <p>{{ t('electoral.fields.extraction') }}: {{ extractionLabel(analysisRecord.costing.status) }}</p>
           <p>{{ t('electoral.fields.visual') }}: {{ analysisRecord.costing.visual ? t('electoral.yes') : t('electoral.no') }}</p>
         </template>
 
@@ -420,7 +437,7 @@
         <p v-else>
           {{ t('electoral.fields.noOutcomeEvidence') }}
         </p>
-        <p>{{ t('electoral.fields.idStatus') }}: {{ analysisRecord.idStatus }}</p>
+        <p>{{ t('electoral.fields.idStatus') }}: {{ idStatusLabel(analysisRecord.idStatus) }}</p>
         <p>{{ t('electoral.limitations') }}</p>
       </article>
     </section>
@@ -476,9 +493,35 @@
         v-if="leftRecord && rightRecord"
         class="electoral-compare-grid"
       >
+        <p
+          v-if="leftRecord.sourceId === rightRecord.sourceId"
+          class="electoral-notice"
+        >
+          {{ t('electoral.comparison.sameProposal') }}
+        </p>
+        <p
+          v-if="comparisonAvailability === 'neither'"
+          class="electoral-unavailable"
+          role="status"
+        >
+          {{ t('electoral.comparison.neitherCosted') }}
+        </p>
+        <p
+          v-else-if="comparisonAvailability === 'partial'"
+          class="electoral-notice"
+          role="status"
+        >
+          {{ t('electoral.comparison.partialCosting') }}
+        </p>
+        <p
+          v-if="comparisonBasisNote"
+          class="electoral-notice"
+        >
+          {{ comparisonBasisNote }}
+        </p>
         <article
-          v-for="record in [leftRecord, rightRecord]"
-          :key="record.sourceId"
+          v-for="(record, index) in [leftRecord, rightRecord]"
+          :key="`${index === 0 ? 'left' : 'right'}-${record.sourceId}`"
           class="electoral-compare-card"
         >
           <h2>{{ displayLabel(record) }}</h2>
@@ -491,11 +534,21 @@
             >{{ record.sourceId }}</a>
           </p>
           <h3>{{ t('electoral.fields.policy') }}</h3>
+          <p
+            v-if="currentLocale === 'fr' && record.costing"
+            class="electoral-notice"
+          >
+            {{ t('electoral.fields.translatedResearchSummary') }}
+          </p>
           <p>{{ record.costing ? localized(record).policy : t('electoral.unavailable') }}</p>
           <h3>{{ t('electoral.fields.eligibility') }}</h3>
           <p>{{ eligibilityText(record) }}</p>
-          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <h3>{{ t('electoral.fields.costingPeriodLabel') }}</h3>
           <p>{{ record.costing ? t('electoral.fields.costingPeriod', { start: record.costingPeriod[0], end: record.costingPeriod[record.costingPeriod.length - 1] }) : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.schedule') }}</h3>
+          <p>{{ record.costing ? t('electoral.fields.policyDatesNotInferred') : t('electoral.unavailable') }}</p>
+          <h3>{{ t('electoral.fields.accountingBasis') }}</h3>
+          <p>{{ record.costing ? basisLabel(record.costing) : t('electoral.unavailable') }}</p>
           <h3>{{ t('electoral.fields.publishedTotal') }}</h3>
           <p>{{ fiveYearLabel(record) }}</p>
           <h3>{{ t('electoral.fields.methodology') }}</h3>
@@ -508,7 +561,7 @@
       </div>
 
       <ElectoralImpactChart
-        v-if="leftRecord && rightRecord"
+        v-if="leftRecord && rightRecord && comparisonAvailability !== 'neither'"
         :years="archive.catalog.years"
         :series="comparisonSeries"
         :caption="t('electoral.chart.comparisonCaption')"
@@ -524,7 +577,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import MainNavigation from '@/components/MainNavigation.vue'
 import { useI18n } from '@/i18n'
 import ElectoralImpactChart from '@/domains/electoral/components/ElectoralImpactChart.vue'
@@ -536,29 +589,33 @@ import {
   publishedFiveYearImpact,
   toDisplayAmount,
 } from '@/domains/electoral/fiscal/signConvention.js'
-import { listElections, loadElectionArchive, localizeProposal } from '@/domains/electoral/repository.js'
+import { defaultElectionYear, listElections, loadElectionArchive, localizeProposal } from '@/domains/electoral/repository.js'
 import { filterProposals, uniqueParties, uniqueTopics } from '@/domains/electoral/search/filterProposals.js'
+import { extractionStatusKey, idStatusKey, validPdfUrl } from '@/domains/electoral/status/extractionStatus.js'
 import { IMPLEMENTATION_STATUSES } from '@/domains/electoral/status/implementationStatus.js'
 
 const { t, currentLocale, setLocale, locales } = useI18n()
 
 const views = ['archive', 'analysis', 'comparison']
 const activeView = ref('archive')
-const electionYear = ref(2025)
+const electionYear = ref(defaultElectionYear())
 const partyFilter = ref('')
 const topicFilter = ref('')
 const statusFilter = ref('')
 const financialFilter = ref('')
 const keyword = ref('')
 const convention = ref('cost')
-const analysisId = ref('EL-45-1078606-P')
-const leftId = ref('EL-45-1024567-P')
-const rightId = ref('EL-45-1027764-P')
-const suggested = SUGGESTED_COMPARISONS
+const analysisId = ref('')
+const leftId = ref('')
+const rightId = ref('')
 const statuses = IMPLEMENTATION_STATUSES
 const elections = listElections()
 
 const archive = computed(() => loadElectionArchive(electionYear.value))
+const suggested = computed(() => SUGGESTED_COMPARISONS.filter((pair) => (
+  archive.value.records.some((record) => record.sourceId === pair.leftId)
+  && archive.value.records.some((record) => record.sourceId === pair.rightId)
+)))
 const coverage = computed(() => archive.value.coverage || { indexed: 0, costed: 0, pending: 0, visual: 0, outcomes: 0 })
 const parties = computed(() => uniqueParties(archive.value.records))
 const topics = computed(() => uniqueTopics(archive.value.records))
@@ -568,11 +625,31 @@ const filteredRecords = computed(() => filterProposals(archive.value.records, {
   status: statusFilter.value,
   financial: financialFilter.value,
   keyword: keyword.value,
+  locale: currentLocale.value,
 }))
 
 const analysisRecord = computed(() => archive.value.records.find((record) => record.sourceId === analysisId.value) || archive.value.records[0] || null)
 const leftRecord = computed(() => archive.value.records.find((record) => record.sourceId === leftId.value) || null)
 const rightRecord = computed(() => archive.value.records.find((record) => record.sourceId === rightId.value) || null)
+
+function preferredId(records, preferred, fallbackIndex = 0) {
+  if (preferred && records.some((record) => record.sourceId === preferred)) return preferred
+  return records[fallbackIndex]?.sourceId || records[0]?.sourceId || ''
+}
+
+watch(() => archive.value, (next) => {
+  const records = next.records || []
+  const election = next.election || {}
+  if (!records.some((record) => record.sourceId === analysisId.value)) {
+    analysisId.value = preferredId(records, election.defaultAnalysisId)
+  }
+  if (!records.some((record) => record.sourceId === leftId.value)) {
+    leftId.value = preferredId(records, election.defaultLeftId)
+  }
+  if (!records.some((record) => record.sourceId === rightId.value)) {
+    rightId.value = preferredId(records, election.defaultRightId, 1)
+  }
+}, { immediate: true })
 
 const analysisSeries = computed(() => {
   if (!analysisRecord.value?.costing) return []
@@ -593,10 +670,34 @@ const cashSeries = computed(() => {
   }]
 })
 
-const comparisonSeries = computed(() => [leftRecord.value, rightRecord.value].map((record) => ({
-  id: record.sourceId,
+const comparisonAvailability = computed(() => {
+  const leftCosted = Boolean(leftRecord.value?.costing)
+  const rightCosted = Boolean(rightRecord.value?.costing)
+  if (!leftCosted && !rightCosted) return 'neither'
+  if (leftCosted && rightCosted) return 'both'
+  return 'partial'
+})
+
+const comparisonBasisNote = computed(() => {
+  if (!leftRecord.value || !rightRecord.value) return ''
+  const notes = []
+  const leftBasis = leftRecord.value.costing?.basis || null
+  const rightBasis = rightRecord.value.costing?.basis || null
+  if (leftRecord.value.costing && rightRecord.value.costing && leftBasis !== rightBasis) {
+    notes.push(t('electoral.comparison.basisDiffers'))
+  }
+  if (leftRecord.value.costing?.alternativeBasis || rightRecord.value.costing?.alternativeBasis) {
+    notes.push(t('electoral.comparison.cashNotCompared'))
+  }
+  return notes.join(' ')
+})
+
+const comparisonSeries = computed(() => [leftRecord.value, rightRecord.value].map((record, index) => ({
+  id: `${index === 0 ? 'left' : 'right'}-${record.sourceId}`,
   label: `${partyLabel(record.party)} — ${displayLabel(record)}`,
-  values: record.costing ? displaySeries(record.costing.annual, convention.value) : [null, null, null, null, null],
+  values: record.costing
+    ? displaySeries(record.costing.annual, convention.value)
+    : (record.costingPeriod || []).map(() => null),
 })))
 
 function localized(record) {
@@ -627,6 +728,21 @@ function basisLabel(costing) {
   return t(`electoral.basis.${costing.basis}`)
 }
 
+function baselineLabel(record) {
+  if (currentLocale.value === 'fr' && record.originalBaselineFr) return record.originalBaselineFr
+  return record.originalBaseline || t('electoral.unavailable')
+}
+
+function extractionLabel(status) {
+  const key = extractionStatusKey(status)
+  return key ? t(`electoral.extraction.${key}`) : status
+}
+
+function idStatusLabel(status) {
+  const key = idStatusKey(status)
+  return key ? t(`electoral.idStatus.${key}`) : status
+}
+
 function behaviourText(record) {
   const method = record.costing?.method || ''
   if (/behaviour|behavioral|élasticité|elasticity/i.test(method)) return localized(record).method
@@ -652,6 +768,8 @@ function exportFiltered() {
   const csv = buildElectoralCsv(filteredRecords.value, {
     convention: convention.value,
     electionYear: electionYear.value,
+    years: archive.value.catalog?.years,
+    moneyUnit: archive.value.election?.moneyUnit,
   })
   downloadCsv(`electoral-evidence-${electionYear.value}-${convention.value}.csv`, csv)
 }
@@ -779,7 +897,8 @@ a:focus {
   border: 1px solid #d9e2ec;
   padding: 1rem;
 }
-.electoral-incomplete {
+.electoral-incomplete,
+.electoral-unavailable {
   border: 1px solid #d9e2ec;
   padding: 1rem;
   background: #f5f7fa;
