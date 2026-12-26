@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "status": "Research supplement only; do not import before support for source-blank annual cells",
+  "baseCatalog": "pbo-2025-catalog-expanded.json",
+  "baseCatalogBlob": "d0fc07d41508847458ff8aa22d8fd6e61b4b8ce6",
+  "retrievedOn": "2026-12-26",
+  "years": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "sign": "positive cost worsens budgetary balance; negative cost improves it",
+  "moneyUnit": "nominal CAD millions, accrual",
+  "notes": [
+    "Null annual cells are visually confirmed blanks, not zero or missing extraction. Published totals retained; rounded sum of nonblank cells is a diagnostic only. Existing expanded catalog validator rejects null annual cells and must be revised before integration.",
+    "Conservative capital gains costing is separately verified and has identical amounts to the Liberal proposal. Preserve two distinct source documents; never add them together.",
+    "No new implementation status claims. Existing Conservative capital gains outcome evidence preserved."
+  ],
+  "records": [
+    {
+      "indexOrdinal": 12,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Public service attrition",
+      "sourceId": "EL-45-1027837-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1027837-P",
+      "idStatus": "Official PBO page and PDF document identity checked",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "governmentOperations",
+        "annual": [
+          null,
+          -60,
+          -1416,
+          -2850,
+          -4369
+        ],
+        "total": -8696,
+        "policy": "Replace two of every three departing permanent federal employees beginning July 2025, across core administration and separate agencies.",
+        "method": "EPC staff baseline and Chief Actuary departure rates; TBS compensation data, 2% annual wage growth and adjustments for unsigned agreements.",
+        "uncertainty": "Employee departure rates and compensation; excludes departure incentives and behavioural changes.",
+        "visual": true,
+        "basis": "accrual",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/3cf8b3f43ab0b115d7ddf02e4073c5e92369b62a5e5bf2b0df6206c7ac962019",
+        "status": "PDF text and page-one screenshot checked",
+        "annualCellStatus": [
+          "source_blank",
+          "reported",
+          "reported",
+          "reported",
+          "reported"
+        ],
+        "reportedCellsSumDifference": -1,
+        "roundingDifference": null,
+        "extractedOn": "2026-12-26"
+      }
+    },
+    {
+      "indexOrdinal": 13,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Higher basic personal amount for working seniors",
+      "sourceId": "EL-45-1031563-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1031563-P",
+      "idStatus": "Official PBO page and PDF document identity checked",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "personalIncomeTax",
+        "annual": [
+          null,
+          442,
+          1765,
+          1780,
+          1853
+        ],
+        "total": 5840,
+        "policy": "Up to $10,000 additional indexed basic personal amount for working individuals over 65, limited to earned income, from January 2027.",
+        "method": "SPSD/M 30.3 static estimates using EPC baseline and proposed first-bracket rate reductions; no behavioural adjustment.",
+        "uncertainty": "Tax base projections and behavioural responses.",
+        "visual": true,
+        "basis": "accrual",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/4aedc1619c7797484aec2bbdba3851b7365e4c3ad6f1a8a4ae542b80e2f6c8e3",
+        "status": "PDF text and page-one screenshot checked",
+        "annualCellStatus": [
+          "source_blank",
+          "reported",
+          "reported",
+          "reported",
+          "reported"
+        ],
+        "reportedCellsSumDifference": 0,
+        "roundingDifference": null,
+        "extractedOn": "2026-12-26"
+      }
+    },
+    {
+      "indexOrdinal": 14,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Cancel capital gains inclusion increase",
+      "sourceId": "EL-45-1031950-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1031950-P",
+      "idStatus": "Official PBO page and PDF document identity checked",
+      "implementationStatus": "matching_policy_outcome_announced_before_election",
+      "costing": {
+        "topic": "capitalGains",
+        "annual": [
+          1243,
+          2970,
+          3897,
+          4456,
+          4480
+        ],
+        "total": 17045,
+        "policy": "Keep one-half inclusion rather than the planned two-thirds rate for corporations, trusts and individual gains above $250,000 from January 2026.",
+        "method": "Compare unchanged inclusion to original EPC baseline; includes realization timing and behavioural elasticities from prior PBO analysis.",
+        "uncertainty": "Capital gains volatility, behavioural timing and allocation of tax receipts between corporations and individuals.",
+        "visual": true,
+        "components": [
+          {
+            "name": "personal income tax",
+            "annual": [
+              719,
+              690,
+              1111,
+              1398,
+              1420
+            ],
+            "total": 5338
+          },
+          {
+            "name": "corporate income tax",
+            "annual": [
+              524,
+              2280,
+              2786,
+              3058,
+              3060
+            ],
+            "total": 11706
+          }
+        ],
+        "basis": "accrual",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/22b5143f2d316c41d6b6f2dfb8648a0d1e27f74986ade5cef2459417e4c49938",
+        "status": "PDF text and page-one screenshot checked",
+        "annualCellStatus": [
+          "reported",
+          "reported",
+          "reported",
+          "reported",
+          "reported"
+        ],
+        "reportedCellsSumDifference": -1,
+        "roundingDifference": -1,
+        "extractedOn": "2026-12-26"
+      },
+      "implementationEvidence": {
+        "asOf": "2026-12-26",
+        "eventDate": "2025-03-21",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/personal-use-property.html?wbdisable=false",
+        "note": "Government announced cancellation of proposed inclusion-rate rise before election; CRA reverted to enacted one-half rate. Does not attribute decision to either party's campaign, nor establish exact equivalence of PBO proposal."
+      }
+    },
+    {
+      "indexOrdinal": 15,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "PWGSC and SSC operating reductions",
+      "sourceId": "EL-45-1032035-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1032035-P",
+      "idStatus": "Official PBO page and PDF document identity checked",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "governmentOperations",
+        "annual": [
+          -453,
+          -318,
+          -437,
+          -514,
+          -662
+        ],
+        "total": -2384,
+        "policy": "Reduce PWGS and SSC operating costs to 90% of 2024–25 levels in 2025–26 and hold nominal spending at that level.",
+        "method": "Estimates and Public Accounts operating expense baseline, projected using EPC government operating growth; savings relative to fixed target.",
+        "uncertainty": "Baseline growth, previously announced restraint and reallocations; excludes significant interdepartmental transfers.",
+        "visual": false,
+        "basis": "accrual",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/9c17eec4d4ba7c2791fe59cb3cab3ba57cb2bc2364531ff236172bbad983ef65",
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "annualCellStatus": [
+          "reported",
+          "reported",
+          "reported",
+          "reported",
+          "reported"
+        ],
+        "reportedCellsSumDifference": 0,
+        "roundingDifference": 0,
+        "extractedOn": "2026-12-26"
+      }
+    }
+  ],
+  "review": {
+    "checks": 17,
+    "additionalCostings": 4,
+    "combinedCoverage": 29,
+    "remaining": 31,
+    "additionalVisualChecks": 3
+  }
+}
