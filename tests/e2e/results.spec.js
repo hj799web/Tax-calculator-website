@@ -428,6 +428,35 @@ test('Results reset keeps ordinary behaviour when no replacement risk exists', a
   await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
 });
 
+test('legacy replace button requires confirmation and cancel keeps the preserved save', async ({ simulator: page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify({
+      version: '1.0',
+      timestamp: Date.now(),
+      data: { currentYear: 2024, revenueSources: { personalIncomeTax: { rate: 21 } } },
+    }));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  const before = await storageSnapshot(page);
+
+  await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-replace-consent')).toBeVisible();
+  await expect(page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('.legacy-replace-consent')).toHaveCount(0);
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  expect(await storageSnapshot(page)).toEqual(before);
+  expect(JSON.parse(before.budget).version).toBe('1.0');
+
+  await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the preserved legacy save' }).check();
+  await page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-state-notice')).toHaveCount(0);
+  const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(replaced.version).not.toBe('1.0');
+});
+
 test('Results reset protects a preserved legacy save until confirmation', async ({ simulator: page }) => {
   await applyProjectionEdit(page);
   await page.evaluate(() => {
@@ -447,6 +476,7 @@ test('Results reset protects a preserved legacy save until confirmation', async 
   await expect(page.locator('.reset-consent')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
   await expect(page.locator('.reset-consent')).toContainText('previous simulator model');
+  await expect(page.locator('.reset-consent')).toContainText('Resetting will replace');
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.locator('.reset-consent')).toHaveCount(0);
   await expect(page.locator('.legacy-state-notice')).toBeVisible();
@@ -465,6 +495,139 @@ test('Results reset protects a preserved legacy save until confirmation', async 
   expect(replaced.version).not.toBe('1.0');
 });
 
+test('granted reset consent cannot replace a subsequently modified budget', async ({ simulator: page }) => {
+  const { spending, baseline, edited } = await cutOldAgeSecurity(page);
+  await waitForAutosave(page);
+  await applyProjectionEdit(page);
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the current historical adjustments and any preserved legacy save' }).check();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeEnabled();
+
+  await openPanel(page, 'Spending');
+  await page.locator('#spending-oldAgeSecurity').press('PageDown');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('60');
+  await expect(spending).not.toHaveText(edited);
+  const laterEdit = await spending.innerText();
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('budget-simulator-state'))
+      ?.data.spendingCategories.majorTransfersToPersons.children.oldAgeSecurity.adjustmentFactor
+  )).toBe(0.6);
+
+  await openPanel(page, 'Results');
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toHaveCount(0);
+  await expect(page.locator('.consent-stale')).toContainText('changed after reset consent');
+  await expect(spending).toHaveText(laterEdit);
+  await openPanel(page, 'Spending');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('60');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await expect(page.locator('.reset-consent')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
+  await confirmBudgetReset(page);
+  await expect(spending).toHaveText(baseline, { timeout: 3000 });
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+});
+
+test('changing the fiscal year invalidates pending reset consent', async ({ simulator: page }) => {
+  await cutOldAgeSecurity(page);
+  await applyProjectionEdit(page);
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the current historical adjustments and any preserved legacy save' }).check();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeEnabled();
+
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('radio', { name: '2024-2025', exact: true }).click();
+  await expect(page.getByRole('radio', { name: '2024-2025', exact: true })).toBeChecked();
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toHaveCount(0);
+  await expect(page.locator('.consent-stale')).toContainText('changed after reset consent');
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(snapshot(2025).revenue);
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+});
+
+test('replacing a preserved legacy save invalidates pending reset consent', async ({ simulator: page }) => {
+  await applyProjectionEdit(page);
+  await page.evaluate(() => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify({
+      version: '1.0',
+      timestamp: Date.now(),
+      data: { currentYear: 2024, revenueSources: { personalIncomeTax: { rate: 21 } } },
+    }));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  const { spending, edited } = await cutOldAgeSecurity(page);
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the current historical adjustments and any preserved legacy save' }).check();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeEnabled();
+
+  await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the preserved legacy save' }).check();
+  await page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-state-notice')).toHaveCount(0);
+  await expect(page.locator('.reset-consent')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toHaveCount(0);
+  await expect(page.locator('.consent-stale')).toContainText('changed after reset consent');
+  await expect(spending).toHaveText(edited);
+  await openPanel(page, 'Spending');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  await openPanel(page, 'Results');
+  await page.getByRole('button', { name: 'Reset Budget' }).click();
+  await expect(page.locator('.reset-consent')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
+});
+
+test('granted legacy replacement consent cannot replace a subsequently modified budget', async ({ simulator: page }) => {
+  await applyProjectionEdit(page);
+  await page.evaluate(() => {
+    localStorage.setItem('budget-simulator-state', JSON.stringify({
+      version: '1.0',
+      timestamp: Date.now(),
+      data: { currentYear: 2024, revenueSources: { personalIncomeTax: { rate: 21 } } },
+    }));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the preserved legacy save' }).check();
+  await expect(page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' })).toBeEnabled();
+
+  await openPanel(page, 'Spending');
+  await page.locator('#spending-oldAgeSecurity').press('PageDown');
+  await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
+  await expect(page.locator('.legacy-replace-consent')).toHaveCount(0);
+  await expect(page.locator('.legacy-state-notice')).toBeVisible();
+  await expect(page.locator('.consent-stale')).toContainText('changed after replacement consent');
+  const preserved = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(preserved.version).toBe('1.0');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+
+  await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' })).toBeDisabled();
+  await page.getByRole('checkbox', { name: 'Replace the preserved legacy save' }).check();
+  await page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-state-notice')).toHaveCount(0);
+  const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(replaced.version).not.toBe('1.0');
+  await openPanel(page, 'Projections');
+  await expect(page.locator('.plan-proj-table tbody tr').first()).toContainText('Deficit $52.3B');
+});
+
 test('Results reset of modified historical inputs requires confirmation and cancel is non-mutating', async ({ simulator: page }) => {
   const { spending, baseline, edited } = await cutOldAgeSecurity(page);
   await waitForAutosave(page);
@@ -479,7 +642,7 @@ test('Results reset of modified historical inputs requires confirmation and canc
   await page.getByRole('button', { name: 'Reset Budget' }).click();
   await expect(page.locator('.reset-consent')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Confirm reset' })).toBeDisabled();
-  await expect(page.locator('.reset-consent')).toContainText('replace the current historical adjustments');
+  await expect(page.locator('.reset-consent')).toContainText('Resetting will replace the current historical adjustments');
   await expect(spending).toHaveText(edited);
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.locator('.reset-consent')).toHaveCount(0);

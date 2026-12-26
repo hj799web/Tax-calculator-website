@@ -2,7 +2,7 @@
   <div class="w-full">
     <div class="slider-labels">
       <span>{{ min }}%</span>
-      <span class="current-rate">Current: {{ displayedPercent }}%</span>
+      <span class="current-rate">{{ currentLabel }} {{ displayedPercent }}%</span>
       <span>{{ max }}%</span>
     </div>
     <input 
@@ -14,6 +14,7 @@
       :step="step" 
       class="slider"
       :disabled="disabled"
+      :aria-label="sliderLabel"
       @input="onSliderInput($event.target.value)"
     >
     <div class="input-controls">
@@ -55,6 +56,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { useI18n } from '@/i18n';
 
 const props = defineProps({
   modelValue: {
@@ -84,8 +86,19 @@ const props = defineProps({
   baseAmount: {
     type: Number,
     default: 0
+  },
+  label: {
+    type: String,
+    default: ''
   }
 });
+
+const { t } = useI18n();
+const currentLabel = computed(() => {
+  const value = t('simulator.controls.common.current');
+  return value === 'simulator.controls.common.current' ? 'Current:' : value;
+});
+const sliderLabel = computed(() => props.label || undefined);
 
 const emit = defineEmits(['update:modelValue']);
 

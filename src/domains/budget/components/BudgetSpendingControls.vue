@@ -56,6 +56,7 @@
                   <PercentageInput
                     v-if="category.adjustable !== false"
                     :id="`spending-${category.id}`"
+                    :label="localizedName(category.id, 'spending', category.name)"
                     :model-value="validSpendingFactors[category.id]"
                     :disabled="autoBalanceActive"
                     :base-amount="Math.abs(category.baseAmount)"
@@ -202,6 +203,7 @@
                           <PercentageInput
                             v-if="child.adjustable !== false"
                             :id="`spending-${child.id}`"
+                            :label="localizedName(child.id, 'spending', child.name, child)"
                             :model-value="validSpendingFactors[child.id]"
                             :disabled="autoBalanceActive"
                             :base-amount="Math.abs(child.baseAmount)"
@@ -322,6 +324,7 @@
                   <div class="gov-ops-controls">
                     <PercentageInput
                       :id="`spending-${child.id}`"
+                      :label="localizedName(child.id, 'spending.subcategories', child.name)"
                       :model-value="validSpendingFactors[child.id]"
                       :disabled="autoBalanceActive"
                       :base-amount="child.baseAmount"
@@ -413,6 +416,7 @@
                 </div>
                 <div class="tax-expenditure-controls">
                   <PercentageInput
+                    :label="localizedName(expenditure.id, 'taxExpenditures', expenditure.name)"
                     :model-value="expenditure.adjustmentFactor"
                     :min="expenditure.minAdjustment"
                     :max="expenditure.maxAdjustment"

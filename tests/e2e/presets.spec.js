@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 const { snapshot } = require('./fiscal-fixtures');
 
 const current = snapshot(2026);
@@ -37,25 +37,26 @@ test('manual tax edits remain available while sentiment is disabled', async ({ s
   await expect(page.locator('.budget-totals .revenue')).not.toHaveText(current.revenue);
 });
 
-test('S4: reducing regional sensitivity moves Ontario closer to neutral', async ({ simulator: page }) => {
-  knownIssue('S4');
+test('disabled sentiment does not expose regional scoring controls or change official actuals', async ({ simulator: page }) => {
   await openPanel(page, 'Sentiment');
-  const ontario = page.locator('.full-list li').filter({ hasText: 'Ontario' }).locator('.chip');
-  await expect(ontario).toHaveText('4.4');
-  const slider = page.getByRole('slider', { name: 'Provinces and Territories Multiplier' });
-  await expect(slider).toHaveValue('1');
-  await slider.press('Home');
-  await expect.poll(async () => Math.abs(Number(await ontario.innerText()) - 3), { timeout: 2000 }).toBeLessThan(1.4);
+  await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
+  await expect(page.locator('.full-list')).toHaveCount(0);
+  await expect(page.getByRole('slider', { name: 'Provinces and Territories Multiplier' })).toHaveCount(0);
+  await expect(page.locator('.overall-sentiment .score-value')).toHaveCount(0);
+  await expect(page.locator('.sentiment-banner')).toHaveCount(0);
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
+  await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
 });
 
-test('S5: selecting Demographics below the chart also updates radar entities', async ({ simulator: page }) => {
-  knownIssue('S5');
+test('disabled sentiment does not expose demographic radar controls', async ({ simulator: page }) => {
   await openPanel(page, 'Sentiment');
-  const demographics = page.locator('.group-tabs').getByRole('button', { name: 'Demographics' });
-  await expect(demographics).toBeVisible({ timeout: 2000 });
-  await demographics.press('Enter');
-  await expect(page.locator('.full-list:visible')).toContainText('Youth');
-  await expect(page.locator('.sentiment-details')).toContainText('Youth', { timeout: 2000 });
+  await expect(page.locator('.feature-unavailable')).toBeVisible();
+  await expect(page.locator('.group-tabs').getByRole('button', { name: 'Demographics' })).toHaveCount(0);
+  await expect(page.locator('.sentiment-details')).toHaveCount(0);
+  await expect(page.locator('.full-list:visible')).toHaveCount(0);
+  await openPanel(page, 'Revenue');
+  await expect(incomeTax(page)).toHaveValue('100');
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
 });
 
 test('resetting an educational scenario restores official actuals', async ({ simulator: page }) => {
