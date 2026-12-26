@@ -1,0 +1,152 @@
+const { test, expect } = require('@playwright/test');
+
+async function openExplorer(page) {
+  await page.goto('/#/evidence?preview=research', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Historical Evidence Explorer' })).toBeVisible();
+}
+
+test('public explorer stays behind the disabled release flag', async ({ page }) => {
+  await page.goto('/#/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Evidence Explorer' })).toHaveCount(0);
+  await page.goto('/#/evidence', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Historical explorer not released' })).toBeVisible();
+  await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+  await expect(page.getByRole('link', { name: 'View historical federal finances' })).toHaveCount(0);
+});
+
+test('research preview covers years, measures, breaks, comparison, export, and independence', async ({ page }) => {
+  await page.goto('/#/', { waitUntil: 'domcontentloaded' });
+  const taxBefore = await page.evaluate(() => localStorage.getItem('fiscalInsights.incomeYear'));
+  await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+  const budgetBefore = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+  const projectionBefore = await page.evaluate(() => localStorage.getItem('budget-projection-plan'));
+
+  await openExplorer(page);
+  await expect(page.getByRole('link', { name: 'View historical federal finances' })).toHaveCount(0);
+  await expect(page.locator('[data-testid="start-year"]')).toHaveValue('1984');
+  await expect(page.locator('[data-testid="end-year"]')).toHaveValue('2026');
+  await expect(page.locator('[data-testid="series-table"] tbody tr')).toHaveCount(43);
+  await expect(page.getByText('Stock at March 31')).toBeVisible();
+  await expect(page.getByText('Annual flow').first()).toBeVisible();
+
+  await page.locator('[data-testid="inspect-year"]').selectOption('1984');
+  await expect(page.locator('.inspect-readout')).toContainText('1983–84');
+  await page.locator('[data-testid="inspect-year"]').selectOption('2026');
+  await expect(page.locator('.inspect-readout')).toContainText('2025–26');
+
+  await page.locator('[data-testid="series-select"]').selectOption('revenue.gst');
+  await expect(page.locator('[data-testid="series-table"]')).toContainText('Not reported');
+  await expect(page.getByText('The GST and the former federal sales tax are distinct series.')).toBeVisible();
+  await expect(page.getByText('They are not historically equivalent')).toBeVisible();
+
+  await page.locator('[data-testid="series-select"]').selectOption('expense.netActuarialLosses');
+  await expect(page.getByText('Net actuarial losses are reported separately from 2008–09.')).toBeVisible();
+  await expect(page.locator('.break-list')).toContainText('not a continuation of a previously published actuarial series');
+
+  await page.locator('[data-testid="series-select"]').selectOption('transfer.governments.quebecAbatement');
+  await expect(page.locator('[data-testid="series-table"]')).toContainText('-$0.417B');
+
+  await page.locator('[data-testid="measure-select"]').selectOption('pctGdp');
+  await page.locator('[data-testid="series-select"]').selectOption('headline.revenue');
+  await expect(page.getByRole('heading', { name: 'Percentage-point change' })).toBeVisible();
+
+  await page.locator('[data-testid="measure-select"]').selectOption('shareOfTotal');
+  await page.locator('[data-testid="series-select"]').selectOption('headline.signedBalance');
+  await expect(page.getByText('This series is not a share of a revenue or expenditure total.')).toBeVisible();
+  await expect(page.locator('.headline-card').filter({ hasText: 'Budgetary balance' })).toContainText('Not reported');
+  await expect(page.locator('.headline-card').filter({ hasText: 'Closing accumulated deficit' })).toContainText('Not reported');
+  await expect(page.locator('[data-testid="series-table"] tbody tr').first()).toContainText('Not reported');
+  await expect(page.locator('[data-testid="series-table"] tbody tr').first().locator('td').nth(1)).toHaveText('Not reported');
+
+  await page.locator('[data-testid="measure-select"]').selectOption('pctGdp');
+  await page.locator('[data-testid="series-select"]').selectOption('revenue.gst');
+  await expect(page.locator('.mode-notice')).toContainText('No published GDP ratio is available for this series.');
+  await expect(page.locator('[data-testid="series-table"]')).toContainText('Not reported');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('3');
+  await expect(page.locator('[data-testid="series-methodology"]')).toContainText('No published GDP ratio is available for this series');
+
+  await page.locator('[data-testid="series-select"]').selectOption('headline.signedBalance');
+  await page.locator('[data-testid="measure-select"]').selectOption('nominal');
+  await page.locator('[data-testid="start-year"]').selectOption('1997');
+  await page.locator('[data-testid="end-year"]').selectOption('1998');
+  await expect(page.locator('[data-testid="signed-change-note"]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Absolute change' })).toBeVisible();
+
+  await page.locator('[data-testid="series-select"]').selectOption('headline.closingAccumulatedDeficit');
+  await expect(page.getByText('This comparison is for a March 31 stock.')).toBeVisible();
+
+  await page.locator('[data-testid="measure-select"]').selectOption('constant2025');
+  await expect(page.locator('[data-testid="proxy-notice"]')).toContainText('research approximation');
+
+  await page.locator('[data-testid="measure-select"]').selectOption('nominalPerResident');
+  await expect(page.locator('[data-testid="proxy-notice"]')).toBeVisible();
+  await page.locator('[data-testid="measure-select"]').selectOption('constant2025PerResident');
+  await expect(page.locator('[data-testid="proxy-notice"]')).toBeVisible();
+
+  await page.locator('[data-testid="measure-select"]').selectOption('nominal');
+  await page.locator('[data-testid="series-select"]').selectOption('headline.revenue');
+  await page.locator('[data-testid="start-year"]').selectOption('2026');
+  await page.locator('[data-testid="end-year"]').selectOption('1984');
+  await expect(page.getByRole('alert')).toContainText('comparison period is not valid');
+
+  await page.locator('[data-testid="reset-filters"]').click();
+  await expect(page.locator('[data-testid="start-year"]')).toHaveValue('1984');
+  await expect(page.locator('[data-testid="end-year"]')).toHaveValue('2026');
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('[data-testid="csv-export"]').click();
+  const download = await downloadPromise;
+  const csvPath = await download.path();
+  const fs = require('node:fs');
+  const csv = fs.readFileSync(csvPath, 'utf8');
+  expect(csv).toContain('source_vintage: 2026-11-06');
+  expect(csv).toContain('units: CAD millions, nominal');
+  expect(csv).toContain('Blank cells are unavailable observations');
+  expect(csv).toContain('source_institution: Finance Canada');
+  expect(csv).toContain('source_publication: Finance Canada Fiscal Reference Tables');
+  expect(csv).toContain('verification_status: arithmetic-reconciliation-passed; independent-source-review-pending');
+  expect(csv).toContain('series_kind: flow');
+
+  await expect(page.getByRole('heading', { name: 'Revenue composition' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Spending composition' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Historical category breakdown' })).toBeVisible();
+  await page.getByRole('button', { name: '+' }).first().click();
+  await expect(page.locator('.breakdown-tree').getByText('Personal income tax')).toBeVisible();
+
+  await expect(page.getByRole('heading', { name: 'Sources and methodology' })).toBeVisible();
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Finance Canada');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Finance Canada Fiscal Reference Tables');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('2026-11-06');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Published official figure');
+  await expect(page.locator('[data-testid="series-methodology"]')).toContainText('Published federal budgetary revenue');
+  await expect(page.getByText('July 1 population remains the calendar-year measure')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Fiscal Reference Tables 2026, part 1' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'French' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Explorateur de données historiques' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sources et méthodologie' })).toBeVisible();
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Chiffre officiel publié');
+  await expect(page.locator('[data-testid="series-source"]')).toContainText('Publication de Finances Canada');
+  await expect(page.locator('[data-testid="series-methodology"]')).toContainText('Revenus budgétaires fédéraux publiés');
+  await expect(page.getByText('La population au 1er juillet demeure la mesure civile')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('[data-testid="series-select"]')).toBeVisible();
+  await expect(page.locator('[data-testid="measure-select"]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tendance historique' })).toBeVisible();
+  await page.locator('[data-testid="series-select"]').focus();
+  await expect(page.locator('[data-testid="series-select"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-testid="measure-select"]')).toBeFocused();
+  await expect(page.locator('[data-testid="series-table"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Exporter le CSV' })).toBeVisible();
+
+  const taxAfter = await page.evaluate(() => localStorage.getItem('fiscalInsights.incomeYear'));
+  const budgetAfter = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
+  const projectionAfter = await page.evaluate(() => localStorage.getItem('budget-projection-plan'));
+  expect(taxAfter).toBe(taxBefore);
+  expect(budgetAfter).toBe(budgetBefore);
+  expect(projectionAfter).toBe(projectionBefore);
+});

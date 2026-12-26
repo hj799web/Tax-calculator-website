@@ -44,6 +44,11 @@ const routes = [
     path: '/terms-of-service',
     name: 'terms-of-service',
     component: createSafeImport(() => import('../views/TermsOfServiceView.vue'), 'terms')
+  },
+  {
+    path: '/evidence',
+    name: 'evidence-explorer',
+    component: createSafeImport(() => import('../views/EvidenceExplorerView.vue'), 'evidence')
   }
 ]
 
