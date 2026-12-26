@@ -93,6 +93,7 @@
       "home": "Home",
       "howItWorks": "How It Works",
       "simulator": "Try the Budget Simulator",
+      "evidence": "Evidence Explorer",
       "cra": "CRA"
     },
     "alt": {
@@ -437,6 +438,7 @@
     }
   },
   "simulator": {
+    "evidenceLink": "View historical federal finances",
     "header": {
       "title": "Budget Simulator: Be the Finance Minister",
       "achievements": "Your Achievements",
@@ -2411,5 +2413,162 @@
     "title": "Budget Changes",
     "ariaLabel": "Budget changes",
     "closeAria": "Close"
+  },
+  "evidence": {
+    "kicker": "Historical federal finances",
+    "title": "Historical Evidence Explorer",
+    "lead": "Review published federal finances from 1983–84 through 2025–26. This tool is read-only and does not change the tax calculator, budget simulator, or projection plans.",
+    "reviewNotice": "The historical transcriptions have passed arithmetic reconciliation and still await independent source review. The public explorer remains disabled until that review is approved.",
+    "unavailable": {
+      "title": "Historical explorer not released",
+      "body": "The historical Evidence Explorer remains behind a disabled-by-default release flag until independent source review is approved.",
+      "back": "Back to the calculator"
+    },
+    "headline": {
+      "aria": "Headline indicators",
+      "flow": "Annual flow",
+      "stock": "Stock at March 31"
+    },
+    "controls": {
+      "aria": "Historical filters",
+      "series": "Fiscal indicator",
+      "measure": "Measurement",
+      "start": "Start fiscal year",
+      "end": "End fiscal year",
+      "inspect": "Inspected year",
+      "reset": "Reset filters",
+      "invalidPeriod": "The comparison period is not valid. The start year must come before the end year."
+    },
+    "modes": {
+      "nominal": "Nominal CAD",
+      "constant2025": "Constant 2025 CAD (calendar-year proxy)",
+      "nominalPerResident": "Nominal dollars per resident (calendar-year proxy)",
+      "constant2025PerResident": "Constant 2025 dollars per resident (calendar-year proxy)",
+      "pctGdp": "Published percentage of GDP",
+      "shareOfTotal": "Share of corresponding federal total",
+      "gdpUnavailable": "No published GDP ratio is available for this series. No GDP denominator is estimated.",
+      "shareUnavailable": "This series is not a share of a revenue or expenditure total. The balance and debt stock are shown separately."
+    },
+    "proxyNotice": "This measure uses calendar-year CPI and July 1 population for the year in which the fiscal year begins. It is a research approximation, not an exact fiscal-year measure.",
+    "stockNotice": "Closing accumulated deficit is a stock at March 31. It is distinct from annual revenue, spending, and public debt charges.",
+    "chart": {
+      "title": "Historical trend",
+      "aria": "Historical chart of {series}",
+      "note": "Unreported observations break the line. A blank cell is not a zero.",
+      "inspect": "{year}: {value}"
+    },
+    "compare": {
+      "title": "Two-year comparison",
+      "absolute": "Absolute change",
+      "percent": "Percentage change",
+      "points": "Percentage-point change",
+      "note": "Percentage change is omitted when values cross zero or change sign. GDP shares use percentage-point changes."
+    },
+    "composition": {
+      "title": "Composition in {year}",
+      "revenue": "Revenue composition",
+      "spending": "Spending composition",
+      "note": "Parent totals are not added to their components. Direct program expenses include other transfer payments."
+    },
+    "breakdown": {
+      "title": "Historical category breakdown"
+    },
+    "table": {
+      "title": "Data table",
+      "export": "Export CSV",
+      "caption": "Selected series: {series}",
+      "year": "Fiscal year",
+      "category": "Category",
+      "value": "Value",
+      "nominal": "Published nominal amount",
+      "status": "Status",
+      "unavailable": "Not reported",
+      "reported": "Reported"
+    },
+    "groups": {
+      "headline": "Headline indicators",
+      "revenue": "Revenue sources",
+      "expense": "Expenditure categories",
+      "transfer": "Historical transfers"
+    },
+    "series": {
+      "headline": {
+        "revenue": "Total revenue",
+        "expenditure": "Total expenditure",
+        "signedBalance": "Budgetary balance",
+        "closingAccumulatedDeficit": "Closing accumulated deficit",
+        "publicDebtCharges": "Public debt charges"
+      },
+      "revenue": {
+        "totalRevenue": "Total revenue",
+        "totalTaxRevenue": "Total tax revenue",
+        "personalIncomeTax": "Personal income tax",
+        "corporateIncomeTax": "Corporate income tax",
+        "nonResidentIncomeTax": "Non-resident income tax",
+        "otherTaxesAndDuties": "Other taxes and duties",
+        "gst": "Goods and services tax",
+        "historicalSalesTax": "Historical sales tax",
+        "customsDuties": "Customs import duties",
+        "energyTaxes": "Energy taxes",
+        "otherExciseTaxes": "Other excise taxes and duties",
+        "eiPremiums": "Employment insurance premiums",
+        "pollutionPricingProceeds": "Pollution pricing proceeds",
+        "otherRevenue": "Other revenue"
+      },
+      "expense": {
+        "totalExpense": "Total expenditure",
+        "totalProgramExpenses": "Total program expenses",
+        "majorTransfersToPersons": "Major transfers to persons",
+        "majorTransfersToGovernments": "Major transfers to governments",
+        "pollutionPricingReturned": "Pollution pricing proceeds returned",
+        "directProgramExpenses": "Direct program expenses",
+        "netActuarialLosses": "Net actuarial losses",
+        "publicDebtCharges": "Public debt charges"
+      },
+      "transfer": {
+        "persons": {
+          "oldAgeSecurity": "Old Age Security",
+          "familyAllowanceChildrensBenefits": "Family allowance and children's benefits",
+          "employmentInsuranceAndSupport": "Employment insurance and support measures",
+          "covidWorkerSupport": "COVID-19 worker support",
+          "heatingRelief": "Heating expense relief"
+        },
+        "governments": {
+          "healthAndSocialTransfers": "Canada Health and Social Transfer",
+          "fiscalArrangements": "Fiscal arrangements",
+          "insuranceMedicalCare": "Insurance and medical care",
+          "educationSupport": "Education support",
+          "canadaAssistancePlan": "Canada Assistance Plan",
+          "earlyLearningChildCareTransfers": "Early learning and child care transfers",
+          "otherIntergovernmentalTransfers": "Other intergovernmental transfers",
+          "quebecAbatement": "Quebec abatement"
+        }
+      }
+    },
+    "breaks": {
+      "gst": "The GST and the former sales tax are distinct series. Both are reported in 1990–91. Blank cells before or after that transition are not zeros.",
+      "chst": "The Canada Health and Social Transfer began in 1996–97 and replaced the Canada Assistance Plan, education support, and insurance and medical care. Small signed residual amounts remain in the transition years.",
+      "chtCst": "From April 2004 the published combined column includes the Canada Health Transfer and the Canada Social Transfer. It is not a standalone health-spending series. The two transfers are not transcribed separately in this dataset.",
+      "actuarial": "Net actuarial losses are reported separately from 2008–09. Earlier amounts were included in direct program expenses and remain unreported rather than zero.",
+      "pandemic": "Temporary COVID-19 worker support is reported separately from 2019–20 through 2023–24, including signed recoveries. From 2024–25 those amounts are included in other transfers and are no longer reported separately.",
+      "signedAdjustments": "Signed accounting adjustments, the Quebec abatement, and recoveries are reported values. A negative amount is not a missing observation."
+    },
+    "sources": {
+      "title": "Sources and methodology",
+      "institution": "Source institution",
+      "tables": "Original tables",
+      "tableList": "Fiscal Reference Tables 1, 2, 3, 4, 6, 7, 8, 10 and 11; CPI 18-10-0005-01; population 17-10-0005-01",
+      "vintage": "Release vintage",
+      "units": "Units",
+      "unitNote": "Source amounts are nominal CAD millions. Display converts to billions only for reading. GDP ratios are those published by Finance Canada.",
+      "frt1": "Fiscal Reference Tables 2026, part 1",
+      "frt2": "Fiscal Reference Tables 2026, part 2",
+      "cpi": "Statistics Canada annual CPI 18-10-0005-01",
+      "methodology": "Methodology",
+      "publishedVsCalculated": "Published nominal amounts and GDP ratios are transcribed official figures. Shares of totals, constant dollars, and per-resident amounts are Fiscal Insights calculations. Total expenditure is derived as revenue minus the signed balance and reconciled to reported charges.",
+      "limitations": "No fiscal-year GDP denominator, real GDP, or unemployment rate is available for the full span. Those indicators remain unreported. Calendar-year proxies do not replace April-to-March averages.",
+      "noCausation": "These figures describe published fiscal results. They do not establish political causation.",
+      "reserved": "Electoral commitments and public opinion are not part of this release. No private Canadian Election Study data are imported."
+    }
   }
 }

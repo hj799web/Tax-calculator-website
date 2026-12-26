@@ -1,0 +1,1581 @@
+{
+  "schemaVersion": 1,
+  "status": "research only; annual proxies not publication-ready as fiscal-year averages",
+  "retrievedOn": "2026-12-25",
+  "priceReference": {
+    "calendarYear": 2025,
+    "index": 164.2,
+    "unit": "2002=100",
+    "label": "2025 calendar-year Canadian consumer purchasing power"
+  },
+  "sources": {
+    "annualCpi": {
+      "table": "18-10-0005-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501",
+      "archive1983To2016": "https://www150.statcan.gc.ca/n1/daily-quotidien/170421/cg-a005-eng.htm",
+      "release": "2026-01-19",
+      "overlap": "2000–2016 checked against current table; 2015–2022 and 2021–2025 separately confirmed"
+    },
+    "julyPopulation": {
+      "table": "17-10-0005-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501",
+      "retrieval": "https://www.canstats.ca/explore/17100005",
+      "sourceCheck": "1983–2023 matched official table; 2024–2025 matched official quarterly table September 23 2026 release"
+    },
+    "octoberPopulation": {
+      "table": "17-10-0009-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+      "retrieval": "https://www.canstats.ca/explore/17100009",
+      "sourceCheck": "2024 and 2025 cross-checked official table; earlier mirror observations pending direct cross-check"
+    },
+    "monthlyCpi": {
+      "table": "18-10-0004-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+      "retrieval": "https://www.canstats.ca/explore/18100004",
+      "sourceCheck": "48 monthly values transcribed from adapted table, direct Statistics Canada bulk-file verification pending"
+    },
+    "gdpRatios": {
+      "vintage": "2026-11-06",
+      "revenueTable": 4,
+      "expenseTable": 8,
+      "revenueUrl": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html",
+      "expenseUrl": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html",
+      "note": "Published one-decimal ratios; not inferred GDP denominators. Blank remains null."
+    }
+  },
+  "notes": [
+    "Full-span proxy uses calendar year in which the fiscal year begins (April–December overlaps 9 months), and July 1 population of that same calendar year. It is a uniform approximate research view, NOT the April–March average CPI or fiscal midpoint population.",
+    "Exact-period candidate view averages all 12 published monthly CPI observations for Apr–Mar and uses October 1 fiscal midpoint population. It is only available where source observations were obtained; no splicing with the proxy series.",
+    "CPI measures household purchasing power, not government procurement costs, sector price changes or quantities of services. A per-resident figure is not an individual benefit, tax bill, or allocation.",
+    "Fiscal-year nominal GDP denominator and real GDP/unemployment series not yet acquired for full history. Keep null. Do not derive GDP from rounded fiscal ratios."
+  ],
+  "monthlyCpi": [
+    {
+      "month": "2022-04",
+      "value": 149.8
+    },
+    {
+      "month": "2022-05",
+      "value": 151.9
+    },
+    {
+      "month": "2022-06",
+      "value": 152.9
+    },
+    {
+      "month": "2022-07",
+      "value": 153.1
+    },
+    {
+      "month": "2022-08",
+      "value": 152.6
+    },
+    {
+      "month": "2022-09",
+      "value": 152.7
+    },
+    {
+      "month": "2022-10",
+      "value": 153.8
+    },
+    {
+      "month": "2022-11",
+      "value": 154
+    },
+    {
+      "month": "2022-12",
+      "value": 153.1
+    },
+    {
+      "month": "2023-01",
+      "value": 153.9
+    },
+    {
+      "month": "2023-02",
+      "value": 154.5
+    },
+    {
+      "month": "2023-03",
+      "value": 155.3
+    },
+    {
+      "month": "2023-04",
+      "value": 156.4
+    },
+    {
+      "month": "2023-05",
+      "value": 157
+    },
+    {
+      "month": "2023-06",
+      "value": 157.2
+    },
+    {
+      "month": "2023-07",
+      "value": 158.1
+    },
+    {
+      "month": "2023-08",
+      "value": 158.7
+    },
+    {
+      "month": "2023-09",
+      "value": 158.5
+    },
+    {
+      "month": "2023-10",
+      "value": 158.6
+    },
+    {
+      "month": "2023-11",
+      "value": 158.8
+    },
+    {
+      "month": "2023-12",
+      "value": 158.3
+    },
+    {
+      "month": "2024-01",
+      "value": 158.3
+    },
+    {
+      "month": "2024-02",
+      "value": 158.8
+    },
+    {
+      "month": "2024-03",
+      "value": 159.8
+    },
+    {
+      "month": "2024-04",
+      "value": 160.6
+    },
+    {
+      "month": "2024-05",
+      "value": 161.5
+    },
+    {
+      "month": "2024-06",
+      "value": 161.4
+    },
+    {
+      "month": "2024-07",
+      "value": 162.1
+    },
+    {
+      "month": "2024-08",
+      "value": 161.8
+    },
+    {
+      "month": "2024-09",
+      "value": 161.1
+    },
+    {
+      "month": "2024-10",
+      "value": 161.8
+    },
+    {
+      "month": "2024-11",
+      "value": 161.8
+    },
+    {
+      "month": "2024-12",
+      "value": 161.2
+    },
+    {
+      "month": "2025-01",
+      "value": 161.3
+    },
+    {
+      "month": "2025-02",
+      "value": 163
+    },
+    {
+      "month": "2025-03",
+      "value": 163.5
+    },
+    {
+      "month": "2025-04",
+      "value": 163.4
+    },
+    {
+      "month": "2025-05",
+      "value": 164.3
+    },
+    {
+      "month": "2025-06",
+      "value": 164.4
+    },
+    {
+      "month": "2025-07",
+      "value": 164.9
+    },
+    {
+      "month": "2025-08",
+      "value": 164.8
+    },
+    {
+      "month": "2025-09",
+      "value": 164.9
+    },
+    {
+      "month": "2025-10",
+      "value": 165.3
+    },
+    {
+      "month": "2025-11",
+      "value": 165.4
+    },
+    {
+      "month": "2025-12",
+      "value": 165
+    },
+    {
+      "month": "2026-01",
+      "value": 165
+    },
+    {
+      "month": "2026-02",
+      "value": 165.9
+    },
+    {
+      "month": "2026-03",
+      "value": 167.4
+    }
+  ],
+  "years": [
+    {
+      "fiscalYearEnd": 1984,
+      "calendarYear": 1983,
+      "calendarAnnualCpi": 58.1,
+      "july1Population": 25366451,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.3,
+        "corporateIncomeTax": 1.7,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.8,
+        "totalTaxRevenue": 12.1,
+        "eiPremiums": 1.7,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.7,
+        "totalRevenue": 15.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.3,
+        "majorTransfersToGovernments": 4.1,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 8.9,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 18.3,
+        "publicDebtCharges": 4.8,
+        "totalExpense": 23.2
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1985,
+      "calendarYear": 1984,
+      "calendarAnnualCpi": 60.6,
+      "july1Population": 25607053,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.2,
+        "corporateIncomeTax": 2,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.9,
+        "totalTaxRevenue": 12.3,
+        "eiPremiums": 1.7,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 15.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.2,
+        "majorTransfersToGovernments": 4,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 9.1,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 18.2,
+        "publicDebtCharges": 5.4,
+        "totalExpense": 23.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1986,
+      "calendarYear": 1985,
+      "calendarAnnualCpi": 63,
+      "july1Population": 25842116,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.4,
+        "corporateIncomeTax": 1.8,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.9,
+        "totalTaxRevenue": 12.4,
+        "eiPremiums": 1.7,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 15.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5,
+        "majorTransfersToGovernments": 3.8,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.9,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 16.7,
+        "publicDebtCharges": 5.5,
+        "totalExpense": 22.2
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1987,
+      "calendarYear": 1986,
+      "calendarAnnualCpi": 65.6,
+      "july1Population": 26100278,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7,
+        "corporateIncomeTax": 1.8,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 4,
+        "totalTaxRevenue": 13.1,
+        "eiPremiums": 1.8,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 16.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5,
+        "majorTransfersToGovernments": 3.7,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 8,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 16.7,
+        "publicDebtCharges": 5.5,
+        "totalExpense": 22.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1988,
+      "calendarYear": 1987,
+      "calendarAnnualCpi": 68.5,
+      "july1Population": 26446601,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.4,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 4,
+        "totalTaxRevenue": 13.4,
+        "eiPremiums": 1.8,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 16.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.8,
+        "majorTransfersToGovernments": 3.6,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 8.2,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 16.5,
+        "publicDebtCharges": 5.4,
+        "totalExpense": 22
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1989,
+      "calendarYear": 1988,
+      "calendarAnnualCpi": 71.2,
+      "july1Population": 26791747,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 1.8,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 4.1,
+        "totalTaxRevenue": 13.5,
+        "eiPremiums": 1.8,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.7,
+        "totalRevenue": 17
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.6,
+        "majorTransfersToGovernments": 3.5,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.6,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 15.8,
+        "publicDebtCharges": 5.7,
+        "totalExpense": 21.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1990,
+      "calendarYear": 1989,
+      "calendarAnnualCpi": 74.8,
+      "july1Population": 27276781,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.5,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 4.2,
+        "totalTaxRevenue": 13.8,
+        "eiPremiums": 1.6,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.8,
+        "totalRevenue": 17.3
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.5,
+        "majorTransfersToGovernments": 3.5,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.4,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 15.5,
+        "publicDebtCharges": 6.1,
+        "totalExpense": 21.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1991,
+      "calendarYear": 1990,
+      "calendarAnnualCpi": 78.4,
+      "july1Population": 27691138,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.1,
+        "corporateIncomeTax": 1.7,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.5,
+        "totalTaxRevenue": 13.4,
+        "eiPremiums": 1.8,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 2,
+        "totalRevenue": 17.2
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.9,
+        "majorTransfersToGovernments": 3.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.4,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 15.6,
+        "publicDebtCharges": 6.5,
+        "totalExpense": 22.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1992,
+      "calendarYear": 1991,
+      "calendarAnnualCpi": 82.8,
+      "july1Population": 28037420,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.5,
+        "corporateIncomeTax": 1.3,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.9,
+        "totalTaxRevenue": 13.9,
+        "eiPremiums": 2.2,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.9,
+        "totalRevenue": 18
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.5,
+        "majorTransfersToGovernments": 3.5,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.2,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 16.3,
+        "publicDebtCharges": 6.3,
+        "totalExpense": 22.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1993,
+      "calendarYear": 1992,
+      "calendarAnnualCpi": 84,
+      "july1Population": 28371264,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.1,
+        "corporateIncomeTax": 1,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.7,
+        "totalTaxRevenue": 13,
+        "eiPremiums": 2.4,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.9,
+        "totalRevenue": 17.3
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.7,
+        "majorTransfersToGovernments": 3.7,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.6,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 17,
+        "publicDebtCharges": 5.8,
+        "totalExpense": 22.8
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1994,
+      "calendarYear": 1993,
+      "calendarAnnualCpi": 85.6,
+      "july1Population": 28684764,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.4,
+        "corporateIncomeTax": 1.2,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.6,
+        "totalTaxRevenue": 12.4,
+        "eiPremiums": 2.6,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 16.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.7,
+        "majorTransfersToGovernments": 3.6,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.1,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 16.4,
+        "publicDebtCharges": 5.4,
+        "totalExpense": 21.7
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1995,
+      "calendarYear": 1994,
+      "calendarAnnualCpi": 85.7,
+      "july1Population": 29000663,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.7,
+        "corporateIncomeTax": 1.4,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.5,
+        "totalTaxRevenue": 12.7,
+        "eiPremiums": 2.3,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 16.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.1,
+        "majorTransfersToGovernments": 3.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.2,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 15.6,
+        "publicDebtCharges": 5.6,
+        "totalExpense": 21.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1996,
+      "calendarYear": 1995,
+      "calendarAnnualCpi": 87.6,
+      "july1Population": 29302311,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.7,
+        "corporateIncomeTax": 1.8,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.3,
+        "totalTaxRevenue": 13.1,
+        "eiPremiums": 2.3,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 16.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.7,
+        "majorTransfersToGovernments": 3.1,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.7,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 14.5,
+        "publicDebtCharges": 5.9,
+        "totalExpense": 20.5
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1997,
+      "calendarYear": 1996,
+      "calendarAnnualCpi": 88.9,
+      "july1Population": 29610218,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.9,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.4,
+        "totalTaxRevenue": 13.5,
+        "eiPremiums": 2.3,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 17.4
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.5,
+        "majorTransfersToGovernments": 2.6,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.9,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.9,
+        "publicDebtCharges": 5.5,
+        "totalExpense": 18.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1998,
+      "calendarYear": 1997,
+      "calendarAnnualCpi": 90.4,
+      "july1Population": 29905948,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.3,
+        "corporateIncomeTax": 2.3,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.4,
+        "totalTaxRevenue": 14.3,
+        "eiPremiums": 2.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 17.7
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.3,
+        "majorTransfersToGovernments": 2.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.1,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.7,
+        "publicDebtCharges": 4.8,
+        "totalExpense": 17.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 1999,
+      "calendarYear": 1998,
+      "calendarAnnualCpi": 91.3,
+      "july1Population": 30155173,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.3,
+        "corporateIncomeTax": 2.3,
+        "nonResidentIncomeTax": 0.2,
+        "otherTaxesAndDuties": 3.4,
+        "totalTaxRevenue": 14.1,
+        "eiPremiums": 2,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 17.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.2,
+        "majorTransfersToGovernments": 2.7,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.4,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.4,
+        "publicDebtCharges": 4.6,
+        "totalExpense": 17
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2000,
+      "calendarYear": 1999,
+      "calendarAnnualCpi": 92.9,
+      "july1Population": 30401286,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.4,
+        "corporateIncomeTax": 2.2,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.3,
+        "totalTaxRevenue": 14.2,
+        "eiPremiums": 1.8,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 17.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4,
+        "majorTransfersToGovernments": 2.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.5,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 11.8,
+        "publicDebtCharges": 4.3,
+        "totalExpense": 16.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2001,
+      "calendarYear": 2000,
+      "calendarAnnualCpi": 95.4,
+      "july1Population": 30685730,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 8.4,
+        "corporateIncomeTax": 2.6,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.2,
+        "totalTaxRevenue": 14.4,
+        "eiPremiums": 1.7,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 17.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.9,
+        "majorTransfersToGovernments": 2.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.6,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 11.8,
+        "publicDebtCharges": 4,
+        "totalExpense": 15.8
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2002,
+      "calendarYear": 2001,
+      "calendarAnnualCpi": 97.8,
+      "july1Population": 31020855,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.6,
+        "corporateIncomeTax": 2.1,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.2,
+        "totalTaxRevenue": 13.2,
+        "eiPremiums": 1.5,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.3,
+        "totalRevenue": 16.1
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4,
+        "majorTransfersToGovernments": 2.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.6,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 11.9,
+        "publicDebtCharges": 3.5,
+        "totalExpense": 15.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2003,
+      "calendarYear": 2002,
+      "calendarAnnualCpi": 100,
+      "july1Population": 31359199,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.5,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.5,
+        "totalTaxRevenue": 13.1,
+        "eiPremiums": 1.5,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 16
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4,
+        "majorTransfersToGovernments": 2.6,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.7,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.3,
+        "publicDebtCharges": 3.1,
+        "totalExpense": 15.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2004,
+      "calendarYear": 2003,
+      "calendarAnnualCpi": 102.8,
+      "july1Population": 31642461,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.4,
+        "corporateIncomeTax": 2.3,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.3,
+        "totalTaxRevenue": 13.2,
+        "eiPremiums": 1.4,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 16
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4,
+        "majorTransfersToGovernments": 2.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.1,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.4,
+        "publicDebtCharges": 2.9,
+        "totalExpense": 15.3
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2005,
+      "calendarYear": 2004,
+      "calendarAnnualCpi": 104.7,
+      "july1Population": 31938807,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.4,
+        "corporateIncomeTax": 2.4,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.2,
+        "totalTaxRevenue": 13.2,
+        "eiPremiums": 1.3,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 16
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.8,
+        "majorTransfersToGovernments": 3.1,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.4,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 13.4,
+        "publicDebtCharges": 2.6,
+        "totalExpense": 15.9
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2006,
+      "calendarYear": 2005,
+      "calendarAnnualCpi": 107,
+      "july1Population": 32242732,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 2.3,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3.2,
+        "totalTaxRevenue": 13.2,
+        "eiPremiums": 1.2,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 15.8
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.7,
+        "majorTransfersToGovernments": 2.9,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.9,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.5,
+        "publicDebtCharges": 2.4,
+        "totalExpense": 14.9
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2007,
+      "calendarYear": 2006,
+      "calendarAnnualCpi": 109.1,
+      "july1Population": 32571193,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.4,
+        "corporateIncomeTax": 2.6,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 3,
+        "totalTaxRevenue": 13.4,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 15.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.7,
+        "majorTransfersToGovernments": 2.8,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.2,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.7,
+        "publicDebtCharges": 2.3,
+        "totalExpense": 15
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2008,
+      "calendarYear": 2007,
+      "calendarAnnualCpi": 111.5,
+      "july1Population": 32888886,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.2,
+        "corporateIncomeTax": 2.7,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.8,
+        "totalTaxRevenue": 13,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 15.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.7,
+        "majorTransfersToGovernments": 2.9,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.2,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 12.8,
+        "publicDebtCharges": 2.1,
+        "totalExpense": 15
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2009,
+      "calendarYear": 2008,
+      "calendarAnnualCpi": 114.1,
+      "july1Population": 33247298,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.4,
+        "totalTaxRevenue": 11.7,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 14.3
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.7,
+        "majorTransfersToGovernments": 2.8,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.1,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 13.2,
+        "publicDebtCharges": 1.7,
+        "totalExpense": 14.9
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2010,
+      "calendarYear": 2009,
+      "calendarAnnualCpi": 114.4,
+      "july1Population": 33630069,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.7,
+        "corporateIncomeTax": 2.1,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.6,
+        "totalTaxRevenue": 11.7,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.3,
+        "totalRevenue": 14
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.4,
+        "majorTransfersToGovernments": 3.6,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.4,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 15.9,
+        "publicDebtCharges": 1.7,
+        "totalExpense": 17.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2011,
+      "calendarYear": 2010,
+      "calendarAnnualCpi": 116.5,
+      "july1Population": 34005902,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.9,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.6,
+        "totalTaxRevenue": 11.7,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.6,
+        "totalRevenue": 14.4
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.1,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 7.1,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 14.7,
+        "publicDebtCharges": 1.7,
+        "totalExpense": 16.5
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2012,
+      "calendarYear": 2011,
+      "calendarAnnualCpi": 119.9,
+      "july1Population": 34339221,
+      "october1Population": null,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.8,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.4,
+        "totalTaxRevenue": 11.4,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 13.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.9,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.4,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 13.8,
+        "publicDebtCharges": 1.6,
+        "totalExpense": 15.5
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2013,
+      "calendarYear": 2012,
+      "calendarAnnualCpi": 121.7,
+      "july1Population": 34713395,
+      "october1Population": 34834973,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.9,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.4,
+        "totalTaxRevenue": 11.5,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 13.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.8,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6,
+        "netActuarialLosses": 0.7,
+        "totalProgramExpenses": 13.7,
+        "publicDebtCharges": 1.4,
+        "totalExpense": 15.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2014,
+      "calendarYear": 2013,
+      "calendarAnnualCpi": 122.8,
+      "july1Population": 35080992,
+      "october1Population": 35209597,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.9,
+        "corporateIncomeTax": 1.9,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.4,
+        "totalTaxRevenue": 11.6,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.5,
+        "totalRevenue": 14.2
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.8,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.3,
+        "netActuarialLosses": 1,
+        "totalProgramExpenses": 13.3,
+        "publicDebtCharges": 1.3,
+        "totalExpense": 14.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2015,
+      "calendarYear": 2014,
+      "calendarAnnualCpi": 125.2,
+      "july1Population": 35434066,
+      "october1Population": 35555305,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 6.8,
+        "corporateIncomeTax": 2,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.4,
+        "totalTaxRevenue": 11.5,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 14
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.8,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.5,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 12.8,
+        "publicDebtCharges": 1.2,
+        "totalExpense": 14.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2016,
+      "calendarYear": 2015,
+      "calendarAnnualCpi": 126.6,
+      "july1Population": 35704498,
+      "october1Population": 35823591,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 2.1,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.5,
+        "totalTaxRevenue": 12.2,
+        "eiPremiums": 1.2,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.4,
+        "totalRevenue": 14.7
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.2,
+        "majorTransfersToGovernments": 3.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.8,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 13.7,
+        "publicDebtCharges": 1.1,
+        "totalExpense": 14.8
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2017,
+      "calendarYear": 2016,
+      "calendarAnnualCpi": 128.4,
+      "july1Population": 36110803,
+      "october1Population": 36257421,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.1,
+        "corporateIncomeTax": 2.1,
+        "nonResidentIncomeTax": 0.3,
+        "otherTaxesAndDuties": 2.5,
+        "totalTaxRevenue": 12.1,
+        "eiPremiums": 1.1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.2,
+        "totalRevenue": 14.4
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.5,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 5.9,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 14.2,
+        "publicDebtCharges": 1,
+        "totalExpense": 15.3
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2018,
+      "calendarYear": 2017,
+      "calendarAnnualCpi": 130.4,
+      "july1Population": 36545075,
+      "october1Population": 36722075,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.2,
+        "corporateIncomeTax": 2.2,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.5,
+        "totalTaxRevenue": 12.3,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.3,
+        "totalRevenue": 14.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.4,
+        "majorTransfersToGovernments": 3.3,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 6.2,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 14.4,
+        "publicDebtCharges": 1,
+        "totalExpense": 15.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2019,
+      "calendarYear": 2018,
+      "calendarAnnualCpi": 133.4,
+      "july1Population": 37072620,
+      "october1Population": 37259485,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 2.3,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.6,
+        "totalTaxRevenue": 12.6,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 1.3,
+        "totalRevenue": 14.9
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.3,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": 0,
+        "directProgramExpenses": 6.3,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 14.4,
+        "publicDebtCharges": 1,
+        "totalExpense": 15.5
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2020,
+      "calendarYear": 2019,
+      "calendarAnnualCpi": 136,
+      "july1Population": 37618495,
+      "october1Population": 37828162,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.2,
+        "corporateIncomeTax": 2.2,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.3,
+        "totalTaxRevenue": 12.1,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": 0.1,
+        "otherRevenue": 1.2,
+        "totalRevenue": 14.4
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.6,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": 0.1,
+        "directProgramExpenses": 6.5,
+        "netActuarialLosses": 0.5,
+        "totalProgramExpenses": 15.1,
+        "publicDebtCharges": 1.1,
+        "totalExpense": 16.1
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2021,
+      "calendarYear": 2020,
+      "calendarAnnualCpi": 137,
+      "july1Population": 38028638,
+      "october1Population": 38027406,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.9,
+        "corporateIncomeTax": 2.4,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.1,
+        "totalTaxRevenue": 12.8,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": 0.2,
+        "otherRevenue": 0.3,
+        "totalRevenue": 14.3
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 9,
+        "majorTransfersToGovernments": 4.8,
+        "pollutionPricingReturned": 0.2,
+        "directProgramExpenses": 13.4,
+        "netActuarialLosses": 0.7,
+        "totalProgramExpenses": 28.1,
+        "publicDebtCharges": 0.9,
+        "totalExpense": 29
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2022,
+      "calendarYear": 2021,
+      "calendarAnnualCpi": 141.6,
+      "july1Population": 38239864,
+      "october1Population": 38462457,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.8,
+        "corporateIncomeTax": 3.1,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.5,
+        "totalTaxRevenue": 13.8,
+        "eiPremiums": 0.9,
+        "pollutionPricingProceeds": 0.3,
+        "otherRevenue": 1.3,
+        "totalRevenue": 16.3
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 5.6,
+        "majorTransfersToGovernments": 3.5,
+        "pollutionPricingReturned": 0.2,
+        "directProgramExpenses": 9.3,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 18.9,
+        "publicDebtCharges": 1,
+        "totalExpense": 19.9
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "calendarYear": 2022,
+      "calendarAnnualCpi": 151.2,
+      "july1Population": 38945628,
+      "october1Population": 39278574,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 3.3,
+        "nonResidentIncomeTax": 0.5,
+        "otherTaxesAndDuties": 2.2,
+        "totalTaxRevenue": 13.2,
+        "eiPremiums": 0.9,
+        "pollutionPricingProceeds": 0.3,
+        "otherRevenue": 1.2,
+        "totalRevenue": 15.6
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 3.9,
+        "majorTransfersToGovernments": 3.2,
+        "pollutionPricingReturned": 0.2,
+        "directProgramExpenses": 8,
+        "netActuarialLosses": 0.3,
+        "totalProgramExpenses": 15.6,
+        "publicDebtCharges": 1.2,
+        "totalExpense": 16.9
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "calendarYear": 2023,
+      "calendarAnnualCpi": 157.1,
+      "july1Population": 40022704,
+      "october1Population": 40439108,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.3,
+        "corporateIncomeTax": 2.8,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.3,
+        "totalTaxRevenue": 12.9,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": 0.4,
+        "otherRevenue": 1.3,
+        "totalRevenue": 15.5
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.1,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": 0.3,
+        "directProgramExpenses": 8,
+        "netActuarialLosses": 0.3,
+        "totalProgramExpenses": 16,
+        "publicDebtCharges": 1.6,
+        "totalExpense": 17.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "calendarYear": 2024,
+      "calendarAnnualCpi": 160.9,
+      "july1Population": 41162593,
+      "october1Population": 41373096,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.5,
+        "corporateIncomeTax": 3.1,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.3,
+        "totalTaxRevenue": 13.4,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": 0.4,
+        "otherRevenue": 1.6,
+        "totalRevenue": 16.4
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.3,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": 0.5,
+        "directProgramExpenses": 7.6,
+        "netActuarialLosses": 0.1,
+        "totalProgramExpenses": 15.9,
+        "publicDebtCharges": 1.7,
+        "totalExpense": 17.6
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "calendarYear": 2025,
+      "calendarAnnualCpi": 164.2,
+      "july1Population": 41608982,
+      "october1Population": 41723923,
+      "publishedRevenuePctGdp": {
+        "personalIncomeTax": 7.6,
+        "corporateIncomeTax": 3.2,
+        "nonResidentIncomeTax": 0.4,
+        "otherTaxesAndDuties": 2.3,
+        "totalTaxRevenue": 13.6,
+        "eiPremiums": 1,
+        "pollutionPricingProceeds": 0,
+        "otherRevenue": 1.6,
+        "totalRevenue": 16.2
+      },
+      "publishedExpensePctGdp": {
+        "majorTransfersToPersons": 4.4,
+        "majorTransfersToGovernments": 3.4,
+        "pollutionPricingReturned": 0.1,
+        "directProgramExpenses": 7.4,
+        "netActuarialLosses": 0.4,
+        "totalProgramExpenses": 15.8,
+        "publicDebtCharges": 1.6,
+        "totalExpense": 17.4
+      },
+      "fiscalNominalGdpMillions": null,
+      "fiscalRealGdpMillions": null,
+      "unemploymentRate": null
+    }
+  ]
+}

@@ -23,6 +23,13 @@
     >
       {{ t('home.nav.simulator') }}
     </router-link>
+    <router-link
+      v-if="evidenceAvailable"
+      to="/evidence"
+      class="nav-link"
+    >
+      {{ t('home.nav.evidence') }}
+    </router-link>
     <a
       href="https://www.canada.ca/en/revenue-agency.html"
       target="_blank"
@@ -33,8 +40,13 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from '@/i18n'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 const { t } = useI18n()
+const route = useRoute()
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
 </script>
 
 <style scoped>

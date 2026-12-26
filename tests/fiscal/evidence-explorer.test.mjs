@@ -1,0 +1,220 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import {
+  EXPENSE_COMPOSITION_IDS,
+  FISCAL_YEAR_ENDS,
+  REVENUE_COMPOSITION_IDS,
+  SERIES,
+  SERIES_BY_ID,
+  breaksForSeries,
+} from '../../src/domains/evidence/catalog/seriesCatalog.js';
+import { buildHistoricalIndex, correspondingTotal } from '../../src/domains/evidence/utils/buildHistoricalIndex.js';
+import { measureValue, normalizeAmount } from '../../src/domains/evidence/utils/historicalMeasures.js';
+import { comparePeriods, isValidComparisonPeriod } from '../../src/domains/evidence/utils/historicalComparisons.js';
+import { buildSeriesCsv } from '../../src/domains/evidence/utils/historicalExport.js';
+import { FEATURES } from '../../src/features.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const load = name => JSON.parse(readFileSync(join(root, 'src/domains/evidence/data', name), 'utf8'));
+const history = load('federal-history-1984-2026.json');
+const categories = load('federal-category-history-1984-2026.json');
+const transfers = load('federal-transfer-history-1984-2026.json');
+const indicators = load('historical-economic-indicators-1984-2026.json');
+const index = buildHistoricalIndex({ history, categories, transfers, indicators });
+
+function observation(seriesId, year, mode) {
+  const record = index.byYear.get(year);
+  const series = SERIES_BY_ID[seriesId];
+  const values = record.values[seriesId];
+  return measureValue({
+    mode,
+    nominalMillions: values.nominalMillions,
+    publishedPctGdp: values.publishedPctGdp,
+    correspondingTotalMillions: correspondingTotal(record, series),
+    cpi: record.calendarAnnualCpi,
+    population: record.july1Population,
+  });
+}
+
+assert.equal(FEATURES.EVIDENCE_EXPLORER, false);
+assert.equal(FEATURES.EVIDENCE_INFLATION, false);
+assert.equal(FEATURES.EVIDENCE_POPULATION, false);
+
+assert.equal(FISCAL_YEAR_ENDS.length, 43);
+assert.equal(FISCAL_YEAR_ENDS[0], 1984);
+assert.equal(FISCAL_YEAR_ENDS.at(-1), 2026);
+assert.equal(index.years.length, 43);
+
+for (const year of FISCAL_YEAR_ENDS) {
+  const record = index.byYear.get(year);
+  assert.equal(record.fiscalYearEnd, year);
+  assert.equal(record.values['headline.revenue'].nominalMillions, record.totalRevenue);
+  assert.equal(
+    record.values['headline.revenue'].nominalMillions - record.values['headline.expenditure'].nominalMillions,
+    record.values['headline.signedBalance'].nominalMillions,
+  );
+}
+
+assert.equal(observation('headline.revenue', 1984, 'nominal'), 65261);
+assert.equal(observation('headline.expenditure', 2026, 'nominal'), 565728);
+assert.equal(observation('headline.signedBalance', 2021, 'nominal'), -327729);
+assert.equal(observation('headline.closingAccumulatedDeficit', 1984, 'nominal'), 157252);
+assert.equal(observation('revenue.gst', 1984, 'nominal'), null);
+assert.equal(observation('revenue.gst', 1991, 'nominal'), 3110);
+assert.equal(observation('revenue.historicalSalesTax', 1991, 'nominal'), 10053);
+assert.equal(observation('revenue.historicalSalesTax', 1992, 'nominal'), null);
+assert.equal(observation('expense.netActuarialLosses', 2008, 'nominal'), null);
+assert.equal(observation('expense.netActuarialLosses', 2009, 'nominal') !== null, true);
+assert.equal(observation('transfer.persons.heatingRelief', 2001, 'nominal'), 1459);
+assert.equal(observation('transfer.persons.covidWorkerSupport', 2023, 'nominal'), -3544);
+assert.equal(observation('transfer.governments.quebecAbatement', 1996, 'nominal'), -417);
+assert.equal(observation('revenue.pollutionPricingProceeds', 2026, 'nominal'), -6);
+assert.equal(observation('headline.signedBalance', 2015, 'pctGdp'), 0);
+assert.equal(history.years.find(row => row.fiscalYearEnd === 2015).signedBalance, -550);
+
+const revenueLeaves = REVENUE_COMPOSITION_IDS.map(id => observation(id, 2026, 'nominal'));
+assert.equal(revenueLeaves.reduce((sum, value) => sum + (value ?? 0), 0), 526412);
+const expenseLeaves = EXPENSE_COMPOSITION_IDS.map(id => observation(id, 2026, 'nominal'));
+assert.equal(expenseLeaves.reduce((sum, value) => sum + (value ?? 0), 0), 565728);
+assert.equal(
+  observation('transfer.persons.oldAgeSecurity', 2026, 'nominal')
+    + observation('transfer.persons.familyAllowanceChildrensBenefits', 2026, 'nominal')
+    + observation('transfer.persons.employmentInsuranceAndSupport', 2026, 'nominal')
+    + (observation('transfer.persons.covidWorkerSupport', 2026, 'nominal') ?? 0)
+    + (observation('transfer.persons.heatingRelief', 2026, 'nominal') ?? 0),
+  observation('expense.majorTransfersToPersons', 2026, 'nominal'),
+);
+
+assert.equal(observation('headline.revenue', 1984, 'pctGdp'), 15.5);
+assert.equal(observation('headline.expenditure', 2026, 'pctGdp'), 17.4);
+assert.equal(observation('revenue.personalIncomeTax', 2026, 'pctGdp'), 7.6);
+assert.equal(observation('transfer.persons.oldAgeSecurity', 2026, 'pctGdp'), null);
+assert.equal(observation('revenue.gst', 2026, 'pctGdp'), null);
+assert.equal(indicators.years.every(row => row.fiscalNominalGdpMillions === null), true);
+
+assert.equal(observation('headline.revenue', 2026, 'shareOfTotal'), 100);
+assert.equal(observation('headline.signedBalance', 2026, 'shareOfTotal'), null);
+assert.equal(observation('headline.closingAccumulatedDeficit', 2026, 'shareOfTotal'), null);
+assert.ok(Math.abs(observation('expense.publicDebtCharges', 1984, 'shareOfTotal') - (20430 / 97624 * 100)) < 1e-12);
+
+const proxyExpense = observation('headline.expenditure', 1984, 'constant2025');
+assert.ok(Math.abs(proxyExpense - 275901.2185886403) < 1e-8);
+const proxyPerResident = observation('headline.expenditure', 1984, 'constant2025PerResident');
+assert.ok(Math.abs(proxyPerResident - 10876.618829675474) < 1e-8);
+assert.equal(observation('revenue.gst', 1984, 'constant2025'), null);
+assert.equal(observation('revenue.gst', 1984, 'nominalPerResident'), null);
+
+const zeroShare = normalizeAmount(10, 100, 1000, 0);
+assert.equal(zeroShare.shareOfTotalPercent, null);
+assert.equal(measureValue({
+  mode: 'shareOfTotal',
+  nominalMillions: 10,
+  publishedPctGdp: null,
+  correspondingTotalMillions: 0,
+  cpi: 100,
+  population: 1000,
+}), null);
+assert.throws(() => normalizeAmount(10, 0, 1000, 100), /Invalid CPI/);
+
+const moneyChange = comparePeriods({
+  startYear: 1984,
+  endYear: 2026,
+  startValue: 65261,
+  endValue: 526412,
+  mode: 'nominal',
+  kind: 'flow',
+});
+assert.equal(moneyChange.absoluteChange, 461151);
+assert.ok(moneyChange.percentChange > 0);
+
+const signChange = comparePeriods({
+  startYear: 1997,
+  endYear: 1998,
+  startValue: -8719,
+  endValue: 2992,
+  mode: 'nominal',
+  kind: 'flow',
+});
+assert.equal(signChange.percentChange, null);
+
+const zeroStart = comparePeriods({
+  startYear: 2014,
+  endYear: 2015,
+  startValue: 0,
+  endValue: -550,
+  mode: 'nominal',
+  kind: 'flow',
+});
+assert.equal(zeroStart.percentChange, null);
+
+const gdpChange = comparePeriods({
+  startYear: 1984,
+  endYear: 2026,
+  startValue: 15.5,
+  endValue: 16.2,
+  mode: 'pctGdp',
+  kind: 'flow',
+});
+assert.ok(Math.abs(gdpChange.percentagePointChange - 0.7) < 1e-12);
+assert.equal(gdpChange.percentChange, null);
+
+assert.equal(isValidComparisonPeriod(2026, 1984, FISCAL_YEAR_ENDS), false);
+assert.equal(isValidComparisonPeriod(1984, 1984, FISCAL_YEAR_ENDS), false);
+assert.equal(comparePeriods({
+  startYear: 2026,
+  endYear: 1984,
+  startValue: 1,
+  endValue: 2,
+  mode: 'nominal',
+  kind: 'flow',
+}).valid, false);
+
+assert.ok(breaksForSeries('revenue.gst', 1984, 2026).some(item => item.id === 'gst'));
+assert.ok(breaksForSeries('transfer.governments.healthAndSocialTransfers', 1984, 2026).some(item => item.id === 'chst'));
+assert.ok(breaksForSeries('transfer.governments.healthAndSocialTransfers', 1984, 2026).some(item => item.id === 'chtCst'));
+assert.ok(breaksForSeries('expense.netActuarialLosses', 1984, 2026).some(item => item.id === 'actuarial'));
+assert.ok(breaksForSeries('transfer.persons.covidWorkerSupport', 1984, 2026).some(item => item.id === 'pandemic'));
+
+const csv = buildSeriesCsv({
+  seriesId: 'revenue.gst',
+  seriesLabel: 'Goods and services tax',
+  mode: 'nominal',
+  rows: FISCAL_YEAR_ENDS.map(year => ({
+    fiscalYearEnd: year,
+    value: observation('revenue.gst', year, 'nominal'),
+    nominalMillions: observation('revenue.gst', year, 'nominal'),
+    publishedPctGdp: observation('revenue.gst', year, 'pctGdp'),
+  })),
+  sources: {
+    institution: 'Finance Canada',
+    tables: '3',
+    url: 'https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html',
+    vintage: '2026-11-06',
+    valueOrigin: 'Published official figures',
+  },
+  methodology: 'Blank cells are unavailable observations.',
+});
+assert.match(csv, /source_vintage: 2026-11-06/);
+assert.match(csv, /units: CAD millions, nominal/);
+assert.match(csv, /1984,1983–84,,,/);
+assert.match(csv, /unavailable/);
+assert.equal(csv.includes('1984,1983–84,0,'), false);
+
+const parentIds = SERIES.filter(item => item.children.length).map(item => item.id);
+assert.ok(parentIds.includes('revenue.totalTaxRevenue'));
+assert.equal(REVENUE_COMPOSITION_IDS.includes('revenue.totalTaxRevenue'), false);
+assert.equal(EXPENSE_COMPOSITION_IDS.includes('expense.totalProgramExpenses'), false);
+
+const en = JSON.parse(readFileSync(join(root, 'src/i18n/en.json'), 'utf8'));
+const fr = JSON.parse(readFileSync(join(root, 'src/i18n/fr.json'), 'utf8'));
+for (const item of SERIES) {
+  const read = (messages) => item.id.split('.').reduce((acc, key) => acc?.[key], messages.evidence.series);
+  assert.equal(typeof read(en), 'string');
+  assert.equal(typeof read(fr), 'string');
+}
+assert.equal(en.home.nav.evidence, 'Evidence Explorer');
+assert.equal(fr.home.nav.evidence, 'Explorateur historique');
+
+console.log('Evidence explorer unit checks passed');

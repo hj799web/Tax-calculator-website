@@ -50,6 +50,13 @@
           >
             {{ t('home.nav.simulator') }}
           </router-link>
+          <router-link
+            v-if="evidenceAvailable"
+            to="/evidence"
+            class="nav-link"
+          >
+            {{ t('home.nav.evidence') }}
+          </router-link>
           <a
             href="https://www.canada.ca/en/revenue-agency.html"
             target="_blank"
@@ -190,6 +197,8 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import { useI18n } from '@/i18n'
 
 const { t, locale } = useI18n()
@@ -228,6 +237,8 @@ const locales = [
 ]
 
 const currentLocale = computed(() => locale.value)
+const route = useRoute()
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
 
 const setLocale = (code) => {
   if (locale.value === code) {

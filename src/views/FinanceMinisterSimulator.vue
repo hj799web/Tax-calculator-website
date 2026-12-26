@@ -141,6 +141,15 @@
 
       <MainNavigation />
 
+      <p
+        v-if="evidenceAvailable"
+        class="evidence-context-link"
+      >
+        <router-link to="/evidence">
+          {{ t('simulator.evidenceLink') }}
+        </router-link>
+      </p>
+
       <p class="description">
         {{ t('simulator.description.intro') }}
         <br>
@@ -558,6 +567,7 @@ import MainNavigation from '@/components/MainNavigation.vue'
 import logoImage from '@/assets/fiscal-insights-logo.webp'
 import OnboardingTour from '@/components/OnboardingTour.vue'
 import { FEATURES } from '@/features.js'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import MobileDockBar from '@/components/MobileDockBar.vue'
 import MobileBottomSheet from '@/components/MobileBottomSheet.vue'
 import PanelHost from '@/domains/budget/components/BudgetPanelHost.vue'
@@ -627,6 +637,7 @@ import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js
 import { handleError } from '@/utils/errorHandler.js'
 
 const route = useRoute();
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query));
 const router = useRouter();
 const budgetStore = useBudgetSimulatorStore();
 const projectionStore = useProjectionPlanStore();
