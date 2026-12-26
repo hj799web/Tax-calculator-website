@@ -93,6 +93,7 @@
       "home": "Accueil",
       "howItWorks": "Comment ça fonctionne",
       "simulator": "Essayer le simulateur budgétaire",
+      "electoral": "Données électorales",
       "cra": "ARC"
     },
     "alt": {
@@ -3068,5 +3069,209 @@
     "title": "Changements budgétaires",
     "ariaLabel": "Changements budgétaires",
     "closeAria": "Fermer"
+  },
+  "electoral": {
+    "title": "Explorateur de données électorales",
+    "lead": "Archive en lecture seule des évaluations du directeur parlementaire du budget pour les propositions des élections fédérales canadiennes.",
+    "independenceNotice": "Ces chiffres sont des estimations historiques du DPB. Ils ne sont pas appliqués au calculateur d’impôt, au simulateur budgétaire ni au modèle de projection, et ils ne constituent pas des totaux de programme de parti.",
+    "viewsLabel": "Vues de l’explorateur",
+    "views": {
+      "archive": "Archive des propositions",
+      "analysis": "Analyse de politique",
+      "comparison": "Comparaison côte à côte"
+    },
+    "coverage": {
+      "title": "Couverture de la recherche",
+      "indexed": "{count} propositions indexées",
+      "costed": "{count} évaluations financières détaillées",
+      "pending": "{count} propositions dont l’extraction financière est en attente",
+      "visual": "{count} dossiers d’évaluation vérifiés visuellement",
+      "outcomes": "{count} dossiers avec des preuves documentées de résultat de politique"
+    },
+    "filters": {
+      "electionYear": "Année électorale",
+      "notImported": "non importée",
+      "party": "Parti politique",
+      "topic": "Sujet de politique",
+      "status": "État de mise en œuvre",
+      "financial": "Données financières",
+      "financialAvailable": "Évaluation détaillée disponible",
+      "financialPending": "Extraction financière en attente",
+      "keyword": "Recherche par mot-clé",
+      "keywordPlaceholder": "Rechercher une proposition, un parti ou un identifiant",
+      "all": "Tous"
+    },
+    "convention": {
+      "legend": "Convention de signe",
+      "cost": "Coût budgétaire",
+      "budgetaryImpact": "Incidence budgétaire",
+      "help": {
+        "cost": "Un coût budgétaire positif détériore le solde budgétaire. Un coût négatif l’améliore.",
+        "budgetaryImpact": "Une incidence budgétaire positive améliore le solde budgétaire. Une incidence négative le détériore."
+      },
+      "axis": {
+        "cost": "Coût budgétaire, millions de dollars canadiens",
+        "budgetaryImpact": "Incidence budgétaire, millions de dollars canadiens"
+      }
+    },
+    "resultsCount": "{count} propositions affichées",
+    "exportCsv": "Exporter le CSV filtré",
+    "archiveCaption": "Propositions électorales indexées",
+    "columns": {
+      "party": "Parti",
+      "proposal": "Proposition",
+      "topic": "Sujet de politique",
+      "fiveYear": "Incidence budgétaire sur cinq ans",
+      "status": "État de mise en œuvre",
+      "source": "Source du DPB",
+      "open": "Analyse",
+      "year": "Année"
+    },
+    "financialPending": "Estimation financière non disponible",
+    "openAnalysis": "Ouvrir l’analyse",
+    "unavailable": "Non disponible",
+    "yes": "Oui",
+    "no": "Non",
+    "pbo": "Bureau du directeur parlementaire du budget",
+    "frenchSourceNote": "Les libellés et résumés français sont des traductions d’interface de paraphrases de recherche. Les titres officiels français du DPB et le texte officiel des évaluations n’ont pas été transcrits.",
+    "extraction": {
+      "pdfTextAndScreenshot": "Texte du PDF et capture de la première page vérifiés",
+      "pdfTextScreenshotFailed": "Texte du PDF vérifié; la récupération de la capture de la première page a échoué",
+      "pdfTextScreenshotUnavailable": "Texte du PDF vérifié; capture d’écran non disponible",
+      "pdfTableAndScreenshot": "Texte du tableau PDF et capture d’écran vérifiés",
+      "extractionPending": "Extraction financière en attente"
+    },
+    "idStatus": {
+      "indexSearchIdentified": "Repéré dans l’index ou par recherche; la page individuelle doit encore être vérifiée avant publication",
+      "pdfTitleMatched": "Titre, date et identifiant du PDF concordants; parti tiré de l’index officiel",
+      "officialIndexChecked": "Lien de l’index officiel et page de destination vérifiés",
+      "officialIndexUnavailable": "Cible du lien de l’index officiel; récupération de la page non disponible à la première tentative"
+    },
+    "analysis": {
+      "select": "Choisir une proposition"
+    },
+    "fields": {
+      "sourceInstitution": "Institution source",
+      "documentId": "Identifiant du document du DPB",
+      "publishedOn": "Date de publication",
+      "sourceLink": "Lien vers la source originale",
+      "policy": "Description et paramètres de la proposition",
+      "translatedResearchSummary": "Résumé de recherche traduit. Ce texte n’est pas le texte officiel du DPB.",
+      "costingPeriodLabel": "Période d’évaluation",
+      "policyDatesNotInferred": "Les dates de mise en œuvre de la politique sont indiquées seulement lorsqu’elles sont documentées dans la description de la proposition. Les dates manquantes ne sont pas déduites.",
+      "moneyUnit": "Unités monétaires",
+      "documentPage": "Page originale du document du DPB",
+      "schedule": "Calendrier de mise en œuvre",
+      "costingPeriod": "Période d’évaluation de {start} à {end}",
+      "methodology": "Méthodologie d’estimation",
+      "behaviour": "Hypothèses comportementales",
+      "behaviourNotDocumented": "Aucune hypothèse comportementale distincte n’est documentée au-delà de la note méthodologique.",
+      "uncertainty": "Principales sources d’incertitude",
+      "accountingBasis": "Base comptable",
+      "basisUnavailable": "Base comptable non consignée dans le dossier extrait",
+      "baseline": "Scénario de référence original de l’évaluation",
+      "publishedTotal": "Incidence budgétaire cumulative publiée",
+      "rounding": "Écart d’arrondi publié : {value} millions de dollars canadiens. Le total publié n’est pas recalculé à partir des chiffres annuels.",
+      "roundingNone": "Le total publié correspond à la somme des estimations annuelles.",
+      "cashAlternative": "Estimations en comptabilité de caisse",
+      "cashNote": "Les estimations de caisse sont présentées séparément des estimations d’exercice et ne sont pas combinées.",
+      "components": "Évaluations des composantes et effets d’interaction",
+      "pdf": "PDF original de l’évaluation",
+      "extraction": "État d’extraction et de vérification",
+      "visual": "Vérification visuelle terminée",
+      "outcome": "Résultat de politique documenté",
+      "outcomeDistinction": "L’adoption législative se distingue de la mise en œuvre opérationnelle et des résultats budgétaires réels. Les chiffres du DPB demeurent des estimations historiques.",
+      "law": "Loi",
+      "eventDate": "Date de l’événement documenté",
+      "noOutcomeEvidence": "L’état de mise en œuvre n’a pas encore fait l’objet de recherches. Aucune source de résultat n’est consignée.",
+      "idStatus": "État d’identification du document",
+      "eligibility": "Conditions d’admissibilité, lorsqu’elles sont documentées"
+    },
+    "incomplete": {
+      "title": "Dossier incomplet",
+      "policy": "Paramètres de politique et calendrier de mise en œuvre : non disponibles",
+      "annual": "Incidence budgétaire annuelle : non disponible",
+      "total": "Incidence budgétaire cumulative publiée : non disponible",
+      "method": "Méthodologie d’estimation et incertitude : non disponibles",
+      "basis": "Base comptable : non disponible"
+    },
+    "limitations": "Limites de la recherche : extraction partielle des évaluations, vérifications visuelles incomplètes et examen de la mise en œuvre limité aux sources documentées. Ne pas additionner les propositions en totaux de parti.",
+    "chart": {
+      "annualCaption": "Incidence budgétaire annuelle",
+      "annualTable": "Tableau de l’incidence budgétaire annuelle",
+      "cashCaption": "Estimations annuelles de caisse",
+      "cashTable": "Tableau des estimations annuelles de caisse",
+      "comparisonCaption": "Comparaison de l’incidence budgétaire annuelle",
+      "comparisonTable": "Tableau de comparaison annuelle"
+    },
+    "comparison": {
+      "independenceNote": "Choisissez deux propositions de façon indépendante. Un sujet commun ne signifie pas que les propositions sont équivalentes.",
+      "left": "Première proposition",
+      "right": "Deuxième proposition",
+      "suggested": "Comparaisons connexes",
+      "methodNote": "Les différences méthodologiques, l’incertitude et les résultats documentés sont indiqués pour chaque proposition. Les échelles des graphiques sont communes.",
+      "sameProposal": "La même proposition est choisie des deux côtés. Il ne s’agit pas d’une comparaison de deux mesures différentes.",
+      "neitherCosted": "Aucune des propositions choisies n’a de données financières. Les estimations annuelles et cumulatives ne sont pas disponibles.",
+      "partialCosting": "Une seule proposition choisie a des données financières. L’autre colonne demeure non disponible et les estimations ne sont pas traitées comme une comparaison complète.",
+      "basisDiffers": "Les propositions choisies n’ont pas la même base comptable consignée. Les estimations ne sont pas traitées comme directement comparables.",
+      "cashNotCompared": "La comparaison utilise les estimations publiées principales. Les estimations de caisse présentées séparément ne sont pas combinées aux estimations d’exercice.",
+      "pairs": {
+        "pit-reductions": "Réductions d’impôt sur le revenu libérale et conservatrice",
+        "housing-gst": "Remboursements de TPS sur le logement libéral et conservateur",
+        "disability-benefit": "Élargissements de la prestation d’invalidité du Parti vert et du NPD",
+        "oil-gas-deductions": "Réformes des déductions pétrolières et gazières du Bloc et du Parti vert"
+      }
+    },
+    "parties": {
+      "Green": "Parti vert",
+      "Bloc": "Bloc Québécois",
+      "Conservative": "Parti conservateur",
+      "NDP": "NPD",
+      "Liberal": "Parti libéral"
+    },
+    "status": {
+      "unknown": "Inconnu ou pas encore recherché",
+      "announced": "Annoncé",
+      "legislativelyEnacted": "Adopté par voie législative",
+      "partiallyImplemented": "Partiellement mis en œuvre",
+      "fullyImplemented": "Entièrement mis en œuvre",
+      "modified": "Modifié",
+      "withdrawn": "Retiré",
+      "predatingElection": "Résultat de politique correspondant antérieur à l’élection"
+    },
+    "basis": {
+      "accrual": "Comptabilité d’exercice",
+      "cash": "Comptabilité de caisse"
+    },
+    "topics": {
+      "guaranteedIncome": "Revenu garanti",
+      "disabilityBenefit": "Prestation d’invalidité",
+      "corporateCapitalTax": "Impôt sur le capital des sociétés",
+      "canadaHealthTransfer": "Transfert canadien en matière de santé",
+      "seniorsBenefits": "Prestations aux aînés",
+      "resourceTax": "Fiscalité des ressources",
+      "retirementSavings": "Épargne-retraite",
+      "governmentOperations": "Fonctionnement du gouvernement",
+      "housingTax": "Fiscalité du logement",
+      "personalIncomeTax": "Impôt sur le revenu des particuliers",
+      "mentalHealth": "Santé mentale",
+      "wealthTax": "Impôt sur la fortune",
+      "capitalGains": "Gains en capital",
+      "innovation": "Innovation",
+      "defence": "Défense",
+      "corporateDeductions": "Déductions des sociétés",
+      "financialTransactionTax": "Taxe sur les transactions financières",
+      "employmentTraining": "Formation liée à l’emploi",
+      "housing": "Programmes de logement",
+      "alcoholDuty": "Droits sur l’alcool",
+      "infrastructure": "Infrastructure",
+      "taxAdministration": "Administration fiscale",
+      "environment": "Environnement",
+      "corporateIncomeTax": "Impôt sur le revenu des sociétés",
+      "digitalServicesTax": "Taxe sur les services numériques",
+      "governmentFinancing": "Financement gouvernemental",
+      "labour": "Travail",
+      "unclassified": "Non classé"
+    }
   }
 }

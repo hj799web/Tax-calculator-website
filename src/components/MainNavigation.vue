@@ -23,6 +23,13 @@
     >
       {{ t('home.nav.simulator') }}
     </router-link>
+    <router-link
+      v-if="electoralAvailable"
+      :to="{ path: '/electoral-evidence', query: route.query.preview ? { preview: route.query.preview } : {} }"
+      class="nav-link"
+    >
+      {{ t('home.nav.electoral') }}
+    </router-link>
     <a
       href="https://www.canada.ca/en/revenue-agency.html"
       target="_blank"
@@ -34,7 +41,11 @@
 
 <script setup>
 import { useI18n } from '@/i18n'
+import { useRoute } from 'vue-router'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 const { t } = useI18n()
+const route = useRoute()
+const electoralAvailable = useElectoralEvidenceAccess()
 </script>
 
 <style scoped>

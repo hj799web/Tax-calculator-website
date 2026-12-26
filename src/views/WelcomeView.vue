@@ -50,6 +50,13 @@
           >
             {{ t('home.nav.simulator') }}
           </router-link>
+          <router-link
+            v-if="electoralAvailable"
+            :to="{ path: '/electoral-evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+            class="nav-link"
+          >
+            {{ t('home.nav.electoral') }}
+          </router-link>
           <a
             href="https://www.canada.ca/en/revenue-agency.html"
             target="_blank"
@@ -191,8 +198,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
 import { useI18n } from '@/i18n'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 const { t, locale } = useI18n()
+const electoralAvailable = useElectoralEvidenceAccess()
 let restoreMetadata
 
 onMounted(() => {
