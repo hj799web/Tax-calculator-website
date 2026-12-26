@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "status": "research-only: calendar-year CPI and July population proxies, not fiscal-period averages",
+  "retrievedOn": "2026-12-25",
+  "geography": "Canada",
+  "cpiBase": "2002=100",
+  "constantDollarReferenceYear": 2025,
+  "constantDollarReferenceCpi": 164.2,
+  "sources": {
+    "cpiHistorical": {
+      "url": "https://www150.statcan.gc.ca/n1/pub/75f0002m/2014003/cpi-ipc-eng.htm",
+      "years": "1983–1999",
+      "series": "Canada all-items annual average CPI, archived"
+    },
+    "cpiCurrent": {
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?cubeTimeFrame.endYear=2025&cubeTimeFrame.startYear=2000&pickMembers%5B0%5D=1.2&pid=1810000501&referencePeriods=20000101%2C20250101",
+      "years": "2000–2025",
+      "table": "18-10-0005-01",
+      "release": "2026-01-19"
+    },
+    "populationHistorical": {
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?cubeTimeFrame.endYear=2023&cubeTimeFrame.startYear=1971&pickMembers%5B0%5D=1.1&pickMembers%5B1%5D=2.1&pid=1710000501&referencePeriods=19710101%2C20230101",
+      "years": "1983–2023",
+      "table": "17-10-0005-01",
+      "release": "2026-09-23"
+    },
+    "populationCurrent": {
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501",
+      "years": "2024–2025",
+      "table": "17-10-0005-01",
+      "release": "2026-09-23"
+    },
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+  },
+  "notes": [
+    "Fiscal years are April–March. Use start calendar year (9 months overlap) as explicitly labelled CPI proxy and July 1 of that year as point-in-time population denominator. Do not label these fiscal-year averages. No 2026 annual CPI is needed or invented.",
+    "CPI measures household purchasing power, not government input prices or physical service output. Population includes all residents, not taxpayers or recipients.",
+    "Population estimates 1983–2020 final intercensal, 2021–2023 final postcensal, 2024–2025 updated postcensal; subject to vintage/revision rules.",
+    "Nominal fiscal-year GDP, real GDP and unemployment series are not populated; do not infer GDP from rounded published ratios.",
+    "Source attribution: Adapted from Statistics Canada, tables 18-10-0005-01 and 17-10-0005-01, accessed December 25, 2026. This does not constitute an endorsement by Statistics Canada."
+  ],
+  "years": [
+    {
+      "calendarYear": 1983,
+      "annualAllItemsCpi": 58.1,
+      "populationJuly1": 25366451
+    },
+    {
+      "calendarYear": 1984,
+      "annualAllItemsCpi": 60.6,
+      "populationJuly1": 25607053
+    },
+    {
+      "calendarYear": 1985,
+      "annualAllItemsCpi": 63,
+      "populationJuly1": 25842116
+    },
+    {
+      "calendarYear": 1986,
+      "annualAllItemsCpi": 65.6,
+      "populationJuly1": 26100278
+    },
+    {
+      "calendarYear": 1987,
+      "annualAllItemsCpi": 68.5,
+      "populationJuly1": 26446601
+    },
+    {
+      "calendarYear": 1988,
+      "annualAllItemsCpi": 71.2,
+      "populationJuly1": 26791747
+    },
+    {
+      "calendarYear": 1989,
+      "annualAllItemsCpi": 74.8,
+      "populationJuly1": 27276781
+    },
+    {
+      "calendarYear": 1990,
+      "annualAllItemsCpi": 78.4,
+      "populationJuly1": 27691138
+    },
+    {
+      "calendarYear": 1991,
+      "annualAllItemsCpi": 82.8,
+      "populationJuly1": 28037420
+    },
+    {
+      "calendarYear": 1992,
+      "annualAllItemsCpi": 84,
+      "populationJuly1": 28371264
+    },
+    {
+      "calendarYear": 1993,
+      "annualAllItemsCpi": 85.6,
+      "populationJuly1": 28684764
+    },
+    {
+      "calendarYear": 1994,
+      "annualAllItemsCpi": 85.7,
+      "populationJuly1": 29000663
+    },
+    {
+      "calendarYear": 1995,
+      "annualAllItemsCpi": 87.6,
+      "populationJuly1": 29302311
+    },
+    {
+      "calendarYear": 1996,
+      "annualAllItemsCpi": 88.9,
+      "populationJuly1": 29610218
+    },
+    {
+      "calendarYear": 1997,
+      "annualAllItemsCpi": 90.4,
+      "populationJuly1": 29905948
+    },
+    {
+      "calendarYear": 1998,
+      "annualAllItemsCpi": 91.3,
+      "populationJuly1": 30155173
+    },
+    {
+      "calendarYear": 1999,
+      "annualAllItemsCpi": 92.9,
+      "populationJuly1": 30401286
+    },
+    {
+      "calendarYear": 2000,
+      "annualAllItemsCpi": 95.4,
+      "populationJuly1": 30685730
+    },
+    {
+      "calendarYear": 2001,
+      "annualAllItemsCpi": 97.8,
+      "populationJuly1": 31020855
+    },
+    {
+      "calendarYear": 2002,
+      "annualAllItemsCpi": 100,
+      "populationJuly1": 31359199
+    },
+    {
+      "calendarYear": 2003,
+      "annualAllItemsCpi": 102.8,
+      "populationJuly1": 31642461
+    },
+    {
+      "calendarYear": 2004,
+      "annualAllItemsCpi": 104.7,
+      "populationJuly1": 31938807
+    },
+    {
+      "calendarYear": 2005,
+      "annualAllItemsCpi": 107,
+      "populationJuly1": 32242732
+    },
+    {
+      "calendarYear": 2006,
+      "annualAllItemsCpi": 109.1,
+      "populationJuly1": 32571193
+    },
+    {
+      "calendarYear": 2007,
+      "annualAllItemsCpi": 111.5,
+      "populationJuly1": 32888886
+    },
+    {
+      "calendarYear": 2008,
+      "annualAllItemsCpi": 114.1,
+      "populationJuly1": 33247298
+    },
+    {
+      "calendarYear": 2009,
+      "annualAllItemsCpi": 114.4,
+      "populationJuly1": 33630069
+    },
+    {
+      "calendarYear": 2010,
+      "annualAllItemsCpi": 116.5,
+      "populationJuly1": 34005902
+    },
+    {
+      "calendarYear": 2011,
+      "annualAllItemsCpi": 119.9,
+      "populationJuly1": 34339221
+    },
+    {
+      "calendarYear": 2012,
+      "annualAllItemsCpi": 121.7,
+      "populationJuly1": 34713395
+    },
+    {
+      "calendarYear": 2013,
+      "annualAllItemsCpi": 122.8,
+      "populationJuly1": 35080992
+    },
+    {
+      "calendarYear": 2014,
+      "annualAllItemsCpi": 125.2,
+      "populationJuly1": 35434066
+    },
+    {
+      "calendarYear": 2015,
+      "annualAllItemsCpi": 126.6,
+      "populationJuly1": 35704498
+    },
+    {
+      "calendarYear": 2016,
+      "annualAllItemsCpi": 128.4,
+      "populationJuly1": 36110803
+    },
+    {
+      "calendarYear": 2017,
+      "annualAllItemsCpi": 130.4,
+      "populationJuly1": 36545075
+    },
+    {
+      "calendarYear": 2018,
+      "annualAllItemsCpi": 133.4,
+      "populationJuly1": 37072620
+    },
+    {
+      "calendarYear": 2019,
+      "annualAllItemsCpi": 136,
+      "populationJuly1": 37618495
+    },
+    {
+      "calendarYear": 2020,
+      "annualAllItemsCpi": 137,
+      "populationJuly1": 38028638
+    },
+    {
+      "calendarYear": 2021,
+      "annualAllItemsCpi": 141.6,
+      "populationJuly1": 38239864
+    },
+    {
+      "calendarYear": 2022,
+      "annualAllItemsCpi": 151.2,
+      "populationJuly1": 38945628
+    },
+    {
+      "calendarYear": 2023,
+      "annualAllItemsCpi": 157.1,
+      "populationJuly1": 40022704
+    },
+    {
+      "calendarYear": 2024,
+      "annualAllItemsCpi": 160.9,
+      "populationJuly1": 41162593
+    },
+    {
+      "calendarYear": 2025,
+      "annualAllItemsCpi": 164.2,
+      "populationJuly1": 41608982
+    }
+  ]
+}
