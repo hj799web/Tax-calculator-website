@@ -32,13 +32,53 @@
       role="status"
     >
       <p>{{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model is still stored. The selected year now starts from official actuals. Your previous save will stay until you reset or replace it.') }}</p>
+      <p
+        v-if="legacyReplaceStale"
+        class="note consent-stale"
+        role="status"
+      >
+        {{ t('simulator.legacyStateReplaceStale', 'The budget, fiscal year, or preserved save changed after replacement consent. Confirm replacement again before replacing the preserved save.') }}
+      </p>
       <button
+        v-if="!legacyReplacePending"
         type="button"
         class="legacy-replace-button"
-        @click="budgetStore.replaceLegacySave(); budgetStore.syncToLocalStorage()"
+        @click="beginLegacyReplaceConsent"
       >
         {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
       </button>
+      <div
+        v-else
+        class="legacy-replace-consent"
+        role="group"
+        :aria-label="t('simulator.legacyStateReplace', 'Replace saved budget')"
+      >
+        <p class="note">
+          {{ t('simulator.legacyStateReplaceConfirm', 'Replace the saved budget from the previous simulator model with the current official actuals?') }}
+        </p>
+        <label class="consent-toggle">
+          <input
+            v-model="legacyReplaceConfirmed"
+            type="checkbox"
+          >
+          {{ t('simulator.legacyStateReplaceChoice', 'Replace the preserved legacy save') }}
+        </label>
+        <div class="reset-consent-actions">
+          <button
+            type="button"
+            :disabled="!legacyReplaceConfirmed"
+            @click="confirmLegacyReplace"
+          >
+            {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
+          </button>
+          <button
+            type="button"
+            @click="cancelLegacyReplace"
+          >
+            {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
+          </button>
+        </div>
+      </div>
     </div>
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
@@ -160,6 +200,13 @@
         :max-recent-changes="10"
       />
 
+      <p
+        v-if="resetConsentStale"
+        class="note consent-stale"
+        role="status"
+      >
+        {{ t('simulator.results.actions.resetConsentStale', 'The budget, fiscal year, or preserved save changed after reset consent. Confirm reset again before replacing the current budget.') }}
+      </p>
       <div
         v-if="resetConsentPending"
         class="reset-consent"
@@ -170,20 +217,20 @@
           v-if="budgetStore.scenarioIsModified"
           class="note"
         >
-          {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+          {{ t('simulator.results.actions.resetReplaceWarning', 'Resetting will replace the current historical adjustments with official actuals.') }}
         </p>
         <p
           v-if="budgetStore.legacySavePreserved"
           class="note"
         >
-          {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+          {{ t('simulator.results.actions.resetLegacyWarning', 'A saved budget from the previous simulator model is still stored. Resetting will replace that save.') }}
         </p>
         <label class="consent-toggle">
           <input
             v-model="resetReplaceExisting"
             type="checkbox"
           >
-          {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+          {{ t('simulator.results.actions.resetReplaceChoice', 'Replace the current historical adjustments and any preserved legacy save') }}
         </label>
         <div class="reset-consent-actions">
           <button
@@ -623,6 +670,7 @@ import BudgetChangesBanner from '@/domains/budget/components/BudgetChangesBanner
 import { setPreset } from '@/presets'
 
 import { parseSharedBudgetParams, applySharedBudgetToStore, sharedBudgetQuery } from '@/domains/budget/utils/sharedBudget.js'
+import { educationalPresetFingerprint } from '@/domains/budget/utils/educationalPresets.js'
 import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js'
 import { handleError } from '@/utils/errorHandler.js'
 
@@ -926,15 +974,79 @@ function toggleSimpleAutoBalance(isActive) {
 
 const resetConsentPending = ref(false);
 const resetReplaceExisting = ref(false);
+const resetConsentFingerprint = ref(null);
+const resetConsentStale = ref(false);
+const legacyReplacePending = ref(false);
+const legacyReplaceConfirmed = ref(false);
+const legacyReplaceFingerprint = ref(null);
+const legacyReplaceStale = ref(false);
+
+function currentConsentFingerprint() {
+  return educationalPresetFingerprint(budgetStore);
+}
+
+function consentFingerprintIsCurrent(captured) {
+  return Boolean(captured) && captured === currentConsentFingerprint();
+}
+
+function beginLegacyReplaceConsent() {
+  legacyReplacePending.value = true;
+  legacyReplaceConfirmed.value = false;
+  legacyReplaceFingerprint.value = currentConsentFingerprint();
+  legacyReplaceStale.value = false;
+}
+
+function invalidateLegacyReplaceConsent() {
+  if (!legacyReplacePending.value) return;
+  legacyReplacePending.value = false;
+  legacyReplaceConfirmed.value = false;
+  legacyReplaceFingerprint.value = null;
+  legacyReplaceStale.value = true;
+}
+
+function confirmLegacyReplace() {
+  if (!legacyReplacePending.value || !legacyReplaceConfirmed.value) return;
+  if (!consentFingerprintIsCurrent(legacyReplaceFingerprint.value)) {
+    invalidateLegacyReplaceConsent();
+    return;
+  }
+  legacyReplacePending.value = false;
+  legacyReplaceConfirmed.value = false;
+  legacyReplaceFingerprint.value = null;
+  legacyReplaceStale.value = false;
+  budgetStore.replaceLegacySave();
+  budgetStore.syncToLocalStorage();
+}
+
+function cancelLegacyReplace() {
+  legacyReplacePending.value = false;
+  legacyReplaceConfirmed.value = false;
+  legacyReplaceFingerprint.value = null;
+  legacyReplaceStale.value = false;
+}
 
 function resetNeedsConfirmation() {
   return Boolean(budgetStore.scenarioIsModified || budgetStore.legacySavePreserved);
 }
 
+function beginResetConsent() {
+  resetConsentPending.value = true;
+  resetReplaceExisting.value = false;
+  resetConsentFingerprint.value = currentConsentFingerprint();
+  resetConsentStale.value = false;
+}
+
+function invalidateResetConsent() {
+  if (!resetConsentPending.value) return;
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
+  resetConsentFingerprint.value = null;
+  resetConsentStale.value = true;
+}
+
 async function resetBudget() {
   if (resetNeedsConfirmation()) {
-    resetConsentPending.value = true;
-    resetReplaceExisting.value = false;
+    beginResetConsent();
     await nextTick();
     document.querySelector('.reset-consent')?.scrollIntoView({ block: 'nearest' });
     return;
@@ -944,27 +1056,51 @@ async function resetBudget() {
 
 function confirmResetBudget() {
   if (!resetConsentPending.value || !resetReplaceExisting.value) return;
-  applyConfirmedReset();
+  if (!consentFingerprintIsCurrent(resetConsentFingerprint.value)) {
+    invalidateResetConsent();
+    return;
+  }
+  const replaceExisting = resetReplaceExisting.value;
+  resetConsentPending.value = false;
+  resetReplaceExisting.value = false;
+  resetConsentFingerprint.value = null;
+  resetConsentStale.value = false;
+  applyConfirmedReset({ replaceExisting });
 }
 
 function cancelResetBudget() {
   resetConsentPending.value = false;
   resetReplaceExisting.value = false;
+  resetConsentFingerprint.value = null;
+  resetConsentStale.value = false;
 }
 
-function applyConfirmedReset() {
+function applyConfirmedReset({ replaceExisting = false } = {}) {
   const reset = budgetStore.resetBudget({
-    replaceExisting: resetReplaceExisting.value || !resetNeedsConfirmation(),
+    replaceExisting: replaceExisting || !resetNeedsConfirmation(),
   });
   if (!reset) {
-    resetConsentPending.value = true;
-    resetReplaceExisting.value = false;
+    beginResetConsent();
     return;
   }
   resetConsentPending.value = false;
   resetReplaceExisting.value = false;
+  resetConsentFingerprint.value = null;
+  resetConsentStale.value = false;
   initializeLocalValues();
 }
+
+watch(
+  () => educationalPresetFingerprint(budgetStore),
+  (next) => {
+    if (resetConsentPending.value && resetConsentFingerprint.value && next !== resetConsentFingerprint.value) {
+      invalidateResetConsent();
+    }
+    if (legacyReplacePending.value && legacyReplaceFingerprint.value && next !== legacyReplaceFingerprint.value) {
+      invalidateLegacyReplaceConsent();
+    }
+  },
+);
 
 function handlePresetApplied(presetKey) {
   if (!FEATURES.PRESETS) return;
@@ -2216,6 +2352,11 @@ input:focus, select:focus, textarea:focus {
   border-radius: 6px;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
+}
+
+.consent-stale {
+  margin: 0.75rem 0;
+  color: #9b2c2c;
 }
 
 .reset-consent {

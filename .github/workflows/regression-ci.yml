@@ -1,0 +1,97 @@
+name: Regression CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - fix/budget-simulator-dec2026
+  push:
+    branches:
+      - main
+      - fix/budget-simulator-dec2026
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fiscal-tax-build:
+    name: Fiscal and tax tests / production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - name: Fiscal regression tests
+        run: node --import ./tests/fiscal/register-json.mjs --test tests/fiscal/*.test.mjs
+      - name: Tax reference self-check
+        run: node dev-notes/tax-accuracy/Fiscal-Insights-tax-2023-2026.mjs --self-check
+      - name: Tax accuracy and store tests
+        run: node --test dev-notes/tax-accuracy/*.test.mjs
+      - name: Repository lint (existing debt; informational)
+        continue-on-error: true
+        run: npm run lint -- --no-fix
+      - name: Production Pages build (no deploy)
+        run: npm run build:gh-pages
+
+  browser:
+    name: Browser regression (normal)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Upload browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-normal
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  browser-strict:
+    name: Browser regression (strict; known defects tracked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e:strict
+      - name: Upload strict browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-strict
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
