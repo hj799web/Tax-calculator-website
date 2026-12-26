@@ -10,6 +10,8 @@ export const FEATURES = {
   QUIZ_ONBOARDING: false,
   // Temporarily disable features that cannot operate on the Batch 4 fiscal model.
   PRESETS: false,
+  // Neutral educational scenarios on the canonical fiscal model. Legacy political presets stay off.
+  EDUCATIONAL_PRESETS: true,
   SENTIMENT: false,
   PROJECTIONS: true,
   TAX_EXPENDITURES: false,

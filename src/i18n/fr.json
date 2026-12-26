@@ -2639,6 +2639,57 @@
       "otherTransfers": "Autres transferts",
       "debtCharges": "Frais de la dette",
       "transferNote": "Les autres transferts de ce tableau peuvent chevaucher des montants déjà comptés ailleurs. Ils sont présentés seulement pour le contexte historique."
+    },
+    "educationalPresets": {
+      "title": "Scénarios éducatifs",
+      "intro": "Ces scénarios d’une seule année modifient les montants réels officiels choisis. Il s’agit d’un exercice arithmétique illustratif, et non de taux d’imposition, de prévisions, de programmes politiques ou d’estimations d’effets économiques.",
+      "actualsNote": "Les montants historiques officiels restent inchangés. Un aperçu part de ces montants réels et ne remplace les ajustements historiques en cours qu’après confirmation.",
+      "ariaGroup": "Scénarios budgétaires éducatifs",
+      "revenueShare": "Part des recettes dans la variation du solde (%)",
+      "surplusTarget": "Solde signé cible (milliards de dollars canadiens)",
+      "pitReduction": "Réduction des recettes d’impôt sur le revenu des particuliers (milliards de dollars canadiens)",
+      "chtExpansion": "Hausse du Transfert canadien en matière de santé (milliards de dollars canadiens)",
+      "unfundedNote": "Ce changement n’est pas financé. Aucun ajustement compensatoire des recettes ou des dépenses n’est appliqué.",
+      "previewAction": "Prévisualiser le scénario",
+      "resetAction": "Rétablir les montants réels officiels",
+      "previewTitle": "Aperçu du scénario",
+      "previewStartsFromActuals": "Cet aperçu part des montants réels officiels de l’exercice choisi.",
+      "revenue": "Recettes",
+      "expense": "Dépenses",
+      "balance": "Solde signé",
+      "closingDebt": "Déficit accumulé de clôture hypothétique",
+      "changedLines": "Postes modifiés",
+      "noChangedLines": "Aucun poste ajustable ne change dans ce scénario.",
+      "line": "Poste",
+      "actual": "Montant réel officiel",
+      "factor": "Facteur",
+      "scenarioAmount": "Montant du scénario",
+      "unchangedLines": "Postes inchangés et fixes",
+      "replaceWarning": "La confirmation de ce scénario remplacera les ajustements historiques en cours.",
+      "legacyWarning": "Un budget enregistré de l’ancien modèle du simulateur est encore conservé. La confirmation remplacera cette sauvegarde.",
+      "replaceChoice": "Remplacer les ajustements historiques en cours par ce scénario",
+      "confirmAction": "Confirmer le scénario",
+      "cancelAction": "Annuler",
+      "stalePreview": "L’exercice choisi ou les données historiques ont changé après l’aperçu. Prévisualisez de nouveau le scénario avant de confirmer.",
+      "infeasible": "Cet objectif dépasse les bornes d’ajustement de 0 à 200 % des postes admissibles.",
+      "targetBelowActual": "Ce solde cible est inférieur au solde réel officiel. Utilisez plutôt un scénario illustratif distinct.",
+      "invalidTarget": "Entrez un solde cible fini en milliards de dollars canadiens.",
+      "invalidShare": "Entrez une part des recettes entre 0 % et 100 %.",
+      "invalidSingleLine": "Entrez une variation en dollars finie pour un poste ajustable.",
+      "invalidRequest": "La demande de scénario est incomplète ou invalide.",
+      "fixedLeaf": "Les postes fixes et signés ne peuvent pas être modifiés par ces scénarios.",
+      "surplus": "Excédent",
+      "deficit": "Déficit",
+      "balanced": "Équilibré",
+      "scenarios": {
+        "actual": "Montants réels officiels",
+        "revenueBalance": "Équilibrer par les recettes seulement",
+        "spendingBalance": "Équilibrer par les dépenses seulement",
+        "mixedBalance": "Équilibrer par une approche mixte",
+        "surplusTarget": "Excédent cible",
+        "pitReduction": "Réduction illustrative des recettes",
+        "chtExpansion": "Hausse illustrative d’un transfert"
+      }
     }
   },
   "budgetResults": {
@@ -2908,7 +2959,7 @@
   "chaosWarning": "Indignation populaire : système de recettes en chaos !",
   "description": {
     "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
-    "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les perspectives sur cinq ans utilisent la trajectoire de référence publiée du budget de 2026. Les préréglages, le sentiment, les élasticités personnalisées et les calculs de refinancement restent désactivés."
+      "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les perspectives sur cinq ans utilisent la trajectoire de référence publiée du budget de 2026. Les scénarios éducatifs modifient ces montants réels comme un exercice arithmétique illustratif. Le sentiment, les élasticités personnalisées et les calculs de refinancement restent désactivés."
   },
   "categories": {
     "revenue": {

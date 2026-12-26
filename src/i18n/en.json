@@ -844,10 +844,61 @@
         "securityFirst": "A defense and security-oriented approach that prioritizes national security, defense, and public safety. This preset is designed to earn the National Security Guardian and Peace Through Strength badges."
       }
     },
+    "educationalPresets": {
+      "title": "Educational scenarios",
+      "intro": "These single-year scenarios change the selected official actuals. They are illustrative arithmetic, not tax rates, forecasts, political platforms, or estimates of economic effects.",
+      "actualsNote": "Official historical amounts stay unchanged. A preview starts from those actuals and replaces current historical adjustments only after confirmation.",
+      "ariaGroup": "Educational budget scenarios",
+      "revenueShare": "Revenue share of the balance change (%)",
+      "surplusTarget": "Target signed balance (CAD billions)",
+      "pitReduction": "Personal income tax receipt reduction (CAD billions)",
+      "chtExpansion": "Canada Health Transfer expansion (CAD billions)",
+      "unfundedNote": "This change is unfunded. No compensating revenue or spending adjustment is applied.",
+      "previewAction": "Preview scenario",
+      "resetAction": "Reset to official actuals",
+      "previewTitle": "Scenario preview",
+      "previewStartsFromActuals": "This preview starts from the selected year’s official actuals.",
+      "revenue": "Revenue",
+      "expense": "Expense",
+      "balance": "Signed balance",
+      "closingDebt": "Hypothetical closing accumulated deficit",
+      "changedLines": "Changed lines",
+      "noChangedLines": "No adjustable lines change in this scenario.",
+      "line": "Line",
+      "actual": "Official actual",
+      "factor": "Factor",
+      "scenarioAmount": "Scenario amount",
+      "unchangedLines": "Unchanged and fixed lines",
+      "replaceWarning": "Confirming this scenario will replace the current historical adjustments.",
+      "legacyWarning": "A saved budget from the previous simulator model is still stored. Confirming will replace that save.",
+      "replaceChoice": "Replace the current historical adjustments with this scenario",
+      "confirmAction": "Confirm scenario",
+      "cancelAction": "Cancel",
+      "stalePreview": "The selected year or historical inputs changed after the preview. Preview the scenario again before confirming.",
+      "infeasible": "That objective is outside the 0–200% adjustment bounds for the eligible lines.",
+      "targetBelowActual": "That balance target is below the official actual balance. Use a separate illustrative scenario instead.",
+      "invalidTarget": "Enter a finite balance target in CAD billions.",
+      "invalidShare": "Enter a revenue share between 0% and 100%.",
+      "invalidSingleLine": "Enter a finite dollar change for an adjustable line.",
+      "invalidRequest": "The scenario request is incomplete or invalid.",
+      "fixedLeaf": "Fixed and signed lines cannot be changed by these scenarios.",
+      "surplus": "Surplus",
+      "deficit": "Deficit",
+      "balanced": "Balanced",
+      "scenarios": {
+        "actual": "Official actual",
+        "revenueBalance": "Balance with revenue only",
+        "spendingBalance": "Balance with spending only",
+        "mixedBalance": "Balance with a mixed approach",
+        "surplusTarget": "Target surplus",
+        "pitReduction": "Illustrative receipt reduction",
+        "chtExpansion": "Illustrative transfer expansion"
+      }
+    },
     "chaosWarning": "Public outrage: Revenue system in chaos!",
     "description": {
       "intro": "Experience what it's like to manage Canada's federal budget. Adjust revenue and spending relative to the selected year's official actuals.",
-      "disclaimer": "*The Budget Simulator uses consolidated federal actuals from Finance Canada's November 2026 Fiscal Reference Tables, on the Public Accounts accrual basis. Adjustable controls scale those actuals. The five-year outlook uses the published Budget 2026 reference path. Presets, sentiment, custom elasticities, and refinancing calculations stay disabled."
+      "disclaimer": "*The Budget Simulator uses consolidated federal actuals from Finance Canada's November 2026 Fiscal Reference Tables, on the Public Accounts accrual basis. Adjustable controls scale those actuals. The five-year outlook uses the published Budget 2026 reference path. Educational scenarios change those actuals as illustrative arithmetic. Sentiment, custom elasticities, and refinancing calculations stay disabled."
     },
     "categories": {
       "revenue": {

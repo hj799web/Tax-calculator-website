@@ -315,7 +315,10 @@
         </section>
         
         <!-- Budget Presets Section -->
-        <section class="simulator-card preset-panel-container">
+        <section
+          v-if="FEATURES.PRESETS"
+          class="simulator-card preset-panel-container"
+        >
           <h2
             class="card-title"
             @click="toggleSection('budgetPresets')"
@@ -883,6 +886,7 @@ function resetBudget() {
 }
 
 function handlePresetApplied(presetKey) {
+  if (!FEATURES.PRESETS) return;
   console.log(`%c[PRESET DEBUG] Applying preset: ${presetKey}`, 'background: #9b59b6; color: white; padding: 2px 5px; border-radius: 3px;');
   
   // Set the active preset first
@@ -1034,7 +1038,7 @@ const applyPreferencesIfNeeded = async () => {
         changeHistoryLength: Array.isArray(budgetStore.changeHistory) ? budgetStore.changeHistory.length : null,
       });
     }
-    if (presetKey && budgetStore.activePreset !== presetKey) {
+    if (FEATURES.PRESETS && presetKey && budgetStore.activePreset !== presetKey) {
       setPreset(presetKey, budgetStore);
     }
 

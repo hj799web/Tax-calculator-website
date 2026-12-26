@@ -1,0 +1,418 @@
+<template>
+  <div class="panel-container educational-presets">
+    <h3>{{ t('simulator.educationalPresets.title', 'Educational scenarios') }}</h3>
+    <p class="note">
+      {{ t('simulator.educationalPresets.intro', 'These single-year scenarios change the selected official actuals. They are illustrative arithmetic, not tax rates, forecasts, political platforms, or estimates of economic effects.') }}
+    </p>
+    <p class="note">
+      {{ t('simulator.educationalPresets.actualsNote', 'Official historical amounts stay unchanged. A preview starts from those actuals and replaces current historical adjustments only after confirmation.') }}
+    </p>
+
+    <div
+      class="scenario-grid"
+      role="group"
+      :aria-label="t('simulator.educationalPresets.ariaGroup', 'Educational budget scenarios')"
+    >
+      <button
+        v-for="scenario in scenarios"
+        :key="scenario.id"
+        type="button"
+        class="scenario-button"
+        :class="{ active: selectedId === scenario.id }"
+        :aria-pressed="selectedId === scenario.id"
+        @click="selectScenario(scenario.id)"
+      >
+        {{ t(`simulator.educationalPresets.scenarios.${scenario.id}`, scenario.fallback) }}
+      </button>
+    </div>
+
+    <div
+      v-if="selectedId === 'mixedBalance' || selectedId === 'surplusTarget'"
+      class="control-grid"
+    >
+      <label>
+        {{ t('simulator.educationalPresets.revenueShare', 'Revenue share of the balance change (%)') }}
+        <input
+          v-model.number="revenueSharePercent"
+          type="number"
+          min="0"
+          max="100"
+          step="1"
+        >
+      </label>
+      <label v-if="selectedId === 'surplusTarget'">
+        {{ t('simulator.educationalPresets.surplusTarget', 'Target signed balance (CAD billions)') }}
+        <input
+          v-model.number="surplusTarget"
+          type="number"
+          step="0.001"
+        >
+      </label>
+    </div>
+
+    <div
+      v-if="selectedId === 'pitReduction' || selectedId === 'chtExpansion'"
+      class="control-grid"
+    >
+      <label v-if="selectedId === 'pitReduction'">
+        {{ t('simulator.educationalPresets.pitReduction', 'Personal income tax receipt reduction (CAD billions)') }}
+        <input
+          v-model.number="pitReduction"
+          type="number"
+          min="0"
+          step="0.001"
+        >
+      </label>
+      <label v-else>
+        {{ t('simulator.educationalPresets.chtExpansion', 'Canada Health Transfer expansion (CAD billions)') }}
+        <input
+          v-model.number="chtExpansion"
+          type="number"
+          min="0"
+          step="0.001"
+        >
+      </label>
+    </div>
+
+    <p
+      v-if="selectedId === 'pitReduction' || selectedId === 'chtExpansion'"
+      class="note"
+    >
+      {{ t('simulator.educationalPresets.unfundedNote', 'This change is unfunded. No compensating revenue or spending adjustment is applied.') }}
+    </p>
+
+    <div class="actions">
+      <button
+        type="button"
+        @click="showPreview"
+      >
+        {{ t('simulator.educationalPresets.previewAction', 'Preview scenario') }}
+      </button>
+      <button
+        type="button"
+        @click="resetOfficial"
+      >
+        {{ t('simulator.educationalPresets.resetAction', 'Reset to official actuals') }}
+      </button>
+    </div>
+
+    <p
+      v-if="notice"
+      class="error"
+      role="status"
+    >
+      {{ noticeText }}
+    </p>
+
+    <div
+      v-if="preview"
+      class="preset-preview"
+    >
+      <h4>{{ t('simulator.educationalPresets.previewTitle', 'Scenario preview') }}</h4>
+      <p class="note">
+        {{ t('simulator.educationalPresets.previewStartsFromActuals', 'This preview starts from the selected year’s official actuals.') }}
+      </p>
+      <dl class="preview-totals">
+        <div>
+          <dt>{{ t('simulator.educationalPresets.revenue', 'Revenue') }}</dt>
+          <dd>${{ preview.revenue.toFixed(3) }}B</dd>
+        </div>
+        <div>
+          <dt>{{ t('simulator.educationalPresets.expense', 'Expense') }}</dt>
+          <dd>${{ preview.spending.toFixed(3) }}B</dd>
+        </div>
+        <div>
+          <dt>{{ t('simulator.educationalPresets.balance', 'Signed balance') }}</dt>
+          <dd>{{ formatBalance(preview.balance) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('simulator.educationalPresets.closingDebt', 'Hypothetical closing accumulated deficit') }}</dt>
+          <dd>${{ preview.closingDebt.toFixed(3) }}B</dd>
+        </div>
+      </dl>
+
+      <h4>{{ t('simulator.educationalPresets.changedLines', 'Changed lines') }}</h4>
+      <p v-if="!preview.changedLines.length">
+        {{ t('simulator.educationalPresets.noChangedLines', 'No adjustable lines change in this scenario.') }}
+      </p>
+      <table
+        v-else
+        class="preset-preview-table"
+      >
+        <thead>
+          <tr>
+            <th>{{ t('simulator.educationalPresets.line', 'Line') }}</th>
+            <th>{{ t('simulator.educationalPresets.actual', 'Official actual') }}</th>
+            <th>{{ t('simulator.educationalPresets.factor', 'Factor') }}</th>
+            <th>{{ t('simulator.educationalPresets.scenarioAmount', 'Scenario amount') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="line in preview.changedLines"
+            :key="`${line.side}:${line.id}`"
+          >
+            <td>{{ lineLabel(line) }}</td>
+            <td>${{ line.actualAmount.toFixed(3) }}B</td>
+            <td>{{ (line.factor * 100).toFixed(2) }}%</td>
+            <td>${{ line.simulatedAmount.toFixed(3) }}B</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>{{ t('simulator.educationalPresets.unchangedLines', 'Unchanged and fixed lines') }}</h4>
+      <ul class="unchanged-lines">
+        <li
+          v-for="line in preview.unchangedLines"
+          :key="`${line.side}:${line.id}`"
+        >
+          {{ lineLabel(line) }}
+          ·
+          ${{ line.actualAmount.toFixed(3) }}B
+        </li>
+      </ul>
+
+      <p
+        v-if="preview.requiresReplacement"
+        class="note"
+      >
+        {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+      </p>
+      <p
+        v-if="budgetStore.legacySavePreserved"
+        class="note"
+      >
+        {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+      </p>
+      <label
+        v-if="preview.requiresReplacement"
+        class="consent-toggle"
+      >
+        <input
+          v-model="replaceExisting"
+          type="checkbox"
+        >
+        {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+      </label>
+
+      <div class="actions">
+        <button
+          type="button"
+          :disabled="!canConfirm"
+          @click="confirmPreview"
+        >
+          {{ t('simulator.educationalPresets.confirmAction', 'Confirm scenario') }}
+        </button>
+        <button
+          type="button"
+          @click="cancelPreview"
+        >
+          {{ t('simulator.educationalPresets.cancelAction', 'Cancel') }}
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref, watch } from 'vue';
+import { useI18n } from '@/i18n';
+import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator.js';
+import {
+  educationalPresetFingerprint,
+  educationalPreviewIsCurrent,
+} from '@/domains/budget/utils/educationalPresets.js';
+import {
+  applyEducationalPreset,
+  previewEducationalPreset,
+} from '@/domains/budget/utils/educationalPresetPreview.js';
+
+const budgetStore = useBudgetSimulatorStore();
+const { t, locale } = useI18n();
+
+const scenarios = [
+  { id: 'actual', fallback: 'Official actual' },
+  { id: 'revenueBalance', fallback: 'Balance with revenue only' },
+  { id: 'spendingBalance', fallback: 'Balance with spending only' },
+  { id: 'mixedBalance', fallback: 'Balance with a mixed approach' },
+  { id: 'surplusTarget', fallback: 'Target surplus' },
+  { id: 'pitReduction', fallback: 'Illustrative receipt reduction' },
+  { id: 'chtExpansion', fallback: 'Illustrative transfer expansion' },
+];
+
+const selectedId = ref('actual');
+const revenueSharePercent = ref(50);
+const surplusTarget = ref(10);
+const pitReduction = ref(10);
+const chtExpansion = ref(10);
+const preview = ref(null);
+const notice = ref('');
+const replaceExisting = ref(false);
+
+const canConfirm = computed(() => {
+  if (!educationalPreviewIsCurrent(preview.value, budgetStore)) return false;
+  if (preview.value.requiresReplacement && !replaceExisting.value) return false;
+  return true;
+});
+
+const noticeText = computed(() => {
+  const messages = {
+    stalePreview: t('simulator.educationalPresets.stalePreview', 'The selected year or historical inputs changed after the preview. Preview the scenario again before confirming.'),
+    replaceExisting: t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.'),
+    infeasible: t('simulator.educationalPresets.infeasible', 'That objective is outside the 0–200% adjustment bounds for the eligible lines.'),
+    targetBelowActual: t('simulator.educationalPresets.targetBelowActual', 'That balance target is below the official actual balance. Use a separate illustrative scenario instead.'),
+    invalidTarget: t('simulator.educationalPresets.invalidTarget', 'Enter a finite balance target in CAD billions.'),
+    invalidShare: t('simulator.educationalPresets.invalidShare', 'Enter a revenue share between 0% and 100%.'),
+    invalidSingleLine: t('simulator.educationalPresets.invalidSingleLine', 'Enter a finite dollar change for an adjustable line.'),
+    invalidRequest: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
+    unknownField: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
+    unknownPreset: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
+    fixedLeaf: t('simulator.educationalPresets.fixedLeaf', 'Fixed and signed lines cannot be changed by these scenarios.'),
+    invalidInputs: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
+    unsupportedYear: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
+    targetNotAttained: t('simulator.educationalPresets.infeasible', 'That objective is outside the 0–200% adjustment bounds for the eligible lines.'),
+    invalidDelta: t('simulator.educationalPresets.invalidSingleLine', 'Enter a finite dollar change for an adjustable line.'),
+  };
+  return messages[notice.value] || notice.value;
+});
+
+watch(
+  () => educationalPresetFingerprint(budgetStore),
+  () => {
+    if (preview.value && !educationalPreviewIsCurrent(preview.value, budgetStore)) {
+      preview.value = null;
+      replaceExisting.value = false;
+      notice.value = 'stalePreview';
+    }
+  },
+);
+
+function selectScenario(id) {
+  selectedId.value = id;
+  preview.value = null;
+  notice.value = '';
+  replaceExisting.value = false;
+}
+
+function currentRequest() {
+  if (selectedId.value === 'actual') return { kind: 'actual' };
+  if (selectedId.value === 'revenueBalance') {
+    return { kind: 'balance', targetBalanceBillions: 0, revenueShare: 1 };
+  }
+  if (selectedId.value === 'spendingBalance') {
+    return { kind: 'balance', targetBalanceBillions: 0, revenueShare: 0 };
+  }
+  if (selectedId.value === 'mixedBalance') {
+    return {
+      kind: 'balance',
+      targetBalanceBillions: 0,
+      revenueShare: Number(revenueSharePercent.value) / 100,
+    };
+  }
+  if (selectedId.value === 'surplusTarget') {
+    return {
+      kind: 'balance',
+      targetBalanceBillions: Number(surplusTarget.value),
+      revenueShare: Number(revenueSharePercent.value) / 100,
+    };
+  }
+  if (selectedId.value === 'pitReduction') {
+    return {
+      kind: 'singleLine',
+      side: 'revenue',
+      id: 'personalIncomeTax',
+      deltaBillions: -Number(pitReduction.value),
+    };
+  }
+  return {
+    kind: 'singleLine',
+    side: 'spending',
+    id: 'canadaHealthTransfer',
+    deltaBillions: Number(chtExpansion.value),
+  };
+}
+
+function showPreview() {
+  const next = previewEducationalPreset(budgetStore, currentRequest());
+  replaceExisting.value = false;
+  if (!next.ok) {
+    preview.value = null;
+    notice.value = next.reason;
+    return;
+  }
+  preview.value = next;
+  notice.value = '';
+}
+
+function confirmPreview() {
+  if (!canConfirm.value) return;
+  const result = applyEducationalPreset(budgetStore, preview.value, {
+    replaceExisting: replaceExisting.value || !preview.value.requiresReplacement,
+  });
+  if (!result.ok) {
+    notice.value = result.reason;
+    if (result.reason === 'stalePreview') preview.value = null;
+    return;
+  }
+  preview.value = null;
+  replaceExisting.value = false;
+  notice.value = '';
+}
+
+function cancelPreview() {
+  preview.value = null;
+  replaceExisting.value = false;
+  notice.value = '';
+}
+
+function resetOfficial() {
+  preview.value = null;
+  notice.value = '';
+  replaceExisting.value = false;
+  budgetStore.resetBudget();
+}
+
+function lineLabel(line) {
+  if (line.side === 'revenue') {
+    return t(`simulator.categories.revenue.${line.id}`, line.displayNameEn || line.id);
+  }
+  if (locale.value === 'fr' && line.displayNameFr) return line.displayNameFr;
+  if (line.displayNameEn && line.id.startsWith('ops_')) return line.displayNameEn;
+  return t(`simulator.categories.spending.${line.id}`, line.displayNameEn || line.id);
+}
+
+function formatBalance(value) {
+  const rounded = Number(Number(value).toFixed(3));
+  const amount = Math.abs(rounded).toFixed(3);
+  if (rounded > 0) return `${t('simulator.educationalPresets.surplus', 'Surplus')} $${amount}B`;
+  if (rounded < 0) return `${t('simulator.educationalPresets.deficit', 'Deficit')} $${amount}B`;
+  return `${t('simulator.educationalPresets.balanced', 'Balanced')} $0.000B`;
+}
+</script>
+
+<style scoped>
+.panel-container { display: grid; gap: 12px; padding: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+h3, h4 { margin: 0; color: #111827; }
+h3 { font-size: 1rem; }
+h4 { font-size: 0.95rem; }
+.note { margin: 0; color: #4b5563; line-height: 1.5; }
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.scenario-button, .actions button { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
+.scenario-button.active { border-color: #111827; background: #f3f4f6; }
+.scenario-button:hover, .actions button:hover { background: #f3f4f6; }
+.actions button:disabled { color: #6b7280; background: #f9fafb; }
+.control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
+.consent-toggle { display: flex; align-items: center; gap: 8px; }
+input[type="number"] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.error { margin: 0; color: #b91c1c; }
+.preset-preview { display: grid; gap: 8px; }
+.preview-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 0; }
+.preview-totals div { padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; }
+.preview-totals dt { color: #4b5563; font-size: 0.8rem; }
+.preview-totals dd { margin: 4px 0 0; font-weight: 600; }
+.preset-preview-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.preset-preview-table th, .preset-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.unchanged-lines { margin: 0; padding-left: 18px; max-height: 180px; overflow: auto; color: #4b5563; }
+</style>

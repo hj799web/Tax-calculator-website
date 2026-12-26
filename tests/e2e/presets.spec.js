@@ -9,9 +9,15 @@ async function expectDisabled(page, panel) {
   await expect(page.locator('.feature-unavailable')).toContainText('temporarily disabled');
 }
 
-test('presets stay disabled and do not change official actuals', async ({ simulator: page }) => {
-  await expectDisabled(page, 'Presets');
+// S1, S2, S3 and S7 covered obsolete political presets and sentiment scenario
+// labels. Equivalent educational-scenario coverage now lives in
+// educational-presets.spec.js. Sentiment scoring remains disabled.
+
+test('legacy political presets stay unavailable and educational scenarios do not change official actuals until confirmed', async ({ simulator: page }) => {
+  await openPanel(page, 'Presets');
+  await expect(page.locator('.educational-presets')).toContainText('Educational scenarios');
   await expect(page.getByRole('group', { name: 'Budget presets' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Balanced Budget|Green Growth Stimulus|Progressive Expansion/ })).toHaveCount(0);
   await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
   await expect(page.locator('.budget-totals .spending')).toHaveText(current.spending);
 });
@@ -30,32 +36,6 @@ test('manual tax edits remain available while sentiment is disabled', async ({ s
   await expectDisabled(page, 'Sentiment');
   await expect(page.locator('.budget-totals .revenue')).not.toHaveText(current.revenue);
 });
-
-test('S1: Balanced Budget balances revenue and spending', async ({ simulator: page }) => {
-  knownIssue('S1');
-  await openPanel(page, 'Presets');
-  const button = page.getByRole('group', { name: 'Budget presets' }).getByRole('button', { name: /Balanced Budget/ });
-  await expect(button).toBeVisible({ timeout: 2000 });
-  await button.press('Enter');
-  await openPanel(page, 'Revenue');
-  await expect(incomeTax(page)).toHaveValue('21.5');
-  const revenue = await page.locator('.budget-totals .revenue').innerText();
-  await expect(page.locator('.budget-totals .spending')).toHaveText(revenue, { timeout: 2000 });
-});
-
-for (const [id, name] of [['S2', 'Green Growth Stimulus'], ['S3', 'Progressive Expansion']]) {
-  test(`${id}: Sentiment shows the selected ${name} scenario`, async ({ simulator: page }) => {
-    knownIssue(id);
-    await openPanel(page, 'Presets');
-    const button = page.getByRole('group', { name: 'Budget presets' }).getByRole('button', { name: new RegExp(name) });
-    await expect(button).toBeVisible({ timeout: 2000 });
-    await button.press('Enter');
-    await openPanel(page, 'Sentiment');
-    const scenario = page.locator('.scenario-label');
-    await expect(scenario).toBeVisible();
-    await expect(scenario).toContainText(name, { timeout: 2000 });
-  });
-}
 
 test('S4: reducing regional sensitivity moves Ontario closer to neutral', async ({ simulator: page }) => {
   knownIssue('S4');
@@ -78,23 +58,16 @@ test('S5: selecting Demographics below the chart also updates radar entities', a
   await expect(page.locator('.sentiment-details')).toContainText('Youth', { timeout: 2000 });
 });
 
-test('S6: resetting a disabled preset panel leaves official actuals unchanged', async ({ simulator: page }) => {
-  await expectDisabled(page, 'Presets');
-  await expect(page.getByRole('button', { name: 'Reset active preset' })).toHaveCount(0);
+test('resetting an educational scenario restores official actuals', async ({ simulator: page }) => {
+  await openPanel(page, 'Presets');
+  await page.getByRole('button', { name: 'Balance with revenue only', exact: true }).click();
+  await page.getByRole('button', { name: 'Preview scenario' }).click();
+  await page.getByRole('button', { name: 'Confirm scenario' }).click();
+  await expect(page.locator('.budget-totals .revenue')).toHaveText(current.spending);
+  await page.getByRole('button', { name: 'Reset to official actuals' }).click();
   await openPanel(page, 'Revenue');
   await expect(incomeTax(page)).toHaveValue('100');
   await openPanel(page, 'Spending');
   await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('100');
   await expect(page.locator('.budget-totals .revenue')).toHaveText(current.revenue);
-});
-
-test('S7: Green Growth Stimulus stays below its advertised $50B deficit cap', async ({ simulator: page }) => {
-  knownIssue('S7');
-  await openPanel(page, 'Presets');
-  const button = page.getByRole('group', { name: 'Budget presets' }).getByRole('button', { name: /Green Growth Stimulus/ });
-  await expect(button).toBeVisible({ timeout: 2000 });
-  await button.press('Enter');
-  const deficit = page.locator('.budget-totals .deficit');
-  await expect(deficit).toHaveText(/\$\d+\.\dB/);
-  await expect.poll(async () => Number((await deficit.innerText()).trim().slice(1, -1)), { timeout: 2000 }).toBeLessThan(50);
 });
