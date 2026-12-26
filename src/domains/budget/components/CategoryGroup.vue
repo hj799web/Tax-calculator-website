@@ -8,7 +8,7 @@
         {{ title }}
       </h3>
       <div class="toggle-button">
-        {{ expanded ? 'Collapse' : 'Expand' }}
+        {{ expanded ? collapseLabel : expandLabel }}
         <span
           class="icon ml-1"
           :class="{ 'rotated': expanded }"
@@ -43,7 +43,8 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from 'vue';
+import { computed, defineProps, defineEmits } from 'vue';
+import { useI18n } from '@/i18n';
 
 const props = defineProps({
   title: {
@@ -65,6 +66,13 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['toggle']);
+const { t } = useI18n();
+function controlLabel(key, fallback) {
+  const value = t(key);
+  return value === key ? fallback : value;
+}
+const expandLabel = computed(() => controlLabel('simulator.controls.common.expand', 'Expand'));
+const collapseLabel = computed(() => controlLabel('simulator.controls.common.collapse', 'Collapse'));
 
 function toggleExpansion(event) {
   if (event) event.stopPropagation();

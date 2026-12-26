@@ -38,7 +38,7 @@ async function openPanel(page, name) {
 }
 
 async function confirmBudgetReset(page) {
-  const consent = page.getByRole('checkbox', { name: 'Replace the current historical adjustments with this scenario' });
+  const consent = page.getByRole('checkbox', { name: 'Replace the current historical adjustments and any preserved legacy save' });
   if (await consent.isVisible().catch(() => false)) {
     await consent.check();
     await page.getByRole('button', { name: 'Confirm reset' }).click();

@@ -33,12 +33,45 @@
     >
       <p>{{ t('simulator.legacyStateNotice', 'A saved budget from the previous simulator model is still stored. The selected year now starts from official actuals. Your previous save will stay until you reset or replace it.') }}</p>
       <button
+        v-if="!legacyReplacePending"
         type="button"
         class="legacy-replace-button"
-        @click="budgetStore.replaceLegacySave(); budgetStore.syncToLocalStorage()"
+        @click="legacyReplacePending = true; legacyReplaceConfirmed = false"
       >
         {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
       </button>
+      <div
+        v-else
+        class="legacy-replace-consent"
+        role="group"
+        :aria-label="t('simulator.legacyStateReplace', 'Replace saved budget')"
+      >
+        <p class="note">
+          {{ t('simulator.legacyStateReplaceConfirm', 'Replace the saved budget from the previous simulator model with the current official actuals?') }}
+        </p>
+        <label class="consent-toggle">
+          <input
+            v-model="legacyReplaceConfirmed"
+            type="checkbox"
+          >
+          {{ t('simulator.legacyStateReplaceChoice', 'Replace the preserved legacy save') }}
+        </label>
+        <div class="reset-consent-actions">
+          <button
+            type="button"
+            :disabled="!legacyReplaceConfirmed"
+            @click="confirmLegacyReplace"
+          >
+            {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
+          </button>
+          <button
+            type="button"
+            @click="cancelLegacyReplace"
+          >
+            {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
+          </button>
+        </div>
+      </div>
     </div>
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
@@ -170,20 +203,20 @@
           v-if="budgetStore.scenarioIsModified"
           class="note"
         >
-          {{ t('simulator.educationalPresets.replaceWarning', 'Confirming this scenario will replace the current historical adjustments.') }}
+          {{ t('simulator.results.actions.resetReplaceWarning', 'Resetting will replace the current historical adjustments with official actuals.') }}
         </p>
         <p
           v-if="budgetStore.legacySavePreserved"
           class="note"
         >
-          {{ t('simulator.educationalPresets.legacyWarning', 'A saved budget from the previous simulator model is still stored. Confirming will replace that save.') }}
+          {{ t('simulator.results.actions.resetLegacyWarning', 'A saved budget from the previous simulator model is still stored. Resetting will replace that save.') }}
         </p>
         <label class="consent-toggle">
           <input
             v-model="resetReplaceExisting"
             type="checkbox"
           >
-          {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
+          {{ t('simulator.results.actions.resetReplaceChoice', 'Replace the current historical adjustments and any preserved legacy save') }}
         </label>
         <div class="reset-consent-actions">
           <button
@@ -926,6 +959,21 @@ function toggleSimpleAutoBalance(isActive) {
 
 const resetConsentPending = ref(false);
 const resetReplaceExisting = ref(false);
+const legacyReplacePending = ref(false);
+const legacyReplaceConfirmed = ref(false);
+
+function confirmLegacyReplace() {
+  if (!legacyReplacePending.value || !legacyReplaceConfirmed.value) return;
+  budgetStore.replaceLegacySave();
+  budgetStore.syncToLocalStorage();
+  legacyReplacePending.value = false;
+  legacyReplaceConfirmed.value = false;
+}
+
+function cancelLegacyReplace() {
+  legacyReplacePending.value = false;
+  legacyReplaceConfirmed.value = false;
+}
 
 function resetNeedsConfirmation() {
   return Boolean(budgetStore.scenarioIsModified || budgetStore.legacySavePreserved);

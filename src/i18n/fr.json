@@ -1515,6 +1515,20 @@
       "insights": "Analyses",
       "planning": "Planification",
       "share": "Partage"
+    },
+    "panels": {
+      "overview": "Aperçu",
+      "goals": "Objectifs",
+      "revenue": "Recettes",
+      "spending": "Dépenses",
+      "presets": "Scénarios",
+      "assumptions": "Hypothèses",
+      "items": "Postes",
+      "results": "Résultats",
+      "analysis": "Analyse",
+      "sentiment": "Sentiment",
+      "projections": "Projections",
+      "export": "Exportation"
     }
   },
   "yearSimulatorModal": {
@@ -2191,6 +2205,9 @@
         "resetBudget": "Réinitialiser le budget",
         "confirmReset": "Confirmer la réinitialisation",
         "cancelReset": "Annuler",
+        "resetReplaceWarning": "La réinitialisation remplacera les ajustements historiques en cours par les montants réels officiels.",
+        "resetLegacyWarning": "Un budget enregistré de l’ancien modèle du simulateur est encore conservé. La réinitialisation remplacera cette sauvegarde.",
+        "resetReplaceChoice": "Remplacer les ajustements historiques en cours et toute sauvegarde héritée conservée",
         "saveBudget": "Enregistrer le budget",
         "saved": "Budget enregistré avec succès !",
         "saveFailed": "Impossible d’enregistrer le budget. Vérifiez les paramètres de stockage de votre navigateur.",
@@ -2628,6 +2645,8 @@
       "message": "Cette fonction est temporairement désactivée jusqu'à ce qu'elle puisse utiliser la base fiscale officielle sans hypothèses non étayées."
     },
     "legacyStateReplace": "Remplacer le budget enregistré",
+    "legacyStateReplaceConfirm": "Remplacer le budget enregistré de l’ancien modèle par les montants réels officiels actuels?",
+    "legacyStateReplaceChoice": "Remplacer la sauvegarde héritée conservée",
     "sharedBudgetLegacyConfirm": "Appliquer ce budget partagé remplacera le budget enregistré selon l’ancien modèle. Continuer?",
     "portfolioExplorer": {
       "title": "Dépenses historiques par portefeuille",

@@ -33,6 +33,7 @@
       <PercentageInput
         :id="`spending-${category.id}`"
         v-model="localSpendingFactor"
+        :label="categoryName"
         :disabled="disabled"
         class="w-full"
         :base-amount="category.baseAmount"

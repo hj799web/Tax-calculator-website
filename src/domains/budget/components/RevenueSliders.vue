@@ -103,6 +103,7 @@
                     max="200"
                     step="1"
                     class="slider-input"
+                    :aria-label="localizedName(source.id, 'revenue', source.name)"
                     @input="onSliderInput(source.id, localSliderValues[source.id])"
                   >
                   <div class="input-controls">
