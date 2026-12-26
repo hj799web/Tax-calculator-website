@@ -3114,6 +3114,14 @@
       "note": "Les observations non déclarées interrompent la ligne. Une cellule vide n’est pas un zéro.",
       "inspect": "{year} : {value}"
     },
+    "units": {
+      "nominal": "Millions de dollars canadiens, nominaux",
+      "constant2025": "Millions de dollars canadiens, approximation civile de 2025",
+      "nominalPerResident": "Dollars canadiens par résident, approximation civile",
+      "constant2025PerResident": "Dollars canadiens par résident, approximation civile de 2025",
+      "pctGdp": "Pourcentage du PIB, tel que publié",
+      "shareOfTotal": "Pourcentage du total correspondant"
+    },
     "compare": {
       "title": "Comparaison de deux années",
       "absolute": "Variation absolue",

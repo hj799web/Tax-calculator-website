@@ -38,6 +38,7 @@ const props = defineProps({
   label: { type: String, required: true },
   ariaLabel: { type: String, required: true },
   note: { type: String, required: true },
+  unitLabel: { type: String, default: '' },
   inspectIndex: { type: Number, default: -1 },
 });
 
@@ -79,7 +80,10 @@ const chartOptions = computed(() => ({
   },
   scales: {
     x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
-    y: { beginAtZero: false },
+    y: {
+      beginAtZero: false,
+      title: { display: true, text: props.unitLabel || '' },
+    },
   },
 }));
 </script>

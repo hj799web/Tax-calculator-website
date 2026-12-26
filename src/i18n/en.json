@@ -2457,6 +2457,14 @@
       "note": "Unreported observations break the line. A blank cell is not a zero.",
       "inspect": "{year}: {value}"
     },
+    "units": {
+      "nominal": "CAD millions, nominal",
+      "constant2025": "CAD millions, calendar-2025 proxy",
+      "nominalPerResident": "CAD per resident, calendar-year proxy",
+      "constant2025PerResident": "CAD per resident, calendar-2025 proxy",
+      "pctGdp": "Percent of GDP, as published",
+      "shareOfTotal": "Percent of corresponding total"
+    },
     "compare": {
       "title": "Two-year comparison",
       "absolute": "Absolute change",

@@ -44,7 +44,7 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   await expect(page.getByText('Net actuarial losses are reported separately from 2008–09.')).toBeVisible();
 
   await page.locator('[data-testid="series-select"]').selectOption('transfer.governments.quebecAbatement');
-  await expect(page.locator('[data-testid="series-table"]')).toContainText('-$');
+  await expect(page.locator('[data-testid="series-table"]')).toContainText('-$0.417B');
 
   await page.locator('[data-testid="measure-select"]').selectOption('pctGdp');
   await page.locator('[data-testid="series-select"]').selectOption('headline.revenue');

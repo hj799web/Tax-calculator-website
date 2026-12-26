@@ -26,12 +26,13 @@ export function formatMeasuredValue(value, mode, locale) {
     }).format(value);
   }
   const billions = value / 1000;
-  return new Intl.NumberFormat(tag, {
-    style: 'currency',
-    currency: 'CAD',
+  const amount = new Intl.NumberFormat(tag, {
     maximumFractionDigits: 3,
     minimumFractionDigits: 3,
-  }).format(billions) + (locale === 'fr' ? ' G$' : 'B');
+    signDisplay: 'never',
+  }).format(Math.abs(billions));
+  const sign = billions < 0 ? '-' : '';
+  return locale === 'fr' ? `${sign}${amount} G$` : `${sign}$${amount}B`;
 }
 
 export function formatChange(value, mode, locale, kind) {

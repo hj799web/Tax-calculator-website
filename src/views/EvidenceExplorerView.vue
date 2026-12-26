@@ -200,6 +200,7 @@
           :label="seriesLabel(seriesId)"
           :aria-label="t('evidence.chart.aria', { series: seriesLabel(seriesId) })"
           :note="t('evidence.chart.note')"
+          :unit-label="t(`evidence.units.${mode}`)"
           :inspect-index="inspectIndex"
           @inspect="onChartInspect"
         />
@@ -767,6 +768,10 @@ function downloadCsv() {
 .compare-grid,
 .composition-grid {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.composition-grid > h2,
+.composition-grid > .muted {
+  grid-column: 1 / -1;
 }
 .table-toolbar {
   display: flex;
