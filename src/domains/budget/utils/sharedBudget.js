@@ -2,6 +2,7 @@ import { createPinia, disposePinia, getActivePinia, setActivePinia } from 'pinia
 import { useBudgetSimulatorStore } from '../store/budgetSimulator.js';
 import { FISCAL_DATA_VINTAGE, FISCAL_SCHEMA_VERSION, PORTFOLIO_DETAIL_REVISION } from '../data/fiscalModel.js';
 import { parseProjectionShare, projectionShareQuery } from './projectionPlan.js';
+import { FEATURES } from '@/features.js';
 import economicReference from '../data/economicReference2026.json';
 
 // Keep full precision for the recipient; only the UI rounds CAD billions.
@@ -124,6 +125,7 @@ export function parseSharedBudgetParams(query) {
   const sandbox = createPinia();
   try {
     const model = useBudgetSimulatorStore(sandbox);
+    model._suspendPersistence = true;
     const yearText = typeof get('year') === 'string' ? get('year') : '';
     if (yearText && /^\d{4}$/.test(yearText)) model.applyFiscalYear(Number(yearText), { resetControls: true });
     if (hasLegacyTaxKey(query) || hasLegacyControlKey(query, model)) return null;
@@ -139,7 +141,7 @@ export function parseSharedBudgetParams(query) {
       surplus: model.surplus,
       debt: model.currentDebt,
       projection,
-      badges: text('badges').split(',').filter(Boolean),
+      badges: FEATURES.BADGES ? text('badges').split(',').filter(Boolean) : [],
       positiveSegments: segments('pos'),
       negativeSegments: segments('neg'),
       title: text('title'),

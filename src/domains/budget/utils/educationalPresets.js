@@ -26,6 +26,84 @@ function isFiniteNumber(value) {
   return typeof value === 'number' && Number.isFinite(value);
 }
 
+export function parseScenarioNumber(value) {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? { ok: true, value } : { ok: false, reason: 'invalidNumber' };
+  }
+  if (typeof value !== 'string') return { ok: false, reason: 'invalidNumber' };
+  const trimmed = value.trim();
+  if (!trimmed) return { ok: false, reason: 'blankInput' };
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(trimmed)) {
+    return { ok: false, reason: 'invalidNumber' };
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed)) return { ok: false, reason: 'invalidNumber' };
+  return { ok: true, value: parsed };
+}
+
+export function parseEducationalScenarioRequest(scenarioId, fields = {}) {
+  if (scenarioId === 'actual') return { ok: true, request: { kind: 'actual' } };
+  if (scenarioId === 'revenueBalance') {
+    return { ok: true, request: { kind: 'balance', targetBalanceBillions: 0, revenueShare: 1 } };
+  }
+  if (scenarioId === 'spendingBalance') {
+    return { ok: true, request: { kind: 'balance', targetBalanceBillions: 0, revenueShare: 0 } };
+  }
+  if (scenarioId === 'mixedBalance' || scenarioId === 'surplusTarget') {
+    const share = parseScenarioNumber(fields.revenueSharePercent);
+    if (!share.ok) return { ok: false, reason: share.reason === 'blankInput' ? 'blankShare' : 'invalidShare' };
+    if (share.value < 0 || share.value > 100) return { ok: false, reason: 'invalidShare' };
+    let targetBalanceBillions = 0;
+    if (scenarioId === 'surplusTarget') {
+      const target = parseScenarioNumber(fields.surplusTarget);
+      if (!target.ok) return { ok: false, reason: target.reason === 'blankInput' ? 'blankTarget' : 'invalidTarget' };
+      if (target.value < 0) return { ok: false, reason: 'negativeTarget' };
+      targetBalanceBillions = target.value;
+    }
+    return {
+      ok: true,
+      request: {
+        kind: 'balance',
+        targetBalanceBillions,
+        revenueShare: share.value / 100,
+      },
+    };
+  }
+  if (scenarioId === 'pitReduction') {
+    const reduction = parseScenarioNumber(fields.pitReduction);
+    if (!reduction.ok) {
+      return { ok: false, reason: reduction.reason === 'blankInput' ? 'blankSingleLine' : 'invalidSingleLine' };
+    }
+    if (reduction.value < 0) return { ok: false, reason: 'receiptIncrease' };
+    return {
+      ok: true,
+      request: {
+        kind: 'singleLine',
+        side: 'revenue',
+        id: 'personalIncomeTax',
+        deltaBillions: -reduction.value,
+      },
+    };
+  }
+  if (scenarioId === 'chtExpansion') {
+    const expansion = parseScenarioNumber(fields.chtExpansion);
+    if (!expansion.ok) {
+      return { ok: false, reason: expansion.reason === 'blankInput' ? 'blankSingleLine' : 'invalidSingleLine' };
+    }
+    if (expansion.value < 0) return { ok: false, reason: 'transferCut' };
+    return {
+      ok: true,
+      request: {
+        kind: 'singleLine',
+        side: 'spending',
+        id: 'canadaHealthTransfer',
+        deltaBillions: expansion.value,
+      },
+    };
+  }
+  return { ok: false, reason: 'unknownPreset' };
+}
+
 function hasOnlyKeys(object, allowed) {
   return isObject(object) && Object.keys(object).every(key => allowed.includes(key));
 }
@@ -248,6 +326,7 @@ export function buildEducationalPreset(year, request) {
   } else if (request.kind === 'balance') {
     if (!hasOnlyKeys(request, BALANCE_KEYS)) return fail('unknownField');
     if (!isFiniteNumber(request.targetBalanceBillions)) return fail('invalidTarget');
+    if (request.targetBalanceBillions < 0) return fail('negativeTarget');
     if (!isFiniteNumber(request.revenueShare) || request.revenueShare < 0 || request.revenueShare > 1) {
       return fail('invalidShare');
     }
@@ -268,6 +347,12 @@ export function buildEducationalPreset(year, request) {
     }
     const leaf = leaves.find(item => item.side === request.side && item.id === request.id);
     if (!leaf || !leaf.adjustable) return fail('fixedLeaf');
+    if (request.side === 'revenue' && request.id === 'personalIncomeTax' && request.deltaBillions > 0) {
+      return fail('receiptIncrease');
+    }
+    if (request.side === 'spending' && request.id === 'canadaHealthTransfer' && request.deltaBillions < 0) {
+      return fail('transferCut');
+    }
     const error = applyDelta(factors, [leaf], request.deltaBillions);
     if (error) return fail(error);
   } else {
@@ -319,11 +404,16 @@ export function educationalPresetFingerprint(store) {
   });
 }
 
-export function educationalPreviewIsCurrent(preview, store) {
+export function educationalRequestFingerprint(request) {
+  return JSON.stringify(request || null);
+}
+
+export function educationalPreviewIsCurrent(preview, store, request) {
   return Boolean(
     preview?.ok
     && preview.fingerprint
-    && preview.fingerprint === educationalPresetFingerprint(store),
+    && preview.fingerprint === educationalPresetFingerprint(store)
+    && (request === undefined || preview.requestFingerprint === educationalRequestFingerprint(request)),
   );
 }
 

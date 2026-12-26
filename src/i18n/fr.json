@@ -2674,8 +2674,14 @@
       "infeasible": "Cet objectif dépasse les bornes d’ajustement de 0 à 200 % des postes admissibles.",
       "targetBelowActual": "Ce solde cible est inférieur au solde réel officiel. Utilisez plutôt un scénario illustratif distinct.",
       "invalidTarget": "Entrez un solde cible fini en milliards de dollars canadiens.",
+      "blankTarget": "Entrez un solde cible. Une valeur vide n’est pas traitée comme zéro.",
+      "negativeTarget": "Un excédent cible ne peut pas être négatif.",
       "invalidShare": "Entrez une part des recettes entre 0 % et 100 %.",
+      "blankShare": "Entrez une part des recettes. Une valeur vide n’est pas traitée comme zéro.",
       "invalidSingleLine": "Entrez une variation en dollars finie pour un poste ajustable.",
+      "blankSingleLine": "Entrez un montant en dollars. Une valeur vide n’est pas traitée comme zéro.",
+      "receiptIncrease": "Une réduction des recettes ne peut pas être négative.",
+      "transferCut": "Une hausse de transfert ne peut pas être négative.",
       "invalidRequest": "La demande de scénario est incomplète ou invalide.",
       "fixedLeaf": "Les postes fixes et signés ne peuvent pas être modifiés par ces scénarios.",
       "surplus": "Excédent",
@@ -3055,5 +3061,10 @@
     "defaults": {
       "budgetTitle": "Résumé du budget"
     }
+  },
+  "mobileBottomSheet": {
+    "title": "Changements budgétaires",
+    "ariaLabel": "Changements budgétaires",
+    "closeAria": "Fermer"
   }
 }

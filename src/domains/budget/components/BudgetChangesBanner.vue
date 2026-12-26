@@ -6,7 +6,13 @@
     <!-- Banner Header -->
     <div
       class="banner-header"
+      role="button"
+      tabindex="0"
+      :aria-expanded="(!isCollapsed).toString()"
+      :aria-label="t('simulator.budgetChangesBanner.title')"
       @click="toggleCollapse"
+      @keydown.enter.prevent="toggleCollapse"
+      @keydown.space.prevent="toggleCollapse"
     >
       <div class="banner-title">
         <i class="material-icons">history</i>
@@ -16,6 +22,8 @@
       <div class="banner-controls">
         <button 
           class="clear-btn"
+          type="button"
+          :aria-label="t('simulator.budgetChangesBanner.tooltips.clearAll')"
           :title="t('simulator.budgetChangesBanner.tooltips.clearAll')"
           @click.stop="clearChanges"
         >
@@ -23,6 +31,9 @@
         </button>
         <button 
           class="collapse-btn"
+          type="button"
+          :aria-expanded="(!isCollapsed).toString()"
+          :aria-label="isCollapsed ? t('simulator.common.expand') : t('simulator.common.collapse')"
           :title="isCollapsed ? t('simulator.common.expand') : t('simulator.common.collapse')"
           @click.stop="toggleCollapse"
         >
@@ -31,7 +42,7 @@
       </div>
     </div>
 
-    <!-- Banner Content -->
+    <!-- Change history can collapse; current totals stay visible. -->
     <div
       v-if="!isCollapsed"
       class="banner-content"
@@ -121,37 +132,37 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Budget Totals Section -->
-      <div class="budget-totals">
-        <div class="totals-header">
-          <i class="material-icons">analytics</i>
-          <span>{{ t('simulator.budgetChangesBanner.totals.title') }}</span>
+    <!-- Budget Totals Section -->
+    <div class="budget-totals">
+      <div class="totals-header">
+        <i class="material-icons">analytics</i>
+        <span>{{ t('simulator.budgetChangesBanner.totals.title') }}</span>
+      </div>
+      <div class="totals-grid">
+        <div class="total-item">
+          <span class="total-label">{{ t('simulator.common.totalRevenue') }}</span>
+          <span class="total-value revenue">
+            ${{ formatAmount(budgetStore.totalRevenue) }}B
+          </span>
         </div>
-        <div class="totals-grid">
-          <div class="total-item">
-            <span class="total-label">{{ t('simulator.common.totalRevenue') }}</span>
-            <span class="total-value revenue">
-              ${{ formatAmount(budgetStore.totalRevenue) }}B
-            </span>
-          </div>
-          <div class="total-item">
-            <span class="total-label">{{ t('simulator.common.totalSpending') }}</span>
-            <span class="total-value spending">
-              ${{ formatAmount(budgetStore.totalSpending) }}B
-            </span>
-          </div>
-          <div class="total-item">
-            <span class="total-label">
-              {{ budgetStore.surplus >= 0 ? 'Surplus' : 'Deficit' }}
-            </span>
-            <span 
-              class="total-value"
-              :class="budgetStore.surplus >= 0 ? 'surplus' : 'deficit'"
-            >
-              {{ budgetStore.surplus >= 0 ? '+' : '' }}${{ formatAmount(Math.abs(budgetStore.surplus)) }}B
-            </span>
-          </div>
+        <div class="total-item">
+          <span class="total-label">{{ t('simulator.common.totalSpending') }}</span>
+          <span class="total-value spending">
+            ${{ formatAmount(budgetStore.totalSpending) }}B
+          </span>
+        </div>
+        <div class="total-item">
+          <span class="total-label">
+            {{ budgetStore.surplus >= 0 ? 'Surplus' : 'Deficit' }}
+          </span>
+          <span 
+            class="total-value"
+            :class="budgetStore.surplus >= 0 ? 'surplus' : 'deficit'"
+          >
+            {{ budgetStore.surplus >= 0 ? '+' : '' }}${{ formatAmount(Math.abs(budgetStore.surplus)) }}B
+          </span>
         </div>
       </div>
     </div>
@@ -355,23 +366,28 @@ export default {
 
 <style scoped>
 .budget-changes-banner {
-  position: fixed;
-  top: 50%;
-  left: 20px;
-  transform: translateY(-50%);
-  width: 320px;
-  max-height: 600px;
+  position: relative;
+  top: auto;
+  bottom: auto;
+  right: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  max-height: none;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  z-index: 1000;
+  /* Stay below the sticky panel tabs so a tall in-flow banner cannot cover them. */
+  z-index: 1;
   transition: all 0.3s ease;
   overflow: hidden;
 }
 
 .banner-collapsed {
-  max-height: 60px;
+  max-height: none;
 }
 
 .banner-header {
@@ -425,7 +441,8 @@ export default {
 }
 
 .banner-content {
-  max-height: 500px;
+  height: 280px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
@@ -601,6 +618,7 @@ export default {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 280px;
   padding: 40px 20px;
   text-align: center;
   color: #666;
@@ -700,12 +718,13 @@ export default {
 /* Responsive design */
 @media (max-width: 768px) {
   .budget-changes-banner {
-    width: calc(100vw - 40px);
-    left: 20px;
-    right: 20px;
-    top: 20px;
+    width: 100%;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
     transform: none;
-    position: fixed;
+    position: relative;
   }
   
   .category-tabs {

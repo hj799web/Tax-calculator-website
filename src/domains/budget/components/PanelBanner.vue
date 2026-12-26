@@ -29,6 +29,7 @@
         :aria-selected="p.key===modelValue"
         :class="{ active: p.key===modelValue }"
         :data-panel-key="p.key"
+        @pointerdown="emit('update:modelValue', p.key)"
         @click="emit('update:modelValue', p.key)"
       >
         <span

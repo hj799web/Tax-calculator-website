@@ -15,7 +15,10 @@
       <h1 style="font-size: 24px; font-weight: 700; color: #1a365d; margin: 0;">
         {{ budgetTitleText }}
       </h1>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div
+        v-if="FEATURES.BADGES && badges.length"
+        style="display: flex; flex-direction: column; gap: 12px;"
+      >
         <div
           v-for="(badge, index) in badges"
           :key="index" 
@@ -342,6 +345,7 @@
 import { getSentimentEmoji, getSentimentLabel } from '@/domains/sentiment/utils/computeSentimentScores';
 import { computed, getCurrentInstance } from 'vue';
 import { useI18n, getCategoryName } from '@/i18n';
+import { FEATURES } from '@/features.js';
 
 const props = defineProps({
   budgetTitle: { type: String, default: '' },

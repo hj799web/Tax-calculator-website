@@ -33,19 +33,19 @@
       <label>
         {{ t('simulator.educationalPresets.revenueShare', 'Revenue share of the balance change (%)') }}
         <input
-          v-model.number="revenueSharePercent"
-          type="number"
-          min="0"
-          max="100"
-          step="1"
+          v-model="revenueSharePercent"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
         >
       </label>
       <label v-if="selectedId === 'surplusTarget'">
         {{ t('simulator.educationalPresets.surplusTarget', 'Target signed balance (CAD billions)') }}
         <input
-          v-model.number="surplusTarget"
-          type="number"
-          step="0.001"
+          v-model="surplusTarget"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
         >
       </label>
     </div>
@@ -57,19 +57,19 @@
       <label v-if="selectedId === 'pitReduction'">
         {{ t('simulator.educationalPresets.pitReduction', 'Personal income tax receipt reduction (CAD billions)') }}
         <input
-          v-model.number="pitReduction"
-          type="number"
-          min="0"
-          step="0.001"
+          v-model="pitReduction"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
         >
       </label>
       <label v-else>
         {{ t('simulator.educationalPresets.chtExpansion', 'Canada Health Transfer expansion (CAD billions)') }}
         <input
-          v-model.number="chtExpansion"
-          type="number"
-          min="0"
-          step="0.001"
+          v-model="chtExpansion"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
         >
       </label>
     </div>
@@ -221,6 +221,7 @@ import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator.
 import {
   educationalPresetFingerprint,
   educationalPreviewIsCurrent,
+  parseEducationalScenarioRequest,
 } from '@/domains/budget/utils/educationalPresets.js';
 import {
   applyEducationalPreset,
@@ -241,16 +242,18 @@ const scenarios = [
 ];
 
 const selectedId = ref('actual');
-const revenueSharePercent = ref(50);
-const surplusTarget = ref(10);
-const pitReduction = ref(10);
-const chtExpansion = ref(10);
+const revenueSharePercent = ref('50');
+const surplusTarget = ref('10');
+const pitReduction = ref('10');
+const chtExpansion = ref('10');
 const preview = ref(null);
 const notice = ref('');
 const replaceExisting = ref(false);
 
 const canConfirm = computed(() => {
-  if (!educationalPreviewIsCurrent(preview.value, budgetStore)) return false;
+  const parsed = currentRequest();
+  if (!parsed.ok) return false;
+  if (!educationalPreviewIsCurrent(preview.value, budgetStore, parsed.request)) return false;
   if (preview.value.requiresReplacement && !replaceExisting.value) return false;
   return true;
 });
@@ -262,8 +265,14 @@ const noticeText = computed(() => {
     infeasible: t('simulator.educationalPresets.infeasible', 'That objective is outside the 0–200% adjustment bounds for the eligible lines.'),
     targetBelowActual: t('simulator.educationalPresets.targetBelowActual', 'That balance target is below the official actual balance. Use a separate illustrative scenario instead.'),
     invalidTarget: t('simulator.educationalPresets.invalidTarget', 'Enter a finite balance target in CAD billions.'),
+    blankTarget: t('simulator.educationalPresets.blankTarget', 'Enter a balance target. A blank value is not treated as zero.'),
+    negativeTarget: t('simulator.educationalPresets.negativeTarget', 'A surplus target cannot be negative.'),
     invalidShare: t('simulator.educationalPresets.invalidShare', 'Enter a revenue share between 0% and 100%.'),
+    blankShare: t('simulator.educationalPresets.blankShare', 'Enter a revenue share. A blank value is not treated as zero.'),
     invalidSingleLine: t('simulator.educationalPresets.invalidSingleLine', 'Enter a finite dollar change for an adjustable line.'),
+    blankSingleLine: t('simulator.educationalPresets.blankSingleLine', 'Enter a dollar amount. A blank value is not treated as zero.'),
+    receiptIncrease: t('simulator.educationalPresets.receiptIncrease', 'A receipt reduction cannot be negative.'),
+    transferCut: t('simulator.educationalPresets.transferCut', 'A transfer expansion cannot be negative.'),
     invalidRequest: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
     unknownField: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
     unknownPreset: t('simulator.educationalPresets.invalidRequest', 'The scenario request is incomplete or invalid.'),
@@ -276,13 +285,29 @@ const noticeText = computed(() => {
   return messages[notice.value] || notice.value;
 });
 
+function invalidatePreview() {
+  if (!preview.value) return;
+  preview.value = null;
+  replaceExisting.value = false;
+  notice.value = 'stalePreview';
+}
+
 watch(
   () => educationalPresetFingerprint(budgetStore),
   () => {
-    if (preview.value && !educationalPreviewIsCurrent(preview.value, budgetStore)) {
-      preview.value = null;
-      replaceExisting.value = false;
-      notice.value = 'stalePreview';
+    const parsed = currentRequest();
+    if (preview.value && (!parsed.ok || !educationalPreviewIsCurrent(preview.value, budgetStore, parsed.request))) {
+      invalidatePreview();
+    }
+  },
+);
+
+watch(
+  [selectedId, revenueSharePercent, surplusTarget, pitReduction, chtExpansion],
+  () => {
+    const parsed = currentRequest();
+    if (preview.value && (!parsed.ok || !educationalPreviewIsCurrent(preview.value, budgetStore, parsed.request))) {
+      invalidatePreview();
     }
   },
 );
@@ -295,46 +320,23 @@ function selectScenario(id) {
 }
 
 function currentRequest() {
-  if (selectedId.value === 'actual') return { kind: 'actual' };
-  if (selectedId.value === 'revenueBalance') {
-    return { kind: 'balance', targetBalanceBillions: 0, revenueShare: 1 };
-  }
-  if (selectedId.value === 'spendingBalance') {
-    return { kind: 'balance', targetBalanceBillions: 0, revenueShare: 0 };
-  }
-  if (selectedId.value === 'mixedBalance') {
-    return {
-      kind: 'balance',
-      targetBalanceBillions: 0,
-      revenueShare: Number(revenueSharePercent.value) / 100,
-    };
-  }
-  if (selectedId.value === 'surplusTarget') {
-    return {
-      kind: 'balance',
-      targetBalanceBillions: Number(surplusTarget.value),
-      revenueShare: Number(revenueSharePercent.value) / 100,
-    };
-  }
-  if (selectedId.value === 'pitReduction') {
-    return {
-      kind: 'singleLine',
-      side: 'revenue',
-      id: 'personalIncomeTax',
-      deltaBillions: -Number(pitReduction.value),
-    };
-  }
-  return {
-    kind: 'singleLine',
-    side: 'spending',
-    id: 'canadaHealthTransfer',
-    deltaBillions: Number(chtExpansion.value),
-  };
+  return parseEducationalScenarioRequest(selectedId.value, {
+    revenueSharePercent: revenueSharePercent.value,
+    surplusTarget: surplusTarget.value,
+    pitReduction: pitReduction.value,
+    chtExpansion: chtExpansion.value,
+  });
 }
 
 function showPreview() {
-  const next = previewEducationalPreset(budgetStore, currentRequest());
+  const parsed = currentRequest();
   replaceExisting.value = false;
+  if (!parsed.ok) {
+    preview.value = null;
+    notice.value = parsed.reason;
+    return;
+  }
+  const next = previewEducationalPreset(budgetStore, parsed.request);
   if (!next.ok) {
     preview.value = null;
     notice.value = next.reason;
@@ -366,10 +368,8 @@ function cancelPreview() {
 }
 
 function resetOfficial() {
-  preview.value = null;
-  notice.value = '';
-  replaceExisting.value = false;
-  budgetStore.resetBudget();
+  selectedId.value = 'actual';
+  showPreview();
 }
 
 function lineLabel(line) {

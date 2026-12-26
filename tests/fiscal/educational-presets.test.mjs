@@ -6,6 +6,8 @@ import {
   buildEducationalPreset,
   canonicalPresetLeaves,
   officialBudgetInputs,
+  parseEducationalScenarioRequest,
+  parseScenarioNumber,
   simulateBudgetInputs,
   validateBudgetInputs,
 } from '../../src/domains/budget/utils/educationalPresets.js';
@@ -132,11 +134,29 @@ for (const year of official.years) {
     id: 'personalIncomeTax',
     deltaBillions: '10',
   }).reason, 'invalidSingleLine');
+  const belowActual = (year.budgetBalance / 1000) - 1;
   assert.equal(buildEducationalPreset(year.year, {
     kind: 'balance',
-    targetBalanceBillions: (year.budgetBalance / 1000) - 1,
+    targetBalanceBillions: belowActual,
     revenueShare: 0.5,
-  }).reason, 'targetBelowActual');
+  }).reason, belowActual < 0 ? 'negativeTarget' : 'targetBelowActual');
+  assert.equal(buildEducationalPreset(year.year, {
+    kind: 'balance',
+    targetBalanceBillions: -1,
+    revenueShare: 0.5,
+  }).reason, 'negativeTarget');
+  assert.equal(buildEducationalPreset(year.year, {
+    kind: 'singleLine',
+    side: 'revenue',
+    id: 'personalIncomeTax',
+    deltaBillions: 10,
+  }).reason, 'receiptIncrease');
+  assert.equal(buildEducationalPreset(year.year, {
+    kind: 'singleLine',
+    side: 'spending',
+    id: 'canadaHealthTransfer',
+    deltaBillions: -10,
+  }).reason, 'transferCut');
   assert.equal(buildEducationalPreset(year.year, {
     kind: 'actual',
     extra: true,
@@ -196,5 +216,36 @@ assert.equal(validateBudgetInputs({
 const before = JSON.stringify(actuals);
 buildEducationalPreset(2026, { kind: 'actual' });
 assert.equal(JSON.stringify(actuals), before);
+
+assert.equal(parseScenarioNumber('').reason, 'blankInput');
+assert.equal(parseScenarioNumber('   ').reason, 'blankInput');
+assert.equal(parseScenarioNumber('abc').reason, 'invalidNumber');
+assert.equal(parseScenarioNumber('1e309').reason, 'invalidNumber');
+assert.equal(parseScenarioNumber(Number.NaN).reason, 'invalidNumber');
+assert.equal(parseScenarioNumber('0').ok, true);
+assert.equal(parseScenarioNumber('0').value, 0);
+assert.equal(parseScenarioNumber(0).value, 0);
+
+assert.equal(parseEducationalScenarioRequest('mixedBalance', { revenueSharePercent: '' }).reason, 'blankShare');
+assert.equal(parseEducationalScenarioRequest('mixedBalance', { revenueSharePercent: '0' }).ok, true);
+assert.equal(parseEducationalScenarioRequest('mixedBalance', { revenueSharePercent: '0' }).request.revenueShare, 0);
+assert.equal(parseEducationalScenarioRequest('surplusTarget', {
+  revenueSharePercent: '50',
+  surplusTarget: '',
+}).reason, 'blankTarget');
+assert.equal(parseEducationalScenarioRequest('surplusTarget', {
+  revenueSharePercent: '50',
+  surplusTarget: '-5',
+}).reason, 'negativeTarget');
+assert.equal(parseEducationalScenarioRequest('surplusTarget', {
+  revenueSharePercent: '50',
+  surplusTarget: '0',
+}).ok, true);
+assert.equal(parseEducationalScenarioRequest('pitReduction', { pitReduction: '' }).reason, 'blankSingleLine');
+assert.equal(parseEducationalScenarioRequest('pitReduction', { pitReduction: '-1' }).reason, 'receiptIncrease');
+assert.equal(parseEducationalScenarioRequest('pitReduction', { pitReduction: '0' }).ok, true);
+assert.equal(parseEducationalScenarioRequest('chtExpansion', { chtExpansion: '' }).reason, 'blankSingleLine');
+assert.equal(parseEducationalScenarioRequest('chtExpansion', { chtExpansion: '-2' }).reason, 'transferCut');
+assert.equal(parseEducationalScenarioRequest('chtExpansion', { chtExpansion: '0' }).ok, true);
 
 console.log('Educational preset canonical checks passed');

@@ -2,7 +2,7 @@
 <template>
   <div
     class="finance-minister-simulator"
-    :class="{ 'panel-collapsed': !badgePanelExpanded }"
+    :class="{ 'panel-collapsed': FEATURES.BADGES && !badgePanelExpanded }"
   >
     <OnboardingTour v-if="showOnboardingTour" />
     <transition name="quiz-toast">
@@ -43,6 +43,7 @@
     
     <!-- Retractable Badge Panel at Top Left with View All button -->
     <div
+      v-if="FEATURES.BADGES"
       class="fixed-badge-container"
       :class="{ 'collapsed': !badgePanelExpanded }"
     >
@@ -85,7 +86,8 @@
     </div>
     
     <!-- Badge Gallery Modal -->
-    <BadgeGalleryModal 
+    <BadgeGalleryModal
+      v-if="FEATURES.BADGES"
       :is-open="showBadgeGallery" 
       @close="showBadgeGallery = false" 
     />
@@ -150,6 +152,12 @@
         :current-year="budgetStore.currentYear"
         :years="budgetStore.availableFiscalYears"
         @year-selected="selectYear" 
+      />
+
+      <!-- Budget changes stay in document flow so they do not cover panel controls. -->
+      <BudgetChangesBanner
+        v-if="!isMobile"
+        :max-recent-changes="10"
       />
 
       <!-- Panel Navigation (feature-gated) -->
@@ -460,12 +468,6 @@
     </div>
   </div>
 
-  <!-- Budget Changes Banner (hidden on mobile, replaced by bottom sheet) -->
-  <BudgetChangesBanner
-    v-if="!isMobile"
-    :max-recent-changes="10"
-  />
-
   <!-- Social Share Modal -->
   <SocialShareModal
     v-model="showSocialShareModal"
@@ -475,7 +477,7 @@
     :total-spending="budgetStore.totalSpending"
     :share-url="shareUrl"
     :sentiment-scores="sentimentScores"
-    :earned-badges="budgetStore.badges"
+    :earned-badges="FEATURES.BADGES ? budgetStore.badges : []"
     :share-title="shareTitle"
     :fiscal-chaos="sentimentScores?.fiscalChaos || false"
     :is-loading="isModalDataLoading"

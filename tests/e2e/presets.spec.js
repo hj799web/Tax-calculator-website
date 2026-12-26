@@ -65,6 +65,8 @@ test('resetting an educational scenario restores official actuals', async ({ sim
   await page.getByRole('button', { name: 'Confirm scenario' }).click();
   await expect(page.locator('.budget-totals .revenue')).toHaveText(current.spending);
   await page.getByRole('button', { name: 'Reset to official actuals' }).click();
+  await page.getByRole('checkbox', { name: 'Replace the current historical adjustments with this scenario' }).check();
+  await page.getByRole('button', { name: 'Confirm scenario' }).click();
   await openPanel(page, 'Revenue');
   await expect(incomeTax(page)).toHaveValue('100');
   await openPanel(page, 'Spending');

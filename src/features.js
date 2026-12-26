@@ -13,6 +13,9 @@ export const FEATURES = {
   // Neutral educational scenarios on the canonical fiscal model. Legacy political presets stay off.
   EDUCATIONAL_PRESETS: true,
   SENTIMENT: false,
+  // Obsolete subjective and political achievement badges stay off until a
+  // validated replacement exists. Do not recalculate or present them.
+  BADGES: false,
   PROJECTIONS: true,
   TAX_EXPENDITURES: false,
 };

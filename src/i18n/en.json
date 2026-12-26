@@ -878,8 +878,14 @@
       "infeasible": "That objective is outside the 0–200% adjustment bounds for the eligible lines.",
       "targetBelowActual": "That balance target is below the official actual balance. Use a separate illustrative scenario instead.",
       "invalidTarget": "Enter a finite balance target in CAD billions.",
+      "blankTarget": "Enter a balance target. A blank value is not treated as zero.",
+      "negativeTarget": "A surplus target cannot be negative.",
       "invalidShare": "Enter a revenue share between 0% and 100%.",
+      "blankShare": "Enter a revenue share. A blank value is not treated as zero.",
       "invalidSingleLine": "Enter a finite dollar change for an adjustable line.",
+      "blankSingleLine": "Enter a dollar amount. A blank value is not treated as zero.",
+      "receiptIncrease": "A receipt reduction cannot be negative.",
+      "transferCut": "A transfer expansion cannot be negative.",
       "invalidRequest": "The scenario request is incomplete or invalid.",
       "fixedLeaf": "Fixed and signed lines cannot be changed by these scenarios.",
       "surplus": "Surplus",
@@ -2398,5 +2404,10 @@
     "currentSetting": "Current Setting:",
     "adjustedAmount": "Adjusted Amount:",
     "noDescriptionAvailable": "No description available."
+  },
+  "mobileBottomSheet": {
+    "title": "Budget Changes",
+    "ariaLabel": "Budget changes",
+    "closeAria": "Close"
   }
 }

@@ -4,6 +4,7 @@ import {
   buildEducationalPreset,
   educationalPresetFingerprint,
   educationalPreviewIsCurrent,
+  educationalRequestFingerprint,
   historicalInputsNeedReplacement,
   validateBudgetInputs,
 } from './educationalPresets.js';
@@ -13,6 +14,7 @@ function resolveWithCanonicalStore(year, inputs) {
   const sandbox = createPinia();
   try {
     const model = useBudgetSimulatorStore(sandbox);
+    model._suspendPersistence = true;
     model.applyFiscalYear(Number(year), { resetControls: true });
     if (!validateBudgetInputs(inputs, year)) return null;
     if (!model.restoreBudgetInputs(inputs)) return null;
@@ -30,6 +32,7 @@ function resolveWithCanonicalStore(year, inputs) {
 }
 
 export function previewEducationalPreset(store, request) {
+  if (request && request.ok === false) return request;
   const built = buildEducationalPreset(store.currentYear, request);
   if (!built.ok) return built;
   const resolved = resolveWithCanonicalStore(store.currentYear, built.inputs);
@@ -38,12 +41,13 @@ export function previewEducationalPreset(store, request) {
     ...built,
     ...resolved,
     fingerprint: educationalPresetFingerprint(store),
+    requestFingerprint: educationalRequestFingerprint(built.request),
     requiresReplacement: historicalInputsNeedReplacement(store),
   };
 }
 
 export function applyEducationalPreset(store, preview, { replaceExisting = false } = {}) {
-  if (!educationalPreviewIsCurrent(preview, store)) {
+  if (!educationalPreviewIsCurrent(preview, store, preview?.request)) {
     return { ok: false, reason: 'stalePreview' };
   }
   if (!preview.ok) return { ok: false, reason: preview.reason || 'invalidPreview' };
@@ -53,6 +57,7 @@ export function applyEducationalPreset(store, preview, { replaceExisting = false
   if (!validateBudgetInputs(preview.inputs, store.currentYear)) {
     return { ok: false, reason: 'invalidInputs' };
   }
+  const previousInputs = store.budgetInputs();
   store.disableAutoBalanceModes();
   store.activePreset = null;
   if (store.legacySavePreserved) store.replaceLegacySave();
@@ -60,6 +65,8 @@ export function applyEducationalPreset(store, preview, { replaceExisting = false
     return { ok: false, reason: 'invalidInputs' };
   }
   store.recalculateTotals();
+  store.trackRestoredFactorChanges(previousInputs);
+  store.trackEducationalScenario(preview.request);
   store.updateBadges();
   store.syncToLocalStorage();
   return { ok: true };
