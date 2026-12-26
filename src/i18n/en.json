@@ -1,4 +1,30 @@
 {
+  "panelBanner": {
+    "sections": "Sections",
+    "more": "More",
+    "less": "Less",
+    "groups": {
+      "core": "Core",
+      "adjust": "Adjust",
+      "insights": "Insights",
+      "planning": "Planning",
+      "share": "Share"
+    },
+    "panels": {
+      "overview": "Overview",
+      "goals": "Goals",
+      "revenue": "Revenue",
+      "spending": "Spending",
+      "presets": "Presets",
+      "assumptions": "Assumptions",
+      "items": "Items",
+      "results": "Results",
+      "analysis": "Analysis",
+      "sentiment": "Sentiment",
+      "projections": "Projections",
+      "export": "Export"
+    }
+  },
   "socialShare": {
     "title": "Share Your Budget",
     "closeModal": "Close modal",
@@ -689,6 +715,10 @@
         "resetBudget": "Reset Budget",
         "confirmReset": "Confirm reset",
         "cancelReset": "Cancel",
+        "resetReplaceWarning": "Resetting will replace the current historical adjustments with official actuals.",
+        "resetLegacyWarning": "A saved budget from the previous simulator model is still stored. Resetting will replace that save.",
+        "resetReplaceChoice": "Replace the current historical adjustments and any preserved legacy save",
+        "resetConsentStale": "The budget, fiscal year, or preserved save changed after reset consent. Confirm reset again before replacing the current budget.",
         "saveBudget": "Save Budget",
         "saved": "Budget saved successfully!",
         "saveFailed": "Budget could not be saved. Check your browser storage settings.",
@@ -1454,6 +1484,9 @@
       "message": "This feature is temporarily disabled until it can use the official fiscal baseline without unsupported assumptions."
     },
     "legacyStateReplace": "Replace saved budget",
+    "legacyStateReplaceConfirm": "Replace the saved budget from the previous simulator model with the current official actuals?",
+    "legacyStateReplaceChoice": "Replace the preserved legacy save",
+    "legacyStateReplaceStale": "The budget, fiscal year, or preserved save changed after replacement consent. Confirm replacement again before replacing the preserved save.",
     "sharedBudgetLegacyConfirm": "Applying this shared budget will replace the saved budget from the previous simulator model. Continue?",
     "portfolioExplorer": {
       "title": "Historical portfolio spending",

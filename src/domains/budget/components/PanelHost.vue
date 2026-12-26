@@ -36,6 +36,7 @@ import PanelBanner from '@/domains/budget/components/PanelBanner.vue';
 import MultiYearItemPlanModal from '@/domains/budget/components/MultiYearItemPlanModal.vue';
 import { useMultiYearSettingsStore } from '@/domains/budget/store/multiYearSettings.js';
 import { FEATURES } from '@/features.js';
+import { useI18n } from '@/i18n';
 
 // Forward the simulator's Results listeners and checkbox state only to that tab.
 defineOptions({ inheritAttrs: false });
@@ -73,29 +74,33 @@ const SentimentPanel = defineAsyncComponent(() => FEATURES.SENTIMENT
   ? import('@/domains/sentiment/components/SentimentPanel.vue')
   : import('@/domains/budget/components/FeatureUnavailablePanel.vue'));
 
-// Concise labels + intuitive grouping to reduce overwhelm
-let panelDefs = [
-  { key: 'overview',    label: 'Overview',   icon: 'dashboard',              comp: OverviewPanel,        group: 'core' },
-  { key: 'goals',       label: 'Goals',      icon: 'flag',                   comp: GoalsPanel,           group: 'core' },
-
-  { key: 'revenue',     label: 'Revenue',    icon: 'payments',               comp: RevenuePanel,         group: 'adjust' },
-  { key: 'spending',    label: 'Spending',   icon: 'account_balance_wallet', comp: SpendingPanel,        group: 'adjust' },
-  { key: 'presets',     label: 'Presets',    icon: 'tune',                   comp: (FEATURES.EDUCATIONAL_PRESETS || FEATURES.PRESETS) ? PresetsPanel : UnavailablePanel, group: 'adjust' },
-  { key: 'assumptions', label: 'Assumptions',icon: 'tune',                   comp: FEATURES.PROJECTIONS ? AssumptionsPanel : UnavailablePanel, group: 'adjust' },
-  { key: 'items',       label: 'Items',      icon: 'list_alt',               comp: ItemsPlanList,        group: 'adjust' },
-
-  { key: 'results',     label: 'Results',    icon: 'analytics',              comp: ResultsPanel,         group: 'insights' },
-  { key: 'analysis',    label: 'Analysis',   icon: 'bar_chart',              comp: AnalysisPanel,        group: 'insights' },
-  { key: 'sentiment',   label: 'Sentiment',  icon: 'sentiment_satisfied',    comp: FEATURES.SENTIMENT ? SentimentPanel : UnavailablePanel, group: 'insights' },
-
-  { key: 'projections', label: 'Projections',icon: 'stacked_line_chart',     comp: FEATURES.PROJECTIONS ? MultiYearProjectionsPanel : UnavailablePanel, group: 'planning' },
-  { key: 'export',      label: 'Export',     icon: 'ios_share',              comp: BudgetExportPanel,    group: 'share' },
-];
-
-// Hide Items tab when feature flag is disabled
-if (!FEATURES.ITEMS_TAB) {
-  panelDefs = panelDefs.filter(d => d.key !== 'items');
+const { t } = useI18n();
+function panelLabel(key, fallback) {
+  const value = t(`panelBanner.panels.${key}`);
+  return value === `panelBanner.panels.${key}` ? fallback : value;
 }
+
+// Concise labels + intuitive grouping to reduce overwhelm
+const panelDefs = computed(() => {
+  const defs = [
+    { key: 'overview',    label: panelLabel('overview', 'Overview'),   icon: 'dashboard',              comp: OverviewPanel,        group: 'core' },
+    { key: 'goals',       label: panelLabel('goals', 'Goals'),      icon: 'flag',                   comp: GoalsPanel,           group: 'core' },
+
+    { key: 'revenue',     label: panelLabel('revenue', 'Revenue'),    icon: 'payments',               comp: RevenuePanel,         group: 'adjust' },
+    { key: 'spending',    label: panelLabel('spending', 'Spending'),   icon: 'account_balance_wallet', comp: SpendingPanel,        group: 'adjust' },
+    { key: 'presets',     label: panelLabel('presets', 'Presets'),    icon: 'tune',                   comp: (FEATURES.EDUCATIONAL_PRESETS || FEATURES.PRESETS) ? PresetsPanel : UnavailablePanel, group: 'adjust' },
+    { key: 'assumptions', label: panelLabel('assumptions', 'Assumptions'),icon: 'tune',                   comp: FEATURES.PROJECTIONS ? AssumptionsPanel : UnavailablePanel, group: 'adjust' },
+    { key: 'items',       label: panelLabel('items', 'Items'),      icon: 'list_alt',               comp: ItemsPlanList,        group: 'adjust' },
+
+    { key: 'results',     label: panelLabel('results', 'Results'),    icon: 'analytics',              comp: ResultsPanel,         group: 'insights' },
+    { key: 'analysis',    label: panelLabel('analysis', 'Analysis'),   icon: 'bar_chart',              comp: AnalysisPanel,        group: 'insights' },
+    { key: 'sentiment',   label: panelLabel('sentiment', 'Sentiment'),  icon: 'sentiment_satisfied',    comp: FEATURES.SENTIMENT ? SentimentPanel : UnavailablePanel, group: 'insights' },
+
+    { key: 'projections', label: panelLabel('projections', 'Projections'),icon: 'stacked_line_chart',     comp: FEATURES.PROJECTIONS ? MultiYearProjectionsPanel : UnavailablePanel, group: 'planning' },
+    { key: 'export',      label: panelLabel('export', 'Export'),     icon: 'ios_share',              comp: BudgetExportPanel,    group: 'share' },
+  ];
+  return FEATURES.ITEMS_TAB ? defs : defs.filter(d => d.key !== 'items');
+});
 
 const route = useRoute?.() || null;
 const router = useRouter?.() || null;
@@ -103,7 +108,7 @@ const router = useRouter?.() || null;
 const panel = ref(resolveInitialPanel());
 function resolveInitialPanel() {
   const qp = route?.query?.panel;
-  const valid = panelDefs.some(d => d.key === qp);
+  const valid = panelDefs.value.some(d => d.key === qp);
   return valid ? qp : 'overview';
 }
 
@@ -112,7 +117,7 @@ watch(panel, (p) => {
   router.replace({ query: { ...route.query, panel: p } }).catch(() => {});
 });
 
-const currentComp = computed(() => (panelDefs.find(d => d.key === panel.value) || panelDefs[0]).comp);
+const currentComp = computed(() => (panelDefs.value.find(d => d.key === panel.value) || panelDefs.value[0]).comp);
 
 const modal = ref({ open: false, type: 'revenue', id: null, name: '', badge: '' });
 function openPlan(item) {

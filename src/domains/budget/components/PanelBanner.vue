@@ -42,6 +42,9 @@
     <button
       v-if="isMobile && collapsibleExists"
       class="more-toggle"
+      type="button"
+      :aria-expanded="showMore"
+      :aria-label="showMore ? i18nText('panelBanner.less', 'Less') : i18nText('panelBanner.more', 'More')"
       @click="showMore = !showMore"
     >
       <span
@@ -119,21 +122,21 @@ const visibleGroups = computed(() => {
   return baseGroups.value.filter(g => g.key === 'pinned' || g.key === 'core');
 });
 
-const flatPanels = computed(() => {
+const displayedPanels = computed(() => {
   const out = [];
-  for (const g of baseGroups.value) { for (const p of g.items) out.push(p); }
+  for (const g of visibleGroups.value) { for (const p of g.items) out.push(p); }
   return out;
 });
-const currentIndex = computed(() => flatPanels.value.findIndex(p => p.key === props.modelValue));
+const currentIndex = computed(() => displayedPanels.value.findIndex(p => p.key === props.modelValue));
 function onKeydown(e) {
-  if (!props.panels?.length) return;
+  const panels = displayedPanels.value;
+  if (!panels.length) return;
+  const from = currentIndex.value >= 0 ? currentIndex.value : 0;
   if (e.key === 'ArrowRight') {
-    const i = (currentIndex.value + 1) % props.panels.length;
-    emit('update:modelValue', props.panels[i].key);
+    emit('update:modelValue', panels[(from + 1) % panels.length].key);
     e.preventDefault();
   } else if (e.key === 'ArrowLeft') {
-    const i = (currentIndex.value - 1 + props.panels.length) % props.panels.length;
-    emit('update:modelValue', props.panels[i].key);
+    emit('update:modelValue', panels[(from - 1 + panels.length) % panels.length].key);
     e.preventDefault();
   }
 }
@@ -168,5 +171,5 @@ function onKeydown(e) {
   .tab .label { font-size: 0.85rem; }
 }
 
-.compact .label { display: none; }
+.compact .tab .label { display: none; }
 </style>
