@@ -1,0 +1,3974 @@
+{
+  "schemaVersion": 1,
+  "status": "research only; annual proxies not publication-ready as fiscal-year averages",
+  "priceReference": {
+    "calendarYear": 2025,
+    "index": 164.2,
+    "unit": "2002=100",
+    "label": "2025 calendar-year Canadian consumer purchasing power"
+  },
+  "notes": [
+    "Full-span proxy uses calendar year in which the fiscal year begins (April–December overlaps 9 months), and July 1 population of that same calendar year. It is a uniform approximate research view, NOT the April–March average CPI or fiscal midpoint population.",
+    "Exact-period candidate view averages all 12 published monthly CPI observations for Apr–Mar and uses October 1 fiscal midpoint population. It is only available where source observations were obtained; no splicing with the proxy series.",
+    "CPI measures household purchasing power, not government procurement costs, sector price changes or quantities of services. A per-resident figure is not an individual benefit, tax bill, or allocation.",
+    "Fiscal-year nominal GDP denominator and real GDP/unemployment series not yet acquired for full history. Keep null. Do not derive GDP from rounded fiscal ratios."
+  ],
+  "years": [
+    {
+      "fiscalYearEnd": 1984,
+      "annualProxy": {
+        "cpi": 58.1,
+        "population": 25366451,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 65261,
+            "constant2025Millions": 184438.14457831322,
+            "nominalPerResident": 2572.728837786571,
+            "constant2025PerResident": 7270.947937427795,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 97624,
+            "constant2025Millions": 275901.2185886403,
+            "nominalPerResident": 3848.547831937546,
+            "constant2025PerResident": 10876.618829675474,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -32363,
+            "constant2025Millions": -91463.074010327,
+            "nominalPerResident": -1275.8189941509752,
+            "constant2025PerResident": -3605.6708922476782,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 20430,
+            "constant2025Millions": 57738.48537005163,
+            "nominalPerResident": 805.3944952725157,
+            "constant2025PerResident": 2276.175148429382,
+            "shareOfTotalPercent": 20.927231008768334
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 157252,
+            "constant2025Millions": 444419.59380378656,
+            "nominalPerResident": 6199.211706832777,
+            "constant2025PerResident": 17519.975254078174,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 65261,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 97624,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -32363,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 20430,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 20.927231008768334
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 157252,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.5,
+        "expense": 23.2,
+        "signedBalance": -7.7,
+        "closingAccumulatedDeficit": 37.3,
+        "publicDebtCharges": 4.8
+      }
+    },
+    {
+      "fiscalYearEnd": 1985,
+      "annualProxy": {
+        "cpi": 60.6,
+        "population": 25607053,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 71999,
+            "constant2025Millions": 195086.39933993397,
+            "nominalPerResident": 2811.686295959164,
+            "constant2025PerResident": 7618.463527994962,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 109166,
+            "constant2025Millions": 295793.0231023102,
+            "nominalPerResident": 4263.122351486522,
+            "constant2025PerResident": 11551.232510133446,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -37167,
+            "constant2025Millions": -100706.62376237623,
+            "nominalPerResident": -1451.4360555273581,
+            "constant2025PerResident": -3932.7689821384843,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24887,
+            "constant2025Millions": 67433.09240924093,
+            "nominalPerResident": 971.8806767807291,
+            "constant2025PerResident": 2633.3796555675863,
+            "shareOfTotalPercent": 22.79739112910613
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 194419,
+            "constant2025Millions": 526792.0759075907,
+            "nominalPerResident": 7592.400421868147,
+            "constant2025PerResident": 20572.14767773514,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 71999,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 109166,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -37167,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24887,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 22.79739112910613
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 194419,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.6,
+        "expense": 23.6,
+        "signedBalance": -8,
+        "closingAccumulatedDeficit": 42.1,
+        "publicDebtCharges": 5.4
+      }
+    },
+    {
+      "fiscalYearEnd": 1986,
+      "annualProxy": {
+        "cpi": 63,
+        "population": 25842116,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 77742,
+            "constant2025Millions": 202622.8,
+            "nominalPerResident": 3008.344982276219,
+            "constant2025PerResident": 7840.797556980241,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 111131,
+            "constant2025Millions": 289646.19365079363,
+            "nominalPerResident": 4300.383141999672,
+            "constant2025PerResident": 11208.300189148351,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -33389,
+            "constant2025Millions": -87023.39365079365,
+            "nominalPerResident": -1292.038159723453,
+            "constant2025PerResident": -3367.5026321681103,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 27657,
+            "constant2025Millions": 72083.79999999999,
+            "nominalPerResident": 1070.2296979086389,
+            "constant2025PerResident": 2789.392323755531,
+            "shareOfTotalPercent": 24.88684525469941
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 227808,
+            "constant2025Millions": 593747.2,
+            "nominalPerResident": 8815.37719279644,
+            "constant2025PerResident": 22975.9513501139,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 77742,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 111131,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -33389,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 27657,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 24.88684525469941
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 227808,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.5,
+        "expense": 22.2,
+        "signedBalance": -6.7,
+        "closingAccumulatedDeficit": 45.6,
+        "publicDebtCharges": 5.5
+      }
+    },
+    {
+      "fiscalYearEnd": 1987,
+      "annualProxy": {
+        "cpi": 65.6,
+        "population": 26100278,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 86746,
+            "constant2025Millions": 217129.46951219512,
+            "nominalPerResident": 3323.566132130853,
+            "constant2025PerResident": 8319.048153900703,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 116588,
+            "constant2025Millions": 291825.4512195122,
+            "nominalPerResident": 4466.925601328844,
+            "constant2025PerResident": 11180.932678935918,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29842,
+            "constant2025Millions": -74695.98170731707,
+            "nominalPerResident": -1143.3594691979908,
+            "constant2025PerResident": -2861.884525035215,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28718,
+            "constant2025Millions": 71882.55487804879,
+            "nominalPerResident": 1100.2947937949166,
+            "constant2025PerResident": 2754.091541785447,
+            "shareOfTotalPercent": 24.632037602497686
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 257650,
+            "constant2025Millions": 644910.518292683,
+            "nominalPerResident": 9871.542364414663,
+            "constant2025PerResident": 24708.952076781825,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 86746,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 116588,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29842,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28718,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 24.632037602497686
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 257650,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.5,
+        "expense": 22.1,
+        "signedBalance": -5.7,
+        "closingAccumulatedDeficit": 48.9,
+        "publicDebtCharges": 5.5
+      }
+    },
+    {
+      "fiscalYearEnd": 1988,
+      "annualProxy": {
+        "cpi": 68.5,
+        "population": 26446601,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 97215,
+            "constant2025Millions": 233032.1605839416,
+            "nominalPerResident": 3675.897707989015,
+            "constant2025PerResident": 8811.421951121114,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 126232,
+            "constant2025Millions": 302588.23941605835,
+            "nominalPerResident": 4773.089744122505,
+            "constant2025PerResident": 11441.47935744402,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29017,
+            "constant2025Millions": -69556.07883211678,
+            "nominalPerResident": -1097.1920361334903,
+            "constant2025PerResident": -2630.057406322906,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 31223,
+            "constant2025Millions": 74844.03795620437,
+            "nominalPerResident": 1180.6054018056989,
+            "constant2025PerResident": 2830.005941262711,
+            "shareOfTotalPercent": 24.734615628366818
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 286667,
+            "constant2025Millions": 687163.8160583941,
+            "nominalPerResident": 10839.464776588871,
+            "constant2025PerResident": 25983.067391472883,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 97215,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 126232,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29017,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 31223,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 24.734615628366818
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 286667,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.9,
+        "expense": 22,
+        "signedBalance": -5.1,
+        "closingAccumulatedDeficit": 49.9,
+        "publicDebtCharges": 5.4
+      }
+    },
+    {
+      "fiscalYearEnd": 1989,
+      "annualProxy": {
+        "cpi": 71.2,
+        "population": 26791747,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 106349,
+            "constant2025Millions": 245259.91292134827,
+            "nominalPerResident": 3969.4686576429676,
+            "constant2025PerResident": 9154.308336867629,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 134296,
+            "constant2025Millions": 309710.71910112357,
+            "nominalPerResident": 5012.588391492351,
+            "constant2025PerResident": 11559.92997026747,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -27947,
+            "constant2025Millions": -64450.80617977527,
+            "nominalPerResident": -1043.1197338493828,
+            "constant2025PerResident": -2405.62163339984,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 35532,
+            "constant2025Millions": 81943.17977528089,
+            "nominalPerResident": 1326.229304867652,
+            "constant2025PerResident": 3058.5232002706243,
+            "shareOfTotalPercent": 26.457973431822243
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 314614,
+            "constant2025Millions": 725556.4438202246,
+            "nominalPerResident": 11742.944571699636,
+            "constant2025PerResident": 27081.341273498314,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 106349,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 134296,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -27947,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 35532,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 26.457973431822243
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 314614,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17,
+        "expense": 21.4,
+        "signedBalance": -4.5,
+        "closingAccumulatedDeficit": 50.2,
+        "publicDebtCharges": 5.7
+      }
+    },
+    {
+      "fiscalYearEnd": 1990,
+      "annualProxy": {
+        "cpi": 74.8,
+        "population": 27276781,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 115887,
+            "constant2025Millions": 254393.65508021388,
+            "nominalPerResident": 4248.55850842517,
+            "constant2025PerResident": 9326.381110740811,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 145030,
+            "constant2025Millions": 318367.9946524064,
+            "nominalPerResident": 5316.97636902243,
+            "constant2025PerResident": 11671.758286009132,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29143,
+            "constant2025Millions": -63974.33957219251,
+            "nominalPerResident": -1068.4178605972604,
+            "constant2025PerResident": -2345.3771752683174,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 41246,
+            "constant2025Millions": 90542.68983957218,
+            "nominalPerResident": 1512.1285755822873,
+            "constant2025PerResident": 3319.405242120475,
+            "shareOfTotalPercent": 28.439633179342206
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 343757,
+            "constant2025Millions": 754610.9545454546,
+            "nominalPerResident": 12602.550132290171,
+            "constant2025PerResident": 27664.956306444466,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 115887,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 145030,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -29143,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 41246,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 28.439633179342206
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 343757,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.3,
+        "expense": 21.6,
+        "signedBalance": -4.3,
+        "closingAccumulatedDeficit": 51.2,
+        "publicDebtCharges": 6.1
+      }
+    },
+    {
+      "fiscalYearEnd": 1991,
+      "annualProxy": {
+        "cpi": 78.4,
+        "population": 27691138,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 119685,
+            "constant2025Millions": 250666.79846938772,
+            "nominalPerResident": 4322.140895762392,
+            "constant2025PerResident": 9052.238967910518,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 153584,
+            "constant2025Millions": 321664.4489795918,
+            "nominalPerResident": 5546.323159416562,
+            "constant2025PerResident": 11616.151310920908,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -33899,
+            "constant2025Millions": -70997.65051020407,
+            "nominalPerResident": -1224.18226365417,
+            "constant2025PerResident": -2563.912343010391,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 45034,
+            "constant2025Millions": 94318.6581632653,
+            "nominalPerResident": 1626.2964707337055,
+            "constant2025PerResident": 3406.0954144703364,
+            "shareOfTotalPercent": 29.322064798416502
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 377656,
+            "constant2025Millions": 790958.1020408162,
+            "nominalPerResident": 13638.1538382424,
+            "constant2025PerResident": 28563.582401012776,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 119685,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 153584,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -33899,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 45034,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 29.322064798416502
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 377656,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.2,
+        "expense": 22.1,
+        "signedBalance": -4.9,
+        "closingAccumulatedDeficit": 54.3,
+        "publicDebtCharges": 6.5
+      }
+    },
+    {
+      "fiscalYearEnd": 1992,
+      "annualProxy": {
+        "cpi": 82.8,
+        "population": 28037420,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 126086,
+            "constant2025Millions": 250040.11111111112,
+            "nominalPerResident": 4497.061427192659,
+            "constant2025PerResident": 8918.08558387723,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 158405,
+            "constant2025Millions": 314131.654589372,
+            "nominalPerResident": 5649.7709133008675,
+            "constant2025PerResident": 11204.014299082155,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -32319,
+            "constant2025Millions": -64091.54347826087,
+            "nominalPerResident": -1152.7094861082082,
+            "constant2025PerResident": -2285.928715204925,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43861,
+            "constant2025Millions": 86980.38888888888,
+            "nominalPerResident": 1564.3736121226561,
+            "constant2025PerResident": 3102.296462687682,
+            "shareOfTotalPercent": 27.68915122628705
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 409975,
+            "constant2025Millions": 813018.0555555556,
+            "nominalPerResident": 14622.422462551833,
+            "constant2025PerResident": 28997.605897959074,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 126086,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 158405,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -32319,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43861,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 27.68915122628705
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 409975,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 18,
+        "expense": 22.6,
+        "signedBalance": -4.6,
+        "closingAccumulatedDeficit": 58.4,
+        "publicDebtCharges": 6.3
+      }
+    },
+    {
+      "fiscalYearEnd": 1993,
+      "annualProxy": {
+        "cpi": 84,
+        "population": 28371264,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 124486,
+            "constant2025Millions": 243340.49047619046,
+            "nominalPerResident": 4387.74952007778,
+            "constant2025PerResident": 8577.005609485373,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 163505,
+            "constant2025Millions": 319613.34523809527,
+            "nominalPerResident": 5763.049541959075,
+            "constant2025PerResident": 11265.389699877145,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39019,
+            "constant2025Millions": -76272.85476190476,
+            "nominalPerResident": -1375.3000218812952,
+            "constant2025PerResident": -2688.3840903917694,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 41332,
+            "constant2025Millions": 80794.21904761904,
+            "nominalPerResident": 1456.8261745405491,
+            "constant2025PerResident": 2847.748307851883,
+            "shareOfTotalPercent": 25.278737653282775
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 448994,
+            "constant2025Millions": 877676.3666666666,
+            "nominalPerResident": 15825.660781275024,
+            "constant2025PerResident": 30935.39881292094,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 124486,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 163505,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39019,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 41332,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 25.278737653282775
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 448994,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.3,
+        "expense": 22.8,
+        "signedBalance": -5.4,
+        "closingAccumulatedDeficit": 62.5,
+        "publicDebtCharges": 5.8
+      }
+    },
+    {
+      "fiscalYearEnd": 1994,
+      "annualProxy": {
+        "cpi": 85.6,
+        "population": 28684764,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 123873,
+            "constant2025Millions": 237616.19859813084,
+            "nominalPerResident": 4318.424931088853,
+            "constant2025PerResident": 8283.70763650455,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 162403,
+            "constant2025Millions": 311525.3808411215,
+            "nominalPerResident": 5661.646719491922,
+            "constant2025PerResident": 10860.30831005343,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -38530,
+            "constant2025Millions": -73909.18224299066,
+            "nominalPerResident": -1343.22178840307,
+            "constant2025PerResident": -2576.60067354888,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 40099,
+            "constant2025Millions": 76918.8761682243,
+            "nominalPerResident": 1397.9198155508618,
+            "constant2025PerResident": 2681.523758334714,
+            "shareOfTotalPercent": 24.691046347665992
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 487524,
+            "constant2025Millions": 935180.3831775701,
+            "nominalPerResident": 16995.921597960507,
+            "constant2025PerResident": 32601.989794218633,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 123873,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 162403,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -38530,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 40099,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 24.691046347665992
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 487524,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.6,
+        "expense": 21.7,
+        "signedBalance": -5.2,
+        "closingAccumulatedDeficit": 65.3,
+        "publicDebtCharges": 5.4
+      }
+    },
+    {
+      "fiscalYearEnd": 1995,
+      "annualProxy": {
+        "cpi": 85.7,
+        "population": 29000663,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 130791,
+            "constant2025Millions": 250593.7246207701,
+            "nominalPerResident": 4509.931376396464,
+            "constant2025PerResident": 8640.965367611427,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 167423,
+            "constant2025Millions": 320780.12368728116,
+            "nominalPerResident": 5773.07491211494,
+            "constant2025PerResident": 11061.1306950907,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -36632,
+            "constant2025Millions": -70186.39906651108,
+            "nominalPerResident": -1263.1435357184764,
+            "constant2025PerResident": -2420.1653274792743,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 44185,
+            "constant2025Millions": 84657.84130688447,
+            "nominalPerResident": 1523.5858573302273,
+            "constant2025PerResident": 2919.169168887086,
+            "shareOfTotalPercent": 26.391236568452364
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 524156,
+            "constant2025Millions": 1004275.5565927653,
+            "nominalPerResident": 18073.93162011503,
+            "constant2025PerResident": 34629.399906918174,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 130791,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 167423,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -36632,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 44185,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 26.391236568452364
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 524156,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.5,
+        "expense": 21.1,
+        "signedBalance": -4.6,
+        "closingAccumulatedDeficit": 66.2,
+        "publicDebtCharges": 5.6
+      }
+    },
+    {
+      "fiscalYearEnd": 1996,
+      "annualProxy": {
+        "cpi": 87.6,
+        "population": 29302311,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 140257,
+            "constant2025Millions": 262901.8196347032,
+            "nominalPerResident": 4786.550794577261,
+            "constant2025PerResident": 8972.05069029208,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 170263,
+            "constant2025Millions": 319145.9429223744,
+            "nominalPerResident": 5810.565589860814,
+            "constant2025PerResident": 10891.493948118099,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -30006,
+            "constant2025Millions": -56244.12328767123,
+            "nominalPerResident": -1024.014795283553,
+            "constant2025PerResident": -1919.4432578260205,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 49407,
+            "constant2025Millions": 92609.92465753424,
+            "nominalPerResident": 1686.1127438037224,
+            "constant2025PerResident": 3160.49900151337,
+            "shareOfTotalPercent": 29.018048548422147
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 554162,
+            "constant2025Millions": 1038737.4474885844,
+            "nominalPerResident": 18911.88718869307,
+            "constant2025PerResident": 35448.99402264158,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 140257,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 170263,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -30006,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 49407,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 29.018048548422147
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 554162,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.9,
+        "expense": 20.5,
+        "signedBalance": -3.6,
+        "closingAccumulatedDeficit": 66.6,
+        "publicDebtCharges": 5.9
+      }
+    },
+    {
+      "fiscalYearEnd": 1997,
+      "annualProxy": {
+        "cpi": 88.9,
+        "population": 29610218,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 149889,
+            "constant2025Millions": 276847.8492688413,
+            "nominalPerResident": 5062.070127278361,
+            "constant2025PerResident": 9349.740325074314,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 158608,
+            "constant2025Millions": 292952.0089988751,
+            "nominalPerResident": 5356.529289990368,
+            "constant2025PerResident": 9893.612029431028,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -8719,
+            "constant2025Millions": -16104.159730033743,
+            "nominalPerResident": -294.45916271200707,
+            "constant2025PerResident": -543.8717043567103,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 47281,
+            "constant2025Millions": 87328.91113610797,
+            "nominalPerResident": 1596.7798683549038,
+            "constant2025PerResident": 2949.2829514496643,
+            "shareOfTotalPercent": 29.80997175426208
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 562881,
+            "constant2025Millions": 1039651.9707536555,
+            "nominalPerResident": 19009.68780439239,
+            "constant2025PerResident": 35111.256889552635,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 149889,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 158608,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -8719,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 47281,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 29.80997175426208
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 562881,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.4,
+        "expense": 18.4,
+        "signedBalance": -1,
+        "closingAccumulatedDeficit": 65.5,
+        "publicDebtCharges": 5.5
+      }
+    },
+    {
+      "fiscalYearEnd": 1998,
+      "annualProxy": {
+        "cpi": 90.4,
+        "population": 29905948,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 160864,
+            "constant2025Millions": 292188.814159292,
+            "nominalPerResident": 5378.99684704862,
+            "constant2025PerResident": 9770.257547404683,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 157905,
+            "constant2025Millions": 286814.1703539823,
+            "nominalPerResident": 5280.0533191591185,
+            "constant2025PerResident": 9590.539325286805,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 2959,
+            "constant2025Millions": 5374.6438053097345,
+            "nominalPerResident": 98.94352788950212,
+            "constant2025PerResident": 179.71822211787884,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43120,
+            "constant2025Millions": 78321.94690265485,
+            "nominalPerResident": 1441.8536406202538,
+            "constant2025PerResident": 2618.9421215690886,
+            "shareOfTotalPercent": 27.3075583420411
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 559922,
+            "constant2025Millions": 1017026.4646017697,
+            "nominalPerResident": 18722.76377929902,
+            "constant2025PerResident": 34007.49792655861,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 160864,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 157905,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 2959,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43120,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 27.3075583420411
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 559922,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.7,
+        "expense": 17.4,
+        "signedBalance": 0.3,
+        "closingAccumulatedDeficit": 61.7,
+        "publicDebtCharges": 4.8
+      }
+    },
+    {
+      "fiscalYearEnd": 1999,
+      "annualProxy": {
+        "cpi": 91.3,
+        "population": 30155173,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 165520,
+            "constant2025Millions": 297682.1905805038,
+            "nominalPerResident": 5488.9421460125595,
+            "constant2025PerResident": 9871.679084066398,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 159741,
+            "constant2025Millions": 287288.852135816,
+            "nominalPerResident": 5297.30006854877,
+            "constant2025PerResident": 9527.017209810601,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 5779,
+            "constant2025Millions": 10393.338444687843,
+            "nominalPerResident": 191.64207746379037,
+            "constant2025PerResident": 344.6618742557983,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43303,
+            "constant2025Millions": 77878.99890470975,
+            "nominalPerResident": 1436.0056896373965,
+            "constant2025PerResident": 2582.608261100334,
+            "shareOfTotalPercent": 27.1082564901935
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 554143,
+            "constant2025Millions": 996607.6736035049,
+            "nominalPerResident": 18376.382718812456,
+            "constant2025PerResident": 33049.31043186205,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 165520,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 159741,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 5779,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43303,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 27.1082564901935
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 554143,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.6,
+        "expense": 17,
+        "signedBalance": 0.6,
+        "closingAccumulatedDeficit": 58.9,
+        "publicDebtCharges": 4.6
+      }
+    },
+    {
+      "fiscalYearEnd": 2000,
+      "annualProxy": {
+        "cpi": 92.9,
+        "population": 30401286,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 176408,
+            "constant2025Millions": 311799.7158234661,
+            "nominalPerResident": 5802.649269507875,
+            "constant2025PerResident": 10256.135737924575,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 162150,
+            "constant2025Millions": 286598.8159311087,
+            "nominalPerResident": 5333.655951264694,
+            "constant2025PerResident": 9427.193834205194,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 14258,
+            "constant2025Millions": 25200.899892357367,
+            "nominalPerResident": 468.9933182431822,
+            "constant2025PerResident": 828.9419037193811,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43384,
+            "constant2025Millions": 76680.86975242195,
+            "nominalPerResident": 1427.044895403438,
+            "constant2025PerResident": 2522.2903318110275,
+            "shareOfTotalPercent": 26.755473327166204
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 539885,
+            "constant2025Millions": 954242.3789020452,
+            "nominalPerResident": 17758.623763481584,
+            "constant2025PerResident": 31388.224133085856,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 176408,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 162150,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 14258,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43384,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 26.755473327166204
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 539885,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.5,
+        "expense": 16.1,
+        "signedBalance": 1.4,
+        "closingAccumulatedDeficit": 53.6,
+        "publicDebtCharges": 4.3
+      }
+    },
+    {
+      "fiscalYearEnd": 2001,
+      "annualProxy": {
+        "cpi": 95.4,
+        "population": 30685730,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 194349,
+            "constant2025Millions": 334508.4465408804,
+            "nominalPerResident": 6333.530276125091,
+            "constant2025PerResident": 10901.107666035008,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 174458,
+            "constant2025Millions": 300272.57442348,
+            "nominalPerResident": 5685.31366208332,
+            "constant2025PerResident": 9785.414080860388,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 19891,
+            "constant2025Millions": 34235.87211740042,
+            "nominalPerResident": 648.2166140417712,
+            "constant2025PerResident": 1115.693585174621,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43892,
+            "constant2025Millions": 75545.76939203353,
+            "nominalPerResident": 1430.3717069791073,
+            "constant2025PerResident": 2461.918598385423,
+            "shareOfTotalPercent": 25.159064072728107
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 519994,
+            "constant2025Millions": 895000.1551362682,
+            "nominalPerResident": 16945.79206686626,
+            "constant2025PerResident": 29166.656785948002,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 194349,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 174458,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 19891,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 43892,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 25.159064072728107
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 519994,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 17.6,
+        "expense": 15.8,
+        "signedBalance": 1.8,
+        "closingAccumulatedDeficit": 47,
+        "publicDebtCharges": 4
+      }
+    },
+    {
+      "fiscalYearEnd": 2002,
+      "annualProxy": {
+        "cpi": 97.8,
+        "population": 31020855,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 183930,
+            "constant2025Millions": 308806.80981595087,
+            "nominalPerResident": 5929.2369601031305,
+            "constant2025PerResident": 9954.81297391548,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 175882,
+            "constant2025Millions": 295294.7280163599,
+            "nominalPerResident": 5669.798591947256,
+            "constant2025PerResident": 9519.232400794883,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 8048,
+            "constant2025Millions": 13512.081799591,
+            "nominalPerResident": 259.4383681558745,
+            "constant2025PerResident": 435.580573120599,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 39651,
+            "constant2025Millions": 66571.5153374233,
+            "nominalPerResident": 1278.2046142828751,
+            "constant2025PerResident": 2146.0245160045815,
+            "shareOfTotalPercent": 22.5440920617232
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 511946,
+            "constant2025Millions": 859524.8793456032,
+            "nominalPerResident": 16503.284645120195,
+            "constant2025PerResident": 27707.968698657827,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 183930,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 175882,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 8048,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 39651,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 22.5440920617232
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 511946,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.1,
+        "expense": 15.4,
+        "signedBalance": 0.7,
+        "closingAccumulatedDeficit": 44.7,
+        "publicDebtCharges": 3.5
+      }
+    },
+    {
+      "fiscalYearEnd": 2003,
+      "annualProxy": {
+        "cpi": 100,
+        "population": 31359199,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 190570,
+            "constant2025Millions": 312915.93999999994,
+            "nominalPerResident": 6077.004709208293,
+            "constant2025PerResident": 9978.441732520016,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 183949,
+            "constant2025Millions": 302044.258,
+            "nominalPerResident": 5865.870489868061,
+            "constant2025PerResident": 9631.759344363356,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 6621,
+            "constant2025Millions": 10871.681999999999,
+            "nominalPerResident": 211.1342193402325,
+            "constant2025PerResident": 346.6823881566617,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 37270,
+            "constant2025Millions": 61197.34,
+            "nominalPerResident": 1188.4869890968835,
+            "constant2025PerResident": 1951.4956360970828,
+            "shareOfTotalPercent": 20.26105061729066
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 505325,
+            "constant2025Millions": 829743.65,
+            "nominalPerResident": 16114.091434542062,
+            "constant2025PerResident": 26459.338135518065,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 190570,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 183949,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 6621,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 37270,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 20.26105061729066
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 505325,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16,
+        "expense": 15.4,
+        "signedBalance": 0.6,
+        "closingAccumulatedDeficit": 42.3,
+        "publicDebtCharges": 3.1
+      }
+    },
+    {
+      "fiscalYearEnd": 2004,
+      "annualProxy": {
+        "cpi": 102.8,
+        "population": 31642461,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 200788,
+            "constant2025Millions": 320713.90661478596,
+            "nominalPerResident": 6345.5241360651435,
+            "constant2025PerResident": 10135.555088928953,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 191643,
+            "constant2025Millions": 306106.81517509726,
+            "nominalPerResident": 6056.513745880891,
+            "constant2025PerResident": 9673.925652467338,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 9145,
+            "constant2025Millions": 14607.091439688716,
+            "nominalPerResident": 289.01039018425274,
+            "constant2025PerResident": 461.62943646161773,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 35769,
+            "constant2025Millions": 57132.974708171205,
+            "nominalPerResident": 1130.4114430290363,
+            "constant2025PerResident": 1805.579367172838,
+            "shareOfTotalPercent": 18.664391603137084
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 496180,
+            "constant2025Millions": 792536.5369649805,
+            "nominalPerResident": 15680.828365404323,
+            "constant2025PerResident": 25046.61495719251,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 200788,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 191643,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 9145,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 35769,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 18.664391603137084
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 496180,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16,
+        "expense": 15.3,
+        "signedBalance": 0.7,
+        "closingAccumulatedDeficit": 39.5,
+        "publicDebtCharges": 2.9
+      }
+    },
+    {
+      "fiscalYearEnd": 2005,
+      "annualProxy": {
+        "cpi": 104.7,
+        "population": 31938807,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 214237,
+            "constant2025Millions": 335985.8204393505,
+            "nominalPerResident": 6707.733322662929,
+            "constant2025PerResident": 10519.673463049216,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 212774,
+            "constant2025Millions": 333691.41165234,
+            "nominalPerResident": 6661.926978048992,
+            "constant2025PerResident": 10447.83581466709,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 1463,
+            "constant2025Millions": 2294.408787010506,
+            "nominalPerResident": 45.80634461393627,
+            "constant2025PerResident": 71.83764838212353,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 34118,
+            "constant2025Millions": 53506.930276981846,
+            "nominalPerResident": 1068.230256690552,
+            "constant2025PerResident": 1675.2952067677998,
+            "shareOfTotalPercent": 16.03485388252324
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 494717,
+            "constant2025Millions": 775859.8987583572,
+            "nominalPerResident": 15489.526581252707,
+            "constant2025PerResident": 24292.075115966516,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 214237,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 212774,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 1463,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 34118,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 16.03485388252324
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 494717,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16,
+        "expense": 15.9,
+        "signedBalance": 0.1,
+        "closingAccumulatedDeficit": 37,
+        "publicDebtCharges": 2.6
+      }
+    },
+    {
+      "fiscalYearEnd": 2006,
+      "annualProxy": {
+        "cpi": 107,
+        "population": 32242732,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 224343,
+            "constant2025Millions": 344272.15514018683,
+            "nominalPerResident": 6957.940164623767,
+            "constant2025PerResident": 10677.511916179647,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 211125,
+            "constant2025Millions": 323988.08411214955,
+            "nominalPerResident": 6547.987310752699,
+            "constant2025PerResident": 10048.406695566291,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 13218,
+            "constant2025Millions": 20284.07102803738,
+            "nominalPerResident": 409.95285387106776,
+            "constant2025PerResident": 629.105220613358,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33772,
+            "constant2025Millions": 51825.8168224299,
+            "nominalPerResident": 1047.4298517879936,
+            "constant2025PerResident": 1607.364314612977,
+            "shareOfTotalPercent": 15.996210775606867
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 481499,
+            "constant2025Millions": 738898.4654205607,
+            "nominalPerResident": 14933.567043884495,
+            "constant2025PerResident": 22916.74494024144,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 224343,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 211125,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 13218,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33772,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 15.996210775606867
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 481499,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.8,
+        "expense": 14.9,
+        "signedBalance": 0.9,
+        "closingAccumulatedDeficit": 33.9,
+        "publicDebtCharges": 2.4
+      }
+    },
+    {
+      "fiscalYearEnd": 2007,
+      "annualProxy": {
+        "cpi": 109.1,
+        "population": 32571193,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 238397,
+            "constant2025Millions": 358797.3180568286,
+            "nominalPerResident": 7319.259076571128,
+            "constant2025PerResident": 11015.786804518599,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 224645,
+            "constant2025Millions": 338099.9908340972,
+            "nominalPerResident": 6897.04549661414,
+            "constant2025PerResident": 10380.3379518244,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 13752,
+            "constant2025Millions": 20697.32722273144,
+            "nominalPerResident": 422.2135799569884,
+            "constant2025PerResident": 635.4488526942025,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33945,
+            "constant2025Millions": 51088.62511457379,
+            "nominalPerResident": 1042.1785901425226,
+            "constant2025PerResident": 1568.5217644491497,
+            "shareOfTotalPercent": 15.110507689910747
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 467268,
+            "constant2025Millions": 703257.6131989001,
+            "nominalPerResident": 14346.051125606606,
+            "constant2025PerResident": 21591.398669336435,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 238397,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 224645,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 13752,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33945,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 15.110507689910747
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 467268,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.9,
+        "expense": 15,
+        "signedBalance": 0.9,
+        "closingAccumulatedDeficit": 31.2,
+        "publicDebtCharges": 2.3
+      }
+    },
+    {
+      "fiscalYearEnd": 2008,
+      "annualProxy": {
+        "cpi": 111.5,
+        "population": 32888886,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 245525,
+            "constant2025Millions": 361571.34529147984,
+            "nominalPerResident": 7465.287817896903,
+            "constant2025PerResident": 10993.72430223024,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 235928,
+            "constant2025Millions": 347438.3641255605,
+            "nominalPerResident": 7173.487116590085,
+            "constant2025PerResident": 10564.005242547908,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 9597,
+            "constant2025Millions": 14132.981165919282,
+            "nominalPerResident": 291.8007013068184,
+            "constant2025PerResident": 429.71905968232795,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33325,
+            "constant2025Millions": 49075.91928251121,
+            "nominalPerResident": 1013.2602241377224,
+            "constant2025PerResident": 1492.1733524969866,
+            "shareOfTotalPercent": 14.125072055881455
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 457637,
+            "constant2025Millions": 673937.1784753363,
+            "nominalPerResident": 13914.639735745382,
+            "constant2025PerResident": 20491.334929232213,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 245525,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 235928,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": 9597,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 33325,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 14.125072055881455
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 457637,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.6,
+        "expense": 15,
+        "signedBalance": 0.6,
+        "closingAccumulatedDeficit": 29,
+        "publicDebtCharges": 2.1
+      }
+    },
+    {
+      "fiscalYearEnd": 2009,
+      "annualProxy": {
+        "cpi": 114.1,
+        "population": 33247298,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 237286,
+            "constant2025Millions": 341475.55828220857,
+            "nominalPerResident": 7137.0010278730015,
+            "constant2025PerResident": 10270.776238183584,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 246402,
+            "constant2025Millions": 354594.28921998246,
+            "nominalPerResident": 7411.188722764779,
+            "constant2025PerResident": 10665.356601910402,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -9116,
+            "constant2025Millions": -13118.730937773882,
+            "nominalPerResident": -274.18769489177737,
+            "constant2025PerResident": -394.5803637268172,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28269,
+            "constant2025Millions": 40681.593339176165,
+            "nominalPerResident": 850.2645839069388,
+            "constant2025PerResident": 1223.6060006793984,
+            "shareOfTotalPercent": 11.472715318869165
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 467946,
+            "constant2025Millions": 673415.7160385626,
+            "nominalPerResident": 14074.707664965736,
+            "constant2025PerResident": 20254.75020672545,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 237286,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 246402,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -9116,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28269,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 11.472715318869165
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 467946,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.3,
+        "expense": 14.9,
+        "signedBalance": -0.6,
+        "closingAccumulatedDeficit": 28.2,
+        "publicDebtCharges": 1.7
+      }
+    },
+    {
+      "fiscalYearEnd": 2010,
+      "annualProxy": {
+        "cpi": 114.4,
+        "population": 33630069,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 220611,
+            "constant2025Millions": 316646.208041958,
+            "nominalPerResident": 6559.933017086584,
+            "constant2025PerResident": 9415.568194105044,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 276979,
+            "constant2025Millions": 397552.02622377616,
+            "nominalPerResident": 8236.05208779084,
+            "constant2025PerResident": 11821.326510622865,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -56368,
+            "constant2025Millions": -80905.81818181818,
+            "nominalPerResident": -1676.1190707042558,
+            "constant2025PerResident": -2405.7583165178216,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 26562,
+            "constant2025Millions": 38124.828671328665,
+            "nominalPerResident": 789.8288879514341,
+            "constant2025PerResident": 1133.6530017624605,
+            "shareOfTotalPercent": 9.589896706970565
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 524103,
+            "constant2025Millions": 752252.7325174825,
+            "nominalPerResident": 15584.356963406766,
+            "constant2025PerResident": 22368.456410763905,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 220611,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 276979,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -56368,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 26562,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 9.589896706970565
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 524103,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14,
+        "expense": 17.6,
+        "signedBalance": -3.6,
+        "closingAccumulatedDeficit": 33.4,
+        "publicDebtCharges": 1.7
+      }
+    },
+    {
+      "fiscalYearEnd": 2011,
+      "annualProxy": {
+        "cpi": 116.5,
+        "population": 34005902,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 239255,
+            "constant2025Millions": 337216.0600858369,
+            "nominalPerResident": 7035.69045161631,
+            "constant2025PerResident": 9916.398044252344,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 274208,
+            "constant2025Millions": 386480.2884120171,
+            "nominalPerResident": 8063.541440541703,
+            "constant2025PerResident": 11365.094459544613,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -34953,
+            "constant2025Millions": -49264.22832618025,
+            "nominalPerResident": -1027.850988925393,
+            "constant2025PerResident": -1448.6964152922706,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28610,
+            "constant2025Millions": 40324.13733905579,
+            "nominalPerResident": 841.3245441923582,
+            "constant2025PerResident": 1185.798198767255,
+            "shareOfTotalPercent": 10.433685377523632
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 556914,
+            "constant2025Millions": 784938.0154506437,
+            "nominalPerResident": 16376.980678236383,
+            "constant2025PerResident": 23082.405385119433,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 239255,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 274208,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -34953,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 28610,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 10.433685377523632
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 556914,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.4,
+        "expense": 16.5,
+        "signedBalance": -2.1,
+        "closingAccumulatedDeficit": 33.4,
+        "publicDebtCharges": 1.7
+      }
+    },
+    {
+      "fiscalYearEnd": 2012,
+      "annualProxy": {
+        "cpi": 119.9,
+        "population": 34339221,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 246682,
+            "constant2025Millions": 337824.7239366138,
+            "nominalPerResident": 7183.680724731641,
+            "constant2025PerResident": 9837.868015020313,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 274715,
+            "constant2025Millions": 376215.2043369474,
+            "nominalPerResident": 8000.035877342704,
+            "constant2025PerResident": 10955.84563018909,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -28033,
+            "constant2025Millions": -38390.4804003336,
+            "nominalPerResident": -816.3551526110624,
+            "constant2025PerResident": -1117.9776151687774,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 29038,
+            "constant2025Millions": 39766.8023352794,
+            "nominalPerResident": 845.6219784368434,
+            "constant2025PerResident": 1158.0577886516237,
+            "shareOfTotalPercent": 10.57022732650201
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 591917,
+            "constant2025Millions": 810615.2743953293,
+            "nominalPerResident": 17237.345017232627,
+            "constant2025PerResident": 23606.105519846515,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": null,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 246682,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 274715,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -28033,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 29038,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 10.57022732650201
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 591917,
+            "constant2025Millions": null,
+            "nominalPerResident": null,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 13.9,
+        "expense": 15.5,
+        "signedBalance": -1.6,
+        "closingAccumulatedDeficit": 33.4,
+        "publicDebtCharges": 1.6
+      }
+    },
+    {
+      "fiscalYearEnd": 2013,
+      "annualProxy": {
+        "cpi": 121.7,
+        "population": 34713395,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 254410,
+            "constant2025Millions": 343254.905505341,
+            "nominalPerResident": 7328.87117494558,
+            "constant2025PerResident": 9888.255110320988,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 275703,
+            "constant2025Millions": 371983.8340180772,
+            "nominalPerResident": 7942.265514508161,
+            "constant2025PerResident": 10715.858648169595,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -21293,
+            "constant2025Millions": -28728.928512736235,
+            "nominalPerResident": -613.394339562581,
+            "constant2025PerResident": -827.6035378486096,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 25533,
+            "constant2025Millions": 34449.618734593256,
+            "nominalPerResident": 735.5373912577551,
+            "constant2025PerResident": 992.4013117873735,
+            "shareOfTotalPercent": 9.261052654486894
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 620610,
+            "constant2025Millions": 837339.0468364832,
+            "nominalPerResident": 17878.113045410857,
+            "constant2025PerResident": 24121.496812296326,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 34834973,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 254410,
+            "constant2025Millions": null,
+            "nominalPerResident": 7303.292584725126,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 275703,
+            "constant2025Millions": null,
+            "nominalPerResident": 7914.546108590353,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -21293,
+            "constant2025Millions": null,
+            "nominalPerResident": -611.2535238652259,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 25533,
+            "constant2025Millions": null,
+            "nominalPerResident": 732.970282480196,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 9.261052654486894
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 620610,
+            "constant2025Millions": null,
+            "nominalPerResident": 17815.716406612402,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 13.9,
+        "expense": 15.1,
+        "signedBalance": -1.2,
+        "closingAccumulatedDeficit": 34,
+        "publicDebtCharges": 1.4
+      }
+    },
+    {
+      "fiscalYearEnd": 2014,
+      "annualProxy": {
+        "cpi": 122.8,
+        "population": 35080992,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 270012,
+            "constant2025Millions": 361042.1042345277,
+            "nominalPerResident": 7696.817695463115,
+            "constant2025PerResident": 10291.673172598075,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 278062,
+            "constant2025Millions": 371806.0293159609,
+            "nominalPerResident": 7926.2866910947105,
+            "constant2025PerResident": 10598.503865454,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -8050,
+            "constant2025Millions": -10763.925081433224,
+            "nominalPerResident": -229.46899563159445,
+            "constant2025PerResident": -306.83069285592677,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24729,
+            "constant2025Millions": 33065.97557003257,
+            "nominalPerResident": 704.9116513010806,
+            "constant2025PerResident": 942.5610190849953,
+            "shareOfTotalPercent": 8.893340334170077
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 626000,
+            "constant2025Millions": 837045.6026058632,
+            "nominalPerResident": 17844.42127520225,
+            "constant2025PerResident": 23860.37437612549,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 35209597,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 270012,
+            "constant2025Millions": null,
+            "nominalPerResident": 7668.704643225538,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 278062,
+            "constant2025Millions": null,
+            "nominalPerResident": 7897.3354906618215,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -8050,
+            "constant2025Millions": null,
+            "nominalPerResident": -228.63084743628278,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24729,
+            "constant2025Millions": null,
+            "nominalPerResident": 702.3369225157561,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 8.893340334170077
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 626000,
+            "constant2025Millions": null,
+            "nominalPerResident": 17779.243539765594,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.2,
+        "expense": 14.6,
+        "signedBalance": -0.4,
+        "closingAccumulatedDeficit": 32.9,
+        "publicDebtCharges": 1.3
+      }
+    },
+    {
+      "fiscalYearEnd": 2015,
+      "annualProxy": {
+        "cpi": 125.2,
+        "population": 35434066,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 279905,
+            "constant2025Millions": 367095.85463258787,
+            "nominalPerResident": 7899.319259607407,
+            "constant2025PerResident": 10359.969827695977,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 280455,
+            "constant2025Millions": 367817.1805111821,
+            "nominalPerResident": 7914.841045901986,
+            "constant2025PerResident": 10380.326675216504,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -550,
+            "constant2025Millions": -721.3258785942492,
+            "nominalPerResident": -15.521786294578781,
+            "constant2025PerResident": -20.356847520525843,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24207,
+            "constant2025Millions": 31747.519169329073,
+            "nominalPerResident": 683.156146968852,
+            "constant2025PerResident": 895.9603780533985,
+            "shareOfTotalPercent": 8.631331229609028
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 628910,
+            "constant2025Millions": 824816.4696485623,
+            "nominalPerResident": 17748.739306406438,
+            "constant2025PerResident": 23277.499952970746,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 35555305,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 279905,
+            "constant2025Millions": null,
+            "nominalPerResident": 7872.383600703186,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 280455,
+            "constant2025Millions": null,
+            "nominalPerResident": 7887.852459710302,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -550,
+            "constant2025Millions": null,
+            "nominalPerResident": -15.468859007115816,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24207,
+            "constant2025Millions": null,
+            "nominalPerResident": 680.8266727004592,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 8.631331229609028
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 628910,
+            "constant2025Millions": null,
+            "nominalPerResident": 17688.218396664015,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14,
+        "expense": 14.1,
+        "signedBalance": 0,
+        "closingAccumulatedDeficit": 31.5,
+        "publicDebtCharges": 1.2
+      }
+    },
+    {
+      "fiscalYearEnd": 2016,
+      "annualProxy": {
+        "cpi": 126.6,
+        "population": 35704498,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 292608,
+            "constant2025Millions": 379512.1137440758,
+            "nominalPerResident": 8195.269962904953,
+            "constant2025PerResident": 10629.252195173724,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 295469,
+            "constant2025Millions": 383222.8262243286,
+            "nominalPerResident": 8275.399923001298,
+            "constant2025PerResident": 10733.180626831068,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -2861,
+            "constant2025Millions": -3710.7124802527646,
+            "nominalPerResident": -80.12996009634416,
+            "constant2025PerResident": -103.9284316573437,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21837,
+            "constant2025Millions": 28322.55450236967,
+            "nominalPerResident": 611.6036136399397,
+            "constant2025PerResident": 793.24892069256,
+            "shareOfTotalPercent": 7.390623043364956
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 634440,
+            "constant2025Millions": 822867.6777251185,
+            "nominalPerResident": 17769.189753066967,
+            "constant2025PerResident": 23046.611038338036,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 35823591,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 292608,
+            "constant2025Millions": null,
+            "nominalPerResident": 8168.025366301217,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 295469,
+            "constant2025Millions": null,
+            "nominalPerResident": 8247.88894000046,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -2861,
+            "constant2025Millions": null,
+            "nominalPerResident": -79.86357369924193,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21837,
+            "constant2025Millions": null,
+            "nominalPerResident": 609.5703805908236,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 7.390623043364956
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 634440,
+            "constant2025Millions": null,
+            "nominalPerResident": 17710.11733580813,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.7,
+        "expense": 14.8,
+        "signedBalance": -0.1,
+        "closingAccumulatedDeficit": 31.9,
+        "publicDebtCharges": 1.1
+      }
+    },
+    {
+      "fiscalYearEnd": 2017,
+      "annualProxy": {
+        "cpi": 128.4,
+        "population": 36110803,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 290868,
+            "constant2025Millions": 371966.71028037375,
+            "nominalPerResident": 8054.874880517057,
+            "constant2025PerResident": 10300.704481159662,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 309825,
+            "constant2025Millions": 396209.2289719626,
+            "nominalPerResident": 8579.842436624851,
+            "constant2025PerResident": 10972.041496057636,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -18957,
+            "constant2025Millions": -24242.518691588783,
+            "nominalPerResident": -524.9675561077942,
+            "constant2025PerResident": -671.3370148979734,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21232,
+            "constant2025Millions": 27151.825545171338,
+            "nominalPerResident": 587.9680936477652,
+            "constant2025PerResident": 751.9031228735439,
+            "shareOfTotalPercent": 6.852900831114339
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 651540,
+            "constant2025Millions": 833199.906542056,
+            "nominalPerResident": 18042.80010056824,
+            "constant2025PerResident": 23073.425050726677,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 36257421,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 290868,
+            "constant2025Millions": null,
+            "nominalPerResident": 8022.302523943995,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 309825,
+            "constant2025Millions": null,
+            "nominalPerResident": 8545.147212759563,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -18957,
+            "constant2025Millions": null,
+            "nominalPerResident": -522.8446888155669,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21232,
+            "constant2025Millions": null,
+            "nominalPerResident": 585.5904643631437,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 6.852900831114339
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 651540,
+            "constant2025Millions": null,
+            "nominalPerResident": 17969.83850561241,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.4,
+        "expense": 15.3,
+        "signedBalance": -0.9,
+        "closingAccumulatedDeficit": 32.2,
+        "publicDebtCharges": 1
+      }
+    },
+    {
+      "fiscalYearEnd": 2018,
+      "annualProxy": {
+        "cpi": 130.4,
+        "population": 36545075,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 311216,
+            "constant2025Millions": 391883.9509202453,
+            "nominalPerResident": 8515.949139521535,
+            "constant2025PerResident": 10723.304054520213,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 330177,
+            "constant2025Millions": 415759.6886503067,
+            "nominalPerResident": 9034.787861291843,
+            "constant2025PerResident": 11376.627046197244,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -18961,
+            "constant2025Millions": -23875.737730061348,
+            "nominalPerResident": -518.838721770307,
+            "constant2025PerResident": -653.3229916770275,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21889,
+            "constant2025Millions": 27562.68251533742,
+            "nominalPerResident": 598.9589568498628,
+            "constant2025PerResident": 754.210588303278,
+            "shareOfTotalPercent": 6.62947449398353
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 671254,
+            "constant2025Millions": 845244.6840490797,
+            "nominalPerResident": 18367.83752667083,
+            "constant2025PerResident": 23128.826088031827,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 36722075,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 311216,
+            "constant2025Millions": null,
+            "nominalPerResident": 8474.902357777984,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 330177,
+            "constant2025Millions": null,
+            "nominalPerResident": 8991.24028258207,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -18961,
+            "constant2025Millions": null,
+            "nominalPerResident": -516.3379248040858,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 21889,
+            "constant2025Millions": null,
+            "nominalPerResident": 596.0719812265511,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 6.62947449398353
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 671254,
+            "constant2025Millions": null,
+            "nominalPerResident": 18279.304750616626,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.5,
+        "expense": 15.4,
+        "signedBalance": -0.9,
+        "closingAccumulatedDeficit": 31.4,
+        "publicDebtCharges": 1
+      }
+    },
+    {
+      "fiscalYearEnd": 2019,
+      "annualProxy": {
+        "cpi": 133.4,
+        "population": 37072620,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 332218,
+            "constant2025Millions": 408922.0059970014,
+            "nominalPerResident": 8961.276543173912,
+            "constant2025PerResident": 11030.296914461438,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 346182,
+            "constant2025Millions": 426110.0779610195,
+            "nominalPerResident": 9337.942664964063,
+            "constant2025PerResident": 11493.929427189647,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -13964,
+            "constant2025Millions": -17188.07196401799,
+            "nominalPerResident": -376.66612179015135,
+            "constant2025PerResident": -463.63251272820725,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 23266,
+            "constant2025Millions": 28637.760119940027,
+            "nominalPerResident": 627.5790596941894,
+            "constant2025PerResident": 772.4773733267308,
+            "shareOfTotalPercent": 6.720742268517716
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 685450,
+            "constant2025Millions": 843709.8200899549,
+            "nominalPerResident": 18489.38650680745,
+            "constant2025PerResident": 22758.300332966886,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 37259485,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 332218,
+            "constant2025Millions": null,
+            "nominalPerResident": 8916.333653028216,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 346182,
+            "constant2025Millions": null,
+            "nominalPerResident": 9291.110706441596,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -13964,
+            "constant2025Millions": null,
+            "nominalPerResident": -374.7770534133792,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 23266,
+            "constant2025Millions": null,
+            "nominalPerResident": 624.4316044625953,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 6.720742268517716
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 685450,
+            "constant2025Millions": null,
+            "nominalPerResident": 18396.657924821022,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.9,
+        "expense": 15.5,
+        "signedBalance": -0.6,
+        "closingAccumulatedDeficit": 30.7,
+        "publicDebtCharges": 1
+      }
+    },
+    {
+      "fiscalYearEnd": 2020,
+      "annualProxy": {
+        "cpi": 136,
+        "population": 37618495,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 334131,
+            "constant2025Millions": 403414.04558823525,
+            "nominalPerResident": 8882.093767972376,
+            "constant2025PerResident": 10723.822034566647,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 373523,
+            "constant2025Millions": 450974.0926470588,
+            "nominalPerResident": 9929.23826431653,
+            "constant2025PerResident": 11988.095022064514,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39392,
+            "constant2025Millions": -47560.047058823526,
+            "nominalPerResident": -1047.144496344152,
+            "constant2025PerResident": -1264.2729874978656,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24447,
+            "constant2025Millions": 29516.157352941176,
+            "nominalPerResident": 649.8665084820644,
+            "constant2025PerResident": 784.6182403879044,
+            "shareOfTotalPercent": 6.544978488607128
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 721360,
+            "constant2025Millions": 870936.1176470587,
+            "nominalPerResident": 19175.67409328842,
+            "constant2025PerResident": 23151.806515573222,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 37828162,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 334131,
+            "constant2025Millions": null,
+            "nominalPerResident": 8832.863727293967,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 373523,
+            "constant2025Millions": null,
+            "nominalPerResident": 9874.204303132678,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39392,
+            "constant2025Millions": null,
+            "nominalPerResident": -1041.3405758387098,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24447,
+            "constant2025Millions": null,
+            "nominalPerResident": 646.264547561153,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 6.544978488607128
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 721360,
+            "constant2025Millions": null,
+            "nominalPerResident": 19069.39068305777,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.4,
+        "expense": 16.1,
+        "signedBalance": -1.7,
+        "closingAccumulatedDeficit": 31.2,
+        "publicDebtCharges": 1.1
+      }
+    },
+    {
+      "fiscalYearEnd": 2021,
+      "annualProxy": {
+        "cpi": 137,
+        "population": 38028638,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 316446,
+            "constant2025Millions": 379273.2350364963,
+            "nominalPerResident": 8321.25515512809,
+            "constant2025PerResident": 9973.358368408994,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 644175,
+            "constant2025Millions": 772069.598540146,
+            "nominalPerResident": 16939.207762318492,
+            "constant2025PerResident": 20302.320544326252,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -327729,
+            "constant2025Millions": -392796.3635036496,
+            "nominalPerResident": -8617.952607190402,
+            "constant2025PerResident": -10328.962175917255,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 20358,
+            "constant2025Millions": 24399.8802919708,
+            "nominalPerResident": 535.3333979513019,
+            "constant2025PerResident": 641.6185689314142,
+            "shareOfTotalPercent": 3.1603213412504365
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1048746,
+            "constant2025Millions": 1256964.1839416057,
+            "nominalPerResident": 27577.795449839672,
+            "constant2025PerResident": 33053.09498440637,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 38027406,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 316446,
+            "constant2025Millions": null,
+            "nominalPerResident": 8321.524744548708,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 644175,
+            "constant2025Millions": null,
+            "nominalPerResident": 16939.756553470936,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -327729,
+            "constant2025Millions": null,
+            "nominalPerResident": -8618.231808922228,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 20358,
+            "constant2025Millions": null,
+            "nominalPerResident": 535.3507415152114,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 3.1603213412504365
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1048746,
+            "constant2025Millions": null,
+            "nominalPerResident": 27578.688906626972,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 14.3,
+        "expense": 29,
+        "signedBalance": -14.8,
+        "closingAccumulatedDeficit": 47.2,
+        "publicDebtCharges": 0.9
+      }
+    },
+    {
+      "fiscalYearEnd": 2022,
+      "annualProxy": {
+        "cpi": 141.6,
+        "population": 38239864,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 413277,
+            "constant2025Millions": 479237.877118644,
+            "nominalPerResident": 10807.491365555066,
+            "constant2025PerResident": 12532.415834916255,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 503592,
+            "constant2025Millions": 583967.5593220339,
+            "nominalPerResident": 13169.29369832487,
+            "constant2025PerResident": 15271.172494808923,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -90315,
+            "constant2025Millions": -104729.68220338982,
+            "nominalPerResident": -2361.802332769803,
+            "constant2025PerResident": -2738.7566598926664,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24487,
+            "constant2025Millions": 28395.235875706214,
+            "nominalPerResident": 640.352695815027,
+            "constant2025PerResident": 742.5558803165778,
+            "shareOfTotalPercent": 4.862468029674816
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1139975,
+            "constant2025Millions": 1321920.1624293786,
+            "nominalPerResident": 29811.167738462667,
+            "constant2025PerResident": 34569.1648492625,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": null,
+        "population": 38462457,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 413277,
+            "constant2025Millions": null,
+            "nominalPerResident": 10744.945389214216,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 503592,
+            "constant2025Millions": null,
+            "nominalPerResident": 13093.079311079893,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -90315,
+            "constant2025Millions": null,
+            "nominalPerResident": -2348.133921865678,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 24487,
+            "constant2025Millions": null,
+            "nominalPerResident": 636.6467956012275,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": 4.862468029674816
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1139975,
+            "constant2025Millions": null,
+            "nominalPerResident": 29638.642169947696,
+            "constant2025PerResident": null,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.3,
+        "expense": 19.9,
+        "signedBalance": -3.6,
+        "closingAccumulatedDeficit": 45,
+        "publicDebtCharges": 1
+      }
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "annualProxy": {
+        "cpi": 151.2,
+        "population": 38945628,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 447815,
+            "constant2025Millions": 486317.61243386246,
+            "nominalPerResident": 11498.466528771856,
+            "constant2025PerResident": 12487.091296457269,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 483137,
+            "constant2025Millions": 524676.5568783069,
+            "nominalPerResident": 12405.423273698398,
+            "constant2025PerResident": 13472.027126595747,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -35322,
+            "constant2025Millions": -38358.944444444445,
+            "nominalPerResident": -906.9567449265422,
+            "constant2025PerResident": -984.9358301384804,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 34955,
+            "constant2025Millions": 37960.39021164022,
+            "nominalPerResident": 897.5333508551975,
+            "constant2025PerResident": 974.7022236139117,
+            "shareOfTotalPercent": 7.235007875612921
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1173013,
+            "constant2025Millions": 1273867.2923280424,
+            "nominalPerResident": 30119.247274687674,
+            "constant2025PerResident": 32708.86509592405,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": 153.13333333333333,
+        "population": 39278574,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 447815,
+            "constant2025Millions": 480177.77318241185,
+            "nominalPerResident": 11400.999435468304,
+            "constant2025PerResident": 12224.928867896575,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 483137,
+            "constant2025Millions": 518052.42969090113,
+            "nominalPerResident": 12300.268334588725,
+            "constant2025PerResident": 13189.186289983469,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -35322,
+            "constant2025Millions": -37874.65650848933,
+            "nominalPerResident": -899.2688991204212,
+            "constant2025PerResident": -964.2574220868946,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 34955,
+            "constant2025Millions": 37481.134087940794,
+            "nominalPerResident": 889.9253827290166,
+            "constant2025PerResident": 954.2386668095638,
+            "shareOfTotalPercent": 7.235007875612921
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1173013,
+            "constant2025Millions": 1257784.5097953854,
+            "nominalPerResident": 29863.94057992024,
+            "constant2025PerResident": 32022.153090267115,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.6,
+        "expense": 16.9,
+        "signedBalance": -1.2,
+        "closingAccumulatedDeficit": 41,
+        "publicDebtCharges": 1.2
+      }
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "annualProxy": {
+        "cpi": 157.1,
+        "population": 40022704,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 459549,
+            "constant2025Millions": 480317.92361553153,
+            "nominalPerResident": 11482.207698910099,
+            "constant2025PerResident": 12001.13624545537,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 521425,
+            "constant2025Millions": 544990.356460853,
+            "nominalPerResident": 13028.23017655179,
+            "constant2025PerResident": 13617.029885358395,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -61876,
+            "constant2025Millions": -64672.43284532145,
+            "nominalPerResident": -1546.0224776416906,
+            "constant2025PerResident": -1615.8936399030272,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 47273,
+            "constant2025Millions": 49409.46276257161,
+            "nominalPerResident": 1181.1545766622864,
+            "constant2025PerResident": 1234.5358465178067,
+            "shareOfTotalPercent": 9.066116891211584
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1236151,
+            "constant2025Millions": 1292017.786123488,
+            "nominalPerResident": 30886.243967923805,
+            "constant2025PerResident": 32282.121321025388,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": 158.2083333333333,
+        "population": 40439108,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 459549,
+            "constant2025Millions": 476953.0416644721,
+            "nominalPerResident": 11363.9746949908,
+            "constant2025PerResident": 11794.351192525613,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 521425,
+            "constant2025Millions": 541172.4097972085,
+            "nominalPerResident": 12894.077683414778,
+            "constant2025PerResident": 13382.402247774815,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -61876,
+            "constant2025Millions": -64219.36813273639,
+            "nominalPerResident": -1530.102988423978,
+            "constant2025PerResident": -1588.0510552492005,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 47273,
+            "constant2025Millions": 49063.32325520149,
+            "nominalPerResident": 1168.9921548220104,
+            "constant2025PerResident": 1213.2642306353912,
+            "shareOfTotalPercent": 9.066116891211584
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1236151,
+            "constant2025Millions": 1282966.5158809589,
+            "nominalPerResident": 30568.206400596177,
+            "constant2025PerResident": 31725.88564220949,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 15.5,
+        "expense": 17.6,
+        "signedBalance": -2.1,
+        "closingAccumulatedDeficit": 41.7,
+        "publicDebtCharges": 1.6
+      }
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "annualProxy": {
+        "cpi": 160.9,
+        "population": 41162593,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 510951,
+            "constant2025Millions": 521430.41765071463,
+            "nominalPerResident": 12412.993515738914,
+            "constant2025PerResident": 12667.579461058604,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 547299,
+            "constant2025Millions": 558523.9018023617,
+            "nominalPerResident": 13296.028265274736,
+            "constant2025PerResident": 13568.724929509706,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -36348,
+            "constant2025Millions": -37093.48415164698,
+            "nominalPerResident": -883.0347495358225,
+            "constant2025PerResident": -901.1454684511002,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 53410,
+            "constant2025Millions": 54505.419515226844,
+            "nominalPerResident": 1297.5373052907528,
+            "constant2025PerResident": 1324.1493196317065,
+            "shareOfTotalPercent": 9.758833836714484
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1266484,
+            "constant2025Millions": 1292459.1224362957,
+            "nominalPerResident": 30767.83816801823,
+            "constant2025PerResident": 31398.875246666204,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": 161.75833333333335,
+        "population": 41373096,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 510951,
+            "constant2025Millions": 518663.56725567963,
+            "nominalPerResident": 12349.837198550478,
+            "constant2025PerResident": 12536.252236373117,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 547299,
+            "constant2025Millions": 555560.2233784966,
+            "nominalPerResident": 13228.379137978942,
+            "constant2025PerResident": 13428.055357000516,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -36348,
+            "constant2025Millions": -36896.65612281695,
+            "nominalPerResident": -878.5419394284634,
+            "constant2025PerResident": -891.8031206273989,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 53410,
+            "constant2025Millions": 54216.1990623873,
+            "nominalPerResident": 1290.9355393659687,
+            "constant2025PerResident": 1310.4216097917183,
+            "shareOfTotalPercent": 9.758833836714484
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1266484,
+            "constant2025Millions": 1285600.985832775,
+            "nominalPerResident": 30611.29387078018,
+            "constant2025PerResident": 31073.357087726163,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.4,
+        "expense": 17.6,
+        "signedBalance": -1.2,
+        "closingAccumulatedDeficit": 40.7,
+        "publicDebtCharges": 1.7
+      }
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "annualProxy": {
+        "cpi": 164.2,
+        "population": 41608982,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 526412,
+            "constant2025Millions": 526412,
+            "nominalPerResident": 12651.403007168019,
+            "constant2025PerResident": 12651.403007168019,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 565728,
+            "constant2025Millions": 565728,
+            "nominalPerResident": 13596.29514608168,
+            "constant2025PerResident": 13596.29514608168,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39316,
+            "constant2025Millions": -39316,
+            "nominalPerResident": -944.8921389136605,
+            "constant2025PerResident": -944.8921389136605,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 53541,
+            "constant2025Millions": 53541,
+            "nominalPerResident": 1286.7654392505926,
+            "constant2025PerResident": 1286.7654392505926,
+            "shareOfTotalPercent": 9.464088749363652
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1306114,
+            "constant2025Millions": 1306114,
+            "nominalPerResident": 31390.1935884901,
+            "constant2025PerResident": 31390.1935884901,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "fiscalAlignedCandidate": {
+        "cpi": 165.05833333333337,
+        "population": 41723923,
+        "metrics": {
+          "revenue": {
+            "nominalMillions": 526412,
+            "constant2025Millions": 523674.5619225525,
+            "nominalPerResident": 12616.550941290923,
+            "constant2025PerResident": 12550.942583288548,
+            "shareOfTotalPercent": null
+          },
+          "expense": {
+            "nominalMillions": 565728,
+            "constant2025Millions": 562786.1115767151,
+            "nominalPerResident": 13558.840092768842,
+            "constant2025PerResident": 13488.331659914027,
+            "shareOfTotalPercent": null
+          },
+          "signedBalance": {
+            "nominalMillions": -39316,
+            "constant2025Millions": -39111.549654162656,
+            "nominalPerResident": -942.2891514779183,
+            "constant2025PerResident": -937.3890766254807,
+            "shareOfTotalPercent": null
+          },
+          "publicDebtCharges": {
+            "nominalMillions": 53541,
+            "constant2025Millions": 53262.577068713064,
+            "nominalPerResident": 1283.220659763944,
+            "constant2025PerResident": 1276.547679102779,
+            "shareOfTotalPercent": 9.464088749363652
+          },
+          "closingAccumulatedDeficit": {
+            "nominalMillions": 1306114,
+            "constant2025Millions": 1299321.9698086532,
+            "nominalPerResident": 31303.71993064986,
+            "constant2025PerResident": 31140.9348974365,
+            "shareOfTotalPercent": null
+          }
+        }
+      },
+      "publishedPctGdp": {
+        "revenue": 16.2,
+        "expense": 17.4,
+        "signedBalance": -1.2,
+        "closingAccumulatedDeficit": 40.2,
+        "publicDebtCharges": 1.6
+      }
+    }
+  ]
+}
