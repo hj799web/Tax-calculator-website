@@ -51,11 +51,11 @@
             {{ t('home.nav.simulator') }}
           </router-link>
           <router-link
-            v-if="electoralAvailable"
-            :to="{ path: '/electoral-evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+            v-if="evidenceAvailable || electoralAvailable"
+            :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
             class="nav-link"
           >
-            {{ t('home.nav.electoral') }}
+            {{ t('home.nav.evidence') }}
           </router-link>
           <a
             href="https://www.canada.ca/en/revenue-agency.html"
@@ -197,6 +197,8 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import { useI18n } from '@/i18n'
 import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
@@ -237,6 +239,8 @@ const locales = [
 ]
 
 const currentLocale = computed(() => locale.value)
+const route = useRoute()
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
 
 const setLocale = (code) => {
   if (locale.value === code) {

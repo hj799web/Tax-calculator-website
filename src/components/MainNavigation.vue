@@ -24,11 +24,11 @@
       {{ t('home.nav.simulator') }}
     </router-link>
     <router-link
-      v-if="electoralAvailable"
-      :to="{ path: '/electoral-evidence', query: route.query.preview ? { preview: route.query.preview } : {} }"
+      v-if="evidenceAvailable || electoralAvailable"
+      :to="{ path: '/evidence', query: route.query.preview ? { preview: route.query.preview } : {} }"
       class="nav-link"
     >
-      {{ t('home.nav.electoral') }}
+      {{ t('home.nav.evidence') }}
     </router-link>
     <a
       href="https://www.canada.ca/en/revenue-agency.html"
@@ -40,11 +40,14 @@
 </template>
 
 <script setup>
-import { useI18n } from '@/i18n'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from '@/i18n'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 const { t } = useI18n()
 const route = useRoute()
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
 const electoralAvailable = useElectoralEvidenceAccess()
 </script>
 

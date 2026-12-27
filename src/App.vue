@@ -41,11 +41,11 @@
                   {{ t('home.nav.simulator') }}
                 </router-link>
                 <router-link
-                  v-if="electoralAvailable"
-                  :to="{ path: '/electoral-evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+                  v-if="evidenceAvailable || electoralAvailable"
+                  :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
                   class="nav-link"
                 >
-                  {{ t('home.nav.electoral') }}
+                  {{ t('home.nav.evidence') }}
                 </router-link>
                 <a
                   href="https://www.canada.ca/en/revenue-agency.html"
@@ -336,6 +336,8 @@ import { useYearStore } from '@/domains/calculator/store/year.js'
 import ErrorBoundary from '@/components/ErrorBoundary.vue'
 import Tabs from '@/components/Tabs.vue'
 import { useI18n } from '@/i18n'
+import { useRoute } from 'vue-router'
+import { isEvidenceExplorerAvailable, rememberResearchPreview } from '@/domains/evidence/access.js'
 import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 // Lazy load heavy components for better initial page load
@@ -397,7 +399,10 @@ export default {
   setup() {
     const yearStore = useYearStore()
     const { t, locale } = useI18n()
+    const route = useRoute()
+    const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
     const electoralAvailable = useElectoralEvidenceAccess()
+    watch(() => route.query, query => rememberResearchPreview(query), { immediate: true })
     const locales = [
       { code: 'en', labelKey: 'home.language.english' },
       { code: 'fr', labelKey: 'home.language.french' }
@@ -485,6 +490,7 @@ export default {
       yearSelectorNote,
       electoralAvailable,
       t,
+      evidenceAvailable,
       toggleBudgetCategories,
       toggleFAQs
     }

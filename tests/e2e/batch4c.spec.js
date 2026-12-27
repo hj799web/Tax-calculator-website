@@ -94,6 +94,11 @@ test('schema-2 saves stay stored until the user replaces them', async ({ simulat
   expect(stored.data.schemaVersion).toBe(2);
   expect(stored.data.spendingCategories.majorTransfersToGovernments.children.healthAndSocialTransfers.adjustmentFactor).toBe(0);
   await page.getByRole('button', { name: 'Replace saved budget' }).click();
+  await expect(page.locator('.legacy-replace-consent')).toBeVisible();
+  const stillStored = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
+  expect(stillStored.data.schemaVersion).toBe(2);
+  await page.getByRole('checkbox', { name: 'Replace the preserved legacy save' }).check();
+  await page.locator('.legacy-replace-consent').getByRole('button', { name: 'Replace saved budget' }).click();
   const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('budget-simulator-state')));
   expect(replaced.data.schemaVersion).toBe(3);
   expect(replaced.data.portfolioDetailRevision).toBe('2026-12-20');

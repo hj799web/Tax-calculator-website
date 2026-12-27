@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": 1,
+  "status": "research-transcription; independent source review required before publication",
+  "sourceVintage": "2026-11-06",
+  "retrievedOn": "2026-12-24",
+  "moneyUnit": "nominal CAD millions",
+  "sources": [
+    {
+      "table": 3,
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html"
+    },
+    {
+      "table": 6,
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html"
+    },
+    {
+      "table": 7,
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html"
+    }
+  ],
+  "notes": [
+    "Null indicates a blank source cell, not an observed zero. Sum reported values for source reconciliation only.",
+    "GST and historical sales tax are distinct series. Both reported in 1990–91.",
+    "Direct program expenses include other transfer payments, not only other direct program expenses. Net actuarial losses separately reported from 2008–09, previously included in direct program expenses. Avoid using a component trend across that break without a warning.",
+    "Tax and expense subtotal columns are not additional components. No inflation adjustment, program-specific allocation or attribution to government party.",
+    "Source is federal public accounts, fiscal years ending March 31."
+  ],
+  "years": [
+    {
+      "fiscalYearEnd": 1984,
+      "revenue": {
+        "personalIncomeTax": 26530,
+        "corporateIncomeTax": 7174,
+        "nonResidentIncomeTax": 908,
+        "otherTaxesAndDuties": 16215,
+        "totalTaxRevenue": 50827,
+        "eiPremiums": 7229,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 7205,
+        "totalRevenue": 65261
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 6561,
+        "customsDuties": 3376,
+        "energyTaxes": 4168,
+        "otherExciseTaxes": 2110,
+        "totalOtherTaxesAndDuties": 16215
+      },
+      "expense": {
+        "majorTransfersToPersons": 22514,
+        "majorTransfersToGovernments": 17125,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 37555,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 77194,
+        "publicDebtCharges": 20430,
+        "totalExpense": 97624
+      }
+    },
+    {
+      "fiscalYearEnd": 1985,
+      "revenue": {
+        "personalIncomeTax": 28455,
+        "corporateIncomeTax": 9234,
+        "nonResidentIncomeTax": 1021,
+        "otherTaxesAndDuties": 18177,
+        "totalTaxRevenue": 56887,
+        "eiPremiums": 7676,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 7436,
+        "totalRevenue": 71999
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 7592,
+        "customsDuties": 3794,
+        "energyTaxes": 4479,
+        "otherExciseTaxes": 2312,
+        "totalOtherTaxesAndDuties": 18177
+      },
+      "expense": {
+        "majorTransfersToPersons": 23888,
+        "majorTransfersToGovernments": 18548,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 41843,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 84279,
+        "publicDebtCharges": 24887,
+        "totalExpense": 109166
+      }
+    },
+    {
+      "fiscalYearEnd": 1986,
+      "revenue": {
+        "personalIncomeTax": 32238,
+        "corporateIncomeTax": 9068,
+        "nonResidentIncomeTax": 1053,
+        "otherTaxesAndDuties": 19491,
+        "totalTaxRevenue": 61850,
+        "eiPremiums": 8630,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 7262,
+        "totalRevenue": 77742
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 9345,
+        "customsDuties": 3971,
+        "energyTaxes": 3348,
+        "otherExciseTaxes": 2827,
+        "totalOtherTaxesAndDuties": 19491
+      },
+      "expense": {
+        "majorTransfersToPersons": 25062,
+        "majorTransfersToGovernments": 18879,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 39533,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 83474,
+        "publicDebtCharges": 27657,
+        "totalExpense": 111131
+      }
+    },
+    {
+      "fiscalYearEnd": 1987,
+      "revenue": {
+        "personalIncomeTax": 36733,
+        "corporateIncomeTax": 9732,
+        "nonResidentIncomeTax": 1355,
+        "otherTaxesAndDuties": 21049,
+        "totalTaxRevenue": 68869,
+        "eiPremiums": 9667,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 8210,
+        "totalRevenue": 86746
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 11972,
+        "customsDuties": 4187,
+        "energyTaxes": 1965,
+        "otherExciseTaxes": 2925,
+        "totalOtherTaxesAndDuties": 21049
+      },
+      "expense": {
+        "majorTransfersToPersons": 26423,
+        "majorTransfersToGovernments": 19569,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 41878,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 87870,
+        "publicDebtCharges": 28718,
+        "totalExpense": 116588
+      }
+    },
+    {
+      "fiscalYearEnd": 1988,
+      "revenue": {
+        "personalIncomeTax": 42422,
+        "corporateIncomeTax": 10710,
+        "nonResidentIncomeTax": 1162,
+        "otherTaxesAndDuties": 22941,
+        "totalTaxRevenue": 77235,
+        "eiPremiums": 10602,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 9378,
+        "totalRevenue": 97215
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 12927,
+        "customsDuties": 4385,
+        "energyTaxes": 2603,
+        "otherExciseTaxes": 3026,
+        "totalOtherTaxesAndDuties": 22941
+      },
+      "expense": {
+        "majorTransfersToPersons": 27400,
+        "majorTransfersToGovernments": 20518,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 47091,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 95009,
+        "publicDebtCharges": 31223,
+        "totalExpense": 126232
+      }
+    },
+    {
+      "fiscalYearEnd": 1989,
+      "revenue": {
+        "personalIncomeTax": 45456,
+        "corporateIncomeTax": 11549,
+        "nonResidentIncomeTax": 1578,
+        "otherTaxesAndDuties": 25771,
+        "totalTaxRevenue": 84354,
+        "eiPremiums": 11107,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 10888,
+        "totalRevenue": 106349
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 15645,
+        "customsDuties": 4521,
+        "energyTaxes": 2646,
+        "otherExciseTaxes": 2959,
+        "totalOtherTaxesAndDuties": 25771
+      },
+      "expense": {
+        "majorTransfersToPersons": 28780,
+        "majorTransfersToGovernments": 22145,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 47839,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 98764,
+        "publicDebtCharges": 35532,
+        "totalExpense": 134296
+      }
+    },
+    {
+      "fiscalYearEnd": 1990,
+      "revenue": {
+        "personalIncomeTax": 50584,
+        "corporateIncomeTax": 12820,
+        "nonResidentIncomeTax": 1361,
+        "otherTaxesAndDuties": 28155,
+        "totalTaxRevenue": 92920,
+        "eiPremiums": 10727,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 12240,
+        "totalRevenue": 115887
+      },
+      "otherTaxes": {
+        "gst": null,
+        "historicalSalesTax": 17672,
+        "customsDuties": 4587,
+        "energyTaxes": 2471,
+        "otherExciseTaxes": 3425,
+        "totalOtherTaxesAndDuties": 28155
+      },
+      "expense": {
+        "majorTransfersToPersons": 30501,
+        "majorTransfersToGovernments": 23417,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 49866,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 103784,
+        "publicDebtCharges": 41246,
+        "totalExpense": 145030
+      }
+    },
+    {
+      "fiscalYearEnd": 1991,
+      "revenue": {
+        "personalIncomeTax": 56201,
+        "corporateIncomeTax": 11545,
+        "nonResidentIncomeTax": 1372,
+        "otherTaxesAndDuties": 24067,
+        "totalTaxRevenue": 93185,
+        "eiPremiums": 12551,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 13949,
+        "totalRevenue": 119685
+      },
+      "otherTaxes": {
+        "gst": 3110,
+        "historicalSalesTax": 10053,
+        "customsDuties": 4001,
+        "energyTaxes": 3192,
+        "otherExciseTaxes": 3711,
+        "totalOtherTaxesAndDuties": 24067
+      },
+      "expense": {
+        "majorTransfersToPersons": 34343,
+        "majorTransfersToGovernments": 22928,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 51279,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 108550,
+        "publicDebtCharges": 45034,
+        "totalExpense": 153584
+      }
+    },
+    {
+      "fiscalYearEnd": 1992,
+      "revenue": {
+        "personalIncomeTax": 59687,
+        "corporateIncomeTax": 9215,
+        "nonResidentIncomeTax": 1261,
+        "otherTaxesAndDuties": 27308,
+        "totalTaxRevenue": 97471,
+        "eiPremiums": 15338,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 13277,
+        "totalRevenue": 126086
+      },
+      "otherTaxes": {
+        "gst": 15311,
+        "historicalSalesTax": null,
+        "customsDuties": 3999,
+        "energyTaxes": 3441,
+        "otherExciseTaxes": 4557,
+        "totalOtherTaxesAndDuties": 27308
+      },
+      "expense": {
+        "majorTransfersToPersons": 38900,
+        "majorTransfersToGovernments": 24865,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 50779,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 114544,
+        "publicDebtCharges": 43861,
+        "totalExpense": 158405
+      }
+    },
+    {
+      "fiscalYearEnd": 1993,
+      "revenue": {
+        "personalIncomeTax": 58331,
+        "corporateIncomeTax": 7095,
+        "nonResidentIncomeTax": 1191,
+        "otherTaxesAndDuties": 26771,
+        "totalTaxRevenue": 93388,
+        "eiPremiums": 17576,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 13522,
+        "totalRevenue": 124486
+      },
+      "otherTaxes": {
+        "gst": 15420,
+        "historicalSalesTax": null,
+        "customsDuties": 3811,
+        "energyTaxes": 3437,
+        "otherExciseTaxes": 4103,
+        "totalOtherTaxesAndDuties": 26771
+      },
+      "expense": {
+        "majorTransfersToPersons": 41002,
+        "majorTransfersToGovernments": 26544,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 54627,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 122173,
+        "publicDebtCharges": 41332,
+        "totalExpense": 163505
+      }
+    },
+    {
+      "fiscalYearEnd": 1994,
+      "revenue": {
+        "personalIncomeTax": 55173,
+        "corporateIncomeTax": 9098,
+        "nonResidentIncomeTax": 1533,
+        "otherTaxesAndDuties": 26940,
+        "totalTaxRevenue": 92744,
+        "eiPremiums": 19298,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 11831,
+        "totalRevenue": 123873
+      },
+      "otherTaxes": {
+        "gst": 15939,
+        "historicalSalesTax": null,
+        "customsDuties": 3652,
+        "energyTaxes": 3640,
+        "otherExciseTaxes": 3709,
+        "totalOtherTaxesAndDuties": 26940
+      },
+      "expense": {
+        "majorTransfersToPersons": 42407,
+        "majorTransfersToGovernments": 26947,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 52950,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 122304,
+        "publicDebtCharges": 40099,
+        "totalExpense": 162403
+      }
+    },
+    {
+      "fiscalYearEnd": 1995,
+      "revenue": {
+        "personalIncomeTax": 60648,
+        "corporateIncomeTax": 10969,
+        "nonResidentIncomeTax": 1700,
+        "otherTaxesAndDuties": 27457,
+        "totalTaxRevenue": 100774,
+        "eiPremiums": 18293,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 11724,
+        "totalRevenue": 130791
+      },
+      "otherTaxes": {
+        "gst": 17062,
+        "historicalSalesTax": null,
+        "customsDuties": 3575,
+        "energyTaxes": 3824,
+        "otherExciseTaxes": 2996,
+        "totalOtherTaxesAndDuties": 27457
+      },
+      "expense": {
+        "majorTransfersToPersons": 40280,
+        "majorTransfersToGovernments": 26313,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 56645,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 123238,
+        "publicDebtCharges": 44185,
+        "totalExpense": 167423
+      }
+    },
+    {
+      "fiscalYearEnd": 1996,
+      "revenue": {
+        "personalIncomeTax": 64049,
+        "corporateIncomeTax": 15372,
+        "nonResidentIncomeTax": 1882,
+        "otherTaxesAndDuties": 27251,
+        "totalTaxRevenue": 108554,
+        "eiPremiums": 19089,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 12614,
+        "totalRevenue": 140257
+      },
+      "otherTaxes": {
+        "gst": 16880,
+        "historicalSalesTax": null,
+        "customsDuties": 2969,
+        "energyTaxes": 4404,
+        "otherExciseTaxes": 2998,
+        "totalOtherTaxesAndDuties": 27251
+      },
+      "expense": {
+        "majorTransfersToPersons": 39121,
+        "majorTransfersToGovernments": 26076,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 55659,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 120856,
+        "publicDebtCharges": 49407,
+        "totalExpense": 170263
+      }
+    },
+    {
+      "fiscalYearEnd": 1997,
+      "revenue": {
+        "personalIncomeTax": 67796,
+        "corporateIncomeTax": 16235,
+        "nonResidentIncomeTax": 2671,
+        "otherTaxesAndDuties": 29204,
+        "totalTaxRevenue": 115906,
+        "eiPremiums": 19949,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 14034,
+        "totalRevenue": 149889
+      },
+      "otherTaxes": {
+        "gst": 18159,
+        "historicalSalesTax": null,
+        "customsDuties": 2676,
+        "energyTaxes": 4467,
+        "otherExciseTaxes": 3902,
+        "totalOtherTaxesAndDuties": 29204
+      },
+      "expense": {
+        "majorTransfersToPersons": 38826,
+        "majorTransfersToGovernments": 22162,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 50339,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 111327,
+        "publicDebtCharges": 47281,
+        "totalExpense": 158608
+      }
+    },
+    {
+      "fiscalYearEnd": 1998,
+      "revenue": {
+        "personalIncomeTax": 74949,
+        "corporateIncomeTax": 21179,
+        "nonResidentIncomeTax": 1999,
+        "otherTaxesAndDuties": 31146,
+        "totalTaxRevenue": 129273,
+        "eiPremiums": 19242,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 12349,
+        "totalRevenue": 160864
+      },
+      "otherTaxes": {
+        "gst": 19717,
+        "historicalSalesTax": null,
+        "customsDuties": 2766,
+        "energyTaxes": 4638,
+        "otherExciseTaxes": 4025,
+        "totalOtherTaxesAndDuties": 31146
+      },
+      "expense": {
+        "majorTransfersToPersons": 38952,
+        "majorTransfersToGovernments": 20504,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 55329,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 114785,
+        "publicDebtCharges": 43120,
+        "totalExpense": 157905
+      }
+    },
+    {
+      "fiscalYearEnd": 1999,
+      "revenue": {
+        "personalIncomeTax": 77894,
+        "corporateIncomeTax": 21213,
+        "nonResidentIncomeTax": 2208,
+        "otherTaxesAndDuties": 31717,
+        "totalTaxRevenue": 133032,
+        "eiPremiums": 19064,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 13424,
+        "totalRevenue": 165520
+      },
+      "otherTaxes": {
+        "gst": 20936,
+        "historicalSalesTax": null,
+        "customsDuties": 2359,
+        "energyTaxes": 4716,
+        "otherExciseTaxes": 3706,
+        "totalOtherTaxesAndDuties": 31717
+      },
+      "expense": {
+        "majorTransfersToPersons": 39884,
+        "majorTransfersToGovernments": 25523,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 51031,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 116438,
+        "publicDebtCharges": 43303,
+        "totalExpense": 159741
+      }
+    },
+    {
+      "fiscalYearEnd": 2000,
+      "revenue": {
+        "personalIncomeTax": 85070,
+        "corporateIncomeTax": 22115,
+        "nonResidentIncomeTax": 2646,
+        "otherTaxesAndDuties": 33298,
+        "totalTaxRevenue": 143129,
+        "eiPremiums": 18628,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 14651,
+        "totalRevenue": 176408
+      },
+      "otherTaxes": {
+        "gst": 23121,
+        "historicalSalesTax": null,
+        "customsDuties": 2105,
+        "energyTaxes": 4757,
+        "otherExciseTaxes": 3315,
+        "totalOtherTaxesAndDuties": 33298
+      },
+      "expense": {
+        "majorTransfersToPersons": 40157,
+        "majorTransfersToGovernments": 23243,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 55366,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 118766,
+        "publicDebtCharges": 43384,
+        "totalExpense": 162150
+      }
+    },
+    {
+      "fiscalYearEnd": 2001,
+      "revenue": {
+        "personalIncomeTax": 92662,
+        "corporateIncomeTax": 28293,
+        "nonResidentIncomeTax": 2982,
+        "otherTaxesAndDuties": 35769,
+        "totalTaxRevenue": 159706,
+        "eiPremiums": 18655,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 15988,
+        "totalRevenue": 194349
+      },
+      "otherTaxes": {
+        "gst": 24759,
+        "historicalSalesTax": null,
+        "customsDuties": 2784,
+        "energyTaxes": 4792,
+        "otherExciseTaxes": 3434,
+        "totalOtherTaxesAndDuties": 35769
+      },
+      "expense": {
+        "majorTransfersToPersons": 43354,
+        "majorTransfersToGovernments": 24724,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 62488,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 130566,
+        "publicDebtCharges": 43892,
+        "totalExpense": 174458
+      }
+    },
+    {
+      "fiscalYearEnd": 2002,
+      "revenue": {
+        "personalIncomeTax": 86972,
+        "corporateIncomeTax": 24242,
+        "nonResidentIncomeTax": 2925,
+        "otherTaxesAndDuties": 37133,
+        "totalTaxRevenue": 151272,
+        "eiPremiums": 17637,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 15021,
+        "totalRevenue": 183930
+      },
+      "otherTaxes": {
+        "gst": 25292,
+        "historicalSalesTax": null,
+        "customsDuties": 3040,
+        "energyTaxes": 4848,
+        "otherExciseTaxes": 3953,
+        "totalOtherTaxesAndDuties": 37133
+      },
+      "expense": {
+        "majorTransfersToPersons": 45880,
+        "majorTransfersToGovernments": 26600,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 63751,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 136231,
+        "publicDebtCharges": 39651,
+        "totalExpense": 175882
+      }
+    },
+    {
+      "fiscalYearEnd": 2003,
+      "revenue": {
+        "personalIncomeTax": 89530,
+        "corporateIncomeTax": 22222,
+        "nonResidentIncomeTax": 3291,
+        "otherTaxesAndDuties": 41357,
+        "totalTaxRevenue": 156400,
+        "eiPremiums": 17870,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 16300,
+        "totalRevenue": 190570
+      },
+      "otherTaxes": {
+        "gst": 28248,
+        "historicalSalesTax": null,
+        "customsDuties": 3278,
+        "energyTaxes": 4935,
+        "otherExciseTaxes": 4896,
+        "totalOtherTaxesAndDuties": 41357
+      },
+      "expense": {
+        "majorTransfersToPersons": 48011,
+        "majorTransfersToGovernments": 30640,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 68028,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 146679,
+        "publicDebtCharges": 37270,
+        "totalExpense": 183949
+      }
+    },
+    {
+      "fiscalYearEnd": 2004,
+      "revenue": {
+        "personalIncomeTax": 93012,
+        "corporateIncomeTax": 28612,
+        "nonResidentIncomeTax": 3142,
+        "otherTaxesAndDuties": 41365,
+        "totalTaxRevenue": 166131,
+        "eiPremiums": 17546,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 17111,
+        "totalRevenue": 200788
+      },
+      "otherTaxes": {
+        "gst": 28286,
+        "historicalSalesTax": null,
+        "customsDuties": 2887,
+        "energyTaxes": 4952,
+        "otherExciseTaxes": 5240,
+        "totalOtherTaxesAndDuties": 41365
+      },
+      "expense": {
+        "majorTransfersToPersons": 50022,
+        "majorTransfersToGovernments": 29370,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 76482,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 155874,
+        "publicDebtCharges": 35769,
+        "totalExpense": 191643
+      }
+    },
+    {
+      "fiscalYearEnd": 2005,
+      "revenue": {
+        "personalIncomeTax": 98620,
+        "corporateIncomeTax": 31422,
+        "nonResidentIncomeTax": 3560,
+        "otherTaxesAndDuties": 42857,
+        "totalTaxRevenue": 176459,
+        "eiPremiums": 17307,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 20471,
+        "totalRevenue": 214237
+      },
+      "otherTaxes": {
+        "gst": 29758,
+        "historicalSalesTax": null,
+        "customsDuties": 3091,
+        "energyTaxes": 5054,
+        "otherExciseTaxes": 4954,
+        "totalOtherTaxesAndDuties": 42857
+      },
+      "expense": {
+        "majorTransfersToPersons": 51307,
+        "majorTransfersToGovernments": 41927,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 85422,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 178656,
+        "publicDebtCharges": 34118,
+        "totalExpense": 212774
+      }
+    },
+    {
+      "fiscalYearEnd": 2006,
+      "revenue": {
+        "personalIncomeTax": 103770,
+        "corporateIncomeTax": 33209,
+        "nonResidentIncomeTax": 4529,
+        "otherTaxesAndDuties": 46156,
+        "totalTaxRevenue": 187664,
+        "eiPremiums": 16535,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 20144,
+        "totalRevenue": 224343
+      },
+      "otherTaxes": {
+        "gst": 33020,
+        "historicalSalesTax": null,
+        "customsDuties": 3330,
+        "energyTaxes": 5076,
+        "otherExciseTaxes": 4730,
+        "totalOtherTaxesAndDuties": 46156
+      },
+      "expense": {
+        "majorTransfersToPersons": 52609,
+        "majorTransfersToGovernments": 40757,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 83987,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 177353,
+        "publicDebtCharges": 33772,
+        "totalExpense": 211125
+      }
+    },
+    {
+      "fiscalYearEnd": 2007,
+      "revenue": {
+        "personalIncomeTax": 110575,
+        "corporateIncomeTax": 39361,
+        "nonResidentIncomeTax": 4877,
+        "otherTaxesAndDuties": 45317,
+        "totalTaxRevenue": 200130,
+        "eiPremiums": 16789,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 21478,
+        "totalRevenue": 238397
+      },
+      "otherTaxes": {
+        "gst": 31296,
+        "historicalSalesTax": null,
+        "customsDuties": 3704,
+        "energyTaxes": 5128,
+        "otherExciseTaxes": 5189,
+        "totalOtherTaxesAndDuties": 45317
+      },
+      "expense": {
+        "majorTransfersToPersons": 55582,
+        "majorTransfersToGovernments": 42481,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 92637,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 190700,
+        "publicDebtCharges": 33945,
+        "totalExpense": 224645
+      }
+    },
+    {
+      "fiscalYearEnd": 2008,
+      "revenue": {
+        "personalIncomeTax": 113528,
+        "corporateIncomeTax": 42212,
+        "nonResidentIncomeTax": 5693,
+        "otherTaxesAndDuties": 44207,
+        "totalTaxRevenue": 205640,
+        "eiPremiums": 16558,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 23327,
+        "totalRevenue": 245525
+      },
+      "otherTaxes": {
+        "gst": 29920,
+        "historicalSalesTax": null,
+        "customsDuties": 3903,
+        "energyTaxes": 5139,
+        "otherExciseTaxes": 5245,
+        "totalOtherTaxesAndDuties": 44207
+      },
+      "expense": {
+        "majorTransfersToPersons": 58147,
+        "majorTransfersToGovernments": 46119,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 98337,
+        "netActuarialLosses": null,
+        "totalProgramExpenses": 202603,
+        "publicDebtCharges": 33325,
+        "totalExpense": 235928
+      }
+    },
+    {
+      "fiscalYearEnd": 2009,
+      "revenue": {
+        "personalIncomeTax": 116612,
+        "corporateIncomeTax": 31243,
+        "nonResidentIncomeTax": 6298,
+        "otherTaxesAndDuties": 39806,
+        "totalTaxRevenue": 193959,
+        "eiPremiums": 16887,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 26440,
+        "totalRevenue": 237286
+      },
+      "otherTaxes": {
+        "gst": 25740,
+        "historicalSalesTax": null,
+        "customsDuties": 4036,
+        "energyTaxes": 5161,
+        "otherExciseTaxes": 4869,
+        "totalOtherTaxesAndDuties": 39806
+      },
+      "expense": {
+        "majorTransfersToPersons": 61586,
+        "majorTransfersToGovernments": 46476,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 101592,
+        "netActuarialLosses": 8479,
+        "totalProgramExpenses": 218133,
+        "publicDebtCharges": 28269,
+        "totalExpense": 246402
+      }
+    },
+    {
+      "fiscalYearEnd": 2010,
+      "revenue": {
+        "personalIncomeTax": 105040,
+        "corporateIncomeTax": 32247,
+        "nonResidentIncomeTax": 5293,
+        "otherTaxesAndDuties": 40573,
+        "totalTaxRevenue": 183153,
+        "eiPremiums": 16761,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 20697,
+        "totalRevenue": 220611
+      },
+      "otherTaxes": {
+        "gst": 26947,
+        "historicalSalesTax": null,
+        "customsDuties": 3490,
+        "energyTaxes": 5178,
+        "otherExciseTaxes": 4958,
+        "totalOtherTaxesAndDuties": 40573
+      },
+      "expense": {
+        "majorTransfersToPersons": 68579,
+        "majorTransfersToGovernments": 56940,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 116733,
+        "netActuarialLosses": 8165,
+        "totalProgramExpenses": 250417,
+        "publicDebtCharges": 26562,
+        "totalExpense": 276979
+      }
+    },
+    {
+      "fiscalYearEnd": 2011,
+      "revenue": {
+        "personalIncomeTax": 114661,
+        "corporateIncomeTax": 31953,
+        "nonResidentIncomeTax": 5137,
+        "otherTaxesAndDuties": 42903,
+        "totalTaxRevenue": 194654,
+        "eiPremiums": 17501,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 27100,
+        "totalRevenue": 239255
+      },
+      "otherTaxes": {
+        "gst": 28379,
+        "historicalSalesTax": null,
+        "customsDuties": 3520,
+        "energyTaxes": 5342,
+        "otherExciseTaxes": 5662,
+        "totalOtherTaxesAndDuties": 42903
+      },
+      "expense": {
+        "majorTransfersToPersons": 68135,
+        "majorTransfersToGovernments": 52787,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 117480,
+        "netActuarialLosses": 7196,
+        "totalProgramExpenses": 245598,
+        "publicDebtCharges": 28610,
+        "totalExpense": 274208
+      }
+    },
+    {
+      "fiscalYearEnd": 2012,
+      "revenue": {
+        "personalIncomeTax": 120537,
+        "corporateIncomeTax": 33641,
+        "nonResidentIncomeTax": 5300,
+        "otherTaxesAndDuties": 43106,
+        "totalTaxRevenue": 202584,
+        "eiPremiums": 18556,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 25542,
+        "totalRevenue": 246682
+      },
+      "otherTaxes": {
+        "gst": 28370,
+        "historicalSalesTax": null,
+        "customsDuties": 3862,
+        "energyTaxes": 5328,
+        "otherExciseTaxes": 5546,
+        "totalOtherTaxesAndDuties": 43106
+      },
+      "expense": {
+        "majorTransfersToPersons": 68418,
+        "majorTransfersToGovernments": 56794,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 112754,
+        "netActuarialLosses": 7711,
+        "totalProgramExpenses": 245677,
+        "publicDebtCharges": 29038,
+        "totalExpense": 274715
+      }
+    },
+    {
+      "fiscalYearEnd": 2013,
+      "revenue": {
+        "personalIncomeTax": 125728,
+        "corporateIncomeTax": 34986,
+        "nonResidentIncomeTax": 5073,
+        "otherTaxesAndDuties": 43551,
+        "totalTaxRevenue": 209338,
+        "eiPremiums": 20395,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 24677,
+        "totalRevenue": 254410
+      },
+      "otherTaxes": {
+        "gst": 28821,
+        "historicalSalesTax": null,
+        "customsDuties": 3979,
+        "energyTaxes": 5381,
+        "otherExciseTaxes": 5370,
+        "totalOtherTaxesAndDuties": 43551
+      },
+      "expense": {
+        "majorTransfersToPersons": 70329,
+        "majorTransfersToGovernments": 58370,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 109176,
+        "netActuarialLosses": 12295,
+        "totalProgramExpenses": 250170,
+        "publicDebtCharges": 25533,
+        "totalExpense": 275703
+      }
+    },
+    {
+      "fiscalYearEnd": 2014,
+      "revenue": {
+        "personalIncomeTax": 130811,
+        "corporateIncomeTax": 36587,
+        "nonResidentIncomeTax": 6404,
+        "otherTaxesAndDuties": 46136,
+        "totalTaxRevenue": 219938,
+        "eiPremiums": 21766,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 28308,
+        "totalRevenue": 270012
+      },
+      "otherTaxes": {
+        "gst": 30998,
+        "historicalSalesTax": null,
+        "customsDuties": 4239,
+        "energyTaxes": 5486,
+        "otherExciseTaxes": 5413,
+        "totalOtherTaxesAndDuties": 46136
+      },
+      "expense": {
+        "majorTransfersToPersons": 72222,
+        "majorTransfersToGovernments": 60475,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 100975,
+        "netActuarialLosses": 19661,
+        "totalProgramExpenses": 253333,
+        "publicDebtCharges": 24729,
+        "totalExpense": 278062
+      }
+    },
+    {
+      "fiscalYearEnd": 2015,
+      "revenue": {
+        "personalIncomeTax": 135743,
+        "corporateIncomeTax": 39447,
+        "nonResidentIncomeTax": 6216,
+        "otherTaxesAndDuties": 47182,
+        "totalTaxRevenue": 228588,
+        "eiPremiums": 22564,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 28753,
+        "totalRevenue": 279905
+      },
+      "otherTaxes": {
+        "gst": 31349,
+        "historicalSalesTax": null,
+        "customsDuties": 4581,
+        "energyTaxes": 5528,
+        "otherExciseTaxes": 5724,
+        "totalOtherTaxesAndDuties": 47182
+      },
+      "expense": {
+        "majorTransfersToPersons": 76458,
+        "majorTransfersToGovernments": 63109,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 109097,
+        "netActuarialLosses": 7584,
+        "totalProgramExpenses": 256248,
+        "publicDebtCharges": 24207,
+        "totalExpense": 280455
+      }
+    },
+    {
+      "fiscalYearEnd": 2016,
+      "revenue": {
+        "personalIncomeTax": 144897,
+        "corporateIncomeTax": 41444,
+        "nonResidentIncomeTax": 6505,
+        "otherTaxesAndDuties": 49805,
+        "totalTaxRevenue": 242651,
+        "eiPremiums": 23070,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 26887,
+        "totalRevenue": 292608
+      },
+      "otherTaxes": {
+        "gst": 32952,
+        "historicalSalesTax": null,
+        "customsDuties": 5372,
+        "energyTaxes": 5565,
+        "otherExciseTaxes": 5916,
+        "totalOtherTaxesAndDuties": 49805
+      },
+      "expense": {
+        "majorTransfersToPersons": 82905,
+        "majorTransfersToGovernments": 65850,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 114813,
+        "netActuarialLosses": 10064,
+        "totalProgramExpenses": 273632,
+        "publicDebtCharges": 21837,
+        "totalExpense": 295469
+      }
+    },
+    {
+      "fiscalYearEnd": 2017,
+      "revenue": {
+        "personalIncomeTax": 143680,
+        "corporateIncomeTax": 42216,
+        "nonResidentIncomeTax": 7071,
+        "otherTaxesAndDuties": 51348,
+        "totalTaxRevenue": 244315,
+        "eiPremiums": 22125,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 24428,
+        "totalRevenue": 290868
+      },
+      "otherTaxes": {
+        "gst": 34368,
+        "historicalSalesTax": null,
+        "customsDuties": 5478,
+        "energyTaxes": 5634,
+        "otherExciseTaxes": 5868,
+        "totalOtherTaxesAndDuties": 51348
+      },
+      "expense": {
+        "majorTransfersToPersons": 90938,
+        "majorTransfersToGovernments": 68652,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 119099,
+        "netActuarialLosses": 9904,
+        "totalProgramExpenses": 288593,
+        "publicDebtCharges": 21232,
+        "totalExpense": 309825
+      }
+    },
+    {
+      "fiscalYearEnd": 2018,
+      "revenue": {
+        "personalIncomeTax": 153619,
+        "corporateIncomeTax": 47805,
+        "nonResidentIncomeTax": 7845,
+        "otherTaxesAndDuties": 53819,
+        "totalTaxRevenue": 263088,
+        "eiPremiums": 21140,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 26988,
+        "totalRevenue": 311216
+      },
+      "otherTaxes": {
+        "gst": 36751,
+        "historicalSalesTax": null,
+        "customsDuties": 5416,
+        "energyTaxes": 5739,
+        "otherExciseTaxes": 5913,
+        "totalOtherTaxesAndDuties": 53819
+      },
+      "expense": {
+        "majorTransfersToPersons": 93791,
+        "majorTransfersToGovernments": 70519,
+        "pollutionPricingReturned": null,
+        "directProgramExpenses": 133626,
+        "netActuarialLosses": 10352,
+        "totalProgramExpenses": 308288,
+        "publicDebtCharges": 21889,
+        "totalExpense": 330177
+      }
+    },
+    {
+      "fiscalYearEnd": 2019,
+      "revenue": {
+        "personalIncomeTax": 163881,
+        "corporateIncomeTax": 50368,
+        "nonResidentIncomeTax": 9370,
+        "otherTaxesAndDuties": 57227,
+        "totalTaxRevenue": 280846,
+        "eiPremiums": 22295,
+        "pollutionPricingProceeds": null,
+        "otherRevenue": 29077,
+        "totalRevenue": 332218
+      },
+      "otherTaxes": {
+        "gst": 38221,
+        "historicalSalesTax": null,
+        "customsDuties": 6881,
+        "energyTaxes": 5802,
+        "otherExciseTaxes": 6323,
+        "totalOtherTaxesAndDuties": 57227
+      },
+      "expense": {
+        "majorTransfersToPersons": 96136,
+        "majorTransfersToGovernments": 75925,
+        "pollutionPricingReturned": 664,
+        "directProgramExpenses": 141830,
+        "netActuarialLosses": 8361,
+        "totalProgramExpenses": 322916,
+        "publicDebtCharges": 23266,
+        "totalExpense": 346182
+      }
+    },
+    {
+      "fiscalYearEnd": 2020,
+      "revenue": {
+        "personalIncomeTax": 167576,
+        "corporateIncomeTax": 50060,
+        "nonResidentIncomeTax": 9476,
+        "otherTaxesAndDuties": 53880,
+        "totalTaxRevenue": 280992,
+        "eiPremiums": 22219,
+        "pollutionPricingProceeds": 2655,
+        "otherRevenue": 28265,
+        "totalRevenue": 334131
+      },
+      "otherTaxes": {
+        "gst": 37386,
+        "historicalSalesTax": null,
+        "customsDuties": 4853,
+        "energyTaxes": 5683,
+        "otherExciseTaxes": 5958,
+        "totalOtherTaxesAndDuties": 53880
+      },
+      "expense": {
+        "majorTransfersToPersons": 107060,
+        "majorTransfersToGovernments": 79175,
+        "pollutionPricingReturned": 2636,
+        "directProgramExpenses": 149596,
+        "netActuarialLosses": 10609,
+        "totalProgramExpenses": 349076,
+        "publicDebtCharges": 24447,
+        "totalExpense": 373523
+      }
+    },
+    {
+      "fiscalYearEnd": 2021,
+      "revenue": {
+        "personalIncomeTax": 174755,
+        "corporateIncomeTax": 54112,
+        "nonResidentIncomeTax": 8107,
+        "otherTaxesAndDuties": 46954,
+        "totalTaxRevenue": 283928,
+        "eiPremiums": 22392,
+        "pollutionPricingProceeds": 4380,
+        "otherRevenue": 5746,
+        "totalRevenue": 316446
+      },
+      "otherTaxes": {
+        "gst": 32415,
+        "historicalSalesTax": null,
+        "customsDuties": 4254,
+        "energyTaxes": 4894,
+        "otherExciseTaxes": 5391,
+        "totalOtherTaxesAndDuties": 46954
+      },
+      "expense": {
+        "majorTransfersToPersons": 200087,
+        "majorTransfersToGovernments": 106653,
+        "pollutionPricingReturned": 4566,
+        "directProgramExpenses": 297216,
+        "netActuarialLosses": 15295,
+        "totalProgramExpenses": 623817,
+        "publicDebtCharges": 20358,
+        "totalExpense": 644175
+      }
+    },
+    {
+      "fiscalYearEnd": 2022,
+      "revenue": {
+        "personalIncomeTax": 198385,
+        "corporateIncomeTax": 78815,
+        "nonResidentIncomeTax": 10789,
+        "otherTaxesAndDuties": 62680,
+        "totalTaxRevenue": 350669,
+        "eiPremiums": 23856,
+        "pollutionPricingProceeds": 6341,
+        "otherRevenue": 32411,
+        "totalRevenue": 413277
+      },
+      "otherTaxes": {
+        "gst": 46165,
+        "historicalSalesTax": null,
+        "customsDuties": 5237,
+        "energyTaxes": 5355,
+        "otherExciseTaxes": 5923,
+        "totalOtherTaxesAndDuties": 62680
+      },
+      "expense": {
+        "majorTransfersToPersons": 141505,
+        "majorTransfersToGovernments": 88386,
+        "pollutionPricingReturned": 3814,
+        "directProgramExpenses": 235214,
+        "netActuarialLosses": 10186,
+        "totalProgramExpenses": 479105,
+        "publicDebtCharges": 24487,
+        "totalExpense": 503592
+      }
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "revenue": {
+        "personalIncomeTax": 207872,
+        "corporateIncomeTax": 93945,
+        "nonResidentIncomeTax": 13187,
+        "otherTaxesAndDuties": 64224,
+        "totalTaxRevenue": 379228,
+        "eiPremiums": 26914,
+        "pollutionPricingProceeds": 8041,
+        "otherRevenue": 33632,
+        "totalRevenue": 447815
+      },
+      "otherTaxes": {
+        "gst": 45962,
+        "historicalSalesTax": null,
+        "customsDuties": 6057,
+        "energyTaxes": 5657,
+        "otherExciseTaxes": 6548,
+        "totalOtherTaxesAndDuties": 64224
+      },
+      "expense": {
+        "majorTransfersToPersons": 112237,
+        "majorTransfersToGovernments": 90784,
+        "pollutionPricingReturned": 6996,
+        "directProgramExpenses": 228538,
+        "netActuarialLosses": 9627,
+        "totalProgramExpenses": 448182,
+        "publicDebtCharges": 34955,
+        "totalExpense": 483137
+      }
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "revenue": {
+        "personalIncomeTax": 217696,
+        "corporateIncomeTax": 82468,
+        "nonResidentIncomeTax": 12541,
+        "otherTaxesAndDuties": 69415,
+        "totalTaxRevenue": 382120,
+        "eiPremiums": 29560,
+        "pollutionPricingProceeds": 10503,
+        "otherRevenue": 37366,
+        "totalRevenue": 459549
+      },
+      "otherTaxes": {
+        "gst": 51416,
+        "historicalSalesTax": null,
+        "customsDuties": 5571,
+        "energyTaxes": 5599,
+        "otherExciseTaxes": 6829,
+        "totalOtherTaxesAndDuties": 69415
+      },
+      "expense": {
+        "majorTransfersToPersons": 120667,
+        "majorTransfersToGovernments": 100173,
+        "pollutionPricingReturned": 9858,
+        "directProgramExpenses": 235965,
+        "netActuarialLosses": 7489,
+        "totalProgramExpenses": 474152,
+        "publicDebtCharges": 47273,
+        "totalExpense": 521425
+      }
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "revenue": {
+        "personalIncomeTax": 234319,
+        "corporateIncomeTax": 96954,
+        "nonResidentIncomeTax": 13528,
+        "otherTaxesAndDuties": 71904,
+        "totalTaxRevenue": 416705,
+        "eiPremiums": 31530,
+        "pollutionPricingProceeds": 13552,
+        "otherRevenue": 49164,
+        "totalRevenue": 510951
+      },
+      "otherTaxes": {
+        "gst": 52503,
+        "historicalSalesTax": null,
+        "customsDuties": 6264,
+        "energyTaxes": 5650,
+        "otherExciseTaxes": 7487,
+        "totalOtherTaxesAndDuties": 71904
+      },
+      "expense": {
+        "majorTransfersToPersons": 133748,
+        "majorTransfersToGovernments": 105101,
+        "pollutionPricingReturned": 15595,
+        "directProgramExpenses": 235425,
+        "netActuarialLosses": 4020,
+        "totalProgramExpenses": 493889,
+        "publicDebtCharges": 53410,
+        "totalExpense": 547299
+      }
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "revenue": {
+        "personalIncomeTax": 247735,
+        "corporateIncomeTax": 104241,
+        "nonResidentIncomeTax": 14497,
+        "otherTaxesAndDuties": 75155,
+        "totalTaxRevenue": 441628,
+        "eiPremiums": 32524,
+        "pollutionPricingProceeds": -6,
+        "otherRevenue": 52266,
+        "totalRevenue": 526412
+      },
+      "otherTaxes": {
+        "gst": 51810,
+        "historicalSalesTax": null,
+        "customsDuties": 10261,
+        "energyTaxes": 5719,
+        "otherExciseTaxes": 7365,
+        "totalOtherTaxesAndDuties": 75155
+      },
+      "expense": {
+        "majorTransfersToPersons": 141671,
+        "majorTransfersToGovernments": 110841,
+        "pollutionPricingReturned": 4308,
+        "directProgramExpenses": 241727,
+        "netActuarialLosses": 13640,
+        "totalProgramExpenses": 512187,
+        "publicDebtCharges": 53541,
+        "totalExpense": 565728
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 const { snapshot } = require('./fiscal-fixtures');
 
 const current = snapshot(2026);
@@ -39,8 +39,8 @@ test('U1: French navigation and spending controls do not retain English labels',
     await page.locator('.spending-card .toggle-button').first().innerText(),
     await page.locator('.spending-card .current-rate').first().innerText(),
   ];
-  knownIssue('U1');
   expect(text.join(' ')).not.toMatch(/\b(Revenue|Spending|Goals|Results|Collapse|Current)\b/);
+  expect(text.join(' ')).toMatch(/Recettes|Dépenses|Objectifs|Résultats/);
 });
 
 test('U2: desktop arrow navigation follows the displayed order of pinned tabs', async ({ simulator: page }) => {
@@ -49,7 +49,6 @@ test('U2: desktop arrow navigation follows the displayed order of pinned tabs', 
   await expect(tabs.nth(1)).toHaveAccessibleName('Spending');
   await tabs.first().press('ArrowRight');
   const selected = await page.getByRole('tab', { selected: true }).getAttribute('aria-label');
-  knownIssue('U2');
   expect(selected).toBe('Spending');
 });
 
@@ -59,7 +58,6 @@ test('U3: adjustment sliders have accessible names', async ({ simulator: page })
     .getByRole('slider').ariaSnapshot();
   await openPanel(page, 'Spending');
   const spending = await page.locator('#spending-oldAgeSecurity').ariaSnapshot();
-  knownIssue('U3');
   expect([revenue, spending]).toEqual([
     expect.stringMatching(/slider ".*Personal Income Tax/i),
     expect.stringMatching(/slider ".*Old Age Security/i),
@@ -94,7 +92,6 @@ test.describe('Mobile Chromium', () => {
     const toggle = page.locator('.more-toggle');
     await expect(toggle).toBeVisible();
     const button = await toggle.ariaSnapshot();
-    knownIssue('U4');
     expect(button).toMatch(/button ".*More/i);
   });
 });

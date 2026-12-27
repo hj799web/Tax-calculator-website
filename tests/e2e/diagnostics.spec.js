@@ -1,4 +1,4 @@
-const { test, expect, openPanel, knownIssue } = require('./simulator');
+const { test, expect, openPanel } = require('./simulator');
 
 test('Simulator panels render without exceptions or unexpected local request failures', async ({
   simulator: page, diagnostics, baseURL,
@@ -24,6 +24,5 @@ test('Simulator panels render without exceptions or unexpected local request fai
 test('D1: critical script preloads resolve on the development server', async ({ simulator: page, diagnostics }) => {
   await expect(page.locator('.kpi-header')).toBeVisible();
   const missing = [...diagnostics].filter(entry => /^HTTP 404: .*\/js\/(app|vendors)\.js$/.test(entry));
-  knownIssue('D1');
   expect(missing).toEqual([]);
 });

@@ -81,25 +81,25 @@ export class ChunkLoader {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  // Preload critical chunks
+  // Preload scripts that the current document already loaded. Vue CLI emits
+  // hashed filenames, so hardcoded /js/app.js and /js/vendors.js paths 404.
   async preloadCriticalChunks() {
-    const criticalChunks = [
-      // Add critical chunk IDs here
-      'runtime',
-      'app',
-      'vendors'
-    ];
-
-    for (const chunkId of criticalChunks) {
+    if (typeof document === 'undefined') return;
+    const loaded = new Set(
+      Array.from(document.querySelectorAll('script[src]'))
+        .map(script => script.getAttribute('src'))
+        .filter(Boolean)
+    );
+    for (const href of loaded) {
       try {
-        // Preload chunk by creating a link element
+        if (document.querySelector(`link[rel="preload"][href="${href}"]`)) continue;
         const link = document.createElement('link');
         link.rel = 'preload';
         link.as = 'script';
-        link.href = `/js/${chunkId}.js`;
+        link.href = href;
         document.head.appendChild(link);
       } catch (error) {
-        console.warn(`[ChunkLoader] Failed to preload chunk ${chunkId}:`, error);
+        console.warn('[ChunkLoader] Failed to preload chunk:', href, error);
       }
     }
   }
