@@ -1,0 +1,123 @@
+/* Fiscal Insights D1 — owner-approved institutional identity.
+ * Opt-in scope only. Do not import into existing pages until D1 review.
+ * Libre Baskerville / Inter must be supplied as licensed local fonts.
+ */
+.fi-design {
+  --fi-ivory: #F5F2EB;
+  --fi-midnight: #102331;
+  --fi-bronze: #927545;
+  --fi-stone: #E5E0D7;
+  --fi-slate: #64717C;
+  --fi-bronze-text: #765B31;
+  --fi-muted-text: #505D68;
+  --fi-control-border: #64717C;
+  --fi-surface: #FFFFFF;
+  --fi-focus: #102331;
+  --fi-font-editorial: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --fi-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fi-space-1: 4px;
+  --fi-space-2: 8px;
+  --fi-space-3: 12px;
+  --fi-space-4: 16px;
+  --fi-space-5: 24px;
+  --fi-space-6: 32px;
+  --fi-space-7: 48px;
+  --fi-space-8: 64px;
+  --fi-radius: 4px;
+  --fi-max-width: 1280px;
+  --fi-gutter: clamp(16px, 4vw, 64px);
+  --fi-chart-1: #102331;
+  --fi-chart-2: #64717C;
+  --fi-chart-3: #927545;
+  --fi-chart-4: #48695F;
+  --fi-chart-5: #765D75;
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.fi-design .fi-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--fi-max-width);
+  margin-inline: auto;
+  padding-inline: var(--fi-gutter);
+}
+.fi-design .fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+.fi-design .fi-display { font-size: clamp(2.25rem, 5.3vw, 4.5rem); }
+.fi-design .fi-heading { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+.fi-design .fi-accent { color: var(--fi-bronze-text); }
+.fi-design .fi-display .fi-accent,
+.fi-design .fi-heading .fi-accent { color: var(--fi-bronze); font-style: italic; }
+.fi-design .fi-muted { color: var(--fi-muted-text); }
+.fi-design .fi-number { font-family: var(--fi-font-ui); font-variant-numeric: tabular-nums lining-nums; }
+.fi-design .fi-rule { border: 0; border-block-start: 1px solid var(--fi-stone); }
+.fi-design .fi-panel {
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  padding: var(--fi-space-5);
+}
+.fi-design .fi-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fi-space-2);
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+.fi-design .fi-button--outline { background: transparent; color: var(--fi-midnight); }
+.fi-design .fi-button:not(:disabled):not([aria-disabled="true"]):hover { background: #263F50; color: var(--fi-ivory); }
+.fi-design .fi-button:disabled,
+.fi-design .fi-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.fi-design .fi-input {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 12px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-control-border);
+  border-radius: var(--fi-radius);
+  color: var(--fi-midnight);
+  font: inherit;
+}
+.fi-design .fi-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+.fi-design :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 3px;
+}
+.fi-design .fi-dark {
+  --fi-focus: #F5F2EB;
+  --fi-muted-text: #E5E0D7;
+  --fi-bronze-text: #E5E0D7;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+}
+.fi-design .fi-dark .fi-button { border-color: var(--fi-ivory); }
+.fi-design .fi-dark .fi-button--outline { color: var(--fi-ivory); }
+@media (prefers-reduced-motion: reduce) {
+  .fi-design .fi-button, .fi-design .fi-input { transition: none; }
+}
