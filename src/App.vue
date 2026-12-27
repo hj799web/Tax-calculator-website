@@ -41,8 +41,8 @@
                   {{ t('home.nav.simulator') }}
                 </router-link>
                 <router-link
-                  v-if="evidenceAvailable"
-                  to="/evidence"
+                  v-if="evidenceAvailable || electoralAvailable"
+                  :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
                   class="nav-link"
                 >
                   {{ t('home.nav.evidence') }}
@@ -338,6 +338,7 @@ import Tabs from '@/components/Tabs.vue'
 import { useI18n } from '@/i18n'
 import { useRoute } from 'vue-router'
 import { isEvidenceExplorerAvailable, rememberResearchPreview } from '@/domains/evidence/access.js'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 // Lazy load heavy components for better initial page load
 const CalculatorView = defineAsyncComponent({
@@ -400,6 +401,7 @@ export default {
     const { t, locale } = useI18n()
     const route = useRoute()
     const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
+    const electoralAvailable = useElectoralEvidenceAccess()
     watch(() => route.query, query => rememberResearchPreview(query), { immediate: true })
     const locales = [
       { code: 'en', labelKey: 'home.language.english' },
@@ -486,6 +488,7 @@ export default {
       currentLocale,
       setLocale,
       yearSelectorNote,
+      electoralAvailable,
       t,
       evidenceAvailable,
       toggleBudgetCategories,

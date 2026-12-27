@@ -1,0 +1,1262 @@
+{
+  "schemaVersion": 2,
+  "status": "Research only: partial costing extraction; legal implementation and remaining candidate IDs require review",
+  "sourceIndex": "https://fallback--repli.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45",
+  "originalIndex": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45",
+  "accessedOn": "2026-12-26",
+  "election": 45,
+  "moneyUnit": "nominal CAD millions, accrual, original 2025 EPC baseline for transcribed estimates",
+  "sign": "positive cost worsens budgetary balance; negative cost improves it",
+  "years": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "records": [
+    {
+      "indexOrdinal": 1,
+      "party": "Green",
+      "publishedOn": "2025-04-25",
+      "label": "PEI guaranteed income",
+      "sourceId": "EL-45-1048493-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1048493-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 2,
+      "party": "Green",
+      "publishedOn": "2025-04-25",
+      "label": "Funding PEI guaranteed income",
+      "sourceId": "EL-45-1078606-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1078606-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "guaranteedIncome",
+        "annual": [
+          -12,
+          -47,
+          -49,
+          -50,
+          -51
+        ],
+        "total": -208,
+        "policy": "Offset part of PEI guaranteed income from January 2026 by replacing selected federal measures except BPA, including disability benefit.",
+        "method": "SPSD/M 30.3 compares offsets with and without proposed $40,000 BPA for net income below $100,000.",
+        "uncertainty": "Income distribution and model assumptions.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/91a1ce844d2d244892210a9b0070dfb8c9f254d2872a550ca500de0235d9db54",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26",
+        "components": [
+          {
+            "name": "basic cost",
+            "annual": [
+              -13,
+              -53,
+              -54,
+              -55,
+              -57
+            ],
+            "total": -232
+          },
+          {
+            "name": "interaction cost",
+            "annual": [
+              1,
+              5,
+              5,
+              6,
+              6
+            ],
+            "total": 24
+          }
+        ]
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 3,
+      "party": "Green",
+      "publishedOn": "2025-04-25",
+      "label": "Canada Disability Benefit increase",
+      "sourceId": "EL-45-1078708-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1078708-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "disabilityBenefit",
+        "annual": [
+          3380,
+          4890,
+          5424,
+          5841,
+          6233
+        ],
+        "total": 25769,
+        "policy": "Increase benefit to bridge social assistance and market-basket poverty line, July 2025; 50% clawback above $5,000 indexed net income; choose disability benefit or disability tax credit.",
+        "method": "Disability benefit model, 2017 survey and CRA certificate data, SPSD/M and income projections; includes interaction with disability credit and proposed BPA increase.",
+        "uncertainty": "Take-up and interactions with disability credit/BPA.",
+        "visual": false,
+        "roundingDifference": 1,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/2f80c87be23fd0c1543a2fa5b098bbd1ebc1f54775ca04fc16c509a82365a13d",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 4,
+      "party": "Green",
+      "publishedOn": "2025-04-24",
+      "label": "Corporate capital tax",
+      "sourceId": "EL-45-1029399-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029399-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "corporateCapitalTax",
+        "annual": [
+          -7778,
+          -8056,
+          -8363,
+          -8688,
+          -9018
+        ],
+        "total": -41902,
+        "policy": "0.225% levy on taxable corporate capital employed in Canada above $10 million from January 2025.",
+        "method": "T2 microsimulation with intra-group balance sheet deduplication, nonresidential capital asset growth and behavioural adjustment.",
+        "uncertainty": "Asset projections and corporate responses; interactions with other corporate taxes.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/b2f32a95f771122420087e76866be5c349916735774ea9386f93ab7f56dbefb9",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 5,
+      "party": "Bloc",
+      "publishedOn": "2025-04-22",
+      "label": "Canada Health Transfer expansion",
+      "sourceId": "EL-45-1049828-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1049828-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "canadaHealthTransfer",
+        "annual": [
+          521,
+          1099,
+          1739,
+          3339,
+          4925
+        ],
+        "total": 11623,
+        "policy": "CHT escalator: three-year nominal GDP growth average plus 2 percentage points, minimum 6% annually, effective April 2025.",
+        "method": "Compare proposed escalator against EPC baseline CHT spending.",
+        "uncertainty": "Nominal GDP projection.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; screenshot unavailable"
+      }
+    },
+    {
+      "indexOrdinal": 6,
+      "party": "Bloc",
+      "publishedOn": "2025-04-22",
+      "label": "OAS increase and GIS earnings exemption",
+      "sourceId": "EL-45-1049952-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1049952-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "seniorsBenefits",
+        "annual": [
+          790,
+          3189,
+          3303,
+          3425,
+          3547
+        ],
+        "total": 14255,
+        "policy": "Raise OAS for ages 65–74 by 10%; GIS full/partial employment exemptions to $6,500/$13,000 from January 2026.",
+        "method": "SPSD/M 30.2 applied to elderly-benefit baseline; no behavioural adjustment.",
+        "uncertainty": "Demography and inflation.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/33f87ffca15fb8c06e253aa60d8e4123eab033375a6c2ee30bdd63b72dd018a5",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      }
+    },
+    {
+      "indexOrdinal": 7,
+      "party": "Bloc",
+      "publishedOn": "2025-04-22",
+      "label": "Remove oil and gas resource deductions",
+      "sourceId": "EL-45-1062394-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1062394-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "resourceTax",
+        "annual": [
+          -1015,
+          -2878,
+          -3323,
+          -3584,
+          -3741
+        ],
+        "total": -14542,
+        "policy": "Remove oil/gas development and property deductions and associated flow-through renunciation from July 2025.",
+        "method": "T2 Schedule 12 and EPC investment growth; SPSD/M investor marginal tax rates; behavioural adjustment.",
+        "uncertainty": "Investment response, alternative tax/accounting treatment and interaction with other tax measures.",
+        "visual": false,
+        "roundingDifference": -1,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/ec5e4752405aef5f73d4fb68ca7bd94fcbc6871dfde4dd7552652af39bf1891a",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "comparisonGroup": "oil-gas-resource-deductions-2025"
+    },
+    {
+      "indexOrdinal": 8,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "TFSA contribution limit increase",
+      "sourceId": "EL-45-1022724-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1022724-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "retirementSavings",
+        "annual": [
+          10,
+          51,
+          89,
+          126,
+          161
+        ],
+        "total": 437,
+        "policy": "Additional $5,000 annual TFSA room restricted to Canadian-owned companies.",
+        "method": "CRA 2022 TFSA data; assumes existing maximum contributors fully use new room; returns and tax/benefit changes modeled.",
+        "uncertainty": "Take-up and sustained use; portfolio preference responses omitted.",
+        "visual": true,
+        "roundingDifference": 0,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/4d781a3c917a1e6ed69e5f76fcf5ab4f1f40299d345de051edd277b842575469",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": "EL-45-1078606-P"
+    },
+    {
+      "indexOrdinal": 9,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "External professional services spending reductions",
+      "sourceId": "EL-45-1024155-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1024155-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "governmentOperations",
+        "annual": [
+          -1347,
+          -4307,
+          -7374,
+          -10508,
+          -13704
+        ],
+        "total": -37240,
+        "policy": "Return external professional and special services spending to 2014–15 levels by 2029–30, phased in from 2025–26.",
+        "method": "Baseline spending projected with nominal GDP, adjusted for refocusing measures; phased reduction relative to baseline.",
+        "uncertainty": "Baseline spending and contract termination costs.",
+        "visual": true,
+        "roundingDifference": 0,
+        "status": "PDF table text and screenshot checked"
+      }
+    },
+    {
+      "indexOrdinal": 10,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "GST/HST new housing rebate for all buyers",
+      "sourceId": "EL-45-1025502-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1025502-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "housingTax",
+        "annual": [
+          1784,
+          1916,
+          1961,
+          2035,
+          2082
+        ],
+        "total": 9779,
+        "policy": "Full GST/federal HST rebate for all new-home buyers up to $1.3m from May 1, 2025; removes phase-out, threshold not indexed.",
+        "method": "CMHC market absorption, EPC housing projections and net sales tax rates; no behavioural adjustment.",
+        "uncertainty": "Eligible prices and housing volumes; omitted behavioural responses.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/8986936eb6530a9e0fff2a58b8429259306c89cad190e42d98919d1e5cf68e29",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      }
+    },
+    {
+      "indexOrdinal": 11,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Lowest federal PIT bracket at 12.75%",
+      "sourceId": "EL-45-1027764-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1027764-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "personalIncomeTax",
+        "annual": [
+          1066,
+          5408,
+          10030,
+          13698,
+          14118
+        ],
+        "total": 44319,
+        "policy": "First bracket 14.25% in 2026, 13.5% in 2027, 12.75% in 2028.",
+        "method": "SPSD/M and 2025 EPC baseline, taxable-income elasticity 0.1.",
+        "uncertainty": "Projected tax base and behavioural response.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF table text and screenshot checked"
+      }
+    },
+    {
+      "indexOrdinal": 12,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Public service attrition",
+      "sourceId": "EL-45-1027837-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1027837-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 13,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Higher basic personal amount for working seniors",
+      "sourceId": "EL-45-1031563-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1031563-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 14,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Cancel capital gains inclusion increase",
+      "sourceId": "EL-45-1031950-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1031950-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "matching_policy_outcome_announced_before_election",
+      "costing": null,
+      "implementationEvidence": {
+        "asOf": "2026-12-26",
+        "eventDate": "2025-03-21",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/personal-use-property.html?wbdisable=false",
+        "note": "Government announced cancellation of proposed inclusion-rate rise before election; CRA reverted to enacted one-half rate. Does not attribute decision to either party's campaign, nor establish exact equivalence of PBO proposal."
+      }
+    },
+    {
+      "indexOrdinal": 15,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "PWGSC and SSC operating reductions",
+      "sourceId": "EL-45-1032035-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1032035-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 16,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Refundable caregiver credit",
+      "sourceId": "EL-45-1037829-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1037829-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 17,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Remove Underused Housing Tax",
+      "sourceId": "EL-45-1039665-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1039665-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 18,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "End Housing Accelerator Fund",
+      "sourceId": "EL-45-1041366-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1041366-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 19,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Alcohol duty reduction",
+      "sourceId": "EL-45-1042702-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1042702-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 20,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "End Confederation Bridge tolls",
+      "sourceId": "EL-45-1043063-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1043063-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 21,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "CMHC operating expenses at 2015 levels",
+      "sourceId": "EL-45-1049884-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1049884-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 22,
+      "party": "Conservative",
+      "publishedOn": "2025-04-22",
+      "label": "Later RRSP/RRIF conversion date",
+      "sourceId": "EL-45-1059755-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1059755-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "retirementSavings",
+        "annual": [
+          676,
+          1066,
+          1063,
+          1066,
+          1061
+        ],
+        "total": 4933,
+        "policy": "Raise mandatory RRSP conversion age from 71 to 73.",
+        "method": "Age-cohort contributions and withdrawals; later RRIF payouts included; no additional behavioural adjustment.",
+        "uncertainty": "Take-up, benefits interaction, mortality and withdrawal timing.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/aaef6bb7785b263e85a0b6d00061b7ed2d2c52fa0ebc5f8dd3397ca7de53b357",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 23,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Canada Disability Benefit increase",
+      "sourceId": "EL-45-1020069-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1020069-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "disabilityBenefit",
+        "annual": [
+          1061,
+          1370,
+          1508,
+          1632,
+          1761
+        ],
+        "total": 7332,
+        "policy": "Double annual disability benefit from $2,400 to $4,800 from June 2025; retain CPI indexing.",
+        "method": "Compare existing and expanded benefit using disability survey, tax records, SPSD/M and projected take-up.",
+        "uncertainty": "Take-up, disability severity, incomes and inflation.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/e193790c107a2b4812d4b016afc0689a18e429249a8b3bac302f763f7e25161d",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      }
+    },
+    {
+      "indexOrdinal": 24,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Change basic personal amount",
+      "sourceId": "EL-45-1020739-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1020739-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 25,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Tax compliance and enforcement funding",
+      "sourceId": "EL-45-1021175-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1021175-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 26,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Nurses and personal support workers tax credit",
+      "sourceId": "EL-45-1021361-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1021361-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 27,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Capital gains inclusion increase",
+      "sourceId": "EL-45-1022744-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1022744-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 28,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Mental health care plan",
+      "sourceId": "EL-45-1022828-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1022828-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "mentalHealth",
+        "annual": [
+          756,
+          1742,
+          1762,
+          1784,
+          1812
+        ],
+        "total": 7856,
+        "policy": "Cover uninsured psychological services for adjusted family net income below $90,000 from November 2025.",
+        "method": "SPSD/M eligibility and 2022 mental health survey; provincial recommended fees, six sessions first year and 12 thereafter, administration included.",
+        "uncertainty": "Participation, insurance coverage and availability of therapists.",
+        "visual": true,
+        "roundingDifference": 0,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/879daa7fd48a3e594f4484e5632b661ea191abb37035d6ed3568287208488cfb",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 29,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Restore zero-emission vehicle incentives",
+      "sourceId": "EL-45-1023120-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1023120-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 30,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Minimum tax on accounting profits",
+      "sourceId": "EL-45-1023140-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1023140-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 31,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Annual wealth tax",
+      "sourceId": "EL-45-1023246-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1023246-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "wealthTax",
+        "annual": [
+          -22755,
+          -23042,
+          -23591,
+          -25098,
+          -26807
+        ],
+        "total": -121293,
+        "policy": "Annual household wealth tax of 1%, 2%, 3% above $10m, $50m, $100m respectively, effective April 2025.",
+        "method": "PBO high-net-worth database, baseline net worth growth; 35% tax-base reduction for behavioural response; administration cost 2% of gross receipts.",
+        "uncertainty": "Wealth distribution, behavioural response, administrative cost and lottery exemption.",
+        "visual": true,
+        "roundingDifference": 0,
+        "status": "PDF table text and screenshot checked"
+      }
+    },
+    {
+      "indexOrdinal": 32,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Corporate surtax above $500 million taxable income",
+      "sourceId": "EL-45-1023364-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1023364-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 33,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "Remove REIT tax exemptions",
+      "sourceId": "EL-45-1023724-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1023724-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 34,
+      "party": "NDP",
+      "publishedOn": "2025-04-19",
+      "label": "GIS increase",
+      "sourceId": "EL-45-1064997-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1064997-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 35,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Lowest federal PIT bracket at 14%",
+      "sourceId": "EL-45-1024567-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1024567-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "enacted_core_measure",
+      "costing": {
+        "topic": "personalIncomeTax",
+        "annual": [
+          4214,
+          5754,
+          5948,
+          6077,
+          6260
+        ],
+        "total": 28254,
+        "policy": "First bracket 14% from July 2025.",
+        "method": "SPSD/M and 2025 EPC baseline, taxable-income elasticity 0.1.",
+        "uncertainty": "Projected tax base and behavioural response.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF table text and screenshot checked"
+      },
+      "implementationEvidence": {
+        "asOf": "2026-12-26",
+        "eventDate": "2026-03-12",
+        "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/03/legislation-to-make-life-more-affordable-receives-royal-assent.html",
+        "law": "Bill C-4",
+        "note": "14% lowest marginal rate effective July 1, 2025; 2025 blended annual rate differs. Original PBO forecast remains historical, not actual cost."
+      }
+    },
+    {
+      "indexOrdinal": 36,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Cancel capital gains inclusion increase",
+      "sourceId": "EL-45-1034632-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1034632-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "matching_policy_outcome_announced_before_election",
+      "costing": {
+        "topic": "capitalGains",
+        "annual": [
+          1243,
+          2970,
+          3897,
+          4456,
+          4480
+        ],
+        "total": 17045,
+        "policy": "Maintain one-half capital gains inclusion instead of proposed two-thirds for corporations/trusts and individual gains above $250k from January 2026.",
+        "method": "Compare EPC baseline (rise effective 2026) with unchanged inclusion; prior elasticity and timing responses retained, including additional realizations before 2026.",
+        "uncertainty": "Volatility of gains, timing responses, and distribution of corporate dividends affecting PIT/CIT allocation.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/f7df5f3b97a5fc8aed3dbf12bfbe966c27995de5a624cc5f3da158dfaffb74f7",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26",
+        "components": [
+          {
+            "name": "personal income tax",
+            "annual": [
+              719,
+              690,
+              1111,
+              1398,
+              1420
+            ],
+            "total": 5338
+          },
+          {
+            "name": "corporate income tax",
+            "annual": [
+              524,
+              2280,
+              2786,
+              3058,
+              3060
+            ],
+            "total": 11706
+          }
+        ]
+      },
+      "implementationEvidence": {
+        "asOf": "2026-12-26",
+        "eventDate": "2025-03-21",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/personal-use-property.html?wbdisable=false",
+        "note": "Government announced cancellation of proposed inclusion-rate rise before election; CRA reverted to enacted one-half rate. Does not attribute decision to either party's campaign, nor establish exact equivalence of PBO proposal."
+      }
+    },
+    {
+      "indexOrdinal": 37,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "First-time buyer GST/HST new housing rebate",
+      "sourceId": "EL-45-1034656-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1034656-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "enacted_core_measure",
+      "costing": {
+        "topic": "housingTax",
+        "annual": [
+          383,
+          378,
+          391,
+          413,
+          429
+        ],
+        "total": 1994,
+        "policy": "First-time new-home buyers: full federal GST/HST rebate up to $1m, taper to $1.5m from March 20, 2025; thresholds not indexed.",
+        "method": "CMHC absorption data, census and tax rebate claims; EPC housing projections; no behavioural response.",
+        "uncertainty": "Prices and volumes of eligible new home sales; omitted behaviour.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/63ec4500f024d1b8fa90ee9940eea1eb86c2a84f01e38ada20d357dbbf24cf28",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "implementationEvidence": {
+        "asOf": "2026-12-26",
+        "eventDate": "2026-03-12",
+        "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/03/legislation-to-make-life-more-affordable-receives-royal-assent.html",
+        "law": "Bill C-4",
+        "note": "First-time new-home rebate up to $1m, taper to $1.5m, generally for agreements from March 20, 2025 to before 2031; full eligibility equivalence not established."
+      }
+    },
+    {
+      "indexOrdinal": 38,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Expand flow-through shares",
+      "sourceId": "EL-45-1040613-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1040613-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 39,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "SR&ED credit expenditure limit increase",
+      "sourceId": "EL-45-1040797-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1040797-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 40,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Apprentice support",
+      "sourceId": "EL-45-1044154-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1044154-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 41,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "GIS benefit increase",
+      "sourceId": "EL-45-1032766-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1032766-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 42,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Double AI institute commercialization funding",
+      "sourceId": "EL-45-1040408-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1040408-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "innovation",
+        "annual": [
+          9,
+          12,
+          12,
+          13,
+          13
+        ],
+        "total": 59,
+        "policy": "Double federal commercialization funding to three national AI institutes from July 2025.",
+        "method": "Baseline $4m per institute annually for 2025–26; assumes renewal indexed to inflation after program expiry; first year prorated 75%.",
+        "uncertainty": "Whether institutes incur sufficient qualifying expenses.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/94144c1b7b6dfe997ad4a458437f49048a5c9819b5a04d3b07ceeac0a187003b",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 43,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Patent box",
+      "sourceId": "EL-45-1040827-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1040827-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 44,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Accelerated capital cost allowances and rental losses",
+      "sourceId": "EL-45-1046083-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1046083-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 45,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "EDC and FCC financing increase",
+      "sourceId": "EL-45-1046061-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1046061-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 46,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Tax relief for affordable housing reinvestment",
+      "sourceId": "EL-45-1046002-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1046002-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 47,
+      "party": "Liberal",
+      "publishedOn": "2025-04-19",
+      "label": "Defence spending increase",
+      "sourceId": "EL-45-1048889-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1048889-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "defence",
+        "annual": [
+          1050,
+          3400,
+          6350,
+          7250,
+          6850
+        ],
+        "total": 24900,
+        "policy": "Raise defence spending to 2% of GDP in 2029–30; equipment 50% of incremental spending in 2028–29 and 35.5% of total in 2029–30.",
+        "method": "Linear spending path versus Our North Strong and Free; EPC nominal GDP; capital spending converted to accrual using amortization.",
+        "uncertainty": "Baseline defence and GDP projections, timing of amortization.",
+        "visual": false,
+        "roundingDifference": 0,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/f49e196449ca782963785f2b5bc3448265837faf94a2c9e91c549db7e2fb34c2",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26",
+        "alternativeBasis": {
+          "basis": "cash",
+          "annual": [
+            1600,
+            5600,
+            10150,
+            13500,
+            15550
+          ],
+          "total": 46400
+        }
+      }
+    },
+    {
+      "indexOrdinal": 48,
+      "party": "Green",
+      "publishedOn": "2025-04-17",
+      "label": "Basic personal amount increase",
+      "sourceId": "EL-45-1029485-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029485-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 49,
+      "party": "Green",
+      "publishedOn": "2025-04-15",
+      "label": "Corporate income tax increase",
+      "sourceId": "EL-45-1044235-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1044235-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 50,
+      "party": "Green",
+      "publishedOn": "2025-04-15",
+      "label": "Digital services tax increase",
+      "sourceId": "EL-45-1029241-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029241-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 51,
+      "party": "Green",
+      "publishedOn": "2025-04-15",
+      "label": "US technology company surtax",
+      "sourceId": "EL-45-1062624-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1062624-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    },
+    {
+      "indexOrdinal": 52,
+      "party": "Green",
+      "publishedOn": "2025-04-14",
+      "label": "Remove oil and gas resource deductions",
+      "sourceId": "EL-45-1029127-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029127-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "resourceTax",
+        "annual": [
+          -1015,
+          -2878,
+          -3323,
+          -3584,
+          -3741
+        ],
+        "total": -14542,
+        "policy": "Remove oil/gas development and property deductions and associated flow-through renunciation from July 2025.",
+        "method": "T2 Schedule 12 and EPC investment growth; SPSD/M investor marginal tax rates; behavioural adjustment.",
+        "uncertainty": "Investment response, alternative tax/accounting treatment and interaction with other tax measures.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/2a39904b41d06f839a37558d38283adcc279f7b352fac6d4357e81ef2c6853c3",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "comparisonGroup": "oil-gas-resource-deductions-2025"
+    },
+    {
+      "indexOrdinal": 53,
+      "party": "Green",
+      "publishedOn": "2025-04-11",
+      "label": "Remove corporate meals and entertainment deduction",
+      "sourceId": "EL-45-1028330-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1028330-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "corporateDeductions",
+        "annual": [
+          -707,
+          -978,
+          -1029,
+          -1035,
+          -1056
+        ],
+        "total": -4805,
+        "policy": "End corporate meals and entertainment deduction and associated GST input credits from July 2025.",
+        "method": "2023 T2 microdata and projected CIT; apply 5% GST to deduction value; no behavioural adjustment.",
+        "uncertainty": "CIT, input tax credits and omitted behaviour.",
+        "visual": true,
+        "roundingDifference": 0,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/70c8e171843100e4eadb3c24d56f8ed8837f6aa0a2e2cfcfc9ec81dcd0e07ad7",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 54,
+      "party": "Green",
+      "publishedOn": "2025-04-11",
+      "label": "Exit tax",
+      "sourceId": "EL-45-1029523-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029523-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "wealthTax",
+        "annual": [
+          -1112,
+          -1510,
+          -1599,
+          -1720,
+          -1842
+        ],
+        "total": -7784,
+        "policy": "35% exit tax on household net worth above $10m when ceasing Canadian tax residency from July 2025.",
+        "method": "2023 financial security survey; general emigration trends 2015–24 adjusted for incentive; 35% reduction in taxable wealth assumed.",
+        "uncertainty": "Emigration and wealth distribution response; administration and deemed capital disposition interactions.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/586fea5696ee3a63c15bbafca57f3a06ca77ccfeb15c4c17aa0de32db88f8690",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 55,
+      "party": "Green",
+      "publishedOn": "2025-04-11",
+      "label": "Financial transaction tax",
+      "sourceId": "EL-45-1029606-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029606-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "financialTransactionTax",
+        "annual": [
+          -32047,
+          -46349,
+          -49484,
+          -52869,
+          -56525
+        ],
+        "total": -237273,
+        "policy": "0.2% tax on financial transactions in Canada from July 2025.",
+        "method": "Market volumes across asset types, historical growth, European Commission methodology; assumed relocation/evasion of 10–90% depending on product.",
+        "uncertainty": "Transaction trends and magnitude of behavioural responses.",
+        "visual": true,
+        "roundingDifference": 1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/b7460db8398480eba9dc3f73792a30dccbd3bd0b6a43b7715bed69de086b975d",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 56,
+      "party": "Green",
+      "publishedOn": "2025-04-11",
+      "label": "Remove foreign-owned website advertising deduction",
+      "sourceId": "EL-45-1029710-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029710-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "corporateDeductions",
+        "annual": [
+          -2192,
+          -2250,
+          -2351,
+          -2456,
+          -2566
+        ],
+        "total": -11816,
+        "policy": "End deductibility of internet advertising purchased by Canadian businesses from foreign-owned digital media.",
+        "method": "Advertising trends and EPC baseline, effective CIT rate and adjustment for switching to Canadian platforms.",
+        "uncertainty": "Growth in digital advertising and substitution.",
+        "visual": true,
+        "roundingDifference": -1,
+        "status": "PDF text and page-one screenshot checked",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/bd39467b32725d231e896c2daf5036e51d25073fdf6465870c5a28507ad8510d",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 57,
+      "party": "Green",
+      "publishedOn": "2025-04-09",
+      "label": "Labour market training support increase",
+      "sourceId": "EL-45-1029052-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029052-P",
+      "idStatus": "PDF title/date/document ID matched; party from official index",
+      "implementationStatus": "unknown",
+      "costing": {
+        "topic": "employmentTraining",
+        "annual": [
+          47,
+          126,
+          -65,
+          -96,
+          -125
+        ],
+        "total": -112,
+        "policy": "Add $625m per year to labour market agreements beginning January 2026.",
+        "method": "PBO fiscal model; EI premiums adjust to seven-year EI account balance under EI Act; no behavioural response expected.",
+        "uncertainty": "EI earnings, benefits and premium rate outlook.",
+        "visual": false,
+        "roundingDifference": 1,
+        "status": "PDF text checked; page-one screenshot retrieval failed",
+        "pdfUrl": "https://distribution-a617274656661637473.pbo-dpb.ca/5fc5e0683348cf05f0c2333629f3399040b310c5609cd378c144df646a5d86af",
+        "basis": "accrual",
+        "extractedOn": "2026-12-26"
+      },
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 58,
+      "party": "Green",
+      "publishedOn": "2025-04-09",
+      "label": "Retail bonds",
+      "sourceId": "EL-45-1029061-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029061-P",
+      "idStatus": "official index link and destination page checked",
+      "implementationStatus": "unknown",
+      "costing": null,
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 59,
+      "party": "Green",
+      "publishedOn": "2025-04-09",
+      "label": "Federal minimum wage increase",
+      "sourceId": "EL-45-1029630-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029630-P",
+      "idStatus": "official index link target; page retrieval unavailable at first attempt",
+      "implementationStatus": "unknown",
+      "costing": null,
+      "previousSourceId": null
+    },
+    {
+      "indexOrdinal": 60,
+      "party": "Green",
+      "publishedOn": "2025-04-09",
+      "label": "Annual wealth tax",
+      "sourceId": "EL-45-1029379-P",
+      "sourceUrl": "https://www.pbo-dpb.ca/en/epc-estimates--estimations-cpe/45/EL-45-1029379-P",
+      "idStatus": "index/search identified; verify individual page before release",
+      "implementationStatus": "unknown",
+      "costing": null
+    }
+  ],
+  "review": {
+    "indexed": 60,
+    "byParty": {
+      "Green": 17,
+      "Bloc": 3,
+      "Conservative": 15,
+      "NDP": 12,
+      "Liberal": 13
+    },
+    "withSourceId": 60,
+    "withCosting": 25,
+    "withVisualCostCheck": 17,
+    "remainingCostings": 35,
+    "notes": [
+      "13 missing IDs resolved from official index link targets; one wrong ID (Conservative TFSA) corrected, previously pointed to Green PEI financing. Other prior candidate IDs not all independently verified.",
+      "Original pilot preserved. 20 new costing records carry direct PDF URLs and page-one visual status. Original five costings not independently re-transcribed in this pass.",
+      "Do not sum party proposals or cross-policy estimates; interactions and baseline differences may matter. Record cash and accrual separately. Implementation status refers to documented policy outcome, not attribution or historical fiscal realization."
+    ],
+    "newCostings": 20,
+    "withImplementationEvidence": 4,
+    "checks": 335
+  }
+}
