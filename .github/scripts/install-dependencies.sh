@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Retry only the observed transient pngquant binary download failure.
+# Retry only the observed transient image optimizer binary download failures.
 set -euo pipefail
 
 log=$(mktemp)
@@ -13,12 +13,12 @@ for attempt in 1 2 3; do
     status=$?
   fi
 
-  if (( attempt == 3 )) || ! grep -Fq 'pngquant-bin' "$log" || ! grep -Eq 'Response code 503|HTTP[ /]+503' "$log"; then
+  if (( attempt == 3 )) || ! grep -Eq 'npm (error|ERR!) path .*/node_modules/(pngquant-bin|mozjpeg)[[:space:]]*$' "$log" || ! grep -Eq 'Response code 503|HTTP[ /]+503' "$log"; then
     echo "Dependency installation failed (exit $status); no further retries." >&2
     exit "$status"
   fi
 
   delay=$((20 * attempt))
-  echo "Transient pngquant-bin HTTP 503 detected; retrying in ${delay}s." >&2
+  echo "Transient pngquant-bin or mozjpeg HTTP 503 detected; retrying in ${delay}s." >&2
   sleep "$delay"
 done
