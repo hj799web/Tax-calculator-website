@@ -52,6 +52,18 @@ const routes = [
   }
 ]
 
+// Development-only design showcase. Production builds omit this route and chunk.
+if (process.env.NODE_ENV !== 'production') {
+  routes.push({
+    path: '/design-system',
+    name: 'design-system-showcase',
+    component: createSafeImport(() => import('../design-system/DesignShowcase.vue'), 'design-system'),
+    meta: {
+      developmentOnly: true
+    }
+  })
+}
+
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
