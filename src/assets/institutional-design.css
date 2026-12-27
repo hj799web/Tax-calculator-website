@@ -88,7 +88,7 @@
   font-optical-sizing: auto;
   line-height: 1.6;
   min-height: 100vh;
-  overflow-x: clip;
+  overflow-wrap: break-word;
 }
 
 .fi-design *,
@@ -469,7 +469,6 @@
   font-family: var(--fi-font-editorial);
   font-size: 1.2rem;
   line-height: 1.1;
-  white-space: nowrap;
 }
 
 .fi-design .fi-brand__mission {
@@ -504,7 +503,6 @@
   font: inherit;
   font-size: 0.875rem;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -518,7 +516,8 @@
   position: absolute;
   top: calc(100% - 4px);
   left: 0;
-  min-width: 220px;
+  min-width: min(220px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
   padding: 8px;
   background: var(--fi-surface-strong);
   border: 1px solid var(--fi-stone);
@@ -679,6 +678,8 @@
 }
 
 .fi-design .fi-table-wrap {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--fi-stone);

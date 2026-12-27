@@ -29,7 +29,7 @@ defineProps({
   },
   label: {
     type: String,
-    default: 'Language',
+    required: true,
   },
 })
 

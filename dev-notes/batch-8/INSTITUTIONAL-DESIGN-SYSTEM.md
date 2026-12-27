@@ -85,6 +85,8 @@ Functional: calculation, navigation, search, comparison, download, filter, infor
 
 The showcase demonstrates the palette, type, navigation, controls, icons, metrics, charts, tables, notices, dialogs, and states, plus illustrative compositions for the homepage, Tax Calculator, Budget Simulator, and Evidence Explorer, in English and French. Illustrative figures are labelled and are not official data. The unverified mockup statistics `$428B`, `24%`, and `100+` are not used.
 
+D1.1 corrections keep dialog focus trapped and restored, move tab and dropdown focus from the keyboard, keep in-page links on the Vue hash route, add tooltip Escape and tap support, translate remaining showcase labels, and reject non-finite amounts while preserving zero.
+
 Production pages are not redesigned in D1.
 
 ## Page standards

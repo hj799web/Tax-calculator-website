@@ -6,10 +6,12 @@
     <p class="fi-dev-banner">
       {{ copy.banner }}
     </p>
-    <a
+    <FiSectionLink
       class="fi-skip"
-      href="#fi-main"
-    >{{ copy.skip }}</a>
+      section="fi-main"
+    >
+      {{ copy.skip }}
+    </FiSectionLink>
     <FiHeader
       :locale="locale"
       :copy="copy"
@@ -19,10 +21,11 @@
     <main
       id="fi-main"
       class="fi-container fi-stack"
+      tabindex="-1"
     >
       <header class="fi-stack fi-stack--tight">
         <p class="fi-kicker">
-          D1 · {{ copy.pageTitle }}
+          {{ copy.kicker }}
         </p>
         <h1 class="fi-editorial fi-heading">
           {{ copy.pageTitle }}
@@ -36,22 +39,30 @@
         class="fi-showcase-nav"
         :aria-label="copy.pageTitle"
       >
-        <a
+        <FiSectionLink
           class="fi-link"
-          href="#palette"
-        >{{ copy.palette }}</a>
-        <a
+          section="palette"
+        >
+          {{ copy.palette }}
+        </FiSectionLink>
+        <FiSectionLink
           class="fi-link"
-          href="#typography"
-        >{{ copy.typography }}</a>
-        <a
+          section="typography"
+        >
+          {{ copy.typography }}
+        </FiSectionLink>
+        <FiSectionLink
           class="fi-link"
-          href="#icons"
-        >{{ copy.icons }}</a>
-        <a
+          section="icons"
+        >
+          {{ copy.icons }}
+        </FiSectionLink>
+        <FiSectionLink
           class="fi-link"
-          href="#composition-home"
-        >{{ copy.compositions }}</a>
+          section="composition-home"
+        >
+          {{ copy.compositions }}
+        </FiSectionLink>
       </nav>
 
       <section
@@ -85,7 +96,7 @@
           {{ copy.typography }}
         </h2>
         <p class="fi-kicker">
-          TAXES / PUBLIC SERVICES / CANADA
+          {{ copy.kicker }}
         </p>
         <p class="fi-editorial fi-display">
           {{ copy.displayLead }}
@@ -150,6 +161,18 @@
             :unavailable-label="copy.unavailable"
             kind="unavailable"
           />
+          <FiAmount
+            :value="nonFiniteInfinity"
+            :locale="locale"
+            :unavailable-label="copy.unavailable"
+            kind="unavailable"
+          />
+          <FiAmount
+            :value="nonFiniteNaN"
+            :locale="locale"
+            :unavailable-label="copy.unavailable"
+            kind="unavailable"
+          />
         </div>
       </section>
 
@@ -174,10 +197,12 @@
           >
             {{ copy.secondary }}
           </button>
-          <a
+          <FiSectionLink
             class="fi-link"
-            href="#methodology"
-          >{{ copy.textLink }}</a>
+            section="methodology"
+          >
+            {{ copy.textLink }}
+          </FiSectionLink>
           <FiTooltip
             :label="copy.tooltip"
             :text="copy.tooltipText"
@@ -205,9 +230,9 @@
           <label class="fi-field">
             <span class="fi-label">{{ copy.provinceLabel }}</span>
             <select class="fi-select">
-              <option>Ontario</option>
-              <option>Québec</option>
-              <option>Terre-Neuve-et-Labrador</option>
+              <option>{{ copy.ontario }}</option>
+              <option>{{ copy.quebec }}</option>
+              <option>{{ copy.newfoundland }}</option>
             </select>
           </label>
         </div>
@@ -538,7 +563,7 @@
         <div class="fi-hero">
           <div class="fi-stack">
             <p class="fi-kicker">
-              TAXES / PUBLIC SERVICES / CANADA
+              {{ copy.kicker }}
             </p>
             <h3 class="fi-editorial fi-display">
               {{ copy.displayLead }}
@@ -548,14 +573,18 @@
               {{ copy.illustrativeHero }}
             </p>
             <div class="fi-cluster">
-              <a
+              <FiSectionLink
                 class="fi-button"
-                href="#composition-tax"
-              >{{ copy.tryTax }}</a>
-              <a
+                section="composition-tax"
+              >
+                {{ copy.tryTax }}
+              </FiSectionLink>
+              <FiSectionLink
                 class="fi-button fi-button--outline"
-                href="#composition-budget"
-              >{{ copy.exploreSpending }}</a>
+                section="composition-budget"
+              >
+                {{ copy.exploreSpending }}
+              </FiSectionLink>
             </div>
           </div>
           <div
@@ -698,6 +727,7 @@ import FiHeader from './components/FiHeader.vue'
 import FiIcon from './components/FiIcon.vue'
 import FiMetric from './components/FiMetric.vue'
 import FiNotice from './components/FiNotice.vue'
+import FiSectionLink from './components/FiSectionLink.vue'
 import FiState from './components/FiState.vue'
 import FiTabs from './components/FiTabs.vue'
 import FiTooltip from './components/FiTooltip.vue'
@@ -710,16 +740,18 @@ const checked = ref(false)
 const figureStatus = ref('actual')
 const tab = ref('overview')
 const dialogOpen = ref(false)
+const nonFiniteInfinity = Number.POSITIVE_INFINITY
+const nonFiniteNaN = Number.NaN
 
-const palette = [
-  { name: 'Ivory', value: '#F5F2EB' },
-  { name: 'Midnight', value: '#102331' },
-  { name: 'Bronze', value: '#927545' },
-  { name: 'Stone', value: '#E5E0D7' },
-  { name: 'Slate', value: '#64717C' },
-  { name: 'Dark bronze', value: '#765B31' },
-  { name: 'Dark slate', value: '#505D68' },
-]
+const palette = computed(() => ([
+  { name: copy.value.ivory, value: '#F5F2EB' },
+  { name: copy.value.midnight, value: '#102331' },
+  { name: copy.value.bronze, value: '#927545' },
+  { name: copy.value.stone, value: '#E5E0D7' },
+  { name: copy.value.slate, value: '#64717C' },
+  { name: copy.value.darkBronze, value: '#765B31' },
+  { name: copy.value.darkSlate, value: '#505D68' },
+]))
 
 const chartLegend = computed(() => ([
   { label: copy.value.actual, swatch: '' },
@@ -729,9 +761,7 @@ const chartLegend = computed(() => ([
 const chartConfig = computed(() => ({
   type: 'bar',
   data: {
-    labels: locale.value === 'fr'
-      ? ['Impôt sur le revenu', 'TPS', 'Cotisations']
-      : ['Income tax', 'GST', 'Contributions'],
+    labels: [copy.value.chartIncomeTax, copy.value.chartGst, copy.value.chartContributions],
     datasets: [
       {
         label: copy.value.actual,
@@ -764,7 +794,7 @@ const chartConfig = computed(() => ({
         grid: { color: '#E5E0D7' },
       },
       y: {
-        title: { display: true, text: locale.value === 'fr' ? 'Unités illustratives' : 'Illustrative units', color: '#505D68' },
+        title: { display: true, text: copy.value.chartAxis, color: '#505D68' },
         ticks: { color: '#102331' },
         grid: { color: '#E5E0D7' },
         beginAtZero: true,

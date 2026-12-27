@@ -1,9 +1,9 @@
 <template>
   <header class="fi-header">
     <div class="fi-container fi-header__bar">
-      <a
+      <FiSectionLink
         class="fi-brand"
-        href="#fi-main"
+        section="fi-main"
       >
         <span
           class="fi-brand__mark"
@@ -13,43 +13,57 @@
         </span>
         <span class="fi-brand__name">Fiscal Insights</span>
         <span class="fi-brand__mission">{{ copy.mission }}</span>
-      </a>
+      </FiSectionLink>
 
       <nav
         class="fi-nav"
         :aria-label="copy.navLabel"
       >
-        <a
-          href="#composition-home"
+        <FiSectionLink
+          section="composition-home"
           aria-current="page"
-        >{{ copy.home }}</a>
-        <a href="#composition-tax">{{ copy.tax }}</a>
-        <a href="#composition-budget">{{ copy.budget }}</a>
+        >
+          {{ copy.home }}
+        </FiSectionLink>
+        <FiSectionLink section="composition-tax">
+          {{ copy.tax }}
+        </FiSectionLink>
+        <FiSectionLink section="composition-budget">
+          {{ copy.budget }}
+        </FiSectionLink>
         <FiDropdown
           id="fi-learn"
           :label="copy.learn"
         >
-          <a
+          <FiSectionLink
             role="menuitem"
-            href="#icons"
-          >{{ copy.campaign }}</a>
-          <a
+            section="icons"
+          >
+            {{ copy.campaign }}
+          </FiSectionLink>
+          <FiSectionLink
             role="menuitem"
-            href="#composition-evidence"
-          >{{ copy.evidence }}</a>
+            section="composition-evidence"
+          >
+            {{ copy.evidence }}
+          </FiSectionLink>
         </FiDropdown>
         <FiDropdown
           id="fi-about"
           :label="copy.about"
         >
-          <a
+          <FiSectionLink
             role="menuitem"
-            href="#methodology"
-          >{{ copy.methodology }}</a>
-          <a
+            section="methodology"
+          >
+            {{ copy.methodology }}
+          </FiSectionLink>
+          <FiSectionLink
             role="menuitem"
-            href="#sources"
-          >{{ copy.sources }}</a>
+            section="sources"
+          >
+            {{ copy.sources }}
+          </FiSectionLink>
         </FiDropdown>
       </nav>
 
@@ -78,12 +92,24 @@
       class="fi-container fi-mobile-nav"
       :aria-label="copy.mobileNavLabel"
     >
-      <a href="#composition-home">{{ copy.home }}</a>
-      <a href="#composition-tax">{{ copy.tax }}</a>
-      <a href="#composition-budget">{{ copy.budget }}</a>
-      <a href="#icons">{{ copy.learn }}</a>
-      <a href="#composition-evidence">{{ copy.evidence }}</a>
-      <a href="#methodology">{{ copy.about }}</a>
+      <FiSectionLink section="composition-home">
+        {{ copy.home }}
+      </FiSectionLink>
+      <FiSectionLink section="composition-tax">
+        {{ copy.tax }}
+      </FiSectionLink>
+      <FiSectionLink section="composition-budget">
+        {{ copy.budget }}
+      </FiSectionLink>
+      <FiSectionLink section="icons">
+        {{ copy.learn }}
+      </FiSectionLink>
+      <FiSectionLink section="composition-evidence">
+        {{ copy.evidence }}
+      </FiSectionLink>
+      <FiSectionLink section="methodology">
+        {{ copy.about }}
+      </FiSectionLink>
     </nav>
   </header>
 </template>
@@ -93,6 +119,7 @@ import { ref } from 'vue'
 import FiDropdown from './FiDropdown.vue'
 import FiIcon from './FiIcon.vue'
 import FiLanguageSelector from './FiLanguageSelector.vue'
+import FiSectionLink from './FiSectionLink.vue'
 
 defineProps({
   locale: {

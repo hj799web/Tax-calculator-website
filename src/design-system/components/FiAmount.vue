@@ -13,6 +13,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { amountSign, formatAmount } from '../amount.js'
 
 const props = defineProps({
   value: {
@@ -37,22 +38,7 @@ const props = defineProps({
   },
 })
 
-const sign = computed(() => {
-  if (props.value === null || Number.isNaN(props.value)) return 'unavailable'
-  if (props.value > 0) return 'positive'
-  if (props.value < 0) return 'negative'
-  return 'zero'
-})
+const sign = computed(() => amountSign(props.value))
 
-const formatted = computed(() => {
-  if (props.value === null || Number.isNaN(props.value)) return props.unavailableLabel
-  const abs = Math.abs(props.value)
-  const number = new Intl.NumberFormat(props.locale === 'fr' ? 'fr-CA' : 'en-CA', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(abs)
-  if (props.value > 0) return `+${number}`
-  if (props.value < 0) return `−${number}`
-  return number
-})
+const formatted = computed(() => formatAmount(props.value, props.locale, props.unavailableLabel))
 </script>

@@ -16,33 +16,43 @@
         <p class="fi-label">
           {{ copy.tools }}
         </p>
-        <a
+        <FiSectionLink
           class="fi-link"
-          href="#composition-tax"
-        >{{ copy.tax }}</a>
-        <a
+          section="composition-tax"
+        >
+          {{ copy.tax }}
+        </FiSectionLink>
+        <FiSectionLink
           class="fi-link"
-          href="#composition-budget"
-        >{{ copy.budget }}</a>
+          section="composition-budget"
+        >
+          {{ copy.budget }}
+        </FiSectionLink>
       </div>
       <div class="fi-stack fi-stack--tight">
         <p class="fi-label">
           {{ copy.research }}
         </p>
-        <a
+        <FiSectionLink
           class="fi-link"
-          href="#sources"
-        >{{ copy.sources }}</a>
-        <a
+          section="sources"
+        >
+          {{ copy.sources }}
+        </FiSectionLink>
+        <FiSectionLink
           class="fi-link"
-          href="#methodology"
-        >{{ copy.methodology }}</a>
+          section="methodology"
+        >
+          {{ copy.methodology }}
+        </FiSectionLink>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
+import FiSectionLink from './FiSectionLink.vue'
+
 defineProps({
   copy: {
     type: Object,

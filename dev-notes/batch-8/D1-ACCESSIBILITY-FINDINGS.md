@@ -22,17 +22,22 @@ Fiscal signs use `+` / `−` and surplus/deficit labels. Status uses text plus a
 
 ## Keyboard and names
 
-- Skip link is the first tab stop on the showcase.
+- Skip link is the first tab stop on the showcase. Internal showcase links keep the Vue hash route `#/design-system` and move focus to the target section.
 - Focus rings are 2px midnight, ivory on dark sections.
-- Dialog opens with Cancel focused; Escape closes it.
-- Tabs support Left/Right arrows.
+- Dialog opens with Cancel focused, traps Tab and Shift+Tab, closes on Escape, and restores focus to the opener.
+- Tabs support Left/Right, Home, and End, and move focus to the newly selected tab.
+- Dropdowns open with ArrowDown/ArrowUp, move with arrows, Home, and End, and restore focus to the trigger on Escape.
+- Tooltips open on hover, focus, or tap, and dismiss with Escape.
 - Language buttons expose `aria-pressed`.
 - Decorative icons are `aria-hidden`. Functional icons have accessible names.
 - Controls meet a 44px minimum target, except the compact language pills, which remain inside a 44px-high group.
+- Non-finite financial values render as Unavailable. Zero remains a valid amount.
 
 ## Responsiveness and zoom
 
-Checked at 320, 390, 768, 1024, and 1440 in English and French. No page-level horizontal overflow. Wide tables scroll inside `.fi-table-wrap`.
+Checked at 320, 390, 768, 1024, and 1440 in English and French. Page-level overflow is measured from `document.documentElement.scrollWidth` against the viewport. The showcase root does not use `overflow-x: clip` or `hidden` to conceal overflow. Wide tables scroll inside `.fi-table-wrap`.
+
+Local Libre Baskerville and Inter files load in the browser. Editorial headings compute to Libre Baskerville and body text computes to Inter. No remote font requests are made.
 
 200% text resize wraps the header instead of overlapping controls. A 640px viewport, used as a 200% zoom stand-in, also stayed within the page width.
 
