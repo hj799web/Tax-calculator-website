@@ -26,7 +26,10 @@
     >
       <h1>{{ t('evidence.unavailable.title') }}</h1>
       <p>{{ t('evidence.unavailable.body') }}</p>
-      <router-link to="/">
+      <router-link
+        to="/"
+        class="fi-link"
+      >
         {{ t('evidence.unavailable.back') }}
       </router-link>
     </main>
@@ -114,6 +117,7 @@
             {{ t('evidence.controls.series') }}
             <select
               v-model="seriesId"
+              class="fi-select"
               data-testid="series-select"
             >
               <optgroup
@@ -135,6 +139,7 @@
             {{ t('evidence.controls.measure') }}
             <select
               v-model="mode"
+              class="fi-select"
               data-testid="measure-select"
             >
               <option
@@ -150,6 +155,7 @@
             {{ t('evidence.controls.start') }}
             <select
               v-model.number="startYear"
+              class="fi-select"
               data-testid="start-year"
             >
               <option
@@ -165,6 +171,7 @@
             {{ t('evidence.controls.end') }}
             <select
               v-model.number="endYear"
+              class="fi-select"
               data-testid="end-year"
             >
               <option
@@ -180,6 +187,7 @@
             {{ t('evidence.controls.inspect') }}
             <select
               v-model.number="inspectYear"
+              class="fi-select"
               data-testid="inspect-year"
             >
               <option
@@ -193,7 +201,7 @@
           </label>
           <button
             type="button"
-            class="reset-button"
+            class="reset-button fi-button fi-button--outline"
             data-testid="reset-filters"
             @click="resetFilters"
           >
@@ -401,6 +409,7 @@
             </h2>
             <button
               type="button"
+              class="fi-button fi-button--outline"
               data-testid="csv-export"
               @click="downloadCsv"
             >

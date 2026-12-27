@@ -42,7 +42,7 @@
               {{ t('socialShare.title', 'Share Your Budget') }}
             </h2>
             <button 
-              class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 fi-button fi-button--icon fi-button--ghost"
               :aria-label="t('socialShare.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
             >
@@ -216,7 +216,7 @@
                 <!-- Social Share Buttons -->
                 <div class="flex flex-col gap-3 mb-6">
                   <button 
-                    class="social-button twitter-button"
+                    class="social-button twitter-button fi-button"
                     :class="{ 'shared': sharedPlatform === 'twitter' }"
                     @click="shareToSocialMedia('twitter')"
                   >
@@ -249,7 +249,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-facebook)] hover:bg-[var(--facebook-hover)]"
+                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-facebook)] hover:bg-[var(--facebook-hover)] fi-button"
                     :aria-label="t('socialShare.shareOnFacebook', 'Share on Facebook')"
                     :title="t('socialShare.shareOnFacebookTitle', 'Share your budget on Facebook')"
                     @click="shareToSocialMedia('facebook')"
@@ -272,7 +272,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-linkedin)] hover:bg-[var(--linkedin-hover)]"
+                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-linkedin)] hover:bg-[var(--linkedin-hover)] fi-button"
                     :aria-label="t('socialShare.shareOnLinkedIn', 'Share on LinkedIn')"
                     :title="t('socialShare.shareOnLinkedInTitle', 'Share your budget on LinkedIn')"
                     @click="shareToSocialMedia('linkedin')"
@@ -295,7 +295,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 hover:from-purple-600 hover:via-pink-600 hover:to-orange-600"
+                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 hover:from-purple-600 hover:via-pink-600 hover:to-orange-600 fi-button"
                     :aria-label="t('socialShare.shareOnInstagram', 'Share on Instagram')"
                     :title="t('socialShare.shareOnInstagramTitle', 'Share your budget on Instagram')"
                     @click="shareToSocialMedia('instagram')"
@@ -321,7 +321,7 @@
                 <!-- Download & Copy Buttons -->
                 <div class="flex flex-col sm:flex-row gap-3">
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-emerald-600 hover:bg-emerald-700"
+                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-emerald-600 hover:bg-emerald-700 fi-button"
                     :aria-label="t('socialShare.downloadBudgetImage', 'Download budget image')"
                     @click="downloadImage"
                   >
@@ -341,7 +341,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-blue-600 hover:bg-blue-700"
+                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-blue-600 hover:bg-blue-700 fi-button fi-button--outline"
                     :aria-label="t('socialShare.copyLinkToShare', 'Copy link to share')"
                     @click="copyLink"
                   >
@@ -367,7 +367,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-purple-600 hover:bg-purple-700"
+                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-purple-600 hover:bg-purple-700 fi-button fi-button--outline"
                     :aria-label="t('socialShare.copyImageToClipboard', 'Copy image to clipboard')"
                     @click="copyImage"
                   >

@@ -42,7 +42,7 @@
       <button
         v-if="!legacyReplacePending"
         type="button"
-        class="legacy-replace-button"
+        class="legacy-replace-button fi-button fi-button--outline"
         @click="beginLegacyReplaceConsent"
       >
         {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
@@ -59,6 +59,7 @@
         <label class="consent-toggle">
           <input
             v-model="legacyReplaceConfirmed"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.legacyStateReplaceChoice', 'Replace the preserved legacy save') }}
@@ -66,6 +67,7 @@
         <div class="reset-consent-actions">
           <button
             type="button"
+            class="fi-button"
             :disabled="!legacyReplaceConfirmed"
             @click="confirmLegacyReplace"
           >
@@ -73,6 +75,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelLegacyReplace"
           >
             {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
@@ -237,6 +240,7 @@
         <label class="consent-toggle">
           <input
             v-model="resetReplaceExisting"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.results.actions.resetReplaceChoice', 'Replace the current historical adjustments and any preserved legacy save') }}
@@ -244,6 +248,7 @@
         <div class="reset-consent-actions">
           <button
             type="button"
+            class="fi-button fi-button--danger"
             :disabled="!resetReplaceExisting"
             @click="confirmResetBudget"
           >
@@ -251,6 +256,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelResetBudget"
           >
             {{ t('simulator.results.actions.cancelReset', 'Cancel') }}

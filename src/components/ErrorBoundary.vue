@@ -13,13 +13,13 @@
       </p>
       <div class="error-actions">
         <button
-          class="error-button primary"
+          class="error-button primary fi-button"
           @click="resetError"
         >
           Try Again
         </button>
         <button
-          class="error-button secondary"
+          class="error-button secondary fi-button fi-button--outline"
           @click="reportError"
         >
           Report Issue

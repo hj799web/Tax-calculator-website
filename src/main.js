@@ -5,6 +5,7 @@ import App from './App.vue'
 import router from './router'
 import i18n from './i18n'
 import { useBudgetSimulatorStore } from '@/domains/budget'
+import '@/assets/institutional-controls.css'
 
 const pinia = createPinia()
 const app = createApp(App)

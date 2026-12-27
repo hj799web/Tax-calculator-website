@@ -8,7 +8,7 @@
     </label>
     <select
       id="quebecHadSpouse"
-      class="input-field"
+      class="input-field fi-select"
       :value="value"
       aria-describedby="quebec-had-spouse-help"
       @change="update"

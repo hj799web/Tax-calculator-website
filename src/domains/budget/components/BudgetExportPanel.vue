@@ -2,16 +2,17 @@
   <div>
     <!-- Main Export Button -->
     <button
-      class="btn btn-primary mt-4"
+      class="btn btn-primary mt-4 fi-button"
       @click="throttledDownloadBudgetPDF(includeFullBreakdown)"
     >
       {{ t('simulator.budgetExportPanel.buttons.downloadPdf') }}
     </button>
 
     <!-- Toggle for Full Breakdown -->
-    <label class="text-sm flex items-center gap-2 mt-2">
+    <label class="text-sm flex items-center gap-2 mt-2 fi-check">
       <input
         v-model="includeFullBreakdown"
+        class="fi-check-input"
         type="checkbox"
       >
       {{ t('simulator.budgetExportPanel.labels.includeFullBreakdown') }}

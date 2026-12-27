@@ -13,7 +13,7 @@
     <div class="simulator-button-container text-center mb-6">
       <router-link
         to="/simulator"
-        class="simulator-button bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 inline-flex items-center"
+        class="simulator-button fi-button"
         :aria-label="t('calculator.simulator.aria')"
       >
         {{ t('calculator.simulator.cta') }}

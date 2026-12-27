@@ -1,6 +1,6 @@
 # D1 accessibility findings
 
-Target: WCAG 2.2 AA for the opt-in design system and development showcase. Production pages were not restyled.
+Target: WCAG 2.2 AA for the opt-in design system and development showcase. D1.2A extends the same control contrast, 44px targets, and focus rings to live buttons, links, and form controls that opt in with `fi-*` classes. Page chrome, navigation, tabs, cards, and charts remain later batches.
 
 ## Contrast
 

@@ -71,7 +71,7 @@
                   </p>
                   <button
                     v-if="category.adjustable !== false"
-                    class="reset-button" 
+                    class="reset-button fi-button fi-button--outline" 
                     :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                     @click="updateCategoryAdjustment(category.id, 100)"
                   >
@@ -218,7 +218,7 @@
                           </p>
                           <button
                             v-if="child.adjustable !== false"
-                            class="reset-button"
+                            class="reset-button fi-button fi-button--icon fi-button--outline"
                             :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                             @click="updateCategoryAdjustment(child.id, 100)"
                           >
@@ -246,7 +246,7 @@
             <!-- {{ i18nText('simulator.controls.common.reset', 'Reset') }} button for Other Categories -->
             <div class="mt-2 flex justify-end">
               <button
-                class="action-button reset-button"
+                class="action-button reset-button fi-button fi-button--outline"
                 @click="resetOtherCategories"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} Other Categories
@@ -332,7 +332,7 @@
                       @update:model-value="updateCategoryAdjustment(child.id, $event)"
                     />
                     <button 
-                      class="reset-button gov-ops-reset" 
+                      class="reset-button gov-ops-reset fi-button fi-button--icon fi-button--outline" 
                       :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                       @click="updateCategoryAdjustment(child.id, 100)"
                     >
@@ -361,7 +361,7 @@
             <!-- {{ i18nText('simulator.controls.common.reset', 'Reset') }} button for Government Operations -->
             <div class="mt-4 flex justify-end">
               <button
-                class="action-button reset-button"
+                class="action-button reset-button fi-button fi-button--outline"
                 @click="resetGovernmentOperations"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} Government Ops
@@ -424,7 +424,7 @@
                     @update:model-value="handleTaxExpenditureUpdate(expenditure.id, $event)"
                   />
                   <button 
-                    class="reset-button" 
+                    class="reset-button fi-button fi-button--outline" 
                     :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                     @click="resetTaxExpenditure(expenditure.id)"
                   >
@@ -449,7 +449,7 @@
             <div class="summary-header">
               <h4>{{ t('simulator.common.totalImpactOnRevenue') }}</h4>
               <button
-                class="reset-all-button"
+                class="reset-all-button fi-button fi-button--outline"
                 @click="resetAllTaxExpenditures"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} All

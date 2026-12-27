@@ -88,7 +88,7 @@
                   :key="year.id"
                   type="button"
                   :aria-pressed="yearStore.selectedTaxYear === year.id"
-                  :class="['year-button', { active: yearStore.selectedTaxYear === year.id }]"
+                  :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
                   @click="yearStore.setSelectedTaxYear(year.id)"
                 >
                   {{ t('taxYear.incomeAndFiling', year) }}
@@ -153,7 +153,7 @@
                     {{ t('home.sections.categories.title') }}
                   </h2>
                   <button
-                    class="toggle-section-button"
+                    class="toggle-section-button fi-button fi-button--outline"
                     @click="toggleBudgetCategories"
                   >
                     {{ t(showBudgetCategories ? 'home.actions.hide' : 'home.actions.show') }}
@@ -181,7 +181,7 @@
                     {{ t('home.sections.faqs.title') }}
                   </h2>
                   <button
-                    class="toggle-section-button"
+                    class="toggle-section-button fi-button fi-button--outline"
                     @click="toggleFAQs"
                   >
                     {{ t(showFAQs ? 'home.actions.hide' : 'home.actions.show') }}
@@ -210,7 +210,7 @@
                 <div class="resources-links">
                   <router-link
                     to="/how-it-works"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >
                     {{ t('home.sections.resources.links.howItWorks') }}
                   </router-link>
@@ -218,25 +218,25 @@
                     href="https://www.canada.ca/en/revenue-agency.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.cra') }}</a>
                   <a
                     href="https://www.canada.ca/en/department-finance.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.finance') }}</a>
                   <a
                     href="https://www.budget.canada.ca/2024/home-accueil-en.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.budget') }}</a>
                   <a
                     href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/index-eng.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.publicAccounts') }}</a>
                 </div>
               </section>
@@ -257,7 +257,7 @@
             <div class="social-links">
               <a
                 href="mailto:fiscal-insights@outlook.com"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="@/assets/email-icon.svg"
@@ -270,7 +270,7 @@
                 href="https://www.instagram.com/fiscal_insights1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="https://cdn-icons-png.flaticon.com/512/87/87390.png"
@@ -283,7 +283,7 @@
                 href="https://www.linkedin.com/company/fiscal-insights-canada/?viewAsMember=true"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
@@ -322,7 +322,7 @@
         href="https://forms.gle/Yofdxnr1iLZ5fRJ8A"
         target="_blank"
         rel="noopener noreferrer"
-        class="beta-button"
+        class="beta-button fi-button"
       >
         <span>{{ t('home.beta.cta') }}</span>
       </a>

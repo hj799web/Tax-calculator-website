@@ -37,6 +37,7 @@
       <label>
         <input
           v-model="convention"
+          class="fi-radio-input"
           type="radio"
           value="cost"
         >
@@ -45,6 +46,7 @@
       <label>
         <input
           v-model="convention"
+          class="fi-radio-input"
           type="radio"
           value="budgetaryImpact"
         >
@@ -99,7 +101,10 @@
       >
         <label>
           {{ t('electoral.filters.electionYear') }}
-          <select v-model.number="electionYear">
+          <select
+            v-model.number="electionYear"
+            class="fi-select"
+          >
             <option
               v-for="election in elections"
               :key="election.year"
@@ -112,7 +117,10 @@
         </label>
         <label>
           {{ t('electoral.filters.party') }}
-          <select v-model="partyFilter">
+          <select
+            v-model="partyFilter"
+            class="fi-select"
+          >
             <option value="">{{ t('electoral.filters.all') }}</option>
             <option
               v-for="party in parties"
@@ -125,7 +133,10 @@
         </label>
         <label>
           {{ t('electoral.filters.topic') }}
-          <select v-model="topicFilter">
+          <select
+            v-model="topicFilter"
+            class="fi-select"
+          >
             <option value="">{{ t('electoral.filters.all') }}</option>
             <option
               v-for="topic in topics"
@@ -138,7 +149,10 @@
         </label>
         <label>
           {{ t('electoral.filters.status') }}
-          <select v-model="statusFilter">
+          <select
+            v-model="statusFilter"
+            class="fi-select"
+          >
             <option value="">{{ t('electoral.filters.all') }}</option>
             <option
               v-for="status in statuses"
@@ -151,7 +165,10 @@
         </label>
         <label>
           {{ t('electoral.filters.financial') }}
-          <select v-model="financialFilter">
+          <select
+            v-model="financialFilter"
+            class="fi-select"
+          >
             <option value="">{{ t('electoral.filters.all') }}</option>
             <option value="available">{{ t('electoral.filters.financialAvailable') }}</option>
             <option value="pending">{{ t('electoral.filters.financialPending') }}</option>
@@ -161,6 +178,7 @@
           {{ t('electoral.filters.keyword') }}
           <input
             v-model="keyword"
+            class="fi-input"
             type="search"
             :placeholder="t('electoral.filters.keywordPlaceholder')"
           >
@@ -171,7 +189,7 @@
         <p>{{ t('electoral.resultsCount', { count: filteredRecords.length }) }}</p>
         <button
           type="button"
-          class="electoral-button"
+          class="electoral-button fi-button"
           @click="exportFiltered"
         >
           {{ t('electoral.exportCsv') }}
@@ -224,6 +242,7 @@
               <td>{{ t(`electoral.status.${record.implementationStatusUi}`) }}</td>
               <td>
                 <a
+                  class="fi-link"
                   :href="record.sourceUrl"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -232,7 +251,7 @@
               <td>
                 <button
                   type="button"
-                  class="electoral-link-button"
+                  class="electoral-link-button fi-button fi-button--ghost"
                   @click="openAnalysis(record.sourceId)"
                 >
                   {{ t('electoral.openAnalysis') }}
@@ -249,7 +268,7 @@
       >
         <button
           type="button"
-          class="electoral-button"
+          class="electoral-button fi-button fi-button--outline"
           :disabled="page <= 1"
           @click="page -= 1"
         >
@@ -258,7 +277,7 @@
         <p>{{ t('electoral.pagination.status', { page, pages: pageCount }) }}</p>
         <button
           type="button"
-          class="electoral-button"
+          class="electoral-button fi-button fi-button--outline"
           :disabled="page >= pageCount"
           @click="page += 1"
         >
@@ -276,7 +295,10 @@
     >
       <label>
         {{ t('electoral.analysis.select') }}
-        <select v-model="analysisId">
+        <select
+          v-model="analysisId"
+          class="fi-select"
+        >
           <option
             v-for="record in archive.records"
             :key="record.sourceId"
@@ -507,7 +529,10 @@
       <div class="electoral-compare-picks">
         <label>
           {{ t('electoral.comparison.left') }}
-          <select v-model="leftId">
+          <select
+            v-model="leftId"
+            class="fi-select"
+          >
             <option
               v-for="record in archive.records"
               :key="`left-${record.sourceId}`"
@@ -519,7 +544,10 @@
         </label>
         <label>
           {{ t('electoral.comparison.right') }}
-          <select v-model="rightId">
+          <select
+            v-model="rightId"
+            class="fi-select"
+          >
             <option
               v-for="record in archive.records"
               :key="`right-${record.sourceId}`"
@@ -536,7 +564,7 @@
           v-for="pair in suggested"
           :key="pair.id"
           type="button"
-          class="electoral-button"
+          class="electoral-button fi-button fi-button--outline"
           @click="applySuggested(pair)"
         >
           {{ t(`electoral.comparison.pairs.${pair.id}`) }}

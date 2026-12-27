@@ -139,6 +139,7 @@
       </p>
       <label class="proxy-toggle">
         <input
+          class="fi-check-input"
           type="checkbox"
           :checked="planStore.plan.interestMode === 'incrementalProxy'"
           @change="toggleProxy"
@@ -151,7 +152,10 @@
       <div class="control-grid">
         <label>
           {{ t('simulator.referenceProjection.line', 'Line') }}
-          <select v-model="selectedLine">
+          <select
+            v-model="selectedLine"
+            class="fi-select"
+          >
             <option
               v-for="line in lines"
               :key="line.id"
@@ -163,14 +167,20 @@
         </label>
         <label>
           {{ t('simulator.referenceProjection.scope', 'Scope') }}
-          <select v-model="scope">
+          <select
+            v-model="scope"
+            class="fi-select"
+          >
             <option value="recurring">{{ t('simulator.referenceProjection.recurring', 'Recurring') }}</option>
             <option value="annual">{{ t('simulator.referenceProjection.oneOff', 'One year') }}</option>
           </select>
         </label>
         <label v-if="scope === 'annual'">
           {{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}
-          <select v-model="selectedYear">
+          <select
+            v-model="selectedYear"
+            class="fi-select"
+          >
             <option
               v-for="year in forecastYears"
               :key="year"
@@ -184,6 +194,7 @@
           {{ t('simulator.referenceProjection.delta', 'Change, CAD billions') }}
           <input
             v-model="deltaInput"
+            class="fi-input fi-input-numeric"
             type="number"
             step="0.1"
           >
@@ -192,18 +203,21 @@
       <div class="actions">
         <button
           type="button"
+          class="fi-button"
           @click="applyDelta"
         >
           {{ t('simulator.referenceProjection.apply', 'Apply change') }}
         </button>
         <button
           type="button"
+          class="fi-button fi-button--outline"
           @click="clearYear"
         >
           {{ t('simulator.referenceProjection.clearYear', 'Clear year override') }}
         </button>
         <button
           type="button"
+          class="fi-button fi-button--danger"
           @click="planStore.clearPlan()"
         >
           {{ t('simulator.referenceProjection.clearPlan', 'Clear plan') }}
@@ -225,6 +239,7 @@
       </p>
       <button
         type="button"
+        class="fi-button fi-button--outline"
         :disabled="budgetStore.currentYear !== 2026"
         @click="showCarryPreview"
       >
@@ -267,6 +282,7 @@
         >
           <input
             v-model="omitUnsupported"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.referenceProjection.omitUnsupportedChoice', 'Omit the unsupported historical edits and carry only the mapped dollar changes') }}
@@ -289,6 +305,7 @@
         >
           <input
             v-model="replaceExisting"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.referenceProjection.replacePlanChoice', 'Replace the current illustrative plan with this carry-forward') }}
@@ -322,6 +339,7 @@
         <div class="actions">
           <button
             type="button"
+            class="fi-button"
             :disabled="!canConfirmCarry"
             @click="confirmCarry"
           >
@@ -329,6 +347,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelCarry"
           >
             {{ t('simulator.referenceProjection.carryCancel', 'Cancel') }}

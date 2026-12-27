@@ -2,7 +2,7 @@
 <template>
   <select
     v-model="selectedRegion"
-    class="select-region"
+    class="select-region fi-select"
     :aria-label="t('calculator.regionSelector.aria')"
   >
     <option

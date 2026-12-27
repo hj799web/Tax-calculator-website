@@ -29,7 +29,7 @@
               <span v-if="budgetData"> · {{ budgetData.fiscalYear }}</span>
             </h2>
             <button
-              class="close-button"
+              class="close-button fi-button fi-button--icon fi-button--ghost"
               :aria-label="t('simulator.sharedBudgetDetailModal.ariaLabels.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
             >
@@ -312,14 +312,14 @@
           <div class="action-buttons">
             <button
               v-if="budgetData"
-              class="apply-button"
+              class="apply-button fi-button"
               @click="applyBudget"
             >
               <span class="material-icons">play_arrow</span>
               {{ t('simulator.sharedBudgetDetailModal.buttons.apply') }}
             </button>
             <button
-              class="cancel-button"
+              class="cancel-button fi-button fi-button--outline"
               @click="$emit('update:modelValue', false)"
             >
               {{ t('simulator.sharedBudgetDetailModal.buttons.createCustom') }}

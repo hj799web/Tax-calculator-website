@@ -10,7 +10,7 @@
         <p class="subtitle">{{ t('quiz.subtitle') }}</p>
       </div>
       <button
-        class="skip-button"
+        class="skip-button fi-button fi-button--ghost"
         type="button"
         @click="openSkipDialog"
       >
@@ -60,7 +60,7 @@
               <label
                 v-for="value in PRIORITY_SCALE"
                 :key="value"
-                class="scale-option"
+                class="scale-option fi-radio"
               >
                 <input
                   :ref="(el) => registerScaleInput(el, value)"
@@ -81,7 +81,7 @@
           <div class="footer-actions">
             <button
               type="button"
-              class="secondary"
+              class="secondary fi-button fi-button--outline"
               :disabled="currentStep === 0"
               @click="goBack"
             >
@@ -90,7 +90,7 @@
             <button
               v-if="!isLastStep"
               type="button"
-              class="primary"
+              class="primary fi-button"
               @click="goNext"
             >
               {{ t('quiz.actions.next') }}
@@ -98,7 +98,7 @@
             <button
               v-else
               type="submit"
-              class="primary"
+              class="primary fi-button"
             >
               {{ t('quiz.actions.submit') }}
             </button>
@@ -106,7 +106,7 @@
           <button
             v-if="preferences.hasPriorityWeights"
             type="button"
-            class="reset-link"
+            class="reset-link fi-button fi-button--ghost"
             @click="resetPreferences"
           >
             {{ t('quiz.actions.reset') }}
@@ -225,14 +225,14 @@
           <div class="dialog-actions">
             <button
               type="button"
-              class="secondary"
+              class="secondary fi-button fi-button--outline"
               @click="closeSkipDialog"
             >
               {{ t('quiz.skipConfirm.cancel') }}
             </button>
             <button
               type="button"
-              class="primary"
+              class="primary fi-button"
               @click="confirmSkip"
             >
               {{ t('quiz.skipConfirm.confirm') }}
