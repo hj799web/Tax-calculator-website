@@ -24,8 +24,8 @@
       {{ t('home.nav.simulator') }}
     </router-link>
     <router-link
-      v-if="evidenceAvailable"
-      to="/evidence"
+      v-if="evidenceAvailable || electoralAvailable"
+      :to="{ path: '/evidence', query: route.query.preview ? { preview: route.query.preview } : {} }"
       class="nav-link"
     >
       {{ t('home.nav.evidence') }}
@@ -44,9 +44,11 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '@/i18n'
 import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 const { t } = useI18n()
 const route = useRoute()
 const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
+const electoralAvailable = useElectoralEvidenceAccess()
 </script>
 
 <style scoped>

@@ -23,5 +23,7 @@ export const FEATURES = {
   // Calendar-proxy inflation and population modes stay research-only.
   EVIDENCE_INFLATION: false,
   EVIDENCE_POPULATION: false,
+  // Read-only PBO electoral archive. Keep off until owner review.
+  ELECTORAL_EVIDENCE_EXPLORER: false,
 };
 

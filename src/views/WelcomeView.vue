@@ -51,8 +51,8 @@
             {{ t('home.nav.simulator') }}
           </router-link>
           <router-link
-            v-if="evidenceAvailable"
-            to="/evidence"
+            v-if="evidenceAvailable || electoralAvailable"
+            :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
             class="nav-link"
           >
             {{ t('home.nav.evidence') }}
@@ -200,8 +200,10 @@ import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import { useI18n } from '@/i18n'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 const { t, locale } = useI18n()
+const electoralAvailable = useElectoralEvidenceAccess()
 let restoreMetadata
 
 onMounted(() => {
