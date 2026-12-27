@@ -76,487 +76,487 @@
       </section>
 
       <template v-else>
-      <p class="evidence-kicker">
-        {{ t('evidence.kicker') }}
-      </p>
-      <h1>{{ t('evidence.title') }}</h1>
-      <p class="evidence-lead">
-        {{ t('evidence.lead') }}
-      </p>
-      <p class="evidence-review">
-        {{ t('evidence.reviewNotice') }}
-      </p>
+        <p class="evidence-kicker">
+          {{ t('evidence.kicker') }}
+        </p>
+        <h1>{{ t('evidence.title') }}</h1>
+        <p class="evidence-lead">
+          {{ t('evidence.lead') }}
+        </p>
+        <p class="evidence-review">
+          {{ t('evidence.reviewNotice') }}
+        </p>
 
-      <section
-        class="headline-grid"
-        :aria-label="t('evidence.headline.aria')"
-      >
-        <article
-          v-for="card in headlineCards"
-          :key="card.id"
-          class="headline-card"
+        <section
+          class="headline-grid"
+          :aria-label="t('evidence.headline.aria')"
         >
-          <h2>{{ card.label }}</h2>
-          <p class="headline-value">
-            {{ card.value }}
-          </p>
-          <p class="headline-meta">
-            {{ card.meta }}
-          </p>
-        </article>
-      </section>
-
-      <section
-        class="controls"
-        :aria-label="t('evidence.controls.aria')"
-      >
-        <label>
-          {{ t('evidence.controls.series') }}
-          <select
-            v-model="seriesId"
-            data-testid="series-select"
+          <article
+            v-for="card in headlineCards"
+            :key="card.id"
+            class="headline-card"
           >
-            <optgroup
-              v-for="group in seriesGroups"
-              :key="group.id"
-              :label="group.label"
+            <h2>{{ card.label }}</h2>
+            <p class="headline-value">
+              {{ card.value }}
+            </p>
+            <p class="headline-meta">
+              {{ card.meta }}
+            </p>
+          </article>
+        </section>
+
+        <section
+          class="controls"
+          :aria-label="t('evidence.controls.aria')"
+        >
+          <label>
+            {{ t('evidence.controls.series') }}
+            <select
+              v-model="seriesId"
+              data-testid="series-select"
+            >
+              <optgroup
+                v-for="group in seriesGroups"
+                :key="group.id"
+                :label="group.label"
+              >
+                <option
+                  v-for="item in group.items"
+                  :key="item.id"
+                  :value="item.id"
+                >
+                  {{ item.label }}
+                </option>
+              </optgroup>
+            </select>
+          </label>
+          <label>
+            {{ t('evidence.controls.measure') }}
+            <select
+              v-model="mode"
+              data-testid="measure-select"
             >
               <option
-                v-for="item in group.items"
+                v-for="item in availableModes"
                 :key="item.id"
                 :value="item.id"
               >
                 {{ item.label }}
               </option>
-            </optgroup>
-          </select>
-        </label>
-        <label>
-          {{ t('evidence.controls.measure') }}
-          <select
-            v-model="mode"
-            data-testid="measure-select"
-          >
-            <option
-              v-for="item in availableModes"
-              :key="item.id"
-              :value="item.id"
+            </select>
+          </label>
+          <label>
+            {{ t('evidence.controls.start') }}
+            <select
+              v-model.number="startYear"
+              data-testid="start-year"
             >
-              {{ item.label }}
-            </option>
-          </select>
-        </label>
-        <label>
-          {{ t('evidence.controls.start') }}
-          <select
-            v-model.number="startYear"
-            data-testid="start-year"
-          >
-            <option
-              v-for="year in yearOptions"
-              :key="`start-${year}`"
-              :value="year"
+              <option
+                v-for="year in yearOptions"
+                :key="`start-${year}`"
+                :value="year"
+              >
+                {{ formatFiscalYear(year, locale) }}
+              </option>
+            </select>
+          </label>
+          <label>
+            {{ t('evidence.controls.end') }}
+            <select
+              v-model.number="endYear"
+              data-testid="end-year"
             >
-              {{ formatFiscalYear(year, locale) }}
-            </option>
-          </select>
-        </label>
-        <label>
-          {{ t('evidence.controls.end') }}
-          <select
-            v-model.number="endYear"
-            data-testid="end-year"
-          >
-            <option
-              v-for="year in yearOptions"
-              :key="`end-${year}`"
-              :value="year"
+              <option
+                v-for="year in yearOptions"
+                :key="`end-${year}`"
+                :value="year"
+              >
+                {{ formatFiscalYear(year, locale) }}
+              </option>
+            </select>
+          </label>
+          <label>
+            {{ t('evidence.controls.inspect') }}
+            <select
+              v-model.number="inspectYear"
+              data-testid="inspect-year"
             >
-              {{ formatFiscalYear(year, locale) }}
-            </option>
-          </select>
-        </label>
-        <label>
-          {{ t('evidence.controls.inspect') }}
-          <select
-            v-model.number="inspectYear"
-            data-testid="inspect-year"
+              <option
+                v-for="year in visibleYears"
+                :key="`inspect-${year}`"
+                :value="year"
+              >
+                {{ formatFiscalYear(year, locale) }}
+              </option>
+            </select>
+          </label>
+          <button
+            type="button"
+            class="reset-button"
+            data-testid="reset-filters"
+            @click="resetFilters"
           >
-            <option
-              v-for="year in visibleYears"
-              :key="`inspect-${year}`"
-              :value="year"
-            >
-              {{ formatFiscalYear(year, locale) }}
-            </option>
-          </select>
-        </label>
-        <button
-          type="button"
-          class="reset-button"
-          data-testid="reset-filters"
-          @click="resetFilters"
-        >
-          {{ t('evidence.controls.reset') }}
-        </button>
-      </section>
+            {{ t('evidence.controls.reset') }}
+          </button>
+        </section>
 
-      <p
-        v-if="periodError"
-        class="period-error"
-        role="alert"
-      >
-        {{ t('evidence.controls.invalidPeriod') }}
-      </p>
-      <p
-        v-if="proxyMode"
-        class="proxy-notice"
-        data-testid="proxy-notice"
-      >
-        {{ t('evidence.proxyNotice') }}
-      </p>
-      <p
-        v-if="selectedSeries.kind === 'stock'"
-        class="stock-notice"
-      >
-        {{ t('evidence.stockNotice') }}
-      </p>
-      <p
-        v-if="modeUnavailableReason"
-        class="mode-notice"
-      >
-        {{ modeUnavailableReason }}
-      </p>
-
-      <section
-        class="panel"
-        aria-labelledby="trend-heading"
-      >
-        <h2 id="trend-heading">
-          {{ t('evidence.chart.title') }}
-        </h2>
-        <EvidenceTrendChart
-          :labels="chartLabels"
-          :values="chartValues"
-          :label="seriesLabel(seriesId)"
-          :aria-label="t('evidence.chart.aria', { series: seriesLabel(seriesId) })"
-          :note="t('evidence.chart.note')"
-          :unit-label="t(`evidence.units.${mode}`)"
-          :inspect-index="inspectIndex"
-          @inspect="onChartInspect"
-        />
-        <p class="inspect-readout">
-          {{ t('evidence.chart.inspect', { year: formatFiscalYear(inspectYear, locale), value: inspectedDisplay }) }}
-        </p>
-        <ul
-          v-if="activeBreaks.length"
-          class="break-list"
-        >
-          <li
-            v-for="item in activeBreaks"
-            :key="item.id"
-          >
-            {{ t(`evidence.breaks.${item.id}`) }}
-          </li>
-        </ul>
-      </section>
-
-      <section
-        class="panel"
-        aria-labelledby="compare-heading"
-      >
-        <h2 id="compare-heading">
-          {{ t('evidence.compare.title') }}
-        </h2>
-        <div
-          v-if="comparison.valid"
-          class="compare-grid"
-        >
-          <article>
-            <h3>{{ formatFiscalYear(startYear, locale) }}</h3>
-            <p>{{ formatMeasuredValue(startObservation.value, mode, locale) }}</p>
-          </article>
-          <article>
-            <h3>{{ formatFiscalYear(endYear, locale) }}</h3>
-            <p>{{ formatMeasuredValue(endObservation.value, mode, locale) }}</p>
-          </article>
-          <article>
-            <h3>{{ t('evidence.compare.absolute') }}</h3>
-            <p>{{ formatChange(comparison.absoluteChange, mode, locale, comparisonKind) }}</p>
-          </article>
-          <article>
-            <h3>{{ comparisonRatio ? t('evidence.compare.points') : t('evidence.compare.percent') }}</h3>
-            <p>{{ comparisonRatio ? formatChange(comparison.percentagePointChange, mode, locale, 'percentage-point') : formatChange(comparison.percentChange, mode, locale, 'percent') }}</p>
-          </article>
-        </div>
         <p
-          v-else
+          v-if="periodError"
           class="period-error"
+          role="alert"
         >
           {{ t('evidence.controls.invalidPeriod') }}
         </p>
-        <p class="muted">
-          {{ t('evidence.compare.note') }}
-        </p>
         <p
-          v-if="comparison.valid && comparison.reason === 'signed-or-zero-observation'"
-          class="muted"
-          data-testid="signed-change-note"
+          v-if="proxyMode"
+          class="proxy-notice"
+          data-testid="proxy-notice"
         >
-          {{ t('evidence.compare.signedNote') }}
+          {{ t('evidence.proxyNotice') }}
         </p>
         <p
           v-if="selectedSeries.kind === 'stock'"
-          class="muted"
+          class="stock-notice"
         >
-          {{ t('evidence.compare.stockNote') }}
+          {{ t('evidence.stockNotice') }}
         </p>
-      </section>
-
-      <section
-        class="panel composition-grid"
-        aria-labelledby="composition-heading"
-      >
-        <h2 id="composition-heading">
-          {{ t('evidence.composition.title', { year: formatFiscalYear(inspectYear, locale) }) }}
-        </h2>
-        <div>
-          <h3>{{ t('evidence.composition.revenue') }}</h3>
-          <table>
-            <caption class="sr-only">
-              {{ t('evidence.composition.revenue') }}
-            </caption>
-            <thead>
-              <tr>
-                <th>{{ t('evidence.table.category') }}</th>
-                <th>{{ t('evidence.table.value') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in revenueComposition"
-                :key="row.id"
-              >
-                <td>{{ row.label }}</td>
-                <td>{{ row.display }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div>
-          <h3>{{ t('evidence.composition.spending') }}</h3>
-          <table>
-            <caption class="sr-only">
-              {{ t('evidence.composition.spending') }}
-            </caption>
-            <thead>
-              <tr>
-                <th>{{ t('evidence.table.category') }}</th>
-                <th>{{ t('evidence.table.value') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in spendingComposition"
-                :key="row.id"
-              >
-                <td>{{ row.label }}</td>
-                <td>{{ row.display }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">
-          {{ t('evidence.composition.note') }}
+        <p
+          v-if="modeUnavailableReason"
+          class="mode-notice"
+        >
+          {{ modeUnavailableReason }}
         </p>
-      </section>
 
-      <section
-        class="panel"
-        aria-labelledby="breakdown-heading"
-      >
-        <h2 id="breakdown-heading">
-          {{ t('evidence.breakdown.title') }}
-        </h2>
-        <ul class="breakdown-tree">
-          <EvidenceCategoryNode
-            v-for="node in breakdownRoots"
-            :key="node.id"
-            :node="node"
-            :expanded="expanded"
-            :label-for="seriesLabel"
-            :value-for="breakdownValue"
-            @toggle="toggleNode"
-          />
-        </ul>
-      </section>
-
-      <section
-        class="panel"
-        aria-labelledby="table-heading"
-      >
-        <div class="table-toolbar">
-          <h2 id="table-heading">
-            {{ t('evidence.table.title') }}
+        <section
+          class="panel"
+          aria-labelledby="trend-heading"
+        >
+          <h2 id="trend-heading">
+            {{ t('evidence.chart.title') }}
           </h2>
-          <button
-            type="button"
-            data-testid="csv-export"
-            @click="downloadCsv"
+          <EvidenceTrendChart
+            :labels="chartLabels"
+            :values="chartValues"
+            :label="seriesLabel(seriesId)"
+            :aria-label="t('evidence.chart.aria', { series: seriesLabel(seriesId) })"
+            :note="t('evidence.chart.note')"
+            :unit-label="t(`evidence.units.${mode}`)"
+            :inspect-index="inspectIndex"
+            @inspect="onChartInspect"
+          />
+          <p class="inspect-readout">
+            {{ t('evidence.chart.inspect', { year: formatFiscalYear(inspectYear, locale), value: inspectedDisplay }) }}
+          </p>
+          <ul
+            v-if="activeBreaks.length"
+            class="break-list"
           >
-            {{ t('evidence.table.export') }}
-          </button>
-        </div>
-        <div class="table-wrap">
-          <table data-testid="series-table">
-            <caption>
-              {{ t('evidence.table.caption', { series: seriesLabel(seriesId) }) }}
-            </caption>
-            <thead>
-              <tr>
-                <th>{{ t('evidence.table.year') }}</th>
-                <th>{{ t('evidence.table.value') }}</th>
-                <th>{{ t('evidence.table.nominal') }}</th>
-                <th>{{ t('evidence.table.status') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in tableRows"
-                :key="row.fiscalYearEnd"
-              >
-                <td>{{ formatFiscalYear(row.fiscalYearEnd, locale) }}</td>
-                <td>{{ formatMeasuredValue(row.value, mode, locale) }}</td>
-                <td>{{ formatMeasuredValue(row.nominalMillions, 'nominal', locale) }}</td>
-                <td>{{ row.value === null ? t('evidence.table.unavailable') : t('evidence.table.reported') }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+            <li
+              v-for="item in activeBreaks"
+              :key="item.id"
+            >
+              {{ t(`evidence.breaks.${item.id}`) }}
+            </li>
+          </ul>
+        </section>
 
-      <section
-        id="sources"
-        class="panel"
-        aria-labelledby="sources-heading"
-      >
-        <h2 id="sources-heading">
-          {{ t('evidence.sources.title') }}
-        </h2>
-        <dl
-          class="source-list"
-          data-testid="series-source"
+        <section
+          class="panel"
+          aria-labelledby="compare-heading"
         >
-          <div>
-            <dt>{{ t('evidence.sources.institution') }}</dt>
-            <dd>{{ selectedSource.institution }}</dd>
+          <h2 id="compare-heading">
+            {{ t('evidence.compare.title') }}
+          </h2>
+          <div
+            v-if="comparison.valid"
+            class="compare-grid"
+          >
+            <article>
+              <h3>{{ formatFiscalYear(startYear, locale) }}</h3>
+              <p>{{ formatMeasuredValue(startObservation.value, mode, locale) }}</p>
+            </article>
+            <article>
+              <h3>{{ formatFiscalYear(endYear, locale) }}</h3>
+              <p>{{ formatMeasuredValue(endObservation.value, mode, locale) }}</p>
+            </article>
+            <article>
+              <h3>{{ t('evidence.compare.absolute') }}</h3>
+              <p>{{ formatChange(comparison.absoluteChange, mode, locale, comparisonKind) }}</p>
+            </article>
+            <article>
+              <h3>{{ comparisonRatio ? t('evidence.compare.points') : t('evidence.compare.percent') }}</h3>
+              <p>{{ comparisonRatio ? formatChange(comparison.percentagePointChange, mode, locale, 'percentage-point') : formatChange(comparison.percentChange, mode, locale, 'percent') }}</p>
+            </article>
           </div>
+          <p
+            v-else
+            class="period-error"
+          >
+            {{ t('evidence.controls.invalidPeriod') }}
+          </p>
+          <p class="muted">
+            {{ t('evidence.compare.note') }}
+          </p>
+          <p
+            v-if="comparison.valid && comparison.reason === 'signed-or-zero-observation'"
+            class="muted"
+            data-testid="signed-change-note"
+          >
+            {{ t('evidence.compare.signedNote') }}
+          </p>
+          <p
+            v-if="selectedSeries.kind === 'stock'"
+            class="muted"
+          >
+            {{ t('evidence.compare.stockNote') }}
+          </p>
+        </section>
+
+        <section
+          class="panel composition-grid"
+          aria-labelledby="composition-heading"
+        >
+          <h2 id="composition-heading">
+            {{ t('evidence.composition.title', { year: formatFiscalYear(inspectYear, locale) }) }}
+          </h2>
           <div>
-            <dt>{{ t('evidence.sources.publication') }}</dt>
-            <dd>{{ selectedSource.publication }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('evidence.sources.tables') }}</dt>
-            <dd>{{ selectedSource.tables.join(', ') }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('evidence.sources.url') }}</dt>
-            <dd>
-              <ul class="source-url-list">
-                <li
-                  v-for="href in selectedSource.urls"
-                  :key="href"
+            <h3>{{ t('evidence.composition.revenue') }}</h3>
+            <table>
+              <caption class="sr-only">
+                {{ t('evidence.composition.revenue') }}
+              </caption>
+              <thead>
+                <tr>
+                  <th>{{ t('evidence.table.category') }}</th>
+                  <th>{{ t('evidence.table.value') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="row in revenueComposition"
+                  :key="row.id"
                 >
-                  <a
-                    :href="href"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ href }}</a>
-                </li>
-              </ul>
-            </dd>
+                  <td>{{ row.label }}</td>
+                  <td>{{ row.display }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <div>
-            <dt>{{ t('evidence.sources.vintage') }}</dt>
-            <dd>{{ selectedSource.vintage }}</dd>
+            <h3>{{ t('evidence.composition.spending') }}</h3>
+            <table>
+              <caption class="sr-only">
+                {{ t('evidence.composition.spending') }}
+              </caption>
+              <thead>
+                <tr>
+                  <th>{{ t('evidence.table.category') }}</th>
+                  <th>{{ t('evidence.table.value') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="row in spendingComposition"
+                  :key="row.id"
+                >
+                  <td>{{ row.label }}</td>
+                  <td>{{ row.display }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div>
-            <dt>{{ t('evidence.sources.statcan') }}</dt>
-            <dd>
-              <template v-if="selectedSource.statcanTables.length">
+          <p class="muted">
+            {{ t('evidence.composition.note') }}
+          </p>
+        </section>
+
+        <section
+          class="panel"
+          aria-labelledby="breakdown-heading"
+        >
+          <h2 id="breakdown-heading">
+            {{ t('evidence.breakdown.title') }}
+          </h2>
+          <ul class="breakdown-tree">
+            <EvidenceCategoryNode
+              v-for="node in breakdownRoots"
+              :key="node.id"
+              :node="node"
+              :expanded="expanded"
+              :label-for="seriesLabel"
+              :value-for="breakdownValue"
+              @toggle="toggleNode"
+            />
+          </ul>
+        </section>
+
+        <section
+          class="panel"
+          aria-labelledby="table-heading"
+        >
+          <div class="table-toolbar">
+            <h2 id="table-heading">
+              {{ t('evidence.table.title') }}
+            </h2>
+            <button
+              type="button"
+              data-testid="csv-export"
+              @click="downloadCsv"
+            >
+              {{ t('evidence.table.export') }}
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table data-testid="series-table">
+              <caption>
+                {{ t('evidence.table.caption', { series: seriesLabel(seriesId) }) }}
+              </caption>
+              <thead>
+                <tr>
+                  <th>{{ t('evidence.table.year') }}</th>
+                  <th>{{ t('evidence.table.value') }}</th>
+                  <th>{{ t('evidence.table.nominal') }}</th>
+                  <th>{{ t('evidence.table.status') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="row in tableRows"
+                  :key="row.fiscalYearEnd"
+                >
+                  <td>{{ formatFiscalYear(row.fiscalYearEnd, locale) }}</td>
+                  <td>{{ formatMeasuredValue(row.value, mode, locale) }}</td>
+                  <td>{{ formatMeasuredValue(row.nominalMillions, 'nominal', locale) }}</td>
+                  <td>{{ row.value === null ? t('evidence.table.unavailable') : t('evidence.table.reported') }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          id="sources"
+          class="panel"
+          aria-labelledby="sources-heading"
+        >
+          <h2 id="sources-heading">
+            {{ t('evidence.sources.title') }}
+          </h2>
+          <dl
+            class="source-list"
+            data-testid="series-source"
+          >
+            <div>
+              <dt>{{ t('evidence.sources.institution') }}</dt>
+              <dd>{{ selectedSource.institution }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.publication') }}</dt>
+              <dd>{{ selectedSource.publication }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.tables') }}</dt>
+              <dd>{{ selectedSource.tables.join(', ') }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.url') }}</dt>
+              <dd>
                 <ul class="source-url-list">
                   <li
-                    v-for="item in selectedSource.statcanTables"
-                    :key="item.table"
+                    v-for="href in selectedSource.urls"
+                    :key="href"
                   >
-                    {{ item.table }}
                     <a
-                      :href="item.url"
+                      :href="href"
                       target="_blank"
                       rel="noopener noreferrer"
-                    >{{ item.url }}</a>
+                    >{{ href }}</a>
                   </li>
                 </ul>
-              </template>
-              <template v-else>
-                {{ t('evidence.sources.statcanNone') }}
-              </template>
-            </dd>
-          </div>
-          <div>
-            <dt>{{ t('evidence.sources.valueOrigin') }}</dt>
-            <dd>{{ t(`evidence.sources.origin.${selectedSource.valueOrigin}`) }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('evidence.sources.verification') }}</dt>
-            <dd>{{ t('evidence.sources.verificationPending') }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('evidence.sources.units') }}</dt>
-            <dd>{{ t('evidence.sources.unitNote') }}</dd>
-          </div>
-        </dl>
-        <p data-testid="series-methodology">
-          {{ localizedMethodology }}
-        </p>
-        <ul class="source-links">
-          <li>
-            <a
-              href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t('evidence.sources.frtIndex') }}</a>
-          </li>
-          <li>
-            <a
-              href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t('evidence.sources.frt1') }}</a>
-          </li>
-          <li>
-            <a
-              href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t('evidence.sources.frt2') }}</a>
-          </li>
-          <li>
-            <a
-              href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t('evidence.sources.cpi') }}</a>
-          </li>
-        </ul>
-        <h3>{{ t('evidence.sources.methodology') }}</h3>
-        <p>{{ t('evidence.sources.publishedVsCalculated') }}</p>
-        <p>{{ t('evidence.sources.limitations') }}</p>
-        <p>{{ t('evidence.sources.populationSeparation') }}</p>
-        <p>{{ t('evidence.sources.macroArchitecture') }}</p>
-        <p>{{ t('evidence.sources.noCausation') }}</p>
-        <p>{{ t('evidence.sources.reserved') }}</p>
-      </section>
+              </dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.vintage') }}</dt>
+              <dd>{{ selectedSource.vintage }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.statcan') }}</dt>
+              <dd>
+                <template v-if="selectedSource.statcanTables.length">
+                  <ul class="source-url-list">
+                    <li
+                      v-for="item in selectedSource.statcanTables"
+                      :key="item.table"
+                    >
+                      {{ item.table }}
+                      <a
+                        :href="item.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >{{ item.url }}</a>
+                    </li>
+                  </ul>
+                </template>
+                <template v-else>
+                  {{ t('evidence.sources.statcanNone') }}
+                </template>
+              </dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.valueOrigin') }}</dt>
+              <dd>{{ t(`evidence.sources.origin.${selectedSource.valueOrigin}`) }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.verification') }}</dt>
+              <dd>{{ t('evidence.sources.verificationPending') }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('evidence.sources.units') }}</dt>
+              <dd>{{ t('evidence.sources.unitNote') }}</dd>
+            </div>
+          </dl>
+          <p data-testid="series-methodology">
+            {{ localizedMethodology }}
+          </p>
+          <ul class="source-links">
+            <li>
+              <a
+                href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ t('evidence.sources.frtIndex') }}</a>
+            </li>
+            <li>
+              <a
+                href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ t('evidence.sources.frt1') }}</a>
+            </li>
+            <li>
+              <a
+                href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ t('evidence.sources.frt2') }}</a>
+            </li>
+            <li>
+              <a
+                href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ t('evidence.sources.cpi') }}</a>
+            </li>
+          </ul>
+          <h3>{{ t('evidence.sources.methodology') }}</h3>
+          <p>{{ t('evidence.sources.publishedVsCalculated') }}</p>
+          <p>{{ t('evidence.sources.limitations') }}</p>
+          <p>{{ t('evidence.sources.populationSeparation') }}</p>
+          <p>{{ t('evidence.sources.macroArchitecture') }}</p>
+          <p>{{ t('evidence.sources.noCausation') }}</p>
+          <p>{{ t('evidence.sources.reserved') }}</p>
+        </section>
       </template>
     </main>
   </div>

@@ -20,7 +20,7 @@ test('archive lists all 60 proposals and keeps missing estimates unavailable', a
   await expect(page.getByText('60 indexed proposals')).toBeVisible();
   await expect(page.getByText('60 detailed financial costings')).toBeVisible();
   await expect(page.getByText('60 proposals shown')).toBeVisible();
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(20);
+  await expect(page.getByRole('table', { name: 'Indexed electoral proposals' }).locator('tbody tr')).toHaveCount(20);
   await expect(page.getByText('Page 1 of 3')).toBeVisible();
   await page.getByLabel('Keyword search').fill('EL-45-1048493-P');
   const pei = page.locator('.electoral-table tbody tr').filter({ hasText: 'PEI guaranteed income' }).first();
@@ -32,22 +32,23 @@ test('archive lists all 60 proposals and keeps missing estimates unavailable', a
 
 test('party, topic, status, financial and keyword filters work', async ({ page }) => {
   await openExplorer(page);
+  const archiveRows = page.getByRole('table', { name: 'Indexed electoral proposals' }).locator('tbody tr');
   await page.getByLabel('Political party').selectOption('Liberal');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(13);
+  await expect(archiveRows).toHaveCount(13);
   await page.getByLabel('Political party').selectOption('');
   await page.getByLabel('Policy topic').selectOption('defence');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await expect(archiveRows).toHaveCount(1);
   await page.getByLabel('Policy topic').selectOption('');
   await page.getByLabel('Implementation status').selectOption('legislativelyEnacted');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(2);
+  await expect(archiveRows).toHaveCount(2);
   await page.getByLabel('Implementation status').selectOption('');
   await page.getByLabel('Financial data').selectOption('pending');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(0);
+  await expect(archiveRows).toHaveCount(0);
   await page.getByLabel('Financial data').selectOption('available');
   await expect(page.getByText('60 proposals shown')).toBeVisible();
   await page.getByLabel('Financial data').selectOption('');
   await page.getByLabel('Keyword search').fill('defence');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await expect(archiveRows).toHaveCount(1);
 });
 
 test('completed analysis preserves published totals, rounding, cash and accrual', async ({ page }) => {
@@ -150,7 +151,7 @@ test('French interface and mobile layout remain usable', async ({ page }) => {
   await page.getByRole('button', { name: 'French' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Explorateur de données électorales' })).toBeVisible();
   await expect(page.getByText('60 propositions indexées')).toBeVisible();
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(20);
+  await expect(page.getByRole('table', { name: 'Propositions électorales indexées' }).locator('tbody tr')).toHaveCount(20);
   await expect(page.getByRole('button', { name: 'Page suivante' })).toBeVisible();
   await page.getByRole('tab', { name: 'Analyse de politique' }).click();
   await expect(page.getByLabel('Choisir une proposition')).toBeVisible();
@@ -160,14 +161,15 @@ test('French keyword search is accent-insensitive and keeps English and document
   await openExplorer(page);
   await page.getByRole('button', { name: 'French' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Explorateur de données électorales' })).toBeVisible();
+  const archiveRows = page.getByRole('table', { name: 'Propositions électorales indexées' }).locator('tbody tr');
   await page.getByLabel('Recherche par mot-clé').fill('ile-du-prince-edouard');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(2);
+  await expect(archiveRows).toHaveCount(2);
   await page.getByLabel('Recherche par mot-clé').fill('défense');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await expect(archiveRows).toHaveCount(1);
   await page.getByLabel('Recherche par mot-clé').fill('defence');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await expect(archiveRows).toHaveCount(1);
   await page.getByLabel('Recherche par mot-clé').fill('EL-45-1048889-P');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
+  await expect(archiveRows).toHaveCount(1);
 });
 
 test('analysis separates units, baseline, costing period and missing PDF links', async ({ page }) => {
