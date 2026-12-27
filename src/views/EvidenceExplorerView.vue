@@ -21,7 +21,7 @@
     </header>
 
     <main
-      v-if="!available"
+      v-if="!hubAvailable"
       class="evidence-unavailable"
     >
       <h1>{{ t('evidence.unavailable.title') }}</h1>
@@ -35,6 +35,47 @@
       v-else
       class="evidence-main"
     >
+      <nav
+        class="evidence-collections"
+        :aria-label="t('evidence.collections.label')"
+      >
+        <button
+          v-for="collection in collections"
+          :key="collection.id"
+          type="button"
+          class="collection-button"
+          :class="{ active: activeCollection === collection.id }"
+          :aria-pressed="activeCollection === collection.id"
+          :disabled="!collection.available"
+          @click="selectCollection(collection.id)"
+        >
+          {{ t(`evidence.collections.${collection.id}`) }}
+          <span v-if="!collection.available"> — {{ t('evidence.collections.unavailable') }}</span>
+        </button>
+      </nav>
+
+      <ElectoralEvidenceView
+        v-if="activeCollection === 'electoralCommitments'"
+        embedded
+      />
+
+      <section
+        v-else-if="activeCollection === 'publicOpinion'"
+        class="evidence-unavailable"
+      >
+        <h1>{{ t('evidence.collections.publicOpinion') }}</h1>
+        <p>{{ t('evidence.collections.publicOpinionUnavailable') }}</p>
+      </section>
+
+      <section
+        v-else-if="!available"
+        class="evidence-unavailable"
+      >
+        <h1>{{ t('evidence.unavailable.title') }}</h1>
+        <p>{{ t('evidence.unavailable.body') }}</p>
+      </section>
+
+      <template v-else>
       <p class="evidence-kicker">
         {{ t('evidence.kicker') }}
       </p>
@@ -516,15 +557,17 @@
         <p>{{ t('evidence.sources.noCausation') }}</p>
         <p>{{ t('evidence.sources.reserved') }}</p>
       </section>
+      </template>
     </main>
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import MainNavigation from '@/components/MainNavigation.vue';
 import { useI18n } from '@/i18n';
+import ElectoralEvidenceView from '@/views/ElectoralEvidenceView.vue';
 import EvidenceTrendChart from '@/domains/evidence/components/EvidenceTrendChart.vue';
 import EvidenceCategoryNode from '@/domains/evidence/components/EvidenceCategoryNode.vue';
 import {
@@ -540,9 +583,12 @@ import {
   breaksForSeries,
 } from '@/domains/evidence/catalog/seriesCatalog.js';
 import {
+  isElectoralCollectionAvailable,
   isEvidenceExplorerAvailable,
+  isEvidenceHubAvailable,
   isInflationModeAvailable,
   isPopulationModeAvailable,
+  isPublicOpinionCollectionAvailable,
   rememberResearchPreview,
 } from '@/domains/evidence/access.js';
 import { getSeriesObservation, getSeriesRows, getSeriesSource } from '@/domains/evidence/repository.js';
@@ -556,6 +602,7 @@ import {
 
 const { t, locale, currentLocale, setLocale, locales } = useI18n();
 const route = useRoute();
+const router = useRouter();
 
 const seriesId = ref('headline.revenue');
 const mode = ref('nominal');
@@ -572,6 +619,32 @@ onMounted(() => {
 });
 
 const available = computed(() => isEvidenceExplorerAvailable(route.query));
+const hubAvailable = computed(() => isEvidenceHubAvailable(route.query));
+const electoralAvailable = computed(() => isElectoralCollectionAvailable(route.query));
+const collections = computed(() => ([
+  { id: 'historicalFinances', available: available.value },
+  { id: 'electoralCommitments', available: electoralAvailable.value },
+  { id: 'publicOpinion', available: isPublicOpinionCollectionAvailable() },
+]));
+const activeCollection = computed(() => {
+  const requested = route.query.collection;
+  if (requested === 'electoralCommitments' && electoralAvailable.value) return 'electoralCommitments';
+  if (requested === 'publicOpinion') return 'publicOpinion';
+  if (available.value) return 'historicalFinances';
+  if (electoralAvailable.value) return 'electoralCommitments';
+  return 'historicalFinances';
+});
+
+function selectCollection(collectionId) {
+  const collection = collections.value.find((item) => item.id === collectionId);
+  if (!collection?.available) return;
+  router.replace({
+    query: {
+      ...route.query,
+      collection: collectionId === 'historicalFinances' ? undefined : collectionId,
+    },
+  });
+}
 const yearOptions = FISCAL_YEAR_ENDS;
 const selectedSeries = computed(() => SERIES_BY_ID[seriesId.value]);
 const periodError = computed(() => !isValidComparisonPeriod(startYear.value, endYear.value, FISCAL_YEAR_ENDS));
@@ -769,6 +842,31 @@ function downloadCsv() {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+.evidence-collections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.collection-button {
+  border: 1px solid #9aa5b1;
+  background: #f5f7fa;
+  color: #1f2933;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+.collection-button.active {
+  background: #1f2933;
+  color: #fff;
+}
+.collection-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.collection-button:focus {
+  outline: 3px solid #3e4c59;
+  outline-offset: 2px;
 }
 .language-switcher {
   display: flex;

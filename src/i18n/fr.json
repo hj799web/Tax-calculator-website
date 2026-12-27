@@ -93,7 +93,7 @@
       "home": "Accueil",
       "howItWorks": "Comment ça fonctionne",
       "simulator": "Essayer le simulateur budgétaire",
-      "evidence": "Explorateur historique",
+      "evidence": "Explorateur de données",
       "electoral": "Données électorales",
       "cra": "ARC"
     },
@@ -3138,6 +3138,18 @@
       }
     },
     "resultsCount": "{count} propositions affichées",
+    "pagination": {
+      "label": "Pages de l’archive des propositions",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "status": "Page {page} de {pages}"
+    },
+    "cells": {
+      "reported": "Valeur déclarée",
+      "sourceBlank": "Case vide dans la source",
+      "sourceDash": "Tiret imprimé",
+      "unavailable": "Observation non disponible"
+    },
     "exportCsv": "Exporter le CSV filtré",
     "archiveCaption": "Propositions électorales indexées",
     "columns": {
@@ -3159,8 +3171,10 @@
     "frenchSourceNote": "Les libellés et résumés français sont des traductions d’interface de paraphrases de recherche. Les titres officiels français du DPB et le texte officiel des évaluations n’ont pas été transcrits.",
     "extraction": {
       "pdfTextAndScreenshot": "Texte du PDF et capture de la première page vérifiés",
+      "officialPdfTextAndScreenshot": "Texte du PDF officiel et capture de la première page vérifiés",
       "pdfTextScreenshotFailed": "Texte du PDF vérifié; la récupération de la capture de la première page a échoué",
       "pdfTextScreenshotUnavailable": "Texte du PDF vérifié; capture d’écran non disponible",
+      "officialPdfTextScreenshotUnavailable": "Texte du PDF officiel vérifié; capture d’écran non disponible",
       "pdfTableAndScreenshot": "Texte du tableau PDF et capture d’écran vérifiés",
       "extractionPending": "Extraction financière en attente"
     },
@@ -3168,7 +3182,9 @@
       "indexSearchIdentified": "Repéré dans l’index ou par recherche; la page individuelle doit encore être vérifiée avant publication",
       "pdfTitleMatched": "Titre, date et identifiant du PDF concordants; parti tiré de l’index officiel",
       "officialIndexChecked": "Lien de l’index officiel et page de destination vérifiés",
-      "officialIndexUnavailable": "Cible du lien de l’index officiel; récupération de la page non disponible à la première tentative"
+      "officialIndexUnavailable": "Cible du lien de l’index officiel; récupération de la page non disponible à la première tentative",
+      "officialPageAndPdfChecked": "Page officielle du DPB et identité du document PDF vérifiées",
+      "officialPartyLandingChecked": "Page d’accueil officielle du parti, identité du PDF et date de publication vérifiées"
     },
     "analysis": {
       "select": "Choisir une proposition"
@@ -3196,9 +3212,11 @@
       "publishedTotal": "Incidence budgétaire cumulative publiée",
       "rounding": "Écart d’arrondi publié : {value} millions de dollars canadiens. Le total publié n’est pas recalculé à partir des chiffres annuels.",
       "roundingNone": "Le total publié correspond à la somme des estimations annuelles.",
+      "roundingIncomplete": "La série annuelle est incomplète. Le total publié est conservé et n’est pas recalculé à partir des cases annuelles déclarées.",
       "cashAlternative": "Estimations en comptabilité de caisse",
       "cashNote": "Les estimations de caisse sont présentées séparément des estimations d’exercice et ne sont pas combinées.",
       "components": "Évaluations des composantes et effets d’interaction",
+      "componentTable": "Estimations annuelles pour {name}",
       "pdf": "PDF original de l’évaluation",
       "extraction": "État d’extraction et de vérification",
       "visual": "Vérification visuelle terminée",
@@ -3238,6 +3256,7 @@
       "partialCosting": "Une seule proposition choisie a des données financières. L’autre colonne demeure non disponible et les estimations ne sont pas traitées comme une comparaison complète.",
       "basisDiffers": "Les propositions choisies n’ont pas la même base comptable consignée. Les estimations ne sont pas traitées comme directement comparables.",
       "cashNotCompared": "La comparaison utilise les estimations publiées principales. Les estimations de caisse présentées séparément ne sont pas combinées aux estimations d’exercice.",
+      "methodDiffers": "Les propositions choisies n’ont pas la même méthodologie d’estimation consignée. Les estimations ne sont pas traitées comme directement comparables.",
       "pairs": {
         "pit-reductions": "Réductions d’impôt sur le revenu libérale et conservatrice",
         "housing-gst": "Remboursements de TPS sur le logement libéral et conservateur",
@@ -3294,7 +3313,19 @@
       "digitalServicesTax": "Taxe sur les services numériques",
       "governmentFinancing": "Financement gouvernemental",
       "labour": "Travail",
-      "unclassified": "Non classé"
+      "unclassified": "Non classé",
+      "businessFinancing": "Financement des entreprises",
+      "businessInvestment": "Investissement des entreprises",
+      "caregiverTaxCredit": "Crédit d’impôt pour aidants naturels",
+      "climate": "Climat",
+      "exciseTax": "Taxe d’accise",
+      "housingSupply": "Offre de logements",
+      "publicDebt": "Dette publique",
+      "researchInnovation": "Recherche et innovation",
+      "seniors": "Aînés",
+      "skillsTraining": "Formation professionnelle",
+      "taxCompliance": "Observation fiscale",
+      "transport": "Transport"
     }
   },
   "evidence": {
@@ -3306,6 +3337,14 @@
       "title": "Explorateur historique non publié",
       "body": "L’explorateur de données historiques reste derrière un indicateur de publication désactivé par défaut jusqu’à l’examen indépendant des sources.",
       "back": "Retour au calculateur"
+    },
+    "collections": {
+      "label": "Collections de données",
+      "historicalFinances": "Finances fédérales historiques",
+      "electoralCommitments": "Engagements électoraux",
+      "publicOpinion": "Recherche sur l’opinion publique",
+      "unavailable": "Non disponible",
+      "publicOpinionUnavailable": "La recherche sur l’opinion publique n’est pas importée. Cette collection demeure non disponible."
     },
     "headline": {
       "aria": "Indicateurs principaux",

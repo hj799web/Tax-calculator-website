@@ -1,3 +1,4 @@
+import { annualStatuses } from '../fiscal/annualCells.js'
 import { publishedFiveYearImpact, toDisplayAmount } from '../fiscal/signConvention.js'
 
 function csvCell(value) {
@@ -45,8 +46,10 @@ export function buildElectoralCsv(records, {
     ...period.map((year) => `year${year}`),
     'publishedTotal',
     'roundingDifference',
+    ...period.map((year) => `year${year}Status`),
     ...period.map((year) => `cashYear${year}`),
     'cashPublishedTotal',
+    ...period.map((year) => `cashYear${year}Status`),
     'implementationStatus',
     'implementationSourceUrl',
     'extractionStatus',
@@ -57,10 +60,14 @@ export function buildElectoralCsv(records, {
   const rows = records.map((record) => {
     const costing = record.costing
     const annual = costing ? displayAnnual(costing.annual, period, convention) : period.map(() => null)
+    const annualStatus = costing ? annualStatuses(costing, period.length) : period.map(() => 'unavailable')
     const published = costing ? toDisplayAmount(publishedFiveYearImpact(costing), convention) : null
-    const rounding = costing ? toDisplayAmount(costing.roundingDifference, convention) : ''
+    const rounding = costing && typeof costing.roundingDifference === 'number'
+      ? toDisplayAmount(costing.roundingDifference, convention)
+      : ''
     const cash = costing?.alternativeBasis
     const cashAnnual = cash ? displayAnnual(cash.annual, period, convention) : period.map(() => null)
+    const cashStatus = cash ? annualStatuses(cash, period.length) : period.map(() => 'unavailable')
     const cashTotal = cash ? toDisplayAmount(cash.total, convention) : null
     return [
       electionYear ?? record.electionYear ?? '',
@@ -79,8 +86,10 @@ export function buildElectoralCsv(records, {
       ...annual,
       published,
       rounding,
+      ...annualStatus,
       ...cashAnnual,
       cashTotal,
+      ...cashStatus,
       record.implementationStatusUi,
       record.implementationEvidence?.sourceUrl || '',
       costing?.status || 'financial extraction pending',

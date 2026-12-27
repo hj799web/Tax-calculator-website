@@ -2493,6 +2493,18 @@
       }
     },
     "resultsCount": "{count} proposals shown",
+    "pagination": {
+      "label": "Proposal archive pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "status": "Page {page} of {pages}"
+    },
+    "cells": {
+      "reported": "Reported value",
+      "sourceBlank": "Source blank",
+      "sourceDash": "Printed dash",
+      "unavailable": "Unavailable observation"
+    },
     "exportCsv": "Export filtered CSV",
     "archiveCaption": "Indexed electoral proposals",
     "columns": {
@@ -2514,8 +2526,10 @@
     "frenchSourceNote": "French labels and summaries are interface translations of research paraphrases. Official French PBO titles and costing text were not transcribed.",
     "extraction": {
       "pdfTextAndScreenshot": "PDF text and page-one screenshot checked",
+      "officialPdfTextAndScreenshot": "Official PDF text and page-one screenshot checked",
       "pdfTextScreenshotFailed": "PDF text checked; page-one screenshot retrieval failed",
       "pdfTextScreenshotUnavailable": "PDF text checked; screenshot unavailable",
+      "officialPdfTextScreenshotUnavailable": "Official PDF text checked; screenshot unavailable",
       "pdfTableAndScreenshot": "PDF table text and screenshot checked",
       "extractionPending": "Financial extraction pending"
     },
@@ -2523,7 +2537,9 @@
       "indexSearchIdentified": "Index or search identified; individual page still requires verification before release",
       "pdfTitleMatched": "PDF title, date and document ID matched; party from the official index",
       "officialIndexChecked": "Official index link and destination page checked",
-      "officialIndexUnavailable": "Official index link target; page retrieval unavailable at first attempt"
+      "officialIndexUnavailable": "Official index link target; page retrieval unavailable at first attempt",
+      "officialPageAndPdfChecked": "Official PBO page and PDF document identity checked",
+      "officialPartyLandingChecked": "Official party landing page, PDF identity and publication date checked"
     },
     "analysis": {
       "select": "Select a proposal"
@@ -2551,9 +2567,11 @@
       "publishedTotal": "Published cumulative fiscal impact",
       "rounding": "Published rounding difference: {value} CAD millions. The published total is not recalculated from annual figures.",
       "roundingNone": "Published total matches the sum of annual estimates.",
+      "roundingIncomplete": "The annual series is incomplete. The published total is preserved and is not recalculated from the reported annual cells.",
       "cashAlternative": "Cash accounting estimates",
       "cashNote": "Cash estimates are reported separately from accrual estimates and are not combined.",
       "components": "Component costings and interaction effects",
+      "componentTable": "Annual estimates for {name}",
       "pdf": "Original costing PDF",
       "extraction": "Extraction and verification status",
       "visual": "Visual check completed",
@@ -2593,6 +2611,7 @@
       "partialCosting": "Only one selected proposal has financial data. The other column remains unavailable and the estimates are not treated as a complete comparison.",
       "basisDiffers": "The selected proposals do not share a recorded accounting basis. The estimates are not treated as directly comparable.",
       "cashNotCompared": "Comparison uses the primary published estimates. Separately reported cash estimates are not mixed with accrual estimates.",
+      "methodDiffers": "The selected proposals do not share a recorded estimation methodology. The estimates are not treated as directly comparable.",
       "pairs": {
         "pit-reductions": "Liberal and Conservative income tax reductions",
         "housing-gst": "Liberal and Conservative housing GST rebates",
@@ -2649,7 +2668,19 @@
       "digitalServicesTax": "Digital services tax",
       "governmentFinancing": "Government financing",
       "labour": "Labour",
-      "unclassified": "Unclassified"
+      "unclassified": "Unclassified",
+      "businessFinancing": "Business financing",
+      "businessInvestment": "Business investment",
+      "caregiverTaxCredit": "Caregiver tax credit",
+      "climate": "Climate",
+      "exciseTax": "Excise tax",
+      "housingSupply": "Housing supply",
+      "publicDebt": "Public debt",
+      "researchInnovation": "Research and innovation",
+      "seniors": "Seniors",
+      "skillsTraining": "Skills training",
+      "taxCompliance": "Tax compliance",
+      "transport": "Transport"
     }
   },
   "evidence": {
@@ -2661,6 +2692,14 @@
       "title": "Historical explorer not released",
       "body": "The historical Evidence Explorer remains behind a disabled-by-default release flag until independent source review is approved.",
       "back": "Back to the calculator"
+    },
+    "collections": {
+      "label": "Evidence collections",
+      "historicalFinances": "Historical federal finances",
+      "electoralCommitments": "Electoral commitments",
+      "publicOpinion": "Public opinion research",
+      "unavailable": "Unavailable",
+      "publicOpinionUnavailable": "Public opinion research is not imported. This collection remains unavailable."
     },
     "headline": {
       "aria": "Headline indicators",

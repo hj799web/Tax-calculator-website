@@ -48,7 +48,7 @@
             v-for="item in visibleSeries"
             :key="`${item.id}-${year}`"
           >
-            {{ formatCell(item.values[index]) }}
+            {{ formatCell(item.values[index], item.statuses && item.statuses[index]) }}
           </td>
         </tr>
       </tbody>
@@ -81,6 +81,8 @@ const props = defineProps({
   tableCaption: { type: String, required: true },
   yearLabel: { type: String, required: true },
   unavailableLabel: { type: String, required: true },
+  sourceBlankLabel: { type: String, default: '' },
+  sourceDashLabel: { type: String, default: '' },
   locale: { type: String, default: 'en' },
   yAxisLabel: { type: String, required: true },
 })
@@ -127,9 +129,12 @@ const chartOptions = computed(() => {
   }
 })
 
-function formatCell(value) {
+function formatCell(value, status) {
   const formatted = formatSignedMillions(value, props.locale)
-  return formatted ?? props.unavailableLabel
+  if (formatted != null) return formatted
+  if (status === 'source_blank' && props.sourceBlankLabel) return props.sourceBlankLabel
+  if (status === 'source_dash' && props.sourceDashLabel) return props.sourceDashLabel
+  return props.unavailableLabel
 }
 </script>
 

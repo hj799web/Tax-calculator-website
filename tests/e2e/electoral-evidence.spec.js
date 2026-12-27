@@ -18,12 +18,15 @@ test('electoral explorer stays hidden when the feature flag is off', async ({ pa
 test('archive lists all 60 proposals and keeps missing estimates unavailable', async ({ page }) => {
   await openExplorer(page);
   await expect(page.getByText('60 indexed proposals')).toBeVisible();
-  await expect(page.getByText('25 detailed financial costings')).toBeVisible();
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(60);
-  const pending = page.locator('.electoral-table tbody tr').filter({ hasText: 'PEI guaranteed income' }).first();
-  await expect(pending).toContainText('Financial estimate unavailable');
-  await expect(pending).toContainText('Unavailable');
-  await expect(pending).not.toContainText('+0');
+  await expect(page.getByText('60 detailed financial costings')).toBeVisible();
+  await expect(page.getByText('60 proposals shown')).toBeVisible();
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(20);
+  await expect(page.getByText('Page 1 of 3')).toBeVisible();
+  await page.getByLabel('Keyword search').fill('EL-45-1048493-P');
+  const pei = page.locator('.electoral-table tbody tr').filter({ hasText: 'PEI guaranteed income' }).first();
+  await expect(pei).toContainText('+1,119');
+  await expect(pei).not.toContainText('Financial estimate unavailable');
+  await expect(pei).not.toContainText('+0');
   await expect(page.getByRole('link', { name: 'EL-45-1048493-P' })).toHaveAttribute('href', /pbo-dpb\.ca/);
 });
 
@@ -39,7 +42,9 @@ test('party, topic, status, financial and keyword filters work', async ({ page }
   await expect(page.locator('.electoral-table tbody tr')).toHaveCount(2);
   await page.getByLabel('Implementation status').selectOption('');
   await page.getByLabel('Financial data').selectOption('pending');
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(35);
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(0);
+  await page.getByLabel('Financial data').selectOption('available');
+  await expect(page.getByText('60 proposals shown')).toBeVisible();
   await page.getByLabel('Financial data').selectOption('');
   await page.getByLabel('Keyword search').fill('defence');
   await expect(page.locator('.electoral-table tbody tr')).toHaveCount(1);
@@ -54,6 +59,8 @@ test('completed analysis preserves published totals, rounding, cash and accrual'
   await expect(page.locator('.electoral-analysis')).toContainText('-208');
   await expect(page.locator('.electoral-analysis')).toContainText('Published rounding difference');
   await expect(page.getByRole('table', { name: 'Annual fiscal impact table' })).toBeVisible();
+  await page.locator('.electoral-component summary').first().click();
+  await expect(page.getByRole('table', { name: /Annual estimates for/ })).toBeVisible();
 
   await page.getByLabel('Select a proposal').selectOption('EL-45-1048889-P');
   await expect(page.locator('.electoral-analysis')).toContainText('Accrual');
@@ -66,10 +73,10 @@ test('completed analysis preserves published totals, rounding, cash and accrual'
   await expect(page.locator('.electoral-cash')).toContainText('-46,400');
 });
 
-test('each of the 25 detailed costings opens with a published total', async ({ page }) => {
-  const catalog = require('../../src/domains/electoral/data/pbo-2025-catalog-expanded.json');
+test('each of the 60 detailed costings opens with a published total', async ({ page }) => {
+  const catalog = require('../../src/domains/electoral/data/pbo-2025-catalog-complete-research.json');
   const costed = catalog.records.filter((record) => record.costing);
-  expect(costed).toHaveLength(25);
+  expect(costed).toHaveLength(60);
   await openExplorer(page);
   await page.getByRole('tab', { name: 'Policy analysis' }).click();
   for (const record of costed) {
@@ -80,13 +87,18 @@ test('each of the 25 detailed costings opens with a published total', async ({ p
   }
 });
 
-test('incomplete analysis identifies unavailable information', async ({ page }) => {
+test('incomplete annual cells stay blank or dashed and are not shown as zero', async ({ page }) => {
   await openExplorer(page);
   await page.getByRole('tab', { name: 'Policy analysis' }).click();
-  await page.getByLabel('Select a proposal').selectOption('EL-45-1048493-P');
-  await expect(page.getByRole('heading', { name: 'Incomplete record' })).toBeVisible();
-  await expect(page.getByText('Annual fiscal impact: unavailable')).toBeVisible();
-  await expect(page.getByText('Implementation status has not yet been researched.')).toBeVisible();
+  await page.getByLabel('Select a proposal').selectOption('EL-45-1027837-P');
+  await expect(page.locator('.electoral-analysis')).toContainText('-8,696');
+  await expect(page.getByRole('table', { name: 'Annual fiscal impact table' })).toContainText('Source blank');
+  await expect(page.getByRole('table', { name: 'Annual fiscal impact table' })).not.toContainText('+0');
+  await expect(page.locator('.electoral-analysis')).toContainText('The annual series is incomplete');
+
+  await page.getByLabel('Select a proposal').selectOption('EL-45-1022744-P');
+  await expect(page.getByRole('table', { name: 'Annual fiscal impact table' })).toContainText('Printed dash');
+  await expect(page.locator('.electoral-analysis')).toContainText('-1,019');
 });
 
 test('documented outcomes keep source evidence and do not claim fiscal realization', async ({ page }) => {
@@ -127,6 +139,7 @@ test('CSV export includes filtered records, units and sign convention', async ({
   const text = require('node:fs').readFileSync(path, 'utf8');
   expect(text).toContain('signConvention');
   expect(text).toContain('nominal CAD millions');
+  expect(text).toContain('year2026Status');
   expect(text).toContain('EL-45-1049828-P');
   expect(text.split('\n').filter(Boolean)).toHaveLength(4);
 });
@@ -137,7 +150,8 @@ test('French interface and mobile layout remain usable', async ({ page }) => {
   await page.getByRole('button', { name: 'French' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Explorateur de données électorales' })).toBeVisible();
   await expect(page.getByText('60 propositions indexées')).toBeVisible();
-  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(60);
+  await expect(page.locator('.electoral-table tbody tr')).toHaveCount(20);
+  await expect(page.getByRole('button', { name: 'Page suivante' })).toBeVisible();
   await page.getByRole('tab', { name: 'Analyse de politique' }).click();
   await expect(page.getByLabel('Choisir une proposition')).toBeVisible();
 });
@@ -177,25 +191,20 @@ test('analysis separates units, baseline, costing period and missing PDF links',
   await expect(page.locator('.electoral-analysis')).toContainText('Scénario de référence original de la PCE 2025');
 });
 
-test('comparison handles self-selection, missing costings and accounting basis', async ({ page }) => {
+test('comparison handles self-selection, missing annual cells and accounting basis', async ({ page }) => {
   await openExplorer(page);
   await page.getByRole('tab', { name: 'Side-by-side comparison' }).click();
   await page.getByLabel('First proposal').selectOption('EL-45-1048493-P');
   await page.getByLabel('Second proposal').selectOption('EL-45-1048493-P');
   await expect(page.getByText('The same proposal is selected on both sides.')).toBeVisible();
-  await expect(page.getByText('Neither selected proposal has financial data.')).toBeVisible();
   await expect(page.locator('.electoral-compare-card')).toHaveCount(2);
-  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toHaveCount(0);
-
-  await page.getByLabel('Second proposal').selectOption('EL-45-1027837-P');
-  await expect(page.getByText('Neither selected proposal has financial data.')).toBeVisible();
-
-  await page.getByLabel('Second proposal').selectOption('EL-45-1048889-P');
-  await expect(page.getByText('Only one selected proposal has financial data.')).toBeVisible();
-  await expect(page.locator('.electoral-compare-card').nth(0)).toContainText('Unavailable');
-  await expect(page.locator('.electoral-compare-card').nth(1)).toContainText('Accrual');
   await expect(page.getByRole('table', { name: 'Annual comparison table' })).toBeVisible();
-  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toContainText('Unavailable');
+
+  await page.getByLabel('First proposal').selectOption('EL-45-1027837-P');
+  await page.getByLabel('Second proposal').selectOption('EL-45-1022744-P');
+  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toContainText('Source blank');
+  await expect(page.getByRole('table', { name: 'Annual comparison table' })).toContainText('Printed dash');
+  await expect(page.getByText('do not share a recorded estimation methodology')).toBeVisible();
 
   await page.getByRole('button', { name: 'Liberal and Conservative income tax reductions' }).click();
   await expect(page.locator('.electoral-compare-card').nth(0)).toContainText('Accounting basis');
@@ -230,6 +239,17 @@ test('CSV budgetary-impact export keeps rounding identity', async ({ page }) => 
   expect(rounding).toBe(-1);
 });
 
+test('keyboard navigation reaches archive controls and pagination', async ({ page }) => {
+  await openExplorer(page);
+  await page.getByLabel('Keyword search').focus();
+  await expect(page.getByLabel('Keyword search')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.getByRole('button', { name: 'Next page' }).focus();
+  await expect(page.getByRole('button', { name: 'Next page' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Page 2 of 3')).toBeVisible();
+});
+
 test('explorer does not change calculator or simulator storage', async ({ page }) => {
   await page.goto('/#/simulator', { waitUntil: 'domcontentloaded' });
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
@@ -247,4 +267,12 @@ test('explorer does not change calculator or simulator storage', async ({ page }
   const beforeParsed = JSON.parse(before);
   delete beforeParsed.locale;
   expect(after['budget-simulator-state'] || null).toBe(beforeParsed['budget-simulator-state'] || null);
+});
+
+test('evidence hub can open the electoral collection in research preview', async ({ page }) => {
+  await page.goto('/#/evidence?preview=research', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Historical Evidence Explorer' })).toBeVisible();
+  await page.getByRole('button', { name: 'Electoral commitments' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Electoral Evidence Explorer' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Public opinion research/ })).toBeDisabled();
 });

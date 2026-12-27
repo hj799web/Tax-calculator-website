@@ -1,4 +1,5 @@
 import { classifyProposal } from '../classification/policyTopics.js'
+import { annualSeriesComplete, isReportedAmount, reportedAnnualSum } from '../fiscal/annualCells.js'
 import { validateImplementationRecord } from '../status/implementationStatus.js'
 
 export function sourceIdPattern(electionNumber) {
@@ -20,9 +21,31 @@ function createChecker() {
   }
 }
 
+function annualCellValid(value, status) {
+  if (status === 'reported' || status == null) return isReportedAmount(value) && (status == null || status === 'reported')
+  if (status === 'source_blank' || status === 'source_dash' || status === 'unavailable') return value === null
+  return false
+}
+
+function validateAnnualSeries(checker, series, years, label) {
+  const annual = series?.annual
+  const statuses = series?.annualCellStatus
+  checker.pass(Array.isArray(annual) && annual.length === years.length, `annual length ${label}`)
+  if (!Array.isArray(annual) || annual.length !== years.length) return false
+
+  if (statuses != null) {
+    checker.pass(Array.isArray(statuses) && statuses.length === years.length, `annual status length ${label}`)
+  }
+
+  const cellsOk = annual.every((value, index) => annualCellValid(value, statuses ? statuses[index] : (isReportedAmount(value) ? 'reported' : null)))
+  checker.pass(cellsOk, `annual ${label}`)
+  return cellsOk
+}
+
 /**
  * Generic catalog schema. Costing length, source-ID form and election identity
  * come from the dataset metadata rather than a single election's constants.
+ * Missing annual cells stay null and keep their source status.
  */
 export function validateCatalogSchema(catalog) {
   const checker = createChecker()
@@ -48,45 +71,52 @@ export function validateCatalogSchema(catalog) {
     if (!record.costing) return
 
     const costing = record.costing
-    checker.pass(
-      Array.isArray(costing.annual)
-        && costing.annual.length === years.length
-        && costing.annual.every(Number.isSafeInteger),
-      `annual ${record.sourceId}`,
-    )
+    const annualOk = validateAnnualSeries(checker, costing, years, record.sourceId)
     checker.pass(Number.isSafeInteger(costing.total), `total ${record.sourceId}`)
-    if (Array.isArray(costing.annual) && costing.annual.every(Number.isSafeInteger) && Number.isSafeInteger(costing.total)) {
-      const sum = costing.annual.reduce((total, value) => total + value, 0)
-      checker.pass(costing.roundingDifference === costing.total - sum && Math.abs(costing.roundingDifference) <= 3, `rounding ${record.sourceId}`)
+    if (annualOk && Number.isSafeInteger(costing.total)) {
+      if (annualSeriesComplete(costing.annual)) {
+        const sum = costing.annual.reduce((total, value) => total + value, 0)
+        checker.pass(costing.roundingDifference === costing.total - sum && Math.abs(costing.roundingDifference) <= 3, `rounding ${record.sourceId}`)
+      } else {
+        checker.pass(costing.roundingDifference == null, `incomplete rounding ${record.sourceId}`)
+        const reportedSum = reportedAnnualSum(costing.annual)
+        if (costing.reportedCellsSumDifference != null && reportedSum != null) {
+          checker.pass(
+            costing.reportedCellsSumDifference === costing.total - reportedSum,
+            `reported sum difference ${record.sourceId}`,
+          )
+        }
+      }
     }
     checker.pass([costing.policy, costing.method, costing.uncertainty].every((text) => typeof text === 'string' && text.length > 0), `method ${record.sourceId}`)
     if (costing.alternativeBasis) {
       const alt = costing.alternativeBasis
-      checker.pass(
-        alt.basis === 'cash'
-          && Array.isArray(alt.annual)
-          && alt.annual.length === years.length
-          && alt.annual.reduce((total, value) => total + value, 0) === alt.total,
-        `cash ${record.sourceId}`,
-      )
+      const altOk = validateAnnualSeries(checker, alt, years, `cash ${record.sourceId}`)
+      checker.pass(alt.basis === 'cash' && Number.isSafeInteger(alt.total), `cash basis ${record.sourceId}`)
+      if (altOk && annualSeriesComplete(alt.annual)) {
+        checker.pass(alt.annual.reduce((total, value) => total + value, 0) === alt.total, `cash ${record.sourceId}`)
+      }
     }
     if (costing.components) {
-      costing.components.forEach((part) => {
-        checker.pass(
-          Array.isArray(part.annual)
-            && part.annual.length === years.length
-            && part.annual.every(Number.isSafeInteger)
-            && Math.abs(part.total - part.annual.reduce((total, value) => total + value, 0)) <= 3,
-          `component ${record.sourceId}`,
-        )
+      costing.components.forEach((part, partIndex) => {
+        const partOk = validateAnnualSeries(checker, part, years, `component ${record.sourceId} ${partIndex}`)
+        checker.pass(Number.isSafeInteger(part.total), `component total ${record.sourceId}`)
+        if (partOk && annualSeriesComplete(part.annual)) {
+          checker.pass(Math.abs(part.total - part.annual.reduce((total, value) => total + value, 0)) <= 3, `component ${record.sourceId}`)
+        }
       })
       for (let year = 0; year < years.length; year += 1) {
+        const parent = costing.annual[year]
+        const parts = costing.components.map((part) => part.annual[year])
+        if (!isReportedAmount(parent) || parts.some((value) => !isReportedAmount(value))) continue
         checker.pass(
-          Math.abs(costing.annual[year] - costing.components.reduce((total, part) => total + part.annual[year], 0)) <= 1,
+          Math.abs(parent - parts.reduce((total, value) => total + value, 0)) <= 1,
           `component year ${record.sourceId}`,
         )
       }
-      checker.pass(Math.abs(costing.total - costing.components.reduce((total, part) => total + part.total, 0)) <= 1, `component total ${record.sourceId}`)
+      if (costing.components.every((part) => Number.isSafeInteger(part.total))) {
+        checker.pass(Math.abs(costing.total - costing.components.reduce((total, part) => total + part.total, 0)) <= 1, `component total ${record.sourceId}`)
+      }
     }
     const classification = classifyProposal(record)
     checker.pass(Boolean(classification.topic), `topic ${record.sourceId}`)
@@ -101,15 +131,29 @@ export function validateCatalogSchema(catalog) {
 
 export function coverageFromCatalog(catalog) {
   const records = catalog?.records || []
+  const annualCells = records.reduce((count, record) => count + (record.costing?.annual?.length || 0), 0)
+  const statuses = records.flatMap((record) => record.costing?.annualCellStatus || [])
   return {
     indexed: records.length,
     costed: records.filter((record) => record.costing).length,
     pending: records.filter((record) => !record.costing).length,
     visual: records.filter((record) => record.costing?.visual === true).length,
     outcomes: records.filter((record) => record.implementationStatus !== 'unknown').length,
-    annualCount: records.reduce((count, record) => count + (record.costing?.annual?.length || 0), 0),
+    annualCount: annualCells,
     sourceIds: records.filter((record) => record.sourceId).length,
+    sourceBlankCells: statuses.filter((status) => status === 'source_blank').length,
+    sourceDashCells: statuses.filter((status) => status === 'source_dash').length,
+    reportedZeroCells: records.reduce((count, record) => (
+      count + (record.costing?.annual || []).filter((value) => value === 0).length
+    ), 0),
   }
+}
+
+function reviewValue(catalog, keys) {
+  for (const key of keys) {
+    if (catalog?.review?.[key] != null) return catalog.review[key]
+  }
+  return undefined
 }
 
 /**
@@ -120,12 +164,20 @@ export function validateElectionDataset(catalog, expectations = {}) {
   const checker = createChecker()
   const coverage = coverageFromCatalog(catalog)
   const expected = {
-    indexed: expectations.indexed ?? catalog?.review?.indexed,
-    withCosting: expectations.withCosting ?? catalog?.review?.withCosting,
-    withVisualCostCheck: expectations.withVisualCostCheck ?? catalog?.review?.withVisualCostCheck,
-    withImplementationEvidence: expectations.withImplementationEvidence ?? catalog?.review?.withImplementationEvidence,
+    indexed: expectations.indexed ?? reviewValue(catalog, ['indexed', 'records']),
+    withCosting: expectations.withCosting ?? reviewValue(catalog, ['withCosting']) ?? (
+      reviewValue(catalog, ['indexed', 'records']) != null && catalog?.records?.every((record) => record.costing)
+        ? catalog.records.length
+        : undefined
+    ),
+    withVisualCostCheck: expectations.withVisualCostCheck ?? reviewValue(catalog, ['withVisualCostCheck']),
+    withImplementationEvidence: expectations.withImplementationEvidence ?? reviewValue(catalog, ['withImplementationEvidence']),
     election: expectations.election ?? catalog?.election,
     years: expectations.years ?? catalog?.years,
+    annualCells: expectations.annualCells ?? catalog?.review?.checks?.annualCells,
+    sourceBlankCells: expectations.sourceBlankCells ?? catalog?.review?.sourceBlankCells,
+    sourceDashCells: expectations.sourceDashCells ?? catalog?.review?.sourceDashCells,
+    reportedZeroCells: expectations.reportedZeroCells ?? catalog?.review?.reportedZeroCells,
   }
 
   if (expected.indexed != null) checker.pass(coverage.indexed === expected.indexed, `expected ${expected.indexed} indexed proposals`)
@@ -140,6 +192,16 @@ export function validateElectionDataset(catalog, expectations = {}) {
   }
   if (expected.withCosting != null && Array.isArray(catalog?.years)) {
     checker.pass(coverage.annualCount === expected.withCosting * catalog.years.length, 'annual estimate count')
+  }
+  if (expected.annualCells != null) checker.pass(coverage.annualCount === expected.annualCells, 'annual observation positions')
+  if (expected.sourceBlankCells != null) checker.pass(coverage.sourceBlankCells === expected.sourceBlankCells, 'source blank cells')
+  if (expected.sourceDashCells != null) checker.pass(coverage.sourceDashCells === expected.sourceDashCells, 'source dash cells')
+  if (expected.reportedZeroCells != null) checker.pass(coverage.reportedZeroCells === expected.reportedZeroCells, 'reported zero cells')
+
+  if (catalog?.review?.partyDocumentCounts) {
+    Object.entries(catalog.review.partyDocumentCounts).forEach(([party, count]) => {
+      checker.pass(catalog.records.filter((record) => record.party === party).length === count, `party count ${party}`)
+    })
   }
 
   return {

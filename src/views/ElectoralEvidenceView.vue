@@ -5,8 +5,9 @@
       <p class="electoral-lead">
         {{ t('electoral.lead') }}
       </p>
-      <MainNavigation />
+      <MainNavigation v-if="!embedded" />
       <div
+        v-if="!embedded"
         class="language-switcher"
         role="group"
         :aria-label="t('home.language.switchLabel')"
@@ -207,7 +208,7 @@
           </thead>
           <tbody>
             <tr
-              v-for="record in filteredRecords"
+              v-for="record in pagedRecords"
               :key="record.sourceId"
             >
               <td>{{ partyLabel(record.party) }}</td>
@@ -241,6 +242,29 @@
           </tbody>
         </table>
       </div>
+
+      <nav
+        class="electoral-pagination"
+        :aria-label="t('electoral.pagination.label')"
+      >
+        <button
+          type="button"
+          class="electoral-button"
+          :disabled="page <= 1"
+          @click="page -= 1"
+        >
+          {{ t('electoral.pagination.previous') }}
+        </button>
+        <p>{{ t('electoral.pagination.status', { page, pages: pageCount }) }}</p>
+        <button
+          type="button"
+          class="electoral-button"
+          :disabled="page >= pageCount"
+          @click="page += 1"
+        >
+          {{ t('electoral.pagination.next') }}
+        </button>
+      </nav>
     </section>
 
     <section
@@ -335,11 +359,14 @@
           <p>{{ baselineLabel(analysisRecord) }}</p>
           <h3>{{ t('electoral.fields.publishedTotal') }}</h3>
           <p>{{ fiveYearLabel(analysisRecord) }}</p>
-          <p v-if="analysisRecord.costing.roundingDifference !== 0">
+          <p v-if="typeof analysisRecord.costing.roundingDifference === 'number' && analysisRecord.costing.roundingDifference !== 0">
             {{ t('electoral.fields.rounding', { value: formatSignedMillions(toDisplayAmount(analysisRecord.costing.roundingDifference, convention), currentLocale) }) }}
           </p>
-          <p v-else>
+          <p v-else-if="analysisRecord.costing.roundingDifference === 0">
             {{ t('electoral.fields.roundingNone') }}
+          </p>
+          <p v-else>
+            {{ t('electoral.fields.roundingIncomplete') }}
           </p>
 
           <ElectoralImpactChart
@@ -349,6 +376,8 @@
             :table-caption="t('electoral.chart.annualTable')"
             :year-label="t('electoral.columns.year')"
             :unavailable-label="t('electoral.unavailable')"
+            :source-blank-label="t('electoral.cells.sourceBlank')"
+            :source-dash-label="t('electoral.cells.sourceDash')"
             :locale="currentLocale"
             :y-axis-label="t(`electoral.convention.axis.${convention}`)"
           />
@@ -367,6 +396,8 @@
               :table-caption="t('electoral.chart.cashTable')"
               :year-label="t('electoral.columns.year')"
               :unavailable-label="t('electoral.unavailable')"
+              :source-blank-label="t('electoral.cells.sourceBlank')"
+              :source-dash-label="t('electoral.cells.sourceDash')"
               :locale="currentLocale"
               :y-axis-label="t(`electoral.convention.axis.${convention}`)"
             />
@@ -374,14 +405,37 @@
 
           <div v-if="analysisRecord.costing.components">
             <h3>{{ t('electoral.fields.components') }}</h3>
-            <ul>
-              <li
-                v-for="component in analysisRecord.costing.components"
-                :key="component.name"
-              >
-                {{ component.name }}: {{ formatAmount(component.total) }}
-              </li>
-            </ul>
+            <details
+              v-for="component in analysisRecord.costing.components"
+              :key="component.name"
+              class="electoral-component"
+            >
+              <summary>{{ component.name }}: {{ formatAmount(component.total) }}</summary>
+              <table class="electoral-table">
+                <caption>{{ t('electoral.fields.componentTable', { name: component.name }) }}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      {{ t('electoral.columns.year') }}
+                    </th>
+                    <th scope="col">
+                      {{ t(`electoral.convention.axis.${convention}`) }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="(year, index) in analysisRecord.costingPeriod"
+                    :key="`${component.name}-${year}`"
+                  >
+                    <th scope="row">
+                      {{ year }}
+                    </th>
+                    <td>{{ formatAnnualCell(component, index) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
           </div>
 
           <p v-if="validPdfUrl(analysisRecord.costing.pdfUrl)">
@@ -568,6 +622,8 @@
         :table-caption="t('electoral.chart.comparisonTable')"
         :year-label="t('electoral.columns.year')"
         :unavailable-label="t('electoral.unavailable')"
+        :source-blank-label="t('electoral.cells.sourceBlank')"
+        :source-dash-label="t('electoral.cells.sourceDash')"
         :locale="currentLocale"
         :y-axis-label="t(`electoral.convention.axis.${convention}`)"
       />
@@ -578,6 +634,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { annualCellStatus, annualStatuses } from '@/domains/electoral/fiscal/annualCells.js'
 import MainNavigation from '@/components/MainNavigation.vue'
 import { useI18n } from '@/i18n'
 import ElectoralImpactChart from '@/domains/electoral/components/ElectoralImpactChart.vue'
@@ -594,6 +651,11 @@ import { filterProposals, uniqueParties, uniqueTopics } from '@/domains/electora
 import { extractionStatusKey, idStatusKey, validPdfUrl } from '@/domains/electoral/status/extractionStatus.js'
 import { IMPLEMENTATION_STATUSES } from '@/domains/electoral/status/implementationStatus.js'
 
+const props = defineProps({
+  embedded: { type: Boolean, default: false },
+})
+const embedded = computed(() => props.embedded)
+
 const { t, currentLocale, setLocale, locales } = useI18n()
 
 const views = ['archive', 'analysis', 'comparison']
@@ -608,6 +670,8 @@ const convention = ref('cost')
 const analysisId = ref('')
 const leftId = ref('')
 const rightId = ref('')
+const page = ref(1)
+const pageSize = 20
 const statuses = IMPLEMENTATION_STATUSES
 const elections = listElections()
 
@@ -627,6 +691,18 @@ const filteredRecords = computed(() => filterProposals(archive.value.records, {
   keyword: keyword.value,
   locale: currentLocale.value,
 }))
+const pageCount = computed(() => Math.max(1, Math.ceil(filteredRecords.value.length / pageSize)))
+const pagedRecords = computed(() => {
+  const start = (page.value - 1) * pageSize
+  return filteredRecords.value.slice(start, start + pageSize)
+})
+
+watch([filteredRecords, electionYear], () => {
+  page.value = 1
+})
+watch(pageCount, (count) => {
+  if (page.value > count) page.value = count
+})
 
 const analysisRecord = computed(() => archive.value.records.find((record) => record.sourceId === analysisId.value) || archive.value.records[0] || null)
 const leftRecord = computed(() => archive.value.records.find((record) => record.sourceId === leftId.value) || null)
@@ -657,6 +733,7 @@ const analysisSeries = computed(() => {
     id: analysisRecord.value.sourceId,
     label: displayLabel(analysisRecord.value),
     values: displaySeries(analysisRecord.value.costing.annual, convention.value),
+    statuses: annualStatuses(analysisRecord.value.costing, analysisRecord.value.costingPeriod.length),
   }]
 })
 
@@ -667,6 +744,7 @@ const cashSeries = computed(() => {
     id: `${analysisRecord.value.sourceId}-cash`,
     label: t('electoral.fields.cashAlternative'),
     values: displaySeries(cash.annual, convention.value),
+    statuses: annualStatuses(cash, analysisRecord.value.costingPeriod.length),
   }]
 })
 
@@ -689,6 +767,11 @@ const comparisonBasisNote = computed(() => {
   if (leftRecord.value.costing?.alternativeBasis || rightRecord.value.costing?.alternativeBasis) {
     notes.push(t('electoral.comparison.cashNotCompared'))
   }
+  const leftMethod = leftRecord.value.costing?.method || null
+  const rightMethod = rightRecord.value.costing?.method || null
+  if (leftMethod && rightMethod && leftMethod !== rightMethod) {
+    notes.push(t('electoral.comparison.methodDiffers'))
+  }
   return notes.join(' ')
 })
 
@@ -698,6 +781,9 @@ const comparisonSeries = computed(() => [leftRecord.value, rightRecord.value].ma
   values: record.costing
     ? displaySeries(record.costing.annual, convention.value)
     : (record.costingPeriod || []).map(() => null),
+  statuses: record.costing
+    ? annualStatuses(record.costing, (record.costingPeriod || []).length)
+    : (record.costingPeriod || []).map(() => 'unavailable'),
 })))
 
 function localized(record) {
@@ -716,6 +802,15 @@ function formatAmount(costAmount) {
   const displayed = toDisplayAmount(costAmount, convention.value)
   const formatted = formatSignedMillions(displayed, currentLocale.value)
   return formatted ?? t('electoral.unavailable')
+}
+
+function formatAnnualCell(series, index) {
+  const status = annualCellStatus(series, index)
+  const formatted = formatAmount(series?.annual?.[index])
+  if (formatted !== t('electoral.unavailable')) return formatted
+  if (status === 'source_blank') return t('electoral.cells.sourceBlank')
+  if (status === 'source_dash') return t('electoral.cells.sourceDash')
+  return t('electoral.unavailable')
 }
 
 function fiveYearLabel(record) {
@@ -879,6 +974,22 @@ a:focus {
   display: block;
   color: #52606d;
   font-size: 0.9rem;
+}
+.electoral-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.electoral-component {
+  border: 1px solid #d9e2ec;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+}
+.electoral-component summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 .electoral-dl {
   display: grid;

@@ -1,4 +1,5 @@
 import { FEATURES } from '@/features.js';
+import { isElectoralEvidenceEnabled } from '@/domains/electoral/access.js';
 
 const PREVIEW_KEY = 'evidence-research-preview';
 
@@ -31,6 +32,10 @@ export function isEvidenceExplorerAvailable(query = {}) {
   return FEATURES.EVIDENCE_EXPLORER === true || isResearchPreview(query);
 }
 
+export function isEvidenceHubAvailable(query = {}) {
+  return isEvidenceExplorerAvailable(query) || isElectoralEvidenceEnabled(query);
+}
+
 export function isInflationModeAvailable(query = {}) {
   return FEATURES.EVIDENCE_INFLATION === true || isResearchPreview(query);
 }
@@ -41,6 +46,14 @@ export function isPopulationModeAvailable(query = {}) {
 
 export const EVIDENCE_COLLECTIONS = Object.freeze({
   historicalFinances: { id: 'historicalFinances', status: 'research-preview' },
-  electoralCommitments: { id: 'electoralCommitments', status: 'unavailable' },
+  electoralCommitments: { id: 'electoralCommitments', status: 'research-preview' },
   publicOpinion: { id: 'publicOpinion', status: 'unavailable' },
 });
+
+export function isElectoralCollectionAvailable(query = {}) {
+  return isElectoralEvidenceEnabled(query);
+}
+
+export function isPublicOpinionCollectionAvailable() {
+  return false;
+}

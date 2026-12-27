@@ -1,3 +1,4 @@
+import completeCatalog from './data/pbo-2025-catalog-complete-research.json'
 import expandedCatalog from './data/pbo-2025-catalog-expanded.json'
 import pilotCatalog from './data/pbo-2025-catalog-pilot.json'
 import electionRegistry from './data/election-registry.json'
@@ -7,6 +8,7 @@ import { coverageFromCatalog, validateExpandedCatalog } from './schema/validateC
 import { mapImplementationStatus, validateImplementationRecord } from './status/implementationStatus.js'
 
 const DATASETS = {
+  'pbo-2025-catalog-complete-research.json': completeCatalog,
   'pbo-2025-catalog-expanded.json': expandedCatalog,
 }
 
@@ -26,8 +28,12 @@ export function getExpandedCatalog() {
   return expandedCatalog
 }
 
+export function getCompleteCatalog() {
+  return completeCatalog
+}
+
 export function getCatalogValidation() {
-  return validateExpandedCatalog(expandedCatalog)
+  return validateExpandedCatalog(completeCatalog)
 }
 
 function catalogForElection(election) {
@@ -83,6 +89,8 @@ export function loadElectionArchive(year = defaultElectionYear()) {
       pending: coverage.pending,
       visual: coverage.visual,
       outcomes: coverage.outcomes,
+      sourceBlankCells: coverage.sourceBlankCells,
+      sourceDashCells: coverage.sourceDashCells,
     },
   }
 }
