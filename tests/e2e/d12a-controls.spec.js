@@ -4,19 +4,18 @@ const BEFORE_ONTARIO_80000 = {
   grossCash: '$80,000.00',
   federalTax: '$9,552.31',
   provincialTax: '$4,940.17',
-  totalDeductions: '$14,492.48',
+  incomeTax: '$14,492.48',
   cpp: '$4,382.10',
   ei: '$1,077.48',
   totalContributions: '$5,459.58',
+  totalDeductions: '$19,952.06',
   takeHome: '$60,047.94',
 };
 
 async function skipTourIfPresent(page) {
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-  if (await tour.isVisible().catch(() => false)) {
-    await tour.getByRole('button', { name: 'Skip for now' }).click();
-    await expect(tour).toBeHidden();
-  }
+  await tour.getByRole('button', { name: 'Skip for now' }).click();
+  await expect(tour).toBeHidden();
 }
 
 async function fillOntarioEmployment(page, amount) {
@@ -62,6 +61,10 @@ test.describe('D1.2A live buttons, links, and form controls', () => {
     await expect(page.locator('[data-result="grossCash"] dd')).toContainText(BEFORE_ONTARIO_80000.grossCash);
     await expect(page.locator('[data-result="federalTax"] dd')).toContainText(BEFORE_ONTARIO_80000.federalTax);
     await expect(page.locator('[data-result="provincialTax"] dd')).toContainText(BEFORE_ONTARIO_80000.provincialTax);
+    await expect(page.locator('[data-result="incomeTax"] dd')).toContainText(BEFORE_ONTARIO_80000.incomeTax);
+    await expect(page.locator('[data-result="cppContribution"] dd')).toContainText(BEFORE_ONTARIO_80000.cpp);
+    await expect(page.locator('[data-result="eiPremium"] dd')).toContainText(BEFORE_ONTARIO_80000.ei);
+    await expect(page.locator('[data-result="totalContributions"] dd')).toContainText(BEFORE_ONTARIO_80000.totalContributions);
     await expect(page.locator('[data-result="totalDeductions"] dd')).toContainText(BEFORE_ONTARIO_80000.totalDeductions);
     await expect(page.locator('[data-result="takeHome"] dd')).toContainText(BEFORE_ONTARIO_80000.takeHome);
 

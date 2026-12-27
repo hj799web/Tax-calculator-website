@@ -465,7 +465,13 @@
       
       <div class="footer">
         <p>{{ t('how.footer.updated') }}</p>
-        <p>{{ t('how.footer.contact') }} <a class="fi-link" href="mailto:fiscal-insights@outlook.com">fiscal-insights@outlook.com</a></p>
+        <p>
+          {{ t('how.footer.contact') }}
+          <a
+            class="fi-link"
+            href="mailto:fiscal-insights@outlook.com"
+          >fiscal-insights@outlook.com</a>
+        </p>
         <router-link
           to="/"
           class="back-link fi-link"
