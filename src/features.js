@@ -18,5 +18,10 @@ export const FEATURES = {
   BADGES: false,
   PROJECTIONS: true,
   TAX_EXPENDITURES: false,
+  // Historical Evidence Explorer stays off until independent source review.
+  EVIDENCE_EXPLORER: false,
+  // Calendar-proxy inflation and population modes stay research-only.
+  EVIDENCE_INFLATION: false,
+  EVIDENCE_POPULATION: false,
 };
 
