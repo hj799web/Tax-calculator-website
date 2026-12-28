@@ -490,7 +490,7 @@
   <Teleport to="body">
     <div 
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ 
         visibility: activeTooltip ? 'visible' : 'hidden',
         opacity: activeTooltip ? 1 : 0
@@ -916,44 +916,9 @@ function hideTooltip() {
   z-index: 0;
 }
 
-.action-button {
-  padding: 0.5rem 1rem;
-  background: #3498db;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.action-button:hover {
-  background: #2980b9;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
+.action-button,
 .reset-button {
-  padding: 0.35rem 0.7rem;
-  background-color: #edf2f7;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.23rem;
-  font-size: 0.81rem;
-  color: #4a5568;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.reset-button:hover {
-  background-color: #e2e8f0;
 }
 
 .tax-expenditures-info,
@@ -1083,20 +1048,13 @@ function hideTooltip() {
 }
 
 .tooltip-text {
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 9999;
   bottom: 20px;
   left: 20px;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   white-space: pre-line;
   word-wrap: break-word;
   /* Improve crispness */
@@ -1112,7 +1070,7 @@ function hideTooltip() {
   left: 20px;
   border-width: 5px;
   border-style: solid;
-  border-color: transparent transparent #2d3748 transparent;
+  border-color: transparent transparent var(--fi-midnight) transparent;
 }
 
 .tax-expenditure-content,
@@ -1155,22 +1113,7 @@ function hideTooltip() {
 }
 
 .reset-button {
-  padding: 0.35rem 0.7rem;
-  background-color: #edf2f7;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.23rem;
-  font-size: 0.81rem;
-  color: #4a5568;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.reset-button:hover {
-  background-color: #e2e8f0;
 }
 
 .tax-expenditure-impact,
@@ -1592,27 +1535,6 @@ function hideTooltip() {
 
 .amount-input {
   width: 120px;
-  padding: 0.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-  color: #2d3748;
-  background: white;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.amount-input:focus {
-  outline: none;
-  border-color: #4299e1;
-  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
-}
-
-.amount-input:hover {
-  border-color: #4299e1;
 }
 
 .percentage-display {

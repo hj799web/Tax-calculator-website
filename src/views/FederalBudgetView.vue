@@ -250,21 +250,7 @@ const tableSortedCategories = computed(() => {
 }
 
 .sort-button {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
-}
-
-.sort-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
 }
 
 .allocation-table {
@@ -314,7 +300,6 @@ const tableSortedCategories = computed(() => {
 
 @media (max-width: 480px) {
   .charts-wrapper { grid-template-columns: 1fr; gap: 1rem; }
-  .sort-button { padding: 0.6rem 1rem; border-radius: 6px; }
   .allocation-table th, .allocation-table td { padding: 0.75rem; }
 }
 </style>

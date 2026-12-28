@@ -8,7 +8,7 @@
       <MainNavigation v-if="!embedded" />
       <div
         v-if="!embedded"
-        class="language-switcher"
+        class="language-switcher fi-lang"
         role="group"
         :aria-label="t('home.language.switchLabel')"
       >
@@ -18,6 +18,7 @@
           type="button"
           class="language-button"
           :class="{ active: currentLocale === lng.code }"
+          :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
           @click="setLocale(lng.code)"
         >
           {{ t(lng.labelKey) }}
@@ -56,7 +57,7 @@
     </fieldset>
 
     <div
-      class="electoral-tabs"
+      class="electoral-tabs fi-tabs"
       role="tablist"
       :aria-label="t('electoral.viewsLabel')"
     >
@@ -66,7 +67,7 @@
         :key="view"
         type="button"
         role="tab"
-        class="electoral-tab"
+        class="electoral-tab fi-tab"
         :aria-selected="activeView === view"
         :aria-controls="`panel-${view}`"
         :tabindex="activeView === view ? 0 : -1"
@@ -932,20 +933,13 @@ function onTabKeydown(event, view) {
   gap: 0.5rem;
   margin: 0.75rem 0 1rem;
 }
-.language-button,
 .electoral-button,
-.electoral-tab,
 .electoral-link-button {
   border: 1px solid #9aa5b1;
   background: #f5f7fa;
   color: #1f2933;
   padding: 0.4rem 0.7rem;
   cursor: pointer;
-}
-.language-button.active,
-.electoral-tab[aria-selected='true'] {
-  background: #1f2933;
-  color: #fff;
 }
 .language-button:focus,
 .electoral-button:focus,

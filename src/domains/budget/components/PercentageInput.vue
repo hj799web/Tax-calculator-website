@@ -212,17 +212,6 @@ function commitEdit() {
 
 .percentage-input, .amount-input {
   width: 100%;
-  padding: 4px 24px 4px 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.percentage-input:focus, .amount-input:focus {
-  border-color: #4299e1;
-  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.1);
 }
 
 .input-suffix {
@@ -244,9 +233,7 @@ function commitEdit() {
 }
 
 .percentage-input:disabled, .amount-input:disabled {
-  opacity: 0.5;
   cursor: not-allowed;
-  background-color: #f7fafc;
 }
 
 @media (max-width: 600px) {

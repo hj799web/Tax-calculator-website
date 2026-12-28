@@ -44,7 +44,7 @@
       <!-- Deficit Info Popover -->
       <div
         v-if="showDeficitInfo"
-        class="deficit-info-popover"
+        class="deficit-info-popover fi-popover"
       >
         <h3>{{ t('simulator.results.warnings.info') }}</h3>
         <p>{{ t('simulator.results.warnings.infoDescription') }}</p>
@@ -328,7 +328,7 @@
   <Teleport to="body">
     <div 
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ 
         visibility: activeTooltip ? 'visible' : 'hidden',
         opacity: activeTooltip ? 1 : 0
@@ -706,20 +706,13 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
 }
 
 .tooltip-text {
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 9999;
   bottom: 20px;
   left: 20px;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   white-space: pre-line;
   word-wrap: break-word;
 }
@@ -731,7 +724,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   left: 20px;
   border-width: 5px;
   border-style: solid;
-  border-color: transparent transparent #2d3748 transparent;
+  border-color: transparent transparent var(--fi-midnight) transparent;
 }
 
 .tooltip-container:hover {
@@ -740,17 +733,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
 
 /* Download Button */
 .download-button {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem;
-  color: #4a5568;
-  transition: color 0.2s;
   margin-left: 0.5rem;
-}
-
-.download-button:hover {
-  color: #2d3748;
 }
 
 /* Deficit Warning Banner Styles */
@@ -831,9 +814,6 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   top: 100%;
   right: 0;
   width: 300px;
-  background: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   z-index: 10;
   margin-top: 0.5rem;

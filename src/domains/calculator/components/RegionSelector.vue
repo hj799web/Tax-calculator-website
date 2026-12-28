@@ -61,27 +61,6 @@ const regionOptions = computed(() =>
 <style scoped>
 .select-region {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  font-size: 1rem;
-  color: #2c3e50;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-.select-region:focus {
-  outline: none;
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-  transform: translateY(-1px);
-}
-
-.select-region:hover {
-  border-color: #3498db;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
 .select-region option {

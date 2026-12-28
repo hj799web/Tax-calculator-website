@@ -1,6 +1,6 @@
 <template>
   <div
-    class="panel-banner"
+    class="panel-banner fi-tabs"
     :class="{ compact }"
     role="tablist"
     :aria-label="i18nText('panelBanner.sections', 'Sections')"
@@ -22,7 +22,7 @@
       <button
         v-for="p in grp.items"
         :key="p.key"
-        class="tab"
+        class="tab fi-tab"
         role="tab"
         :title="p.label"
         :aria-label="p.label"
@@ -41,7 +41,7 @@
     </div>
     <button
       v-if="isMobile && collapsibleExists"
-      class="more-toggle"
+      class="more-toggle fi-button fi-button--outline"
       type="button"
       :aria-expanded="showMore"
       :aria-label="showMore ? i18nText('panelBanner.less', 'Less') : i18nText('panelBanner.more', 'More')"
@@ -146,28 +146,21 @@ function onKeydown(e) {
 .panel-banner {
   position: sticky; top: 0; z-index: 5;
   display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: flex-start;
-  background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone); border-radius: var(--fi-radius);
+  padding: 10px;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .group-block { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 4px; }
-.group-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 9999px; padding: 4px 8px; }
+.group-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--fi-muted-text); }
 
-.tab { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px;
-  border: 1px solid #e5e7eb; background: #ffffff; cursor: pointer; color: #374151; font-weight: 600; line-height: 1; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: all .15s ease; }
-.tab { min-height: 36px; }
+.tab { position: relative; display: inline-flex; align-items: center; gap: 6px; }
 .tab .material-icons { font-size: 18px; opacity: .8; }
 .tab .label { white-space: nowrap; font-size: clamp(0.78rem, 0.6rem + 0.4vw, 0.9rem); }
-.tab.active { color: #0f172a; background: #eef2ff; border-color: #c7d2fe; box-shadow: 0 2px 8px rgba(99,102,241,0.15); }
-.tab:not(.active):hover { background: #f9fafb; transform: translateY(-1px); }
 
-.more-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; border: 1px solid #e5e7eb; background: #f9fafb; color: #374151; font-weight: 600; }
 .more-toggle .material-icons { font-size: 18px; }
 
 @media (max-width: 640px) {
-  .tab { padding: 6px 10px; min-height: 44px; }
   .tab .label { font-size: 0.85rem; }
 }
 

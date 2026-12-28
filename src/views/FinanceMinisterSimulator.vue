@@ -49,7 +49,7 @@
       </button>
       <div
         v-else
-        class="legacy-replace-consent"
+        class="legacy-replace-consent fi-consent"
         role="group"
         :aria-label="t('simulator.legacyStateReplace', 'Replace saved budget')"
       >
@@ -165,7 +165,7 @@
             </label>
             <select
               id="simulator-language-switch"
-              class="language-select"
+              class="language-select fi-select"
               :value="locale"
               :aria-label="t('home.language.switchLabel')"
               @change="handleLocaleChange"
@@ -221,7 +221,7 @@
       </p>
       <div
         v-if="resetConsentPending"
-        class="reset-consent"
+        class="reset-consent fi-consent"
         role="group"
         :aria-label="t('simulator.results.actions.resetBudget')"
       >
@@ -1587,18 +1587,7 @@ const handleLocaleChange = (event) => {
   }
 
   .language-select {
-    padding: 0.35rem 0.6rem;
-    border-radius: 6px;
-    border: 1px solid rgba(52, 152, 219, 0.35);
-    background: #fff;
-    color: var(--fg);
     font-weight: 500;
-  }
-
-  .language-select:focus {
-    outline: none;
-    border-color: #27ae60;
-    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.25);
   }
 
 .finance-minister-simulator, .simulator-card, .sentiment-card {
@@ -1815,7 +1804,9 @@ input[type="range"]:focus {
   outline: none;
 }
 
-input, select, textarea {
+input:not(.fi-input):not(.fi-check-input):not(.fi-slider),
+select:not(.fi-select),
+textarea:not(.fi-textarea) {
   border-radius: 8px;
   border: 1.5px solid #e0e7ef;
   padding: 0.7rem 1rem;
@@ -1824,7 +1815,9 @@ input, select, textarea {
   background: rgba(255,255,255,0.7);
   transition: border 0.2s, box-shadow 0.2s;
 }
-input:focus, select:focus, textarea:focus {
+input:not(.fi-input):not(.fi-check-input):not(.fi-slider):focus,
+select:not(.fi-select):focus,
+textarea:not(.fi-textarea):focus {
   border: 1.5px solid #3498db;
   box-shadow: 0 2px 8px rgba(52, 152, 219, 0.12);
   outline: none;
@@ -2326,12 +2319,8 @@ input:focus, select:focus, textarea:focus {
 .main-navigation {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 8px;
   margin: 0;
-  padding: 0;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
 }
 
 .logo-container {
@@ -2376,13 +2365,8 @@ input:focus, select:focus, textarea:focus {
   color: #9b2c2c;
 }
 
-.reset-consent {
-  margin: 0.75rem 0 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #f8fafc;
-  color: #2d3748;
+.reset-consent,
+.legacy-replace-consent {
   display: grid;
   gap: 0.6rem;
 }
@@ -2403,18 +2387,7 @@ input:focus, select:focus, textarea:focus {
   gap: 0.5rem;
 }
 
-.reset-consent-actions button {
-  border: 1px solid #cbd5e0;
-  background: #fff;
-  color: #2d3748;
-  border-radius: 6px;
-  padding: 0.35rem 0.7rem;
-  cursor: pointer;
-}
-
 .reset-consent-actions button:disabled {
-  color: #6b7280;
-  background: #f9fafb;
   cursor: not-allowed;
 }
 

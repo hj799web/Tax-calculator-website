@@ -112,7 +112,7 @@
 
     <div
       v-if="preview"
-      class="preset-preview"
+      class="preset-preview fi-consent"
     >
       <h4>{{ t('simulator.educationalPresets.previewTitle', 'Scenario preview') }}</h4>
       <p class="note">
@@ -406,14 +406,10 @@ h3 { font-size: 1rem; }
 h4 { font-size: 0.95rem; }
 .note { margin: 0; color: #4b5563; line-height: 1.5; }
 .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
-.scenario-button, .actions button { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
-.scenario-button.active { border-color: #111827; background: #f3f4f6; }
-.scenario-button:hover, .actions button:hover { background: #f3f4f6; }
-.actions button:disabled { color: #6b7280; background: #f9fafb; }
+.scenario-button, .actions button { cursor: pointer; }
 .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
 .consent-toggle { display: flex; align-items: center; gap: 8px; }
-input[type="number"] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .error { margin: 0; color: #b91c1c; }
 .preset-preview { display: grid; gap: 8px; }

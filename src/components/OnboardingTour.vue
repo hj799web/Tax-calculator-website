@@ -21,12 +21,12 @@
 
     <div
       v-if="showOptions"
-      class="tour-options-overlay"
+      class="tour-options-overlay fi-dialog"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tour-title"
     >
-      <div class="tour-options">
+      <div class="tour-options fi-dialog-panel">
         <div class="tour-header">
           <span class="material-icons">explore</span>
           <h3 id="tour-title">
@@ -564,19 +564,18 @@ export default {
       const style = document.createElement('style')
       style.textContent = `
         .shepherd-theme-custom {
-          --shepherd-theme-primary: #111827;
-          --shepherd-text-color: #111827;
-          --shepherd-bg: #ffffff;
-          --shepherd-border-radius: 12px;
-          --shepherd-element-border-radius: 12px;
+          --shepherd-theme-primary: #102331;
+          --shepherd-text-color: #102331;
+          --shepherd-bg: #F5F2EB;
+          --shepherd-border-radius: 4px;
+          --shepherd-element-border-radius: 4px;
         }
         
-        /* Card/tooltip modern glass look */
         .shepherd-element {
-          background: #ffffff;
-          border: 1px solid rgba(229,231,235,0.8);
-          box-shadow: 0 12px 32px rgba(2,6,23,0.18);
-          border-radius: 12px;
+          background: #F5F2EB;
+          border: 1px solid #E5E0D7;
+          box-shadow: none;
+          border-radius: 4px;
         }
 
         .shepherd-text {
@@ -589,17 +588,17 @@ export default {
         
         /* Primary button with subtle depth */
         .shepherd-button {
+          min-height: 44px;
           padding: 0.5rem 0.9rem;
-          border-radius: 8px;
+          border-radius: 4px;
           font-weight: 600;
-          transition: all 0.2s ease;
           font-size: 0.85rem;
-          background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
-          color: #ffffff;
-          border: none;
+          background: #102331;
+          color: #F5F2EB;
+          border: 1px solid #102331;
         }
-        .shepherd-button:not(:disabled):hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(2,6,23,0.25); }
-        .shepherd-button:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+        .shepherd-button:not(:disabled):hover { background: #1B3546; }
+        .shepherd-button:focus-visible { outline: 2px solid #102331; outline-offset: 3px; }
 
         /* Crisp spotlight ring; do not alter target colors/brightness.
            Use outline so it's less likely to be clipped by overflow. */
@@ -642,17 +641,12 @@ export default {
           transform: translateY(-12px);
         }
         
-        .tour-button { position: fixed; bottom: 20px; left: 20px; padding: 10px 16px; background: #111827; color: #fff; border: none; border-radius: 9999px; cursor: pointer; font-weight: 700; font-size: 0.92rem; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 1000; display: flex; align-items: center; gap: 8px; }
-        .tour-button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,0.28); }
+        .tour-button { position: fixed; bottom: 20px; left: 20px; z-index: 1000; display: flex; align-items: center; gap: 8px; }
 
         .tour-button i {
           font-size: 0.9rem;
         }
 
-        .tour-button:active {
-          transform: translateY(0);
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
       `
       document.head.appendChild(style)
 
@@ -699,21 +693,16 @@ export default {
 .tour-button {
   transition: background-color 0.3s ease;
 }
-.tour-reset-button { position: fixed; bottom: 20px; left: 170px; padding: 8px; border-radius: 50%; border: 1px solid #e5e7eb; background: #ffffff; color: #374151; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: pointer; }
+.tour-reset-button { position: fixed; bottom: 20px; left: 170px; }
 .tour-reset-button .material-icons { font-size: 18px; }
-.tour-reset-button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
-/* Options modal styles */
-.tour-options-overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); backdrop-filter: blur(2px); display: grid; place-items: center; z-index: 10000; }
-.tour-options { width: 320px; max-width: 90vw; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); padding: 16px; }
+.tour-options-overlay { position: fixed; inset: 0; background: rgba(16, 35, 49, 0.55); display: grid; place-items: center; z-index: 10000; }
+.tour-options { width: 320px; max-width: 90vw; padding: 16px; }
 .tour-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.tour-header .material-icons { color: #1f2937; }
-.tour-header h3 { margin: 0; font-size: 1.05rem; color: #111827; }
-.tour-sub { margin: 4px 0 12px; font-size: .9rem; color: #4b5563; }
+.tour-header h3 { margin: 0; font-size: 1.05rem; }
+.tour-sub { margin: 4px 0 12px; font-size: .9rem; color: var(--fi-muted-text); }
 .tour-actions { display: flex; gap: 10px; }
-.tour-action { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e7eb; background: #f9fafb; color: #111827; font-weight: 600; cursor: pointer; }
-.tour-action.primary { background: #111827; color: #fff; border-color: #111827; }
-.tour-action:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-.tour-skip { margin-top: 10px; width: 100%; background: transparent; border: none; color: #6b7280; cursor: pointer; font-weight: 600; }
+.tour-action { flex: 1; }
+.tour-skip { margin-top: 10px; width: 100%; }
 </style> 
 
 

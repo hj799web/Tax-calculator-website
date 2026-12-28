@@ -6,7 +6,7 @@
     >
       <div
         v-if="modelValue"
-        class="social-share-modal" 
+        class="social-share-modal fi-dialog" 
         aria-modal="true"
         role="dialog" 
         tabindex="-1"
@@ -19,7 +19,7 @@
         
         <!-- Modal Container -->
         <div 
-          class="modal-container"
+          class="modal-container fi-dialog-panel"
           :style="{
             width: isMobile ? '90vw' : '80vw',
             maxWidth: '80rem',
@@ -37,12 +37,12 @@
             </p>
           </div>
           <!-- Header -->
-          <div class="sticky top-0 w-full bg-white dark:bg-gray-900 px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center z-10">
-            <h2 class="text-xl font-semibold">
+          <div class="modal-header fi-dialog-header">
+            <h2 class="modal-title">
               {{ t('socialShare.title', 'Share Your Budget') }}
             </h2>
             <button 
-              class="flex items-center justify-center fi-button fi-button--icon fi-button--ghost"
+              class="close-button fi-button fi-button--icon fi-button--ghost"
               :aria-label="t('socialShare.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
             >
@@ -1020,8 +1020,8 @@ const errorMessage = ref('');
   display: flex;
   align-items: center;
   padding: 16px;
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  color: white;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
 }
 
 .link-preview-icon {
@@ -1148,8 +1148,8 @@ const errorMessage = ref('');
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
+  background-color: rgba(16, 35, 49, 0.55);
+  backdrop-filter: none;
   z-index: var(--z-modal-backdrop);
 }
 
@@ -1160,10 +1160,6 @@ const errorMessage = ref('');
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: var(--z-modal-content);
-  background-color: white;
-  border-radius: 1rem;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   overflow: auto;
   display: flex;
   flex-direction: column;

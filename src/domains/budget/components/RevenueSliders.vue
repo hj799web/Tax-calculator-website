@@ -163,7 +163,7 @@
   <Teleport to="body">
     <div
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ visibility: activeTooltip ? 'visible' : 'hidden', opacity: activeTooltip ? 1 : 0 }"
     >
       {{ activeTooltip }}
@@ -623,9 +623,6 @@ function formatCurrency(value, decimals = 1) {
 }
 .percentage-input, .amount-input {
   width: 60px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-  border-radius: 0.25rem;
 }
 .input-group {
   max-width: 70px;
@@ -674,21 +671,14 @@ function formatCurrency(value, decimals = 1) {
 
 .tooltip-text {
   visibility: hidden;
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 1000;
   bottom: 20px;
   left: 20px;
   opacity: 0;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* ======================== */
@@ -785,9 +775,6 @@ function formatCurrency(value, decimals = 1) {
 
 .percentage-input, .amount-input {
   width: 56px;
-  padding: 0.25rem 0.4rem;
-  font-size: 0.75rem;
-  border-radius: 0.25rem;
 }
 
 .input-group { max-width: 64px; }

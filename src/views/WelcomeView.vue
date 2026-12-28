@@ -12,15 +12,15 @@
         <h1>{{ t('welcome.header.title') }}</h1>
         <p class="subtitle">{{ t('welcome.header.subtitle') }}</p>
         
-        <div class="nav-menu">
-          <router-link to="/how-it-works" class="nav-link">
+        <div class="nav-menu fi-nav">
+          <router-link to="/how-it-works" class="nav-link fi-nav-link">
             <span class="material-icons">info</span> {{ t('welcome.nav.howItWorks') }}
           </router-link>
           <a 
             href="https://www.canada.ca/en/revenue-agency.html" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="nav-link"
+            class="nav-link fi-nav-link"
           >
             <span class="material-icons">open_in_new</span> {{ t('welcome.nav.cra') }}
           </a>
@@ -33,27 +33,27 @@
       
       <!-- Navigation Banner - Identical to main app -->
       <div class="header-actions">
-        <nav class="main-navigation">
+        <nav class="main-navigation fi-nav">
           <router-link
             to="/"
-            class="nav-link"
+            class="nav-link fi-nav-link"
           >{{ t('home.nav.home') }}</router-link>
           <router-link
             to="/how-it-works"
-            class="nav-link"
+            class="nav-link fi-nav-link"
           >
             {{ t('home.nav.howItWorks') }}
           </router-link>
           <router-link
             to="/simulator"
-            class="nav-link simulator-link"
+            class="nav-link fi-nav-link simulator-link"
           >
             {{ t('home.nav.simulator') }}
           </router-link>
           <router-link
             v-if="evidenceAvailable || electoralAvailable"
             :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
-            class="nav-link"
+            class="nav-link fi-nav-link"
           >
             {{ t('home.nav.evidence') }}
           </router-link>
@@ -61,16 +61,17 @@
             href="https://www.canada.ca/en/revenue-agency.html"
             target="_blank"
             rel="noopener noreferrer"
-            class="nav-link"
+            class="nav-link fi-nav-link"
           >{{ t('home.nav.cra') }}</a>
         </nav>
-        <div class="language-switcher" role="group" :aria-label="t('home.language.switchLabel')">
+        <div class="language-switcher fi-lang" role="group" :aria-label="t('home.language.switchLabel')">
           <button
             v-for="lng in locales"
             :key="lng.code"
             type="button"
             class="language-button"
             :class="{ active: currentLocale === lng.code }"
+            :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
             @click="setLocale(lng.code)"
           >
             {{ t(lng.labelKey) }}
@@ -309,109 +310,11 @@ const simulatorFeatures = computed(() => {
   margin: 20px 0;
 }
 
-.main-navigation {
+.main-navigation,
+.nav-menu {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  margin: 15px 0;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-}
-
-.nav-link {
-  color: #3498db;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  position: relative;
-  overflow: hidden;
-  min-width: 120px;
-  text-align: center;
-}
-
-.nav-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: 0.5s;
-}
-
-.nav-link:hover {
-  transform: translateY(-2px) translateZ(20px) rotateX(5deg);
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.nav-link:hover::before {
-  left: 100%;
-}
-
-.nav-link.router-link-active {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: white;
-  transform: translateY(-2px) translateZ(30px);
-  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
-  border: none;
-}
-
-.simulator-link {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
-}
-
-.simulator-link:hover {
-  background: linear-gradient(135deg, #2980b9, #2471a3);
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.language-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px;
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
-}
-
-.language-button {
-  border: none;
-  background: transparent;
-  color: #2c3e50;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.language-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.language-button.active {
-  background: #3498db;
-  color: white;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  flex-wrap: wrap;
 }
 
 .background-image {
@@ -479,15 +382,11 @@ header {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
 }
 
-h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq-question, .faq-answer, .tax-info-card h3, .tax-info-card p, .footer-link, .copyright, .nav-link {
+h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq-question, .faq-answer, .tax-info-card h3, .tax-info-card p, .footer-link, .copyright {
   color: #181c22 !important;
   text-shadow: 0 1px 4px rgba(0,0,0,0.10);
 }
 
-.cta-button {
-  color: #fff !important;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.18);
-}
 
 .subtitle {
   font-size: 1.2rem;
@@ -497,48 +396,8 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .cta-button {
-  display: inline-block;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  padding: 15px 30px;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
   margin-top: 20px;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  will-change: transform, box-shadow;
-  border: none;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: 0.5s;
-}
-
-.cta-button:hover::before {
-  left: 100%;
-}
-
-.cta-button:hover {
-  transform: translateY(-3px) translateZ(20px) rotateX(2deg);
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+  text-decoration: none;
 }
 
 .features {
@@ -755,36 +614,6 @@ footer {
 }
 
 .nav-menu {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin: 20px 0;
-}
-
-.nav-link {
-  color: #3498db;
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 30px;
-  transition: all 0.3s ease;
-  font-weight: 500;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 15px rgba(31, 38, 135, 0.1);
-}
-
-.nav-link:hover {
-  background: #3498db;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
-}
-
-.language-switcher {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
   margin: 20px 0;
 }
 
@@ -813,48 +642,6 @@ footer {
     gap: 15px;
   }
   
-  .main-navigation {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  
-  .nav-link {
-    padding: 8px 16px;
-    font-size: 0.9rem;
-    min-width: 100px;
-  }
-  
-  .language-switcher {
-    background: rgba(15, 23, 42, 0.65);
-  }
-  
-  .language-button:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-  
-  .language-button.active {
-    color: #0f172a;
-  }
-}
-
-/* Touch Device Optimizations */
-@media (hover: none) {
-  .nav-link:hover {
-    transform: none;
-  }
-  
-  .nav-link:active {
-    transform: translateY(-2px) translateZ(10px) rotateX(2deg);
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .nav-link,
-  .nav-link::before {
-    transition: none;
-    transform: none !important;
-  }
 }
 
 /* Mobile scaling for all components */
@@ -878,11 +665,6 @@ footer {
 
 .feature-description, .faq-answer, .tax-info-card p {
   font-size: 0.85rem;
-}
-
-.cta-button {
-  padding: 10px 20px;
-  font-size: 0.95rem;
 }
 
 .about-section h2, .faq-heading {

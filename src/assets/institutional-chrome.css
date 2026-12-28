@@ -1,0 +1,299 @@
+/* D1.2B — live navigation, tabs, language selectors, dialogs, and tooltips.
+ * Opt-in classes keep existing ids, roles, and test selectors.
+ * Live pages are not wrapped in .fi-design.
+ */
+
+.fi-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  padding: 8px;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  perspective: none;
+  transform: none;
+}
+
+.fi-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--fi-radius);
+  background: transparent;
+  background-image: none;
+  color: var(--fi-midnight);
+  box-shadow: none;
+  font-family: var(--fi-font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transform: none;
+  overflow: visible;
+}
+
+.fi-nav-link::before {
+  content: none;
+}
+
+.fi-nav-link:hover {
+  background: var(--fi-stone);
+  background-image: none;
+  color: var(--fi-midnight);
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-nav-link.router-link-active,
+.fi-nav-link.simulator-link {
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  border-color: var(--fi-midnight);
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-nav-link.router-link-active:hover,
+.fi-nav-link.simulator-link:hover {
+  background: var(--fi-hover-midnight);
+  color: var(--fi-ivory);
+}
+
+.fi-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius-pill);
+  background: var(--fi-surface);
+  box-shadow: none;
+}
+
+.fi-lang .language-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--fi-radius-pill);
+  background: transparent;
+  background-image: none;
+  color: var(--fi-midnight);
+  box-shadow: none;
+  font-family: var(--fi-font-ui);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fi-lang .language-button:hover {
+  background: var(--fi-stone);
+}
+
+.fi-lang .language-button.active,
+.fi-lang .language-button[aria-pressed="true"] {
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  box-shadow: none;
+}
+
+.fi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--fi-stone);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.fi-tab {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  color: var(--fi-muted-text);
+  box-shadow: none;
+  font-family: var(--fi-font-ui);
+  font-weight: 600;
+  cursor: pointer;
+  transform: none;
+}
+
+.fi-tab:hover {
+  color: var(--fi-midnight);
+  background: transparent;
+  transform: none;
+}
+
+.fi-tab.is-active,
+.fi-tab.active,
+.fi-tab[aria-selected="true"],
+.fi-tab[aria-pressed="true"] {
+  color: var(--fi-midnight);
+  background: transparent;
+  background-image: none;
+  border-bottom-color: var(--fi-bronze);
+  box-shadow: none;
+}
+
+.fi-dialog {
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+}
+
+.fi-dialog .modal-backdrop,
+.fi-dialog-backdrop {
+  background-color: rgba(16, 35, 49, 0.55);
+  backdrop-filter: none;
+}
+
+.fi-dialog .modal-container,
+.fi-dialog-panel {
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  color: var(--fi-midnight);
+}
+
+.fi-dialog .modal-header,
+.fi-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+}
+
+.fi-dialog .modal-title,
+.fi-dialog-header h2,
+.fi-dialog-header h3 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--fi-font-ui);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.fi-dialog-header button.fi-button.fi-button--ghost,
+.fi-dialog .modal-header button.fi-button.fi-button--ghost,
+.fi-dialog-header button.fi-button.fi-button--ghost:hover,
+.fi-dialog .modal-header button.fi-button.fi-button--ghost:hover {
+  color: var(--fi-ivory);
+  border-color: transparent;
+  background: transparent;
+}
+
+.fi-consent {
+  margin: 0.75rem 0 1rem;
+  padding: 12px 16px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  background: var(--fi-surface);
+  color: var(--fi-midnight);
+}
+
+.fi-tooltip,
+.tooltip-text.fi-tooltip {
+  width: min(280px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  box-shadow: none;
+  font-family: var(--fi-font-ui);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.tooltip-text.fi-tooltip::after {
+  border-color: transparent transparent var(--fi-midnight) transparent;
+}
+
+.fi-popover,
+.deficit-info-popover.fi-popover {
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+}
+
+.shepherd-element.fi-dialog-panel,
+.shepherd-theme-custom .shepherd-element {
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+}
+
+.shepherd-theme-custom .shepherd-button {
+  min-height: 44px;
+  border: 1px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  box-shadow: none;
+  transform: none;
+}
+
+.shepherd-theme-custom .shepherd-button:not(:disabled):hover {
+  background: var(--fi-hover-midnight);
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.shepherd-theme-custom .shepherd-button:focus-visible {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .fi-nav {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .fi-nav-link {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-nav-link,
+  .fi-lang .language-button,
+  .fi-tab,
+  .fi-dialog,
+  .shepherd-element {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}

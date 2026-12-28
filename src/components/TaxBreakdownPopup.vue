@@ -6,14 +6,14 @@
     >
       <div
         v-if="shouldRender"
-        class="tax-breakdown-notification"
+        class="tax-breakdown-notification fi-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="notification-title"
         aria-describedby="notification-description"
       >
         <div
-          class="notification-container"
+          class="notification-container fi-dialog-panel"
           :class="{ mobile: isMobile, desktop: isDesktop }"
         >
           <button
@@ -291,13 +291,7 @@ watch(dontShowAgain, (value) => {
 
 .notification-container {
   pointer-events: auto;
-  backdrop-filter: blur(16px);
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(148, 197, 255, 0.35);
-  border-radius: 20px;
-  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.45);
   padding: 18px 22px;
-  color: #e0e7ff;
   display: flex;
   position: relative;
   overflow: hidden;
@@ -312,22 +306,6 @@ watch(dontShowAgain, (value) => {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: none;
-  background: rgba(15, 23, 42, 0.6);
-  color: rgba(226, 232, 240, 0.9);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.close-button:hover {
-  background: rgba(30, 41, 59, 0.9);
-  color: #fff;
 }
 
 .notification-content {
@@ -369,7 +347,7 @@ watch(dontShowAgain, (value) => {
   inset: 0;
   display: grid;
   place-items: center;
-  color: #c7d2fe;
+  color: var(--fi-midnight);
 }
 
 .notification-body {
@@ -382,10 +360,10 @@ watch(dontShowAgain, (value) => {
 .notification-tag {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(30, 64, 175, 0.35);
-  border: 1px solid rgba(129, 140, 248, 0.4);
-  color: rgba(224, 231, 255, 0.95);
+  border-radius: var(--fi-radius);
+  background: var(--fi-stone);
+  border: 1px solid var(--fi-stone);
+  color: var(--fi-midnight);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -395,7 +373,7 @@ watch(dontShowAgain, (value) => {
 .notification-title {
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--fi-midnight);
   letter-spacing: -0.03em;
   margin: 0;
 }
@@ -404,7 +382,7 @@ watch(dontShowAgain, (value) => {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(226, 232, 240, 0.85);
+  color: var(--fi-muted-text);
 }
 
 .tab-chip-group {
@@ -418,13 +396,6 @@ watch(dontShowAgain, (value) => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(148, 197, 255, 0.35);
-  background: rgba(15, 23, 42, 0.45);
-  color: rgba(224, 231, 255, 0.88);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   min-width: 220px;
 }
 
@@ -443,7 +414,7 @@ watch(dontShowAgain, (value) => {
 
 .tab-chip__teaser {
   font-size: 12px;
-  color: rgba(191, 219, 254, 0.75);
+  color: var(--fi-muted-text);
   letter-spacing: -0.01em;
 }
 
@@ -454,11 +425,8 @@ watch(dontShowAgain, (value) => {
 
 .tab-chip:hover,
 .tab-chip:focus-visible {
-  outline: none;
-  border-color: rgba(59, 130, 246, 0.7);
-  color: #f8fafc;
-  box-shadow: 0 10px 22px rgba(59, 130, 246, 0.35);
-  transform: translateY(-1px);
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 3px;
 }
 
 .notification-actions {
@@ -468,40 +436,9 @@ watch(dontShowAgain, (value) => {
   flex-wrap: wrap;
 }
 
-.primary-button {
-  padding: 10px 20px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(34, 211, 238, 0.9));
-  color: white;
-  border: none;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 8px 16px rgba(14, 116, 200, 0.35);
-}
-
-.primary-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(14, 116, 200, 0.4);
-}
-
+.primary-button,
 .secondary-button {
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background: transparent;
-  color: rgba(226, 232, 240, 0.75);
-  font-weight: 500;
   font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.secondary-button:hover {
-  color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(148, 163, 184, 0.65);
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .preference-toggle {
@@ -509,14 +446,14 @@ watch(dontShowAgain, (value) => {
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: rgba(148, 163, 184, 0.9);
+  color: var(--fi-muted-text);
   margin-top: 4px;
 }
 
 .preference-toggle input {
   width: 16px;
   height: 16px;
-  accent-color: rgba(59, 130, 246, 0.9);
+  accent-color: var(--fi-midnight);
 }
 
 @keyframes orbPulse {
@@ -571,7 +508,7 @@ watch(dontShowAgain, (value) => {
   }
 
   .primary-button:active {
-    transform: translateY(-1px);
+    transform: none;
   }
 }
 

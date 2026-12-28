@@ -211,11 +211,11 @@
     <Transition name="modal">
       <div
         v-if="showSkipConfirm"
-        class="modal-backdrop"
+        class="modal-backdrop fi-dialog"
         role="presentation"
       >
         <div
-          class="skip-dialog"
+          class="skip-dialog fi-dialog-panel"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="skipDialogTitleId"
@@ -1070,12 +1070,9 @@ onBeforeUnmount(() => {
 }
 
 .skip-dialog {
-  background: #fff;
-  border-radius: 20px;
   padding: 2rem;
   max-width: 420px;
   width: 100%;
-  box-shadow: 0 20px 32px rgba(15, 23, 42, 0.25);
   outline: none;
 }
 

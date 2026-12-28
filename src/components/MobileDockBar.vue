@@ -4,7 +4,7 @@
     class="dockbar"
   >
     <button
-      class="pill"
+      class="pill fi-button fi-button--outline"
       @click="openChanges"
     >
       <span
@@ -38,9 +38,7 @@ const count = computed(() => budget.changeHistory?.length || 0)
   z-index: 2000;
 }
 .pill {
-  min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 12px; border-radius: 12px; border: 1px solid #e5e7eb; background: #ffffff;
-  color: #111827; font-weight: 600; box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  min-width: 180px;
 }
 .pill .material-icons { font-size: 18px; opacity: .9; }
 .label { white-space: nowrap; }

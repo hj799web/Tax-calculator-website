@@ -253,7 +253,7 @@
       </p>
       <div
         v-if="planStore.carryPreview"
-        class="carry-preview"
+        class="carry-preview fi-consent"
       >
         <h4>{{ t('simulator.referenceProjection.carryPreviewTitle', 'Carry-forward preview') }}</h4>
         <p>
@@ -545,11 +545,7 @@ h4 { font-size: 0.95rem; }
 .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
 .proxy-toggle { display: flex; align-items: center; gap: 8px; }
-select, input[type="number"] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
-button:hover { background: #f3f4f6; color: #111827; }
-button:disabled { color: #6b7280; background: #f9fafb; }
 .error { margin: 0; color: #b91c1c; }
 .carry-preview { display: grid; gap: 8px; }
 .carry-preview ul { margin: 0; padding-left: 18px; }

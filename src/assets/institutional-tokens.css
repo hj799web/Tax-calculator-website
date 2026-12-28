@@ -1,0 +1,33 @@
+/* Shared institutional tokens for live pages and the development showcase.
+ * Live pages import this through institutional-controls.css.
+ * The showcase also reads the same values from :root.
+ */
+
+:root {
+  --fi-ivory: #F5F2EB;
+  --fi-midnight: #102331;
+  --fi-bronze: #927545;
+  --fi-stone: #E5E0D7;
+  --fi-slate: #64717C;
+  --fi-bronze-text: #765B31;
+  --fi-muted-text: #505D68;
+  --fi-control-border: #64717C;
+  --fi-surface: #FFFcf7;
+  --fi-surface-strong: #FFFFFF;
+  --fi-focus: #102331;
+  --fi-hover-midnight: #1B3546;
+  --fi-error: #7A2E2E;
+  --fi-error-bg: #F6EBE7;
+  --fi-warning: #765B31;
+  --fi-radius: 4px;
+  --fi-radius-pill: 999px;
+  --fi-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../design-system/fonts/inter/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
