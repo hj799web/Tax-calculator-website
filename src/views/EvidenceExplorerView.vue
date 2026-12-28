@@ -418,7 +418,10 @@
             </button>
           </div>
           <div class="table-wrap fi-table-wrap">
-            <table class="fi-table" data-testid="series-table">
+            <table
+              class="fi-table"
+              data-testid="series-table"
+            >
               <caption>
                 {{ t('evidence.table.caption', { series: seriesLabel(seriesId) }) }}
               </caption>

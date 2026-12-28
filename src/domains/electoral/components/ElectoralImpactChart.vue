@@ -21,39 +21,39 @@
       {{ unavailableLabel }}
     </p>
     <div class="fi-table-wrap">
-    <table class="electoral-chart-table fi-table">
-      <caption>{{ tableCaption }}</caption>
-      <thead>
-        <tr>
-          <th scope="col">
-            {{ yearLabel }}
-          </th>
-          <th
-            v-for="item in visibleSeries"
-            :key="item.id"
-            scope="col"
+      <table class="electoral-chart-table fi-table">
+        <caption>{{ tableCaption }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              {{ yearLabel }}
+            </th>
+            <th
+              v-for="item in visibleSeries"
+              :key="item.id"
+              scope="col"
+            >
+              {{ item.label }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="(year, index) in years"
+            :key="year"
           >
-            {{ item.label }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          v-for="(year, index) in years"
-          :key="year"
-        >
-          <th scope="row">
-            {{ year }}
-          </th>
-          <td
-            v-for="item in visibleSeries"
-            :key="`${item.id}-${year}`"
-          >
-            {{ formatCell(item.values[index], item.statuses && item.statuses[index]) }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            <th scope="row">
+              {{ year }}
+            </th>
+            <td
+              v-for="item in visibleSeries"
+              :key="`${item.id}-${year}`"
+            >
+              {{ formatCell(item.values[index], item.statuses && item.statuses[index]) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </figure>
 </template>

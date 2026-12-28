@@ -1,6 +1,8 @@
 <template>
   <section class="portfolio-explorer fi-panel">
-    <h3 class="fi-editorial">{{ i18nText('simulator.portfolioExplorer.title', 'Historical portfolio spending') }}</h3>
+    <h3 class="fi-editorial">
+      {{ i18nText('simulator.portfolioExplorer.title', 'Historical portfolio spending') }}
+    </h3>
     <p>
       {{ i18nText('simulator.portfolioExplorer.intro', 'These official portfolio totals are a historical view of the same spending. They are not added to the simulated budget.') }}
     </p>
