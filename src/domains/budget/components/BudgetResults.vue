@@ -27,7 +27,7 @@
         >🔴</span>
         <span class="warning-message">{{ deficitWarningMessage }}</span>
         <button
-          class="dismiss-button"
+          class="dismiss-button fi-button fi-button--icon fi-button--ghost"
           :aria-label="t('simulator.results.warnings.dismiss')"
           @click="dismissWarning"
         >
@@ -58,6 +58,7 @@
         </ul>
         <p>
           <a
+            class="fi-link"
             href="https://www.pbo-dpb.ca/en/research--recherche/research-publications--publications-de-recherche/fiscal-sustainability-report-2023--rapport-sur-la-viabilite-financiere-de-2023" 
             target="_blank" 
             rel="noopener noreferrer"
@@ -109,7 +110,7 @@
           
           <div class="toggle-details">
             <button
-              class="download-button"
+              class="download-button fi-button fi-button--icon fi-button--outline"
               :title="t('simulator.results.actions.downloadImage')"
               @click="throttledDownloadChart('revenue')"
             >
@@ -212,7 +213,7 @@
           
           <div class="toggle-details">
             <button
-              class="download-button"
+              class="download-button fi-button fi-button--icon fi-button--outline"
               :title="t('simulator.budgetResults.tooltips.downloadImage')"
               @click="throttledDownloadChart('spending')"
             >
@@ -229,9 +230,8 @@
             {{ t('simulator.results.actions.title') }}
           </h3>
           <button
-            class="share-budget-button"
+            class="share-budget-button fi-button"
             :aria-label="t('simulator.results.actions.shareBudget')"
-            style="display: flex; align-items: center; gap: 4px; background: #4263eb; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; font-weight: 500; cursor: pointer; transition: background 0.2s;"
             @click="throttledShareBudget"
           >
             <span
@@ -243,14 +243,15 @@
         </div>
         <div class="action-buttons mt-2">
           <button
-            class="action-button reset-button"
+            class="action-button reset-button fi-button fi-button--danger"
             @click="throttledResetBudget"
           >
             {{ t('simulator.results.actions.resetBudget') }}
           </button>
           <div class="auto-balance-container">
-            <label class="auto-balance-label">
+            <label class="auto-balance-label fi-check">
               <input
+                class="fi-check-input"
                 type="checkbox"
                 :checked="simpleAutoBalanceActive"
                 @change="$emit('toggle-simple-auto-balance', $event.target.checked)"
@@ -266,7 +267,7 @@
             </div>
           </div>
           <button
-            class="action-button save-button"
+            class="action-button save-button fi-button fi-button--outline"
             @click="throttledSaveBudget"
           >
             {{ t('simulator.results.actions.saveBudget') }}

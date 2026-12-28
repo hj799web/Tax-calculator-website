@@ -17,7 +17,7 @@
           :class="{ mobile: isMobile, desktop: isDesktop }"
         >
           <button
-            class="close-button"
+            class="close-button fi-button fi-button--icon fi-button--ghost"
             type="button"
             :aria-label="t('taxPopup.close')"
             @click="closePopup"
@@ -100,7 +100,7 @@
                 <button
                   v-for="destination in tabDestinations"
                   :key="destination.id"
-                  class="tab-chip"
+                  class="tab-chip fi-button fi-button--outline"
                   type="button"
                   @click="navigateToBreakdown(destination.id)"
                 >
@@ -123,7 +123,7 @@
 
               <div class="notification-actions">
                 <button
-                  class="primary-button"
+                  class="primary-button fi-button"
                   type="button"
                   @click="navigateToBreakdown('breakdown')"
                 >
@@ -131,7 +131,7 @@
                 </button>
 
                 <button
-                  class="secondary-button"
+                  class="secondary-button fi-button fi-button--outline"
                   type="button"
                   @click="closePopup"
                 >
@@ -142,6 +142,7 @@
               <label class="preference-toggle">
                 <input
                   v-model="dontShowAgain"
+                  class="fi-check-input"
                   type="checkbox"
                   :aria-label="t('taxPopup.preferences.aria')"
                 >

@@ -52,7 +52,7 @@
           {{ t('terms.sections.publicUse.permissionIntro') }}
           <a
             :href="mailtoLink"
-            class="text-blue-600 hover:text-blue-800"
+            class="text-blue-600 hover:text-blue-800 fi-link"
           >{{ contactEmail }}</a>
         </p>
 
@@ -61,7 +61,7 @@
           {{ t('terms.sections.contact.body') }}
           <a
             :href="mailtoLink"
-            class="text-blue-600 hover:text-blue-800"
+            class="text-blue-600 hover:text-blue-800 fi-link"
           >{{ contactEmail }}</a>
         </p>
       </div>

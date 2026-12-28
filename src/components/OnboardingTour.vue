@@ -2,7 +2,7 @@
   <div>
     <button 
       v-if="!isTourActive" 
-      class="tour-button"
+      class="tour-button fi-button"
       :aria-label="t('tour.buttons.open')"
       @click="openOptions"
     >
@@ -11,7 +11,7 @@
     </button>
     <button 
       v-if="!isTourActive"
-      class="tour-reset-button"
+      class="tour-reset-button fi-button fi-button--icon fi-button--outline"
       :title="t('tour.buttons.resetTooltip')"
       :aria-label="t('tour.buttons.resetTooltip')"
       @click="resetTour"
@@ -38,14 +38,14 @@
         </p>
         <div class="tour-actions">
           <button
-            class="tour-action primary"
+            class="tour-action primary fi-button"
             @click="startTour('quick')"
           >
             <span class="material-icons">bolt</span>
             {{ t('tour.options.quick') }}
           </button>
           <button
-            class="tour-action"
+            class="tour-action fi-button fi-button--outline"
             @click="startTour('full')"
           >
             <span class="material-icons">tour</span>
@@ -53,7 +53,7 @@
           </button>
         </div>
         <button
-          class="tour-skip"
+          class="tour-skip fi-button fi-button--ghost"
           @click="dismissOptions"
         >
           {{ t('tour.options.skip') }}

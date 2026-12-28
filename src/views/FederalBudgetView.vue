@@ -73,7 +73,7 @@
       </div>
       <!-- Normal-sized sort button -->
       <button
-        class="sort-button"
+        class="sort-button fi-button fi-button--outline"
         :aria-label="translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder })"
         :title="translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder })"
         :disabled="netFederalTaxPerPeriod <= 0"

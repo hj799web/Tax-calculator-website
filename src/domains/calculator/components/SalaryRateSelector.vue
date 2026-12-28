@@ -8,7 +8,7 @@
         <div
           v-for="option in localizedSalaryOptions"
           :key="option.value"
-          :class="['salary-option', { active: selectedSalaryRate === option.value }]"
+          :class="['salary-option', 'fi-button', { active: selectedSalaryRate === option.value, 'fi-button--outline': selectedSalaryRate !== option.value }]"
           role="button"
           tabindex="0"
           :aria-pressed="selectedSalaryRate === option.value"

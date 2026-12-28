@@ -89,6 +89,10 @@ D1.1 corrections keep dialog focus trapped and restored, move tab and dropdown f
 
 Production pages are not redesigned in D1.
 
+## D1.2A live controls
+
+D1.2A applies the approved button, link, and form-control language to live pages through opt-in classes in `src/assets/institutional-controls.css`. Live pages are not wrapped in `.fi-design`. Navigation, tabs, dialogs, panels, tables, charts, and the homepage remain later batches. Inventory and coverage: `D1.2A-COMPONENT-INVENTORY.md`, `D1.2A-COVERAGE.md`.
+
 ## Page standards
 
 - Homepage: editorial, faithful to reference. D2.

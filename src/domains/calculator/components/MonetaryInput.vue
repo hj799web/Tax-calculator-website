@@ -11,7 +11,7 @@
       :value="displayValue"
       type="text"
       inputmode="decimal"
-      class="input-field"
+      class="input-field fi-input fi-input-numeric"
       :class="{ 'input-error-field': error }"
       :placeholder="placeholder"
       :aria-label="ariaLabel"

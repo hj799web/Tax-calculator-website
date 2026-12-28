@@ -26,7 +26,7 @@
           </a>
         </div>
         
-        <router-link to="/" class="cta-button">
+        <router-link to="/" class="cta-button fi-button">
           <span class="material-icons">calculate</span> {{ t('welcome.header.cta') }}
         </router-link>
       </header>
@@ -140,8 +140,7 @@
           <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
             <router-link 
               to="/simulator" 
-              class="cta-button" 
-              style="background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);"
+              class="cta-button fi-button"
             >
               <span class="material-icons">balance</span> {{ t('welcome.simulator.cta') }}
             </router-link>
@@ -160,23 +159,23 @@
         </div>
       </section>
       
-      <router-link to="/" class="cta-button">
+      <router-link to="/" class="cta-button fi-button">
         <span class="material-icons">arrow_forward</span> {{ t('welcome.footer.cta') }}
       </router-link>
       
       <footer>
         <div class="footer-links">
-          <router-link to="/how-it-works" class="footer-link">
+          <router-link to="/how-it-works" class="footer-link fi-link">
             <span class="material-icons">info</span> {{ t('welcome.footer.links.howItWorks') }}
           </router-link>
-          <a href="mailto:fiscal-insights@outlook.com" class="footer-link">
+          <a href="mailto:fiscal-insights@outlook.com" class="footer-link fi-link">
             <span class="material-icons">email</span> {{ t('welcome.footer.links.contact') }}
           </a>
           <a 
             href="https://forms.gle/Yofdxnr1iLZ5fRJ8A" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="footer-link"
+            class="footer-link fi-link"
           >
             <span class="material-icons">feedback</span> {{ t('welcome.footer.links.feedback') }}
           </a>
@@ -184,7 +183,7 @@
             href="https://www.canada.ca/en/revenue-agency.html" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="footer-link"
+            class="footer-link fi-link"
           >
             <span class="material-icons">open_in_new</span> {{ t('welcome.footer.links.cra') }}
           </a>

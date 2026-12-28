@@ -5,7 +5,10 @@
     </h2>
     <!-- Category Selection Dropdown -->
     <div class="category-select">
-      <select v-model.number="selectedCategory">
+      <select
+        v-model.number="selectedCategory"
+        class="fi-select"
+      >
         <option :value="0">
           {{ translate('budgetCategories.select.all', 'All Categories') }}
         </option>
@@ -22,7 +25,7 @@
     <!-- Action Buttons: Expand All / Hide All -->
     <div class="budget-action-buttons">
       <button
-        class="toggle-all-button"
+        class="toggle-all-button fi-button fi-button--outline"
         :aria-label="t('budgetCategories.actions.toggleAll.ariaLabel', 'Toggle all budget category details')"
         @click="toggleAll"
       >
@@ -41,7 +44,7 @@
           {{ category.name }} ({{ formatCurrency(category.amount) }})
         </h3>
         <button
-          class="toggle-description-button"
+          class="toggle-description-button fi-button fi-button--outline"
           :aria-label="translate('budgetCategories.aria.toggleCategory', 'Toggle details for {name}', { name: category.name })"
           @click="toggleDescription(category.id)"
         >

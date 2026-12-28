@@ -17,8 +17,8 @@
         v-for="scenario in scenarios"
         :key="scenario.id"
         type="button"
-        class="scenario-button"
-        :class="{ active: selectedId === scenario.id }"
+        class="scenario-button fi-button"
+        :class="{ active: selectedId === scenario.id, 'fi-button--outline': selectedId !== scenario.id }"
         :aria-pressed="selectedId === scenario.id"
         @click="selectScenario(scenario.id)"
       >
@@ -34,6 +34,7 @@
         {{ t('simulator.educationalPresets.revenueShare', 'Revenue share of the balance change (%)') }}
         <input
           v-model="revenueSharePercent"
+          class="fi-input fi-input-numeric"
           type="text"
           inputmode="decimal"
           autocomplete="off"
@@ -43,6 +44,7 @@
         {{ t('simulator.educationalPresets.surplusTarget', 'Target signed balance (CAD billions)') }}
         <input
           v-model="surplusTarget"
+          class="fi-input fi-input-numeric"
           type="text"
           inputmode="decimal"
           autocomplete="off"
@@ -58,6 +60,7 @@
         {{ t('simulator.educationalPresets.pitReduction', 'Personal income tax receipt reduction (CAD billions)') }}
         <input
           v-model="pitReduction"
+          class="fi-input fi-input-numeric"
           type="text"
           inputmode="decimal"
           autocomplete="off"
@@ -67,6 +70,7 @@
         {{ t('simulator.educationalPresets.chtExpansion', 'Canada Health Transfer expansion (CAD billions)') }}
         <input
           v-model="chtExpansion"
+          class="fi-input fi-input-numeric"
           type="text"
           inputmode="decimal"
           autocomplete="off"
@@ -84,12 +88,14 @@
     <div class="actions">
       <button
         type="button"
+        class="fi-button"
         @click="showPreview"
       >
         {{ t('simulator.educationalPresets.previewAction', 'Preview scenario') }}
       </button>
       <button
         type="button"
+        class="fi-button fi-button--outline"
         @click="resetOfficial"
       >
         {{ t('simulator.educationalPresets.resetAction', 'Reset to official actuals') }}
@@ -190,6 +196,7 @@
       >
         <input
           v-model="replaceExisting"
+          class="fi-check-input"
           type="checkbox"
         >
         {{ t('simulator.educationalPresets.replaceChoice', 'Replace the current historical adjustments with this scenario') }}
@@ -198,6 +205,7 @@
       <div class="actions">
         <button
           type="button"
+          class="fi-button"
           :disabled="!canConfirm"
           @click="confirmPreview"
         >
@@ -205,6 +213,7 @@
         </button>
         <button
           type="button"
+          class="fi-button fi-button--outline"
           @click="cancelPreview"
         >
           {{ t('simulator.educationalPresets.cancelAction', 'Cancel') }}

@@ -9,7 +9,7 @@
           id="enable-goals" 
           v-model="localGoals.enabled" 
           type="checkbox"
-          class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+          class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded fi-check-input"
           @change="updateGoals"
         >
         <label
@@ -42,7 +42,7 @@
               id="target-revenue" 
               v-model.number="localGoals.targetRevenue" 
               type="number"
-              class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
+              class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md fi-input fi-input-numeric"
               placeholder="0.0"
               min="0"
               step="0.1"
@@ -74,7 +74,7 @@
               id="target-deficit" 
               v-model.number="localGoals.targetDeficit" 
               type="number"
-              class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
+              class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md fi-input fi-input-numeric"
               placeholder="0.0"
               step="0.1"
               :disabled="autoBalanceEnabled"
@@ -96,7 +96,7 @@
           id="auto-balance" 
           v-model="autoBalanceEnabled" 
           type="checkbox"
-          class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+          class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded fi-check-input"
           @change="handleAutoBalanceChange"
         >
         <label

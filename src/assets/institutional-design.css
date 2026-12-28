@@ -1,6 +1,7 @@
 /* Fiscal Insights D1 — owner-approved institutional identity.
- * Opt-in scope: import this file only from design-system surfaces.
- * Do not import it into existing production pages until a later approved phase.
+ * Opt-in scope: showcase surfaces import this file.
+ * Live pages use institutional-controls.css for D1.2A buttons, links, and form controls.
+ * Local fonts may be used by live pages. The showcase route stays development-only.
  * Fonts are locally hosted SIL OFL files. No remote font requests.
  */
 

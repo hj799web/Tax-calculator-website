@@ -39,7 +39,7 @@
       </div>
       <button
         type="button"
-        class="export-button"
+        class="export-button fi-button"
         :aria-label="t('result.exportPdfAria')"
         @click="throttledExportToPDF"
       >

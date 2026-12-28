@@ -9,8 +9,8 @@
       :key="year.value"
       role="radio"
       :aria-checked="currentYear === year.value"
-      class="year-button"
-      :class="{ active: currentYear === year.value }"
+      class="year-button fi-button"
+      :class="{ active: currentYear === year.value, 'fi-button--outline': currentYear !== year.value }"
       @click="selectYear(year.value)"
     >
       {{ year.label }}

@@ -102,7 +102,7 @@
                     min="0"
                     max="200"
                     step="1"
-                    class="slider-input"
+                    class="slider-input fi-slider"
                     :aria-label="localizedName(source.id, 'revenue', source.name)"
                     @input="onSliderInput(source.id, localSliderValues[source.id])"
                   >
@@ -111,7 +111,7 @@
                       <input
                         v-model.number="revenueRates[source.id]"
                         type="number"
-                        class="percentage-input"
+                        class="percentage-input fi-input fi-input-numeric"
                         min="0"
                         max="200"
                         step="1"
@@ -123,7 +123,7 @@
                       <input
                         v-model.number="amountInputs[source.id]"
                         type="number"
-                        class="amount-input"
+                        class="amount-input fi-input fi-input-numeric"
                         step="0.1"
                         @change="updateAmountInput(source.id)"
                       >
