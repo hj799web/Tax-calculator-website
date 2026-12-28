@@ -20,10 +20,10 @@ test('institutional chart palette stays on the approved colours', () => {
 })
 
 test('generateInstitutionalColors cycles without inventing rainbow hues', () => {
-  const colors = generateInstitutionalColors(8)
-  assert.equal(colors.length, 8)
+  const colors = generateInstitutionalColors(12)
+  assert.equal(colors.length, 12)
   assert.equal(colors[0], '#102331')
-  assert.equal(colors[6], colors[0])
+  assert.equal(colors[10], colors[0])
   assert.equal(chartColor(1), '#64717C')
 })
 

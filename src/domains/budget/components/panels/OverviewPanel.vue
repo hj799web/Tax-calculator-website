@@ -15,7 +15,10 @@
       </div>
       <div class="kpi fi-metric">
         <span class="label fi-metric__label">{{ t('simulator.overview.labels.surplusDeficit') }}</span>
-        <strong class="fi-metric__value fi-number" :class="{ neg: deficit > 0, pos: deficit <= 0 }">{{ fmtB(deficit) }}</strong>
+        <strong
+          class="fi-metric__value fi-number"
+          :class="{ neg: deficit > 0, pos: deficit <= 0 }"
+        >{{ fmtB(deficit) }}</strong>
       </div>
       <div class="kpi fi-metric">
         <span class="label fi-metric__label">{{ t('simulator.overview.labels.closingDebt', 'Closing accumulated deficit') }}</span>

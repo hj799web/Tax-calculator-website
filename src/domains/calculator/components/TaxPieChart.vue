@@ -1,6 +1,8 @@
 <template>
   <div class="pie-chart-container fi-chart">
-    <h3 class="fi-editorial">{{ t('result.chartTitle') }}</h3>
+    <h3 class="fi-editorial">
+      {{ t('result.chartTitle') }}
+    </h3>
     <div
       v-if="hasSlices"
       class="pie-chart-inner-container"

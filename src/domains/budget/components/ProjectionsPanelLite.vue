@@ -1,7 +1,9 @@
 <template>
   <div class="proj-lite fi-panel">
     <div class="panel-header">
-      <h4 class="fi-editorial">{{ t('projectionsPanel.title', 'Projections') }}</h4>
+      <h4 class="fi-editorial">
+        {{ t('projectionsPanel.title', 'Projections') }}
+      </h4>
     </div>
 
     <details

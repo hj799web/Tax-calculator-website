@@ -25,7 +25,9 @@
           :data-result="row.key"
         >
           <dt>{{ row.label }}</dt>
-          <dd class="fi-number">{{ row.formattedAmount }} ({{ row.formattedShare }})</dd>
+          <dd class="fi-number">
+            {{ row.formattedAmount }} ({{ row.formattedShare }})
+          </dd>
         </div>
       </dl>
 

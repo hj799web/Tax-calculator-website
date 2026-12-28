@@ -82,25 +82,33 @@
         {{ translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder }) }}
       </button>
       <div class="fi-table-wrap">
-      <table class="allocation-table fi-table">
-        <thead>
-          <tr>
-            <th>{{ translate('federalBudget.table.category', 'Category') }}</th>
-            <th class="fi-num">{{ translate('federalBudget.table.amount', 'Amount') }}</th>
-            <th class="fi-num">{{ translate('federalBudget.table.percentage', 'Percentage') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="category in tableSortedCategories"
-            :key="category.id"
-          >
-            <td>{{ category.name }}</td>
-            <td class="fi-num">{{ formatCurrency(category.allocatedAmount) }}</td>
-            <td class="fi-num">{{ category.percentage.toFixed(2) }}%</td>
-          </tr>
-        </tbody>
-      </table>
+        <table class="allocation-table fi-table">
+          <thead>
+            <tr>
+              <th>{{ translate('federalBudget.table.category', 'Category') }}</th>
+              <th class="fi-num">
+                {{ translate('federalBudget.table.amount', 'Amount') }}
+              </th>
+              <th class="fi-num">
+                {{ translate('federalBudget.table.percentage', 'Percentage') }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="category in tableSortedCategories"
+              :key="category.id"
+            >
+              <td>{{ category.name }}</td>
+              <td class="fi-num">
+                {{ formatCurrency(category.allocatedAmount) }}
+              </td>
+              <td class="fi-num">
+                {{ category.percentage.toFixed(2) }}%
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
