@@ -21,7 +21,7 @@
       <p class="note">
         {{ t('simulator.referenceProjection.statcanIntro', 'These recomputed ratios use the 2026-11-30 Statistics Canada GDP extract. They are shown beside the official Fiscal Reference Table ratios and do not replace them.') }}
       </p>
-      <table class="statcan-gdp-table">
+      <table class="statcan-gdp-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
@@ -51,7 +51,7 @@
       <p class="note">
         {{ t('simulator.referenceProjection.interestNote', 'Additional borrowing interest is not included. Public debt charges follow the published path.') }}
       </p>
-      <table class="reference-proj-table">
+      <table class="reference-proj-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
@@ -95,7 +95,7 @@
           ? t('simulator.referenceProjection.proxyLimitation', 'The optional incremental interest proxy is an illustrative sensitivity. Existing public debt charges stay on the published path. Only opening cumulative incremental debt bears the published 10-year rate. There is no same-year feedback, and maturity structure is omitted.')
           : t('simulator.referenceProjection.interestNote', 'Additional borrowing interest is not included. Public debt charges follow the published path.') }}
       </p>
-      <table class="plan-proj-table">
+      <table class="plan-proj-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
@@ -312,7 +312,7 @@
         </label>
         <table
           v-if="planStore.carryPreview.years.length"
-          class="carry-preview-table"
+          class="carry-preview-table fi-table"
         >
           <thead>
             <tr>
@@ -532,7 +532,7 @@ function cancelCarry() {
 
 <style scoped>
 .panel-container { display: grid; gap: 14px; }
-.kind-block { display: grid; gap: 8px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; overflow-x: auto; }
+.kind-block { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); background: var(--fi-surface); overflow-x: auto; box-shadow: none; }
 h3, h4 { margin: 0; color: #111827; }
 h3 { font-size: 1rem; }
 h4 { font-size: 0.95rem; }

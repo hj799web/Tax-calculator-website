@@ -1,9 +1,9 @@
 <template>
   <div
-    class="spending-pie-chart"
+    class="spending-pie-chart fi-chart"
     :class="{ 'dark-mode': darkMode }"
   >
-    <h3 class="chart-title">
+    <h3 class="chart-title fi-editorial">
       {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
     </h3>
     <p class="chart-note">
@@ -66,6 +66,7 @@ import {
 } from 'chart.js';
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator';
 import { useI18n, getCategoryName } from '@/i18n';
+import { chartColor, FI_CHART_NEGATIVE } from '@/design-system/chartPalette.js';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend, Title);
 
@@ -175,7 +176,7 @@ const chartData = computed(() => {
     datasets: [
       {
         data: safeCategories.map(cat => (typeof cat?.amount === 'number' && !isNaN(cat.amount) ? cat.amount : 0)),
-        backgroundColor: safeCategories.map(cat => (cat?.amount < 0 ? '#C53030' : (cat?.color || '#CBD5E0'))),
+        backgroundColor: safeCategories.map((cat, index) => (cat?.amount < 0 ? FI_CHART_NEGATIVE : chartColor(index))),
         borderWidth: 1,
         borderColor: props.darkMode ? '#2D3748' : '#FFFFFF'
       }
@@ -266,9 +267,10 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 1rem;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   width: 100%;
   max-width: 100%;
   overflow: hidden;

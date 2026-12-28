@@ -83,7 +83,7 @@
       id="panel-archive"
       role="tabpanel"
       aria-labelledby="tab-archive"
-      class="electoral-panel"
+      class="electoral-panel fi-panel"
     >
       <div class="electoral-coverage">
         <h2>{{ t('electoral.coverage.title') }}</h2>
@@ -197,8 +197,8 @@
         </button>
       </div>
 
-      <div class="electoral-table-wrap">
-        <table class="electoral-table">
+      <div class="electoral-table-wrap fi-table-wrap">
+        <table class="electoral-table fi-table">
           <caption>{{ t('electoral.archiveCaption') }}</caption>
           <thead>
             <tr>
@@ -292,7 +292,7 @@
       id="panel-analysis"
       role="tabpanel"
       aria-labelledby="tab-analysis"
-      class="electoral-panel"
+      class="electoral-panel fi-panel"
     >
       <label>
         {{ t('electoral.analysis.select') }}
@@ -434,7 +434,7 @@
               class="electoral-component"
             >
               <summary>{{ component.name }}: {{ formatAmount(component.total) }}</summary>
-              <table class="electoral-table">
+              <table class="electoral-table fi-table">
                 <caption>{{ t('electoral.fields.componentTable', { name: component.name }) }}</caption>
                 <thead>
                   <tr>
@@ -524,7 +524,7 @@
       id="panel-comparison"
       role="tabpanel"
       aria-labelledby="tab-comparison"
-      class="electoral-panel"
+      class="electoral-panel fi-panel"
     >
       <p>{{ t('electoral.comparison.independenceNote') }}</p>
       <div class="electoral-compare-picks">

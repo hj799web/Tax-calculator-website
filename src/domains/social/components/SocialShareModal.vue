@@ -1053,10 +1053,12 @@ const errorMessage = ref('');
 .metric {
   flex: 1;
   min-width: 100px;
-  background-color: #f9fafb;
+  background-color: var(--fi-surface);
   padding: 12px;
-  border-radius: 8px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   text-align: center;
+  box-shadow: none;
 }
 
 .metric-label {

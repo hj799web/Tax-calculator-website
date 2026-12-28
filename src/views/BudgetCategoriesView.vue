@@ -1,6 +1,6 @@
 <template> 
-  <section class="budget-categories-section">
-    <h2 class="section-title">
+  <section class="budget-categories-section fi-panel">
+    <h2 class="section-title fi-editorial">
       {{ translate('budgetCategories.title', 'Budget Categories') }}
     </h2>
     <!-- Category Selection Dropdown -->

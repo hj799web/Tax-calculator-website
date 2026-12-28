@@ -1,5 +1,5 @@
 <template>
-  <figure class="electoral-chart">
+  <figure class="electoral-chart fi-chart">
     <figcaption class="electoral-chart-caption">
       {{ caption }}
     </figcaption>
@@ -20,7 +20,8 @@
     >
       {{ unavailableLabel }}
     </p>
-    <table class="electoral-chart-table">
+    <div class="fi-table-wrap">
+    <table class="electoral-chart-table fi-table">
       <caption>{{ tableCaption }}</caption>
       <thead>
         <tr>
@@ -53,6 +54,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </figure>
 </template>
 
@@ -70,6 +72,7 @@ import {
   Legend,
 } from 'chart.js'
 import { formatSignedMillions } from '../format/electoralFormat.js'
+import { FI_CHART_ACTUAL, FI_CHART_PROJECTION } from '@/design-system/chartPalette.js'
 import { sharedScale } from '../fiscal/signConvention.js'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend)
@@ -95,8 +98,8 @@ const chartData = computed(() => ({
   datasets: visibleSeries.value.map((item, index) => ({
     label: item.label,
     data: item.values,
-    borderColor: index === 0 ? '#1f2933' : '#52606d',
-    backgroundColor: index === 0 ? '#1f2933' : '#52606d',
+    borderColor: index === 0 ? FI_CHART_ACTUAL : FI_CHART_PROJECTION,
+    backgroundColor: index === 0 ? FI_CHART_ACTUAL : FI_CHART_PROJECTION,
     borderDash: index === 0 ? [] : [6, 4],
     tension: 0,
     spanGaps: false,

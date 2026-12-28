@@ -1,6 +1,6 @@
 ﻿<template>
-  <section class="simulator-card results-card">
-    <h2 class="card-title">
+  <section class="simulator-card results-card fi-panel">
+    <h2 class="card-title fi-editorial">
       <span class="material-icons icon">analytics</span>
       {{ t('simulator.results.title') }}
     </h2>
@@ -71,7 +71,7 @@
     
     <div class="card-content">
       <!-- Mobile Tab Navigation -->
-      <div class="mobile-tabs">
+      <div class="mobile-tabs fi-segmented">
         <button 
           :class="{ 'active-tab': activeTab === 'revenue' }" 
           class="tab-button"
@@ -103,7 +103,7 @@
               <span class="material-icons text-blue-500 mr-1 text-xs">trending_up</span>
               {{ t('simulator.results.labels.totalRevenue') }}
             </span>
-            <span class="font-medium text-blue-600 text-sm">
+            <span class="font-medium text-blue-600 text-sm fi-number">
               {{ formatCurrency(totalRevenueValue) }}
             </span>
           </div>
@@ -132,7 +132,7 @@
               {{ t('simulator.results.labels.totalSpending') }}
             </span>
             <span
-              class="font-medium text-red-600 text-sm tooltip-container"
+              class="font-medium text-red-600 text-sm tooltip-container fi-number"
               @mouseenter="showTooltip(formatPercentage(totalSpendingValue, totalRevenueValue) + ' ' + t('simulator.results.tooltips.ofTotalRevenue'))"
               @mouseleave="hideTooltip()"
             >
@@ -154,7 +154,7 @@
                 â“˜
               </span>
             </span>
-            <span class="font-medium text-gray-600 text-sm">
+            <span class="font-medium text-gray-600 text-sm fi-number">
               {{ formatCurrency(budgetStore.debtServicing) }}
             </span>
           </div>
@@ -175,7 +175,7 @@
               {{ t('simulator.results.labels.surplusDeficit') }}
             </span>
             <span
-              class="font-medium text-sm tooltip-container"
+              class="font-medium text-sm tooltip-container fi-number"
               :class="{
                 'text-green-600': surplusValue > 0,
                 'text-red-600': surplusValue < 0,
@@ -206,7 +206,7 @@
                 â“˜
               </span>
             </span>
-            <span class="font-medium text-gray-700 text-sm">
+            <span class="font-medium text-gray-700 text-sm fi-number">
               ${{ Number(budgetStore.currentDebt || 0).toFixed(1) }}B
             </span>
           </div>

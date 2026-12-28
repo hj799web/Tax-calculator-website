@@ -1672,17 +1672,17 @@ const handleLocaleChange = (event) => {
 
 /* 2. Glassmorphism Cards */
 .simulator-card, .sentiment-card {
-  background: var(--surface) !important;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  background: var(--fi-surface) !important;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
   overflow: hidden;
   padding: 1.5rem 1.25rem;
   margin-bottom: 1.5rem;
-  transition: box-shadow 0.25s ease;
+  transition: none;
 }
 .simulator-card:hover, .sentiment-card:hover {
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 
 /* Disable hover transforms on touch devices */

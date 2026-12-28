@@ -1,6 +1,6 @@
 ﻿<template>
   <section
-    class="simulator-card spending-card w-full"
+    class="simulator-card spending-card fi-panel w-full"
     style="min-height: 1440px; display: flex; flex-direction: column;"
     @focusout="debouncedUpdateCategory.flush()"
   >
@@ -848,13 +848,11 @@ function hideTooltip() {
 }
 
 .simulator-card {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
+  background-color: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   overflow: hidden;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: none;
   display: flex;
   flex-direction: column;
   min-height: 1440px;
@@ -864,10 +862,8 @@ function hideTooltip() {
 }
 
 .simulator-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .card-title, .card-content, .main-category-header, .main-category-item, .other-category-header, .other-category-item, .subcategory-header, .subcategory-item, .gov-ops-header, .gov-ops-item, .tax-expenditure-header, .tax-expenditure-item, .impact-value, .reset-button {
@@ -1385,13 +1381,11 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: none;
   contain: content;
   /* Improve crispness */
   backface-visibility: hidden;
@@ -1399,10 +1393,8 @@ function hideTooltip() {
 }
 
 .spending-controls:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .spending-group {
@@ -1410,22 +1402,19 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   /* Improve crispness */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-group:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .group-header {

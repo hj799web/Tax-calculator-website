@@ -757,21 +757,19 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .budget-categories-section,
 .resources-section,
 .year-selector-container {
-  background: var(--surface) !important;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
+  background: var(--fi-surface) !important;
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
   flex: 1;
   min-width: 300px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .calculator-container:hover,
 .result-box:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .title {
@@ -944,22 +942,22 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .allocation-table th,
 .allocation-table td {
-  border: 1px solid #bdc3c7;
+  border: 1px solid var(--fi-stone);
   padding: 10px;
   text-align: left;
 }
 
 .allocation-table th {
-  background-color: #34495e;
-  color: #ffffff;
+  background-color: var(--fi-ivory);
+  color: var(--fi-muted-text);
 }
 
 .allocation-table tbody tr:nth-child(even) {
-  background-color: #f2f2f2;
+  background-color: var(--fi-ivory);
 }
 
 .allocation-table tbody tr:hover {
-  background-color: #e0e0e0;
+  background-color: var(--fi-stone);
 }
 
 .toggle-all-button {
@@ -1194,31 +1192,31 @@ footer p:hover {
 }
 
 .calculator-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .calculator-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .budget-categories-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .budget-categories-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-section {

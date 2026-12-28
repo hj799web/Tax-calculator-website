@@ -98,10 +98,10 @@
           <article
             v-for="card in headlineCards"
             :key="card.id"
-            class="headline-card"
+            class="headline-card fi-metric"
           >
             <h2>{{ card.label }}</h2>
-            <p class="headline-value">
+            <p class="headline-value fi-metric__value fi-number">
               {{ card.value }}
             </p>
             <p class="headline-meta">
@@ -238,7 +238,7 @@
         </p>
 
         <section
-          class="panel"
+          class="panel fi-panel"
           aria-labelledby="trend-heading"
         >
           <h2 id="trend-heading">
@@ -271,7 +271,7 @@
         </section>
 
         <section
-          class="panel"
+          class="panel fi-panel"
           aria-labelledby="compare-heading"
         >
           <h2 id="compare-heading">
@@ -331,7 +331,7 @@
           </h2>
           <div>
             <h3>{{ t('evidence.composition.revenue') }}</h3>
-            <table>
+            <table class="fi-table">
               <caption class="sr-only">
                 {{ t('evidence.composition.revenue') }}
               </caption>
@@ -354,7 +354,7 @@
           </div>
           <div>
             <h3>{{ t('evidence.composition.spending') }}</h3>
-            <table>
+            <table class="fi-table">
               <caption class="sr-only">
                 {{ t('evidence.composition.spending') }}
               </caption>
@@ -381,7 +381,7 @@
         </section>
 
         <section
-          class="panel"
+          class="panel fi-panel"
           aria-labelledby="breakdown-heading"
         >
           <h2 id="breakdown-heading">
@@ -401,7 +401,7 @@
         </section>
 
         <section
-          class="panel"
+          class="panel fi-panel"
           aria-labelledby="table-heading"
         >
           <div class="table-toolbar">
@@ -417,8 +417,8 @@
               {{ t('evidence.table.export') }}
             </button>
           </div>
-          <div class="table-wrap">
-            <table data-testid="series-table">
+          <div class="table-wrap fi-table-wrap">
+            <table class="fi-table" data-testid="series-table">
               <caption>
                 {{ t('evidence.table.caption', { series: seriesLabel(seriesId) }) }}
               </caption>
@@ -447,7 +447,7 @@
 
         <section
           id="sources"
-          class="panel"
+          class="panel fi-panel"
           aria-labelledby="sources-heading"
         >
           <h2 id="sources-heading">
@@ -907,10 +907,11 @@ function downloadCsv() {
 .headline-card,
 .panel,
 .controls {
-  background: #fff;
-  border: 1px solid #d7dee7;
-  border-radius: 6px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1rem;
+  box-shadow: none;
 }
 .headline-card h2,
 .panel h2,

@@ -1,6 +1,6 @@
 <template>
-  <div class="panel-container educational-presets">
-    <h3>{{ t('simulator.educationalPresets.title', 'Educational scenarios') }}</h3>
+  <div class="panel-container educational-presets fi-panel">
+    <h3 class="fi-editorial">{{ t('simulator.educationalPresets.title', 'Educational scenarios') }}</h3>
     <p class="note">
       {{ t('simulator.educationalPresets.intro', 'These single-year scenarios change the selected official actuals. They are illustrative arithmetic, not tax rates, forecasts, political platforms, or estimates of economic effects.') }}
     </p>
@@ -143,7 +143,7 @@
       </p>
       <table
         v-else
-        class="preset-preview-table"
+        class="preset-preview-table fi-table"
       >
         <thead>
           <tr>

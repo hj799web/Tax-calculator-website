@@ -1,0 +1,225 @@
+/* D1.2C — live financial displays, panels, tables, and charts.
+ * Opt-in classes keep existing ids, data attributes, and test selectors.
+ * Live pages are not wrapped in .fi-design.
+ */
+
+.fi-panel {
+  background: var(--fi-surface);
+  background-image: none;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  animation: none;
+}
+
+.fi-panel:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-weight: 700;
+  color: var(--fi-midnight);
+  background: none;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+.fi-number,
+.fi-metric__value,
+.fi-amount {
+  font-family: var(--fi-font-ui);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.fi-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.fi-metric {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--fi-stone);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fi-metric__value {
+  color: var(--fi-midnight);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fi-metric__label {
+  color: var(--fi-muted-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fi-metric .neg,
+.fi-amount[data-sign="negative"] {
+  color: var(--fi-error);
+}
+
+.fi-metric .pos,
+.fi-amount[data-sign="positive"] {
+  color: var(--fi-success);
+}
+
+.fi-unavailable {
+  color: var(--fi-unavailable);
+  font-style: italic;
+}
+
+.fi-tile {
+  background: var(--fi-surface-strong);
+  background-image: none;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-tile:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-table-wrap {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  background: var(--fi-surface-strong);
+}
+
+.fi-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--fi-surface-strong);
+  font-family: var(--fi-font-ui);
+}
+
+.fi-table th,
+.fi-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fi-stone);
+  text-align: left;
+  vertical-align: top;
+  color: var(--fi-midnight);
+}
+
+.fi-table th {
+  color: var(--fi-muted-text);
+  background: var(--fi-ivory);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fi-table td.fi-num,
+.fi-table th.fi-num,
+.fi-table td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.fi-table tbody tr:nth-child(even) {
+  background: var(--fi-ivory);
+}
+
+.fi-table tbody tr:hover {
+  background: var(--fi-stone);
+}
+
+.fi-chart {
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+}
+
+.fi-chart:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.fi-legend {
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+  font-size: 0.875rem;
+}
+
+.fi-source,
+.fi-caption {
+  color: var(--fi-muted-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.fi-banner {
+  background: var(--fi-surface);
+  background-image: none;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.fi-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  background: var(--fi-ivory);
+}
+
+.fi-segmented .toggle-option,
+.fi-segmented .tab-button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--fi-radius);
+  background: transparent;
+  color: var(--fi-midnight);
+  box-shadow: none;
+}
+
+.fi-segmented .toggle-option.active,
+.fi-segmented .tab-button.active-tab {
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  border-color: var(--fi-midnight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-panel,
+  .fi-tile,
+  .fi-chart,
+  .fi-banner {
+    transition: none;
+    animation: none;
+  }
+}

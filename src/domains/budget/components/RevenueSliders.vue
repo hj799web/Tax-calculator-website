@@ -1,5 +1,5 @@
 <template>
-  <div class="revenue-sliders">
+  <div class="revenue-sliders fi-panel">
     <details class="revenue-explanation mb-4 bg-gray-50 rounded-lg">
       <summary class="p-3 cursor-pointer text-gray-800 font-medium">
         {{ i18nText('simulator.controls.revenue.summaryTitle', 'About these sliders') }}
@@ -52,8 +52,7 @@
               <div
                 v-for="source in group.sources"
                 :key="source.id"
-                class="revenue-tile"
-                :style="{ '--tile-color': source.color || '#4299E1' }"
+                class="revenue-tile fi-tile"
               >
                 <div class="tile-header">
                   <div class="tile-title">
@@ -277,23 +276,18 @@ function formatCurrency(value, decimals = 1) {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
   contain: content;
 }
 
 .revenue-sliders:hover {
-  transform: translateY(-5px) translateZ(0);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .slider-group {
@@ -301,21 +295,17 @@ function formatCurrency(value, decimals = 1) {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
 .slider-group:hover {
-  transform: translateY(-2px) translateZ(0);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .slider-header {
@@ -559,35 +549,34 @@ function formatCurrency(value, decimals = 1) {
 }
 
 .revenue-tile {
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
-  border: 1.5px solid #e2e8f0;
+  background: var(--fi-surface-strong);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
   overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 220px;
-  transition: box-shadow 0.25s, transform 0.25s;
-  will-change: transform, box-shadow;
+  transition: none;
   word-break: break-word;
 }
 .revenue-tile::before {
   content: '';
   display: block;
-  height: 6px;
+  height: 3px;
   width: 100%;
-  background: var(--tile-color, #4299E1);
+  background: var(--fi-bronze);
   position: absolute;
   top: 0;
   left: 0;
-  border-top-left-radius: 0.75rem;
-  border-top-right-radius: 0.75rem;
+  border-top-left-radius: var(--fi-radius);
+  border-top-right-radius: var(--fi-radius);
 }
 .revenue-tile:hover {
-  box-shadow: 0 10px 24px rgba(66,99,235,0.13), 0 4px 12px rgba(0,0,0,0.13);
-  transform: translateY(-4px) scale(1.025) translateZ(10px);
-  border-color: var(--tile-color, #4299E1);
+  box-shadow: none;
+  transform: none;
+  border-color: var(--fi-stone);
 }
 .tile-header {
   padding: 1rem 1.25rem 0.5rem 1.25rem;

@@ -1,8 +1,8 @@
 /* eslint-disable */
 <template>
   <!-- Calculator Container -->
-  <div class="calculator-container">
-    <h2 class="title">
+  <div class="calculator-container fi-panel">
+    <h2 class="title fi-editorial">
       {{ t('calculator.title') }}
     </h2>
     <p class="description">
@@ -55,14 +55,13 @@ const { t } = useI18n()
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  transform: scale(0.8);
-  transform-origin: top center;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
+  transform: none;
 }
 
 .title {
@@ -71,11 +70,9 @@ const { t } = useI18n()
   color: #2c3e50;
   margin-bottom: 1rem;
   text-align: center;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: none;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
 }
 
 .description {
@@ -103,8 +100,8 @@ const { t } = useI18n()
   transform: translateY(-50%);
   width: 4px;
   height: 70%;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  border-radius: 2px;
+  background: var(--fi-bronze);
+  border-radius: 0;
 }
 
 .simulator-button-container {
@@ -130,7 +127,7 @@ const { t } = useI18n()
 }
 
 @media (max-width: 480px) {
-  .calculator-container { padding: 1rem; border-radius: 14px; }
+  .calculator-container { padding: 1rem; border-radius: var(--fi-radius); }
   .input-group { gap: 0.85rem; }
 }
 
