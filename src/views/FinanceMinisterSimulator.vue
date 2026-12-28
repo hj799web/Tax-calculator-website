@@ -1812,7 +1812,7 @@ textarea:not(.fi-textarea) {
   padding: 0.7rem 1rem;
   font-size: 1rem;
   margin-bottom: 1rem;
-  background: rgba(255,255,255,0.7);
+  background: var(--fi-surface-strong);
   transition: border 0.2s, box-shadow 0.2s;
 }
 input:not(.fi-input):not(.fi-check-input):not(.fi-slider):focus,
@@ -1931,7 +1931,7 @@ textarea:not(.fi-textarea):focus {
 }
 
 .simulator-grid > * {
-  background: rgba(255,255,255,0.5) !important;
+  background: var(--fi-surface) !important;
 }
 
 .finance-minister-simulator .calculator-container,
@@ -1941,11 +1941,11 @@ textarea:not(.fi-textarea):focus {
 .finance-minister-simulator .budget-categories-section,
 .finance-minister-simulator .resources-section,
 .finance-minister-simulator .year-selector-container {
-  background: rgba(255,255,255,0.5) !important;
+  background: var(--fi-surface) !important;
 }
 
 .finance-minister-simulator {
-  background: rgba(255,255,255,0.2);
+  background: var(--fi-ivory);
   position: relative;
   z-index: 1;
   padding: 1rem;
@@ -1970,10 +1970,11 @@ textarea:not(.fi-textarea):focus {
 }
 
 .main-title {
-  background: rgba(255,255,255,0.92);
-  border-radius: 12px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.7rem 2rem;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #222;
   font-size: clamp(1.2rem, 2.2vw + 0.8rem, 1.75rem);
   font-weight: 700;
@@ -1994,7 +1995,7 @@ textarea:not(.fi-textarea):focus {
 
 .simulator-card,
 .sentiment-card {
-  background: rgba(255,255,255,0.75);
+  background: var(--fi-surface);
   border-radius: 0.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -2287,10 +2288,11 @@ textarea:not(.fi-textarea):focus {
 }
 
 .description {
-  background: rgba(255,255,255,0.85);
-  border-radius: 14px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1rem 1.5rem;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   margin: 1rem auto 1.5rem;
   max-width: 800px;
   color: #222;
@@ -2521,10 +2523,11 @@ textarea:not(.fi-textarea):focus {
 
 /* Add solid background to 'Your Achievements' title */
 .badges-title {
-  background: rgba(255,255,255,0.92);
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.4rem 1rem;
-  box-shadow: 0 1px 4px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #27ae60;
   font-weight: 700;
   font-size: 1.1rem;
@@ -2537,17 +2540,19 @@ textarea:not(.fi-textarea):focus {
   align-items: stretch;
   min-width: 220px;
   max-width: 300px;
-  background: rgba(255,255,255,0.85);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(52, 152, 219, 0.08);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   padding-bottom: 1rem;
 }
 .no-badges-message {
   margin: 0.75rem 1rem 0.5rem 1rem;
-  background: rgba(255,255,255,0.92);
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.7rem 1.2rem;
-  box-shadow: 0 1px 4px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #718096;
   font-style: italic;
   text-align: center;
@@ -2564,7 +2569,7 @@ textarea:not(.fi-textarea):focus {
   padding: 2rem;
   color: #3498db;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--fi-surface);
   border-radius: 8px;
   /* Avoid backdrop-filter to preserve text AA */
   animation: pulse 1.5s ease-in-out infinite;

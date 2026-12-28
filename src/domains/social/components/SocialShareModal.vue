@@ -919,7 +919,7 @@ const errorMessage = ref('');
   justify-content: center;
   align-items: center;
   z-index: 100;
-  backdrop-filter: blur(2px);
+  backdrop-filter: none;
 }
 
 .loading-spinner {

@@ -924,7 +924,7 @@ function onTabKeydown(event, view) {
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
   color: #1f2933;
-  background: #fff;
+  background: var(--fi-ivory);
 }
 .electoral-header h1 {
   margin-bottom: 0.5rem;

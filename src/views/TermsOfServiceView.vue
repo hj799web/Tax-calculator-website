@@ -105,7 +105,9 @@ export default {
 <style scoped>
 .terms-of-service {
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: var(--fi-ivory);
+  background-image: none;
+  color: var(--fi-midnight);
 }
 
 .prose h2 {

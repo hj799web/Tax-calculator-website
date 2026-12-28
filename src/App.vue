@@ -554,7 +554,7 @@ export default {
 
 body {
   font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: var(--bg);
+  background: var(--fi-ivory);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -1601,25 +1601,23 @@ button::before, .button::before {
 
 /* 1. Add new highlight classes */
 .main-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .subtitle--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
 .section-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .section-description--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
-
-/* Background is handled by public/index.html */
 
 .calculator-tabs {
   margin-top: 2.5rem;
@@ -1652,12 +1650,13 @@ button::before, .button::before {
   color: #3498db;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   animation: loadingPulse 1.5s ease-in-out infinite;
 }
 
@@ -1676,13 +1675,13 @@ button::before, .button::before {
   color: #e74c3c;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 245, 245, 0.95);
-  border: 2px solid #e74c3c;
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-error-bg);
+  border: 1px solid var(--fi-error);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(231, 76, 60, 0.2);
+  box-shadow: none;
 }
 
 .error-view::before {

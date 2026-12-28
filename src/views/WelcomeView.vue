@@ -1,9 +1,6 @@
 <!-- eslint-disable -->
 <template>
   <div class="welcome-page">
-    <div class="background-image" :style="{ backgroundImage: `url('${backgroundImageUrl}')` }"></div>
-    <div class="background-overlay"></div>
-    
     <div class="container">
       <header>
         <div class="logo">
@@ -150,7 +147,7 @@
              <div 
                v-for="feature in simulatorFeatures" 
                :key="feature.title"
-               style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;"
+               class="simulator-feature"
              >
               <span class="material-icons" style="font-size: 2rem; margin-bottom: 10px;">{{ feature.icon }}</span>
               <h3 style="font-size: 1.2rem; margin-bottom: 10px;">{{ feature.title }}</h3>
@@ -256,10 +253,6 @@ const logoUrl = computed(() => {
   return new URL('@/assets/fiscal-insights-logo.webp', import.meta.url).href
 })
 
-const backgroundImageUrl = computed(() => {
-  return '/img/parliament.webp'
-})
-
 // Access arrays directly from the translation object
 import en from '@/i18n/en.json'
 import fr from '@/i18n/fr.json'
@@ -293,9 +286,9 @@ const simulatorFeatures = computed(() => {
 }
 
 .welcome-page {
-  font-family: 'Poppins', sans-serif;
-  background: none;
-  color: #222831;
+  font-family: var(--fi-font-ui);
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
   line-height: 1.6;
   min-height: 100vh;
   position: relative;
@@ -317,31 +310,6 @@ const simulatorFeatures = computed(() => {
   flex-wrap: wrap;
 }
 
-.background-image {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  filter: brightness(0.4) blur(1px);
-  pointer-events: none;
-}
-
-.background-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0,0,0,0.4);
-  z-index: 1;
-  pointer-events: none;
-}
-
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -353,13 +321,13 @@ const simulatorFeatures = computed(() => {
 header {
   text-align: center;
   margin-bottom: 50px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 40px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .logo {
@@ -383,8 +351,8 @@ header {
 }
 
 h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq-question, .faq-answer, .tax-info-card h3, .tax-info-card p, .footer-link, .copyright {
-  color: #181c22 !important;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  color: var(--fi-midnight) !important;
+  text-shadow: none;
 }
 
 
@@ -408,23 +376,20 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .feature-card {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 30px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  will-change: transform, box-shadow;
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  transition: none;
+  transform: none;
+  animation: none;
 }
 
 .feature-card:hover {
-  transform: translateY(-5px) translateZ(20px) rotateX(2deg);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .feature-icon {
@@ -476,20 +441,20 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .faq-item {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 25px;
   margin-bottom: 20px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: all 0.3s ease;
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  transition: none;
+  animation: none;
 }
 
 .faq-item:hover {
-  transform: translateY(-5px) translateZ(20px) rotateX(2deg);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-question {
@@ -512,23 +477,21 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .about-section {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 40px;
   margin: 60px 0;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  transform: none;
+  transition: none;
+  animation: none;
 }
 
 .about-section:hover {
-  transform: translateY(-5px) translateZ(20px) rotateX(2deg);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .about-section h2 {
@@ -548,20 +511,20 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .tax-info-card {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 25px;
-  border-left: 4px solid #3498db;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: all 0.3s ease;
-  animation: fadeIn 0.6s ease-out forwards;
+  border-left: 4px solid var(--fi-bronze);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  transition: none;
+  animation: none;
 }
 
 .tax-info-card:hover {
-  transform: translateY(-5px) translateZ(20px) rotateX(2deg);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .tax-info-card h3 {
@@ -574,14 +537,14 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 footer {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 40px;
   margin-top: 60px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .footer-links {
@@ -592,14 +555,14 @@ footer {
 }
 
 .footer-link {
-  color: #3498db;
+  color: var(--fi-midnight);
   text-decoration: none;
   padding: 8px 15px;
-  border-radius: 20px;
-  transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--fi-radius);
+  transition: none;
+  background: var(--fi-ivory);
+  backdrop-filter: none;
+  border: 1px solid var(--fi-stone);
 }
 
 .footer-link:hover {
@@ -691,31 +654,18 @@ footer {
 }
 
 .simulator-section {
-  background: linear-gradient(135deg, #2c3e50, #3498db);
+  background: var(--fi-surface);
   padding: 40px;
-  border-radius: 20px;
+  border-radius: var(--fi-radius);
   margin: 60px 0;
-  color: white;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: var(--fi-midnight);
+  transform: none;
+  transition: none;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
   position: relative;
   overflow: hidden;
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-.simulator-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
-  z-index: 1;
+  animation: none;
 }
 
 .simulator-section > * {
@@ -724,22 +674,24 @@ footer {
 }
 
 .simulator-section:hover {
-  transform: translateY(-5px) translateZ(30px) rotateX(2deg);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transform: none;
+  box-shadow: none;
 }
 
-.simulator-section .feature-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
+.simulator-section .feature-card,
+.simulator-feature {
+  background: var(--fi-ivory);
+  backdrop-filter: none;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 25px;
-  transition: all 0.3s ease;
+  transition: none;
 }
 
-.simulator-section .feature-card:hover {
-  transform: translateY(-5px) translateZ(30px) rotateX(2deg);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+.simulator-section .feature-card:hover,
+.simulator-feature:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .simulator-section .feature-card i {

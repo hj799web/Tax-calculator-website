@@ -115,6 +115,18 @@ test.describe('D1.2C financial displays, panels, tables, and charts', () => {
     await expect(page.locator('.spending-pie-chart .chart-title')).toHaveText('Répartition des dépenses');
   });
 
+  test('uses an ivory page background without Parliament imagery or overlays', async ({ page }) => {
+    for (const path of ['/#/', '/#/welcome', '/#/simulator?skipOnboarding=1', '/#/how-it-works', '/#/simulator-onboarding', '/#/terms-of-service']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.background-image')).toHaveCount(0);
+      await expect(page.locator('.background-overlay')).toHaveCount(0);
+      const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      expect(background).toBe('rgb(245, 242, 235)');
+      const html = await page.content();
+      expect(html).not.toMatch(/calculator-bg|parliament\.webp/);
+    }
+  });
+
   test('keeps evidence preview tables and missing-value labels while research flags stay off', async ({ page }) => {
     await page.goto('/#/evidence', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1, name: 'Historical explorer not released' })).toBeVisible();

@@ -3,6 +3,12 @@
  * Live pages are not wrapped in .fi-design.
  */
 
+html,
+body {
+  background: var(--fi-ivory);
+  background-image: none;
+}
+
 .fi-panel {
   background: var(--fi-surface);
   background-image: none;

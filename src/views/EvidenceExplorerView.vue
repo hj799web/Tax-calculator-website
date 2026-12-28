@@ -857,7 +857,7 @@ function downloadCsv() {
 <style scoped>
 .evidence-page {
   min-height: 100vh;
-  background: #f4f6f8;
+  background: var(--fi-ivory);
   color: #1f2933;
   padding: 1.25rem;
 }

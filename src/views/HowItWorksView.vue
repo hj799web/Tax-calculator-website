@@ -1,31 +1,5 @@
 <template>
   <div class="how-it-works-container">
-    <!-- Decorative 3D elements -->
-    <div class="floating-shape shape-1" />
-    <div class="floating-shape shape-2" />
-    <div class="floating-shape shape-3" />
-    <div class="floating-shape shape-4" />
-    
-    <div class="cube-container">
-      <div class="cube">
-        <div class="cube-face front" />
-        <div class="cube-face back" />
-        <div class="cube-face right" />
-        <div class="cube-face left" />
-        <div class="cube-face top" />
-        <div class="cube-face bottom" />
-      </div>
-    </div>
-    
-    <div class="pyramid-container">
-      <div class="pyramid">
-        <div class="pyramid-face pyramid-front" />
-        <div class="pyramid-face pyramid-right" />
-        <div class="pyramid-face pyramid-back" />
-        <div class="pyramid-face pyramid-left" />
-      </div>
-    </div>
-    
     <div class="content-wrapper">
       <!-- Main title -->
       <h1 class="main-title">
@@ -486,7 +460,6 @@
 <script>
 /* eslint-disable */
 import initAllAnimations from '../assets/howItWorksAnimations.js';
-import '../assets/decorativeElements.css'; // Import decorative elements CSS file
 import MainNavigation from '@/components/MainNavigation.vue';
 import { useI18n } from '@/i18n'
 
@@ -505,7 +478,6 @@ export default {
     ]
   },
   mounted() {
-    // Initialize all 3D animations and effects
     initAllAnimations();
   },
   setup() {
@@ -522,94 +494,44 @@ export default {
 </script>
 
 <style scoped>
-/* Remove the custom navigation styles and adjust the container padding */
 .how-it-works-container {
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
   line-height: 1.6;
-  color: #333;
-  perspective: 1000px;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), 
-                    url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23f0f4f8"/></svg>');
-  background-size: 20px 20px;
-  transform-style: preserve-3d;
+  color: var(--fi-midnight);
+  background: var(--fi-ivory);
+  background-image: none;
 }
 
 .main-title {
-  color: #34495e;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
   font-size: clamp(1.4rem, 2.2vw + 1rem, 2rem);
   margin-bottom: 10px;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-  animation: float 3s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px) rotateX(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotateX(5deg);
-  }
-  100% {
-    transform: translateY(0px) rotateX(0deg);
-  }
+  text-shadow: none;
 }
 
 h2 {
-  color: #27ae60;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
   font-size: clamp(1.1rem, 1.6vw + 0.9rem, 1.5rem);
   margin-top: 30px;
   margin-bottom: 15px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--fi-stone);
   padding-bottom: 5px;
-  position: relative;
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-}
-
-h2::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #27ae60, #2980b9);
-  transition: width 0.5s ease;
-}
-
-h2:hover::after {
-  width: 100%;
-}
-
-h2:hover {
-  transform: translateZ(10px);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 h3 {
-  color: #2980b9;
+  color: var(--fi-midnight);
   font-size: clamp(1rem, 1.2vw + 0.85rem, 1.25rem);
   margin-top: 25px;
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-}
-
-h3:hover {
-  transform: translateZ(5px) translateX(10px);
-  color: #3498db;
 }
 
 p, li {
   margin-bottom: 15px;
-  transition: all 0.3s ease;
-}
-
-p:hover, li:hover {
-  transform: scale(1.02) translateZ(5px);
+  color: var(--fi-midnight);
 }
 
 ul, ol {
@@ -618,20 +540,14 @@ ul, ol {
 }
 
 .toc {
-  background-color: #f0f4f8;
+  background: var(--fi-surface);
+  background-image: none;
   padding: 20px;
-  border-radius: 10px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   margin-top: 20px;
   margin-bottom: 30px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  transform: perspective(1000px) rotateX(2deg);
-  transition: all 0.5s ease;
-  transform-style: preserve-3d;
-}
-
-.toc:hover {
-  transform: perspective(1000px) rotateX(0deg) translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
 }
 
 .toc h2 {
@@ -649,14 +565,13 @@ ul, ol {
   margin-bottom: 10px;
   position: relative;
   padding-left: 30px;
-  transition: all 0.3s ease;
 }
 
 .toc ol li::before {
   content: counter(item);
-  background: linear-gradient(135deg, #27ae60, #2980b9);
-  color: white;
-  font-weight: bold;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  font-weight: 700;
   font-size: 14px;
   border-radius: 50%;
   width: 24px;
@@ -666,75 +581,28 @@ ul, ol {
   align-items: center;
   position: absolute;
   left: 0;
-  transition: all 0.3s ease;
-}
-
-.toc ol li:hover::before {
-  transform: scale(1.2) rotate(10deg);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 .toc a {
-  color: #2980b9;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  position: relative;
-  display: inline-block;
-}
-
-.toc a:hover {
-  text-decoration: none;
-  transform: translateX(5px) translateZ(10px);
-  color: #3498db;
-}
-
-.toc a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #2980b9, #3498db);
-  transition: width 0.3s ease;
-}
-
-.toc a:hover::after {
-  width: 100%;
+  color: var(--fi-midnight);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .section {
   margin-bottom: 40px;
-  background-color: #ffffff;
+  background: var(--fi-surface);
+  background-image: none;
   padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  transition: all 0.5s ease;
-  transform: perspective(1000px) rotateY(0deg);
-  transform-style: preserve-3d;
-  animation: fadeIn 0.5s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: perspective(1000px) rotateY(5deg) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(1000px) rotateY(0deg) translateY(0);
-  }
-}
-
-.section:hover {
-  transform: perspective(1000px) rotateY(-2deg) translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
 }
 
 .footer {
   margin-top: 60px;
   padding: 30px 0;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--fi-stone);
   text-align: center;
 }
 
@@ -742,25 +610,46 @@ ul, ol {
   display: inline-block;
   margin-top: 20px;
   padding: 10px 20px;
-  background-color: #27ae60;
-  color: white;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
   text-decoration: none;
-  border-radius: 5px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  font-weight: 700;
+  box-shadow: none;
 }
 
-.back-link:hover {
-  background-color: #219a52;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+.back-link:hover,
+.back-link:focus-visible {
+  background: var(--fi-hover-midnight);
 }
 
-/* Mobile refinements */
+#faq h3 {
+  cursor: pointer;
+  position: relative;
+}
+
+#faq h3.active {
+  background: var(--fi-ivory);
+}
+
+#faq p {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  margin-left: 20px;
+  border-left: 3px solid var(--fi-bronze);
+  padding-left: 15px;
+}
+
+.footer a {
+  color: var(--fi-midnight);
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .how-it-works-container { padding: 16px; }
-  .section { padding: 16px; margin-bottom: 24px; border-radius: 12px; }
+  .section { padding: 16px; margin-bottom: 24px; }
   .toc { padding: 14px; }
 }
 
@@ -768,389 +657,5 @@ ul, ol {
   .how-it-works-container { padding: 12px; }
   .section { padding: 14px; margin-bottom: 20px; }
   .toc { padding: 12px; }
-}
-
-/* Disable hover transforms on touch devices */
-@media (hover: none) and (pointer: coarse) {
-  h2:hover, h3:hover, .toc:hover, .section:hover, p:hover, li:hover { transform: none; box-shadow: none; }
-}
-
-/* Animation for sections to appear with a staggered effect */
-.section:nth-child(odd) {
-  animation-delay: 0.2s;
-}
-
-.section:nth-child(even) {
-  animation-delay: 0.4s;
-}
-
-/* 3D card effect for list items */
-ul li, ol li {
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-  position: relative;
-  padding-left: 5px;
-}
-
-ul li:hover, ol li:hover {
-  transform: translateX(10px) translateZ(5px);
-  color: #34495e;
-}
-
-ul li::before {
-  content: '•';
-  position: absolute;
-  left: -15px;
-  color: #27ae60;
-  transition: all 0.3s ease;
-}
-
-ul li:hover::before {
-  transform: scale(1.5);
-  color: #2ecc71;
-}
-
-/* Add scroll reveal animation */
-@keyframes revealFromBottom {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Add animation for headings */
-@keyframes animateHeading {
-  0% {
-    opacity: 0;
-    transform: translateY(-20px) translateZ(-10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) translateZ(0);
-  }
-}
-
-.animate-heading {
-  animation: animateHeading 0.5s ease-out forwards;
-  opacity: 0;
-}
-
-/* Add animation for sections coming into view */
-.animate-in {
-  animation: revealFromBottom 0.7s ease-out forwards;
-}
-
-/* Add 3D depth to images if any are added later */
-img {
-  transition: all 0.5s ease;
-  transform-style: preserve-3d;
-}
-
-img:hover {
-  transform: scale(1.05) translateZ(20px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-}
-
-/* Add 3D effect to FAQ items */
-#faq h3 {
-  cursor: pointer;
-  position: relative;
-}
-
-#faq h3.active {
-  background-color: #e9f7ef;
-  transform: translateY(-5px) translateZ(15px) rotateX(0deg);
-}
-
-#faq h3.active::after {
-  content: '-';
-  transform: translateY(-50%) rotate(0deg);
-}
-
-#faq p {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease, opacity 0.5s ease;
-  opacity: 0;
-  margin-left: 20px;
-  border-left: 3px solid #27ae60;
-  padding-left: 15px;
-}
-
-/* 3D flip card effect */
-.flip-icon {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 30px;
-  background: linear-gradient(135deg, #27ae60, #2980b9);
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  font-size: 18px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-.flip-icon:hover {
-  transform: scale(1.2) rotate(180deg);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-}
-
-#calculator-methodology {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.8s;
-}
-
-#calculator-methodology.flipped {
-  transform: rotateY(180deg);
-}
-
-#calculator-methodology.flipped h2,
-#calculator-methodology.flipped h3,
-#calculator-methodology.flipped p,
-#calculator-methodology.flipped ul {
-  transform: rotateY(180deg);
-  backface-visibility: visible;
-}
-
-/* Add 3D depth to the page title */
-.main-title {
-  position: relative;
-}
-
-.main-title::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 5px;
-  background: linear-gradient(90deg, #27ae60, #2980b9);
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(39, 174, 96, 0.5);
-}
-
-/* Enhanced 3D effect for section titles - making them more static */
-h2 {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-  transform: translateZ(5px); /* Subtle 3D effect */
-  transform-style: preserve-3d;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid rgba(39, 174, 96, 0.3);
-}
-
-/* Remove the sliding animation effect */
-h2::before {
-  display: none;
-}
-
-/* Replace hover effect with a more subtle one */
-h2:hover {
-  transform: translateZ(8px); /* Slightly more pronounced on hover, but still subtle */
-  color: #27ae60;
-}
-
-/* Make the animate-heading class more subtle */
-.animate-heading {
-  animation: none; /* Remove the floating animation */
-  position: relative;
-}
-
-.animate-heading::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #27ae60, transparent);
-}
-
-/* FAQ accordion styling */
-#faq h3 {
-  cursor: pointer;
-  position: relative;
-}
-
-#faq h3.active {
-  background-color: #e9f7ef;
-  transform: translateY(-5px) translateZ(15px) rotateX(0deg);
-}
-
-#faq h3.active::after {
-  content: '-';
-  transform: translateY(-50%) rotate(0deg);
-}
-
-#faq p {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease, opacity 0.5s ease;
-  opacity: 0;
-  margin-left: 20px;
-  border-left: 3px solid #27ae60;
-  padding-left: 15px;
-}
-
-/* 3D flip card effect */
-.flip-icon {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 30px;
-  background: linear-gradient(135deg, #27ae60, #2980b9);
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  font-size: 18px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-.flip-icon:hover {
-  transform: scale(1.2) rotate(180deg);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-}
-
-#calculator-methodology {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.8s;
-}
-
-#calculator-methodology.flipped {
-  transform: rotateY(180deg);
-}
-
-#calculator-methodology.flipped h2,
-#calculator-methodology.flipped h3,
-#calculator-methodology.flipped p,
-#calculator-methodology.flipped ul {
-  transform: rotateY(180deg);
-  backface-visibility: visible;
-}
-
-/* Add 3D depth to the page title */
-.main-title {
-  position: relative;
-}
-
-.main-title::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 5px;
-  background: linear-gradient(90deg, #27ae60, #2980b9);
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(39, 174, 96, 0.5);
-}
-
-/* Enhanced 3D effect for section titles */
-h2 {
-  position: relative;
-  overflow: hidden;
-}
-
-h2::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, 
-    rgba(255,255,255,0), 
-    rgba(255,255,255,0.2), 
-    rgba(255,255,255,0));
-  transform: skewX(-25deg);
-  transition: all 0.7s ease;
-}
-
-h2:hover::before {
-  left: 100%;
-}
-
-/* Add 3D effect to the footer links */
-.footer a {
-  color: #27ae60;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  position: relative;
-  display: inline-block;
-}
-
-.footer a:hover {
-  color: #219a52;
-  transform: translateZ(5px);
-}
-
-.footer a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #27ae60, #2980b9);
-  transition: width 0.3s ease;
-}
-
-.footer a:hover::after {
-  width: 100%;
-}
-
-@media (max-width: 768px) {
-  .how-it-works-container {
-    padding: 15px;
-  }
-  
-  .main-title {
-    font-size: 28px;
-  }
-  
-  h2 {
-    font-size: 22px;
-  }
-  
-  h3 {
-    font-size: 18px;
-  }
-  
-  .section {
-    padding: 15px;
-  }
-  
-  /* Reduce 3D effects on mobile for better performance */
-  .section:hover,
-  .toc:hover,
-  h2:hover,
-  h3:hover,
-  p:hover,
-  li:hover {
-    transform: translateY(-3px);
-  }
 }
 </style>
