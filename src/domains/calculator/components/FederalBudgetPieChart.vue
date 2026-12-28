@@ -1,5 +1,5 @@
 <template>
-  <div class="pie-chart-container">
+  <div class="pie-chart-container fi-chart">
     <div v-if="canCalculate">
       <div class="pie-chart-inner-container">
         <Pie
@@ -117,20 +117,21 @@ fetch('http://127.0.0.1:7242/ingest/1d73881a-9f48-4af5-97ad-c0b517162459',{metho
   <style scoped>
   .pie-chart-container {
     width: 100%;
-    max-width: 412px; /* Increased by 15% from 358px */
+    max-width: 412px;
     margin: 10px auto;
     padding: 10px;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative; /* Added for tooltip positioning context */
-    z-index: 1; /* Ensure proper stacking */
+    background: var(--fi-surface-strong);
+    border: 1px solid var(--fi-stone);
+    border-radius: var(--fi-radius);
+    box-shadow: none;
+    transition: none;
+    position: relative;
+    z-index: 1;
   }
   
   .pie-chart-container:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: none;
+    box-shadow: none;
   }
   
 .pie-chart-inner-container {
@@ -150,16 +151,17 @@ fetch('http://127.0.0.1:7242/ingest/1d73881a-9f48-4af5-97ad-c0b517162459',{metho
   text-align: left;
   margin: 5px auto;
   padding: 10px;
-  background: #f8f9fa;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
-  overflow-y: auto; /* Allow vertical scrolling if needed */
-  max-height: 200px; /* Limit height and enable scrolling if needed */
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
+  overflow-y: auto;
+  max-height: 200px;
 }
   
   .legend-container:hover {
-    transform: scale(1.01);
+    transform: none;
   }
   
   .no-data {

@@ -35,7 +35,7 @@
             <div
               v-for="category in mainCategoriesList"
               :key="category.id"
-              class="main-category-item"
+              class="main-category-item fi-tile"
             >
               <div class="main-category-header">
                 <h4>{{ localizedName(category.id, 'spending', category.name) }}</h4>
@@ -129,7 +129,7 @@
               <div
                 v-for="group in otherCategoriesGroups"
                 :key="group.id"
-                class="other-category-item"
+                class="other-category-item fi-tile"
               >
                 <div class="other-category-header">
                   <h4>{{ localizedName(group.id, 'spending', group.name) }}</h4>
@@ -176,7 +176,7 @@
                     <div
                       v-for="child in getGroupChildren(group.id)"
                       :key="child.id"
-                      class="subcategory-item"
+                      class="subcategory-item fi-tile"
                     >
                       <div class="subcategory-header">
                         <h4>{{ localizedName(child.id, 'spending', child.name, child) }}</h4>
@@ -264,11 +264,11 @@
         >
           <p>{{ i18nText('simulator.controls.spending.fixedAccountingIntro', 'Public debt charges and net actuarial losses stay at the selected year’s official actuals. They are included in total expenses.') }}</p>
           <div class="subcategories-grid">
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.publicDebtCharges', 'Public debt charges') }}</h4>
               <div>${{ formatAmount(budgetStore.debtServicing) }}B</div>
             </div>
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.netActuarialLosses', 'Net actuarial losses') }}</h4>
               <div>${{ formatAmount(budgetStore.actuarialLosses) }}B</div>
             </div>
@@ -296,7 +296,7 @@
               <div
                 v-for="child in sortedGovOpsChildren"
                 :key="child.id"
-                class="gov-ops-item"
+                class="gov-ops-item fi-tile"
               >
                 <div class="gov-ops-header">
                   <h4 :title="localizedName(child.id, 'spending.subcategories', child.name)">
@@ -394,7 +394,7 @@
             <div
               v-for="expenditure in taxExpendituresArray"
               :key="expenditure.id"
-              class="tax-expenditure-item"
+              class="tax-expenditure-item fi-tile"
             >
               <div class="tax-expenditure-header">
                 <h4>{{ localizedName(expenditure.id, 'taxExpenditures', expenditure.name) }}</h4>
@@ -951,14 +951,14 @@ function hideTooltip() {
 .other-category-item,
 .subcategory-item,
 .gov-ops-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.33rem;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   overflow: hidden;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background-color: white;
+  background-color: var(--fi-surface-strong);
+  box-shadow: none;
 }
 
 .tax-expenditure-item:hover,
@@ -966,10 +966,8 @@ function hideTooltip() {
 .other-category-item:hover,
 .subcategory-item:hover,
 .gov-ops-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .tax-expenditure-header,
@@ -1462,17 +1460,17 @@ function hideTooltip() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #f7fafc;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-item:hover {
-  background: #edf2f7;
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 .source-caption,

@@ -338,7 +338,9 @@
               <thead>
                 <tr>
                   <th>{{ t('evidence.table.category') }}</th>
-                  <th>{{ t('evidence.table.value') }}</th>
+                  <th class="fi-num">
+                    {{ t('evidence.table.value') }}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -347,7 +349,9 @@
                   :key="row.id"
                 >
                   <td>{{ row.label }}</td>
-                  <td>{{ row.display }}</td>
+                  <td class="fi-num">
+                    {{ row.display }}
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -361,7 +365,9 @@
               <thead>
                 <tr>
                   <th>{{ t('evidence.table.category') }}</th>
-                  <th>{{ t('evidence.table.value') }}</th>
+                  <th class="fi-num">
+                    {{ t('evidence.table.value') }}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -370,7 +376,9 @@
                   :key="row.id"
                 >
                   <td>{{ row.label }}</td>
-                  <td>{{ row.display }}</td>
+                  <td class="fi-num">
+                    {{ row.display }}
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -428,8 +436,12 @@
               <thead>
                 <tr>
                   <th>{{ t('evidence.table.year') }}</th>
-                  <th>{{ t('evidence.table.value') }}</th>
-                  <th>{{ t('evidence.table.nominal') }}</th>
+                  <th class="fi-num">
+                    {{ t('evidence.table.value') }}
+                  </th>
+                  <th class="fi-num">
+                    {{ t('evidence.table.nominal') }}
+                  </th>
                   <th>{{ t('evidence.table.status') }}</th>
                 </tr>
               </thead>
@@ -439,8 +451,12 @@
                   :key="row.fiscalYearEnd"
                 >
                   <td>{{ formatFiscalYear(row.fiscalYearEnd, locale) }}</td>
-                  <td>{{ formatMeasuredValue(row.value, mode, locale) }}</td>
-                  <td>{{ formatMeasuredValue(row.nominalMillions, 'nominal', locale) }}</td>
+                  <td class="fi-num">
+                    {{ formatMeasuredValue(row.value, mode, locale) }}
+                  </td>
+                  <td class="fi-num">
+                    {{ formatMeasuredValue(row.nominalMillions, 'nominal', locale) }}
+                  </td>
                   <td>{{ row.value === null ? t('evidence.table.unavailable') : t('evidence.table.reported') }}</td>
                 </tr>
               </tbody>
@@ -907,7 +923,14 @@ function downloadCsv() {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   margin: 1.25rem 0;
 }
-.headline-card,
+.headline-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--fi-stone);
+  border-radius: 0;
+  padding: 10px 0;
+  box-shadow: none;
+}
 .panel,
 .controls {
   background: var(--fi-surface);
@@ -970,7 +993,7 @@ table {
 }
 th,
 td {
-  border-bottom: 1px solid #e5eaf0;
+  border-bottom: 1px solid var(--fi-stone);
   text-align: left;
   padding: 0.45rem 0.4rem;
   font-variant-numeric: tabular-nums;

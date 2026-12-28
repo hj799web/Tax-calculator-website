@@ -32,6 +32,7 @@
               v-for="item in visibleSeries"
               :key="item.id"
               scope="col"
+              class="fi-num"
             >
               {{ item.label }}
             </th>
@@ -48,6 +49,7 @@
             <td
               v-for="item in visibleSeries"
               :key="`${item.id}-${year}`"
+              class="fi-num"
             >
               {{ formatCell(item.values[index], item.statuses && item.statuses[index]) }}
             </td>

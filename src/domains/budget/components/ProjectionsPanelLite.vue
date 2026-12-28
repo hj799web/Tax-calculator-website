@@ -59,7 +59,7 @@
       <!-- Deficit chart (historical + projected) using Chart.js for clarity & tooltips -->
       <div
         ref="defChartEl"
-        class="chart"
+        class="chart fi-chart"
         :aria-label="t('projectionsPanel.charts.deficitChartAria', 'Historical and projected deficit line chart')"
       >
         <div class="chart-title">
@@ -75,7 +75,7 @@
 
       <!-- Debt/GDP chart (historical + projected) using Chart.js -->
       <div
-        class="chart"
+        class="chart fi-chart"
         :aria-label="t('projectionsPanel.charts.debtGdpChartAria', 'Historical and projected debt-to-GDP line chart')"
       >
         <div class="chart-title">
@@ -545,9 +545,9 @@ function clampGlobal() {
 }
 
 .interactive-chart {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 16px;
 }
 
@@ -563,9 +563,9 @@ function clampGlobal() {
 }
 
 .chart {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 12px;
 }
 
@@ -583,13 +583,13 @@ function clampGlobal() {
 }
 
 .table-wrap {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 16px;
 }
 
-details.planning-controls { border: 1px solid #e5e7eb; border-radius: 8px; background: #fafbff; padding: 8px 10px; }
+details.planning-controls { border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); background: var(--fi-ivory); padding: 8px 10px; }
 details.planning-controls > summary { font-weight: 600; color: #374151; cursor: pointer; }
 .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 4px; }
 .controls-grid .row { display: flex; flex-direction: column; gap: 4px; }

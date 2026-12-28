@@ -1689,7 +1689,7 @@ const handleLocaleChange = (event) => {
 @media (hover: none) and (pointer: coarse) {
   .simulator-card:hover, .sentiment-card:hover {
     transform: none;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    box-shadow: none;
   }
 }
 

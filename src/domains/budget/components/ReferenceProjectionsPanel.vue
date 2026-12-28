@@ -25,10 +25,18 @@
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
-            <th>{{ t('simulator.referenceProjection.calendarYear', 'Calendar year') }}</th>
-            <th>{{ t('simulator.referenceProjection.revisedGdp', 'Revised GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.publishedRatio', 'Published debt-to-GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.recomputedRatio', 'Recomputed debt-to-GDP') }}</th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.calendarYear', 'Calendar year') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revisedGdp', 'Revised GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.publishedRatio', 'Published debt-to-GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.recomputedRatio', 'Recomputed debt-to-GDP') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -37,10 +45,18 @@
             :key="year.fiscalYearEnd"
           >
             <td>{{ year.fiscalYear }}</td>
-            <td>{{ year.calendarYear }}</td>
-            <td>${{ (year.revisedNominalGdpMillions / 1000).toFixed(3) }}B</td>
-            <td>{{ year.publishedDebtToGdpPercent.toFixed(1) }}%</td>
-            <td>{{ year.recomputedDebtToGdpPercent.toFixed(4) }}% ({{ year.recomputedDebtToGdpPercent.toFixed(1) }}%)</td>
+            <td class="fi-num">
+              {{ year.calendarYear }}
+            </td>
+            <td class="fi-num">
+              ${{ (year.revisedNominalGdpMillions / 1000).toFixed(3) }}B
+            </td>
+            <td class="fi-num">
+              {{ year.publishedDebtToGdpPercent.toFixed(1) }}%
+            </td>
+            <td class="fi-num">
+              {{ year.recomputedDebtToGdpPercent.toFixed(4) }}% ({{ year.recomputedDebtToGdpPercent.toFixed(1) }}%)
+            </td>
           </tr>
         </tbody>
       </table>
@@ -56,12 +72,24 @@
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
             <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-            <th>{{ t('simulator.referenceProjection.revenue', 'Revenue') }}</th>
-            <th>{{ t('simulator.referenceProjection.expense', 'Expense') }}</th>
-            <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-            <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-            <th>{{ t('simulator.referenceProjection.gdp', 'GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revenue', 'Revenue') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.expense', 'Expense') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.balance', 'Balance') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.gdp', 'GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -71,12 +99,24 @@
           >
             <td>{{ label(year.fiscalYearEnd) }}</td>
             <td>{{ kindLabel(year.kind) }}</td>
-            <td>{{ formatAmount(year.revenue) }}</td>
-            <td>{{ formatAmount(year.totalExpense) }}</td>
-            <td>{{ formatBalance(year.signedBalance) }}</td>
-            <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-            <td>${{ year.nominalGdp }}B</td>
-            <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
+            <td class="fi-num">
+              {{ formatAmount(year.revenue) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.totalExpense) }}
+            </td>
+            <td class="fi-num">
+              {{ formatBalance(year.signedBalance) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.closingFederalDebt) }}
+            </td>
+            <td class="fi-num">
+              ${{ year.nominalGdp }}B
+            </td>
+            <td class="fi-num">
+              {{ year.debtToGdpPercent.toFixed(1) }}%
+            </td>
           </tr>
         </tbody>
       </table>
@@ -100,13 +140,28 @@
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
             <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-            <th>{{ t('simulator.referenceProjection.revenue', 'Revenue') }}</th>
-            <th>{{ t('simulator.referenceProjection.expense', 'Expense') }}</th>
-            <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-            <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-            <th>{{ t('simulator.referenceProjection.gdp', 'GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
-            <th v-if="planStore.plan.interestMode === 'incrementalProxy'">
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revenue', 'Revenue') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.expense', 'Expense') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.balance', 'Balance') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.gdp', 'GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+            </th>
+            <th
+              v-if="planStore.plan.interestMode === 'incrementalProxy'"
+              class="fi-num"
+            >
               {{ t('simulator.referenceProjection.incrementalInterest', 'Incremental interest') }}
             </th>
           </tr>
@@ -118,13 +173,28 @@
           >
             <td>{{ label(year.fiscalYearEnd) }}</td>
             <td>{{ kindLabel(year.kind) }}</td>
-            <td>{{ formatAmount(year.revenue) }}</td>
-            <td>{{ formatAmount(year.totalExpense) }}</td>
-            <td>{{ formatBalance(year.signedBalance) }}</td>
-            <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-            <td>${{ year.nominalGdp }}B</td>
-            <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
-            <td v-if="planStore.plan.interestMode === 'incrementalProxy'">
+            <td class="fi-num">
+              {{ formatAmount(year.revenue) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.totalExpense) }}
+            </td>
+            <td class="fi-num">
+              {{ formatBalance(year.signedBalance) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.closingFederalDebt) }}
+            </td>
+            <td class="fi-num">
+              ${{ year.nominalGdp }}B
+            </td>
+            <td class="fi-num">
+              {{ year.debtToGdpPercent.toFixed(1) }}%
+            </td>
+            <td
+              v-if="planStore.plan.interestMode === 'incrementalProxy'"
+              class="fi-num"
+            >
               {{ formatAmount(year.incrementalInterest) }}
             </td>
           </tr>
@@ -318,9 +388,15 @@
             <tr>
               <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
               <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-              <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-              <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-              <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.balance', 'Balance') }}
+              </th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+              </th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -330,9 +406,15 @@
             >
               <td>{{ label(year.fiscalYearEnd) }}</td>
               <td>{{ kindLabel(year.kind) }}</td>
-              <td>{{ formatBalance(year.signedBalance) }}</td>
-              <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-              <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
+              <td class="fi-num">
+                {{ formatBalance(year.signedBalance) }}
+              </td>
+              <td class="fi-num">
+                {{ formatAmount(year.closingFederalDebt) }}
+              </td>
+              <td class="fi-num">
+                {{ year.debtToGdpPercent.toFixed(1) }}%
+              </td>
             </tr>
           </tbody>
         </table>
@@ -541,7 +623,7 @@ h4 { font-size: 0.95rem; }
 .reference-proj-table th, .reference-proj-table td,
 .plan-proj-table th, .plan-proj-table td,
 .statcan-gdp-table th, .statcan-gdp-table td,
-.carry-preview-table th, .carry-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.carry-preview-table th, .carry-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--fi-stone); }
 .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
 .proxy-toggle { display: flex; align-items: center; gap: 8px; }

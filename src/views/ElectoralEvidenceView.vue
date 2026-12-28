@@ -211,7 +211,10 @@
               <th scope="col">
                 {{ t('electoral.columns.topic') }}
               </th>
-              <th scope="col">
+              <th
+                scope="col"
+                class="fi-num"
+              >
                 {{ t('electoral.columns.fiveYear') }}
               </th>
               <th scope="col">
@@ -239,7 +242,9 @@
                 >{{ t('electoral.financialPending') }}</span>
               </td>
               <td>{{ t(`electoral.topics.${record.topic}`) }}</td>
-              <td>{{ fiveYearLabel(record) }}</td>
+              <td class="fi-num">
+                {{ fiveYearLabel(record) }}
+              </td>
               <td>{{ t(`electoral.status.${record.implementationStatusUi}`) }}</td>
               <td>
                 <a
@@ -441,7 +446,10 @@
                     <th scope="col">
                       {{ t('electoral.columns.year') }}
                     </th>
-                    <th scope="col">
+                    <th
+                      scope="col"
+                      class="fi-num"
+                    >
                       {{ t(`electoral.convention.axis.${convention}`) }}
                     </th>
                   </tr>
@@ -454,7 +462,9 @@
                     <th scope="row">
                       {{ year }}
                     </th>
-                    <td>{{ formatAnnualCell(component, index) }}</td>
+                    <td class="fi-num">
+                      {{ formatAnnualCell(component, index) }}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -987,7 +997,7 @@ a:focus {
 }
 .electoral-table th,
 .electoral-table td {
-  border-bottom: 1px solid #d9e2ec;
+  border-bottom: 1px solid var(--fi-stone);
   padding: 0.5rem;
   text-align: left;
   vertical-align: top;

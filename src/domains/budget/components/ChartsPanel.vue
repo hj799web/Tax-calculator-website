@@ -456,8 +456,8 @@ const revenueChartOptions = computed(() => {
         title: {
           display: true,
           text: displayMode.value === 'amount'
-            ? t('chartsPanel.axis.amountLabel')
-            : t('chartsPanel.axis.percentageLabel'),
+            ? i18nText('simulator.chartsPanel.axis.amountLabel', i18nText('chartsPanel.axis.amountLabel', 'Billions of Dollars'))
+            : i18nText('simulator.chartsPanel.axis.percentageLabel', i18nText('chartsPanel.axis.percentageLabel', 'Percentage of Total Revenue')),
           font: { 
             size: isMobile.value ? 11 : 12,
             family: "'Inter', sans-serif"

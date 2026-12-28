@@ -23,11 +23,21 @@
         <thead>
           <tr>
             <th>{{ i18nText('simulator.portfolioExplorer.portfolio', 'Portfolio') }}</th>
-            <th>{{ i18nText('simulator.portfolioExplorer.total', 'Total historical spending') }}</th>
-            <th>{{ i18nText('simulator.portfolioExplorer.otherExpenses', 'Other program expenses') }}</th>
-            <th>{{ i18nText('simulator.portfolioExplorer.majorTransfers', 'Major transfers') }}</th>
-            <th>{{ i18nText('simulator.portfolioExplorer.otherTransfers', 'Other transfers') }}</th>
-            <th>{{ i18nText('simulator.portfolioExplorer.debtCharges', 'Debt charges') }}</th>
+            <th class="fi-num">
+              {{ i18nText('simulator.portfolioExplorer.total', 'Total historical spending') }}
+            </th>
+            <th class="fi-num">
+              {{ i18nText('simulator.portfolioExplorer.otherExpenses', 'Other program expenses') }}
+            </th>
+            <th class="fi-num">
+              {{ i18nText('simulator.portfolioExplorer.majorTransfers', 'Major transfers') }}
+            </th>
+            <th class="fi-num">
+              {{ i18nText('simulator.portfolioExplorer.otherTransfers', 'Other transfers') }}
+            </th>
+            <th class="fi-num">
+              {{ i18nText('simulator.portfolioExplorer.debtCharges', 'Debt charges') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -36,11 +46,21 @@
             :key="row.id"
           >
             <td>{{ locale === 'fr' ? row.nameFr : row.name }}</td>
-            <td>{{ formatMillions(row.totalExpenses) }}</td>
-            <td>{{ formatMillions(row.otherExpenses) }}</td>
-            <td>{{ formatMillions(row.majorTransfers) }}</td>
-            <td>{{ formatMillions(row.otherTransfersAsPublished) }}</td>
-            <td>{{ formatMillions(row.publicDebtCharges) }}</td>
+            <td class="fi-num">
+              {{ formatMillions(row.totalExpenses) }}
+            </td>
+            <td class="fi-num">
+              {{ formatMillions(row.otherExpenses) }}
+            </td>
+            <td class="fi-num">
+              {{ formatMillions(row.majorTransfers) }}
+            </td>
+            <td class="fi-num">
+              {{ formatMillions(row.otherTransfersAsPublished) }}
+            </td>
+            <td class="fi-num">
+              {{ formatMillions(row.publicDebtCharges) }}
+            </td>
           </tr>
         </tbody>
       </table>
@@ -110,7 +130,7 @@ table {
 }
 th, td {
   padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--fi-stone);
   text-align: right;
   white-space: nowrap;
 }

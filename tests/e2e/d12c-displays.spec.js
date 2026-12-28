@@ -92,6 +92,12 @@ test.describe('D1.2C financial displays, panels, tables, and charts', () => {
     await expect(page.locator('.spending-pie-chart canvas')).toBeVisible();
     await expect(page.locator('.spending-pie-chart .signed-breakdown')).toContainText('Quebec abatement');
     await expect(page.locator('.spending-pie-chart .signed-breakdown')).toContainText('$-');
+
+    await openPanel(page, 'Projections');
+    const revenueCell = page.locator('.reference-proj-table tbody tr').first().locator('td').nth(2);
+    await expect(revenueCell).toHaveClass(/fi-num/);
+    await expect(revenueCell).toHaveCSS('text-align', 'right');
+    await expect(page.locator('.reference-proj-table tbody tr').first().locator('td').nth(1)).toHaveCSS('text-align', 'left');
   });
 
   test('keeps spending at 0% valid and French financial labels readable', async ({ page }) => {
@@ -100,6 +106,7 @@ test.describe('D1.2C financial displays, panels, tables, and charts', () => {
     await openPanel(page, 'Spending');
     await page.locator('#spending-oldAgeSecurity').fill('0');
     await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('0');
+    await expect(page.locator('.main-category-item .slider-labels').first()).toHaveCSS('display', 'flex');
 
     await page.locator('#simulator-language-switch').selectOption('fr');
     await page.locator('[data-panel-key="overview"]').click();
@@ -118,5 +125,7 @@ test.describe('D1.2C financial displays, panels, tables, and charts', () => {
     await expect(page.locator('.headline-card').first()).toHaveClass(/fi-metric/);
     await page.locator('[data-testid="series-select"]').selectOption('revenue.gst');
     await expect(page.locator('[data-testid="series-table"]')).toContainText('Not reported');
+    await expect(page.locator('[data-testid="series-table"] tbody tr').first().locator('td').nth(1)).toHaveCSS('text-align', 'right');
+    await expect(page.locator('[data-testid="series-table"] tbody tr').first().locator('td').nth(3)).toHaveCSS('text-align', 'left');
   });
 });

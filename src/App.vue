@@ -864,12 +864,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   height: 400px;
   width: 100%;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .tax-pie-chart-container:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 /*.tax-pie-chart-container canvas {
@@ -1511,32 +1511,29 @@ button::before, .button::before {
 }
 
 .year-selector-container {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  transform-style: preserve-3d;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .year-selector-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-midnight);
   margin-bottom: 1.5rem;
   text-align: center;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  transition: none;
 }
 
 .year-selector-title:hover {
-  transform: scale(1.02) translateZ(20px);
+  transform: none;
 }
 
 .year-selector {
@@ -1554,18 +1551,19 @@ button::before, .button::before {
 
 .year-selector-note {
   text-align: center;
-  color: #4a5568;
+  color: var(--fi-muted-text);
   font-size: 0.9rem;
   margin-top: 1rem;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
 }
 
 .year-selector-note:hover {
-  background: rgba(255, 255, 255, 0.7);
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 /* Touch Device Optimizations */

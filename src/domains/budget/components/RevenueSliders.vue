@@ -412,11 +412,12 @@ function formatCurrency(value, decimals = 1) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.36rem;
+  gap: 0.5rem;
   color: #4a5568;
 }
 .current-rate {
-  min-width: 170px;
+  min-width: 0;
+  flex: 1 1 auto;
   text-align: center;
   display: inline-block;
 }
@@ -622,13 +623,24 @@ function formatCurrency(value, decimals = 1) {
 }
 
 @media (max-width: 600px) {
-  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
+  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount {
     writing-mode: initial !important;
     text-orientation: initial !important;
     transform: none !important;
     display: block !important;
     white-space: normal !important;
     word-break: break-word !important;
+  }
+
+  .slider-labels {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    writing-mode: initial !important;
+    text-orientation: initial !important;
+    transform: none !important;
+    white-space: normal !important;
   }
 }
 
@@ -684,17 +696,16 @@ function formatCurrency(value, decimals = 1) {
 
 /* Match spending card chrome */
 .revenue-tile {
-  background: #fbfcfd;
-  border: 1px solid #e6edf3;
-  border-radius: 10px;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  transition: none;
   min-height: auto;
   position: relative;
 }
 
-/* Thin accent bar using tile color */
 .revenue-tile::before {
   content: '';
   position: absolute;
@@ -702,14 +713,13 @@ function formatCurrency(value, decimals = 1) {
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--tile-color, #4098d7);
+  background: var(--fi-bronze);
 }
 
 .revenue-tile:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 8px 16px rgba(16, 24, 40, 0.08);
-  border-color: var(--tile-color, #4098d7);
+  transform: none;
+  box-shadow: none;
+  border-color: var(--fi-stone);
 }
 
 /* Header styling similar to spending headers */

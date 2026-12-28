@@ -742,29 +742,32 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   top: 0;
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--fi-radius);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  opacity: 0.95;
+  box-shadow: none;
+  transition: none;
+  opacity: 1;
   z-index: 100;
 }
 
 .mild-warning {
-  background-color: rgba(255, 244, 141, 0.9);
-  border-left: 4px solid #f6e05e;
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-bronze);
 }
 
 .high-warning {
-  background-color: rgba(255, 213, 170, 0.9);
-  border-left: 4px solid #ed8936;
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-warning);
 }
 
 .critical-warning {
-  background-color: rgba(254, 178, 178, 0.9);
-  border-left: 4px solid #e53e3e;
+  background-color: var(--fi-error-bg);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-error);
 }
 
 .warning-content {
@@ -916,23 +919,19 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
   contain: content;
 }
 
 .budget-results:hover {
-  transform: translateY(-5px) translateZ(0);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .results-grid {
@@ -946,21 +945,17 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
 .result-card:hover {
-  transform: translateY(-2px) translateZ(0);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .result-header {
@@ -1085,7 +1080,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   
   .budget-results:active,
   .result-card:active {
-    transform: translateY(-2px) translateZ(0);
+    transform: none;
   }
 }
 

@@ -134,9 +134,14 @@
   text-transform: uppercase;
 }
 
-.fi-table td.fi-num,
-.fi-table th.fi-num,
-.fi-table td:not(:first-child) {
+.fi-table td,
+.fi-table th {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+table.fi-table th.fi-num,
+table.fi-table td.fi-num {
   text-align: right;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
@@ -212,6 +217,26 @@
   background: var(--fi-midnight);
   color: var(--fi-ivory);
   border-color: var(--fi-midnight);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .slider-labels {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    writing-mode: initial;
+    text-orientation: initial;
+    transform: none;
+    white-space: normal;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

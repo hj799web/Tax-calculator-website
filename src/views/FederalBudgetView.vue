@@ -272,7 +272,13 @@ const tableSortedCategories = computed(() => {
 .allocation-table td {
   padding: 0.85rem 1rem;
   text-align: left;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  border-bottom: 1px solid var(--fi-stone);
+}
+
+.allocation-table th.fi-num,
+.allocation-table td.fi-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .allocation-table th {

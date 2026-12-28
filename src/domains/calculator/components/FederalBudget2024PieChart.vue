@@ -1,5 +1,5 @@
 <template>
-  <div class="federal-budget-2024-pie-chart">
+  <div class="federal-budget-2024-pie-chart fi-chart">
     <div v-if="canCalculate">
       <div class="pie-chart-inner-container">
         <Pie
@@ -129,17 +129,18 @@
     max-width: 412px;
     margin: 10px auto;
     padding: 10px;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: var(--fi-surface-strong);
+    border: 1px solid var(--fi-stone);
+    border-radius: var(--fi-radius);
+    box-shadow: none;
+    transition: none;
     position: relative;
     z-index: 1;
   }
   
   .federal-budget-2024-pie-chart:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: none;
+    box-shadow: none;
   }
   
 .pie-chart-inner-container {
@@ -159,16 +160,17 @@
   text-align: left;
   margin: 5px auto;
   padding: 10px;
-  background: #f8f9fa;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   overflow-y: auto;
   max-height: 200px;
 }
   
   .legend-container:hover {
-    transform: scale(1.01);
+    transform: none;
   }
   
   .no-data {
