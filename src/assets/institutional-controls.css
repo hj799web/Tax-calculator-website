@@ -88,7 +88,15 @@ a.fi-button.fi-button--danger {
 button.fi-button.fi-button--icon,
 a.fi-button.fi-button--icon {
   width: 44px;
+  min-width: 44px;
   padding: 0;
+}
+
+button.fi-button.reset-button,
+button.fi-button.reset-all-button {
+  min-width: 44px;
+  padding: 8px 10px;
+  white-space: nowrap;
 }
 
 button.fi-button.fi-button:not(:disabled):not([aria-disabled="true"]):hover,
