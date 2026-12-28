@@ -53,6 +53,20 @@ test.describe('D1.2A live buttons, links, and form controls', () => {
     expect(styles.background).toBe('rgb(16, 35, 49)');
     expect(styles.radius).toBe('4px');
     expect(styles.font).toMatch(/Inter/i);
+
+    const selectedYear = page.locator('.year-button.active');
+    await expect(selectedYear).toHaveClass(/fi-button/);
+    const yearStyles = await selectedYear.evaluate((el) => {
+      const computed = getComputedStyle(el);
+      return {
+        background: computed.backgroundColor,
+        image: computed.backgroundImage,
+        radius: computed.borderRadius,
+      };
+    });
+    expect(yearStyles.background).toBe('rgb(16, 35, 49)');
+    expect(yearStyles.image).toBe('none');
+    expect(yearStyles.radius).toBe('4px');
   });
 
   test('keeps the Ontario $80,000 2025 calculator outputs unchanged', async ({ page }) => {
@@ -95,6 +109,22 @@ test.describe('D1.2A live buttons, links, and form controls', () => {
     await openPanel(page, 'Results');
     await expect(page.getByRole('button', { name: 'Reset Budget' })).toHaveClass(/fi-button/);
     await expect(page.getByRole('checkbox', { name: 'Auto-Balance Budget' })).toBeVisible();
+
+    const selectedYear = page.locator('.year-button.active');
+    const yearStyles = await selectedYear.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(yearStyles).toBe('rgb(16, 35, 49)');
+
+    await page.getByRole('button', { name: 'Share Budget' }).click();
+    const copyLink = page.getByRole('button', { name: 'Copy link to share' });
+    await expect(copyLink).toBeVisible();
+    const copyStyles = await copyLink.evaluate((el) => {
+      const computed = getComputedStyle(el);
+      return { color: computed.color, background: computed.backgroundColor };
+    });
+    expect(copyStyles.color).toBe('rgb(16, 35, 49)');
+    expect(copyStyles.background).toBe('rgb(245, 242, 235)');
+    await page.getByRole('button', { name: 'Close modal' }).click();
+
     await page.getByRole('button', { name: 'Reset Budget' }).click();
     await expect(page.getByRole('checkbox', { name: /Replace the current historical adjustments/i })).toBeVisible();
     await page.getByRole('button', { name: 'Cancel' }).click();
