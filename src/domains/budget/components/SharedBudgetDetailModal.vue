@@ -6,7 +6,7 @@
     >
       <div
         v-if="modelValue"
-        class="shared-budget-modal"
+        class="shared-budget-modal fi-dialog"
         aria-modal="true"
         role="dialog"
         tabindex="-1"
@@ -18,10 +18,10 @@
         />
 
         <!-- Modal Container -->
-        <div class="modal-container">
+        <div class="modal-container fi-dialog-panel">
           <!-- Modal Header with optional party color styling -->
           <div
-            class="modal-header"
+            class="modal-header fi-dialog-header"
             :style="partyHeaderStyle"
           >
             <h2 class="modal-title">
@@ -433,8 +433,8 @@ const applyBudget = () => {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
+  background-color: rgba(16, 35, 49, 0.55);
+  backdrop-filter: none;
 }
 
 .modal-container {
@@ -442,21 +442,9 @@ const applyBudget = () => {
   width: 90%;
   max-width: 800px;
   max-height: 90vh;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
 }
 
 .modal-title {
@@ -466,21 +454,8 @@ const applyBudget = () => {
 }
 
 .close-button {
-  background: transparent;
-  border: none;
-  color: white;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.close-button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--fi-ivory);
+  flex: 0 0 auto;
 }
 
 .modal-body {
@@ -710,21 +685,8 @@ const applyBudget = () => {
 }
 
 .apply-button {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
   display: flex;
   align-items: center;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.apply-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .apply-button .material-icons {
@@ -732,18 +694,7 @@ const applyBudget = () => {
 }
 
 .cancel-button {
-  padding: 0.75rem 1.5rem;
-  background-color: #e2e8f0;
-  color: #4a5568;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.cancel-button:hover {
-  background-color: #cbd5e0;
 }
 
 .no-data-message {
@@ -895,15 +846,6 @@ const applyBudget = () => {
 
   .badge-description {
     color: #a0aec0;
-  }
-
-  .cancel-button {
-    background-color: #4a5568;
-    color: #e2e8f0;
-  }
-
-  .cancel-button:hover {
-    background-color: #2d3748;
   }
 
   .no-data-message {

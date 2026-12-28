@@ -127,57 +127,10 @@ const localizedSalaryOptions = computed(() =>
 }
 
 .salary-option {
-  padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
-  font-weight: 500;
-  color: #2c3e50;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
   min-width: 120px;
   text-align: center;
-}
-
-.salary-option::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: 0.5s;
-}
-
-.salary-option:hover {
-  transform: translateY(-2px) translateZ(20px) rotateX(5deg);
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.salary-option:hover::before {
-  left: 100%;
-}
-
-.salary-option.active {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: white;
-  transform: translateY(-2px) translateZ(30px);
-  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
-  border: none;
 }
 
 @keyframes fadeIn {
@@ -192,20 +145,7 @@ const localizedSalaryOptions = computed(() =>
 }
 
 /* Touch Device Optimizations */
-@media (hover: none) {
-  .salary-option:hover {
-    transform: none;
-  }
-  
-  .salary-option:active {
-    transform: translateY(-2px) translateZ(10px) rotateX(2deg);
-  }
-}
-
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .salary-option,
-  .salary-option::before,
   .section-title {
     transition: none;
     transform: none !important;

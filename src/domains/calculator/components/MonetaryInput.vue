@@ -73,15 +73,7 @@ const updateValue = event => store.setMonetaryInput(props.field, event.target.va
 }
 .input-field {
   width: 100%;
-  padding: 0.875rem;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 0.75rem;
-  font-size: 1rem;
-  background: rgba(255, 255, 255, 0.7);
-  color: #2c3e50;
 }
-.input-field:focus { border-color: #3498db; }
-.input-field.input-error-field { border-color: #e53e3e; }
 .input-error {
   margin-top: 0.5rem;
   color: #972b2b;

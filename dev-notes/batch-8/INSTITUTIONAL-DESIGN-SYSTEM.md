@@ -91,7 +91,11 @@ Production pages are not redesigned in D1.
 
 ## D1.2A live controls
 
-D1.2A applies the approved button, link, and form-control language to live pages through opt-in classes in `src/assets/institutional-controls.css`. Live pages are not wrapped in `.fi-design`. Navigation, tabs, dialogs, panels, tables, charts, and the homepage remain later batches. Inventory and coverage: `D1.2A-COMPONENT-INVENTORY.md`, `D1.2A-COVERAGE.md`.
+D1.2A applies the approved button, link, and form-control language to live pages through opt-in classes in `src/assets/institutional-controls.css`. Live pages are not wrapped in `.fi-design`. Inventory and coverage: `D1.2A-COMPONENT-INVENTORY.md`, `D1.2A-COVERAGE.md`.
+
+## D1.2B live chrome
+
+D1.2B applies the same institutional language to live navigation, tabs, language selectors, dialogs, tooltips, and popovers through `src/assets/institutional-chrome.css`. Shared tokens live in `src/assets/institutional-tokens.css`. Panels, tables, charts, and the homepage remain later batches. Inventory and coverage: `D1.2B-COMPONENT-INVENTORY.md`, `D1.2B-COVERAGE.md`.
 
 ## Page standards
 

@@ -3,7 +3,7 @@
     <header class="evidence-header">
       <MainNavigation />
       <div
-        class="language-switcher"
+        class="language-switcher fi-lang"
         role="group"
         :aria-label="t('home.language.switchLabel')"
       >
@@ -13,6 +13,7 @@
           type="button"
           class="language-button"
           :class="{ active: currentLocale === lng.code }"
+          :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
           @click="setLocale(lng.code)"
         >
           {{ t(lng.labelKey) }}
@@ -39,14 +40,14 @@
       class="evidence-main"
     >
       <nav
-        class="evidence-collections"
+        class="evidence-collections fi-tabs"
         :aria-label="t('evidence.collections.label')"
       >
         <button
           v-for="collection in collections"
           :key="collection.id"
           type="button"
-          class="collection-button"
+          class="collection-button fi-tab"
           :class="{ active: activeCollection === collection.id }"
           :aria-pressed="activeCollection === collection.id"
           :disabled="!collection.available"
@@ -859,44 +860,21 @@ function downloadCsv() {
   margin: 0 0 1rem;
 }
 .collection-button {
-  border: 1px solid #9aa5b1;
-  background: #f5f7fa;
-  color: #1f2933;
-  padding: 0.4rem 0.7rem;
   cursor: pointer;
-}
-.collection-button.active {
-  background: #1f2933;
-  color: #fff;
 }
 .collection-button:disabled {
   cursor: not-allowed;
   opacity: 0.7;
-}
-.collection-button:focus {
-  outline: 3px solid #3e4c59;
-  outline-offset: 2px;
 }
 .language-switcher {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
 }
-.language-button,
 .reset-button,
 .table-toolbar button,
 .breakdown-tree button {
-  border: 1px solid #c5ced9;
-  background: #fff;
-  color: #1f2933;
-  padding: 0.45rem 0.75rem;
-  border-radius: 4px;
   cursor: pointer;
-}
-.language-button.active {
-  background: #1f4e79;
-  color: #fff;
-  border-color: #1f4e79;
 }
 .evidence-kicker,
 .muted,
