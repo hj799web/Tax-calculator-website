@@ -18,7 +18,7 @@
       v-else
       class="no-data"
     >
-      <p>No budget data available to display.</p>
+      <p>{{ t('federalBudget.noChartData') }}</p>
     </div>
   </div>
 </template>
@@ -198,6 +198,6 @@ const chartOptions = computed(() => ({
   }
   
   .pie-chart-inner-container { height: clamp(200px, 70vw, 300px); }
-  .legend-container { font-size: clamp(9px, 0.5vw + 8px, 11px); }
+  .legend-container { font-size: 13px; }
 }
 </style>

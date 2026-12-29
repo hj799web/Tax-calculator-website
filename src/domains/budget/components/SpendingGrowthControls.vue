@@ -143,11 +143,11 @@ function onResetAll() {
 <style scoped>
 details.spend-growth {
   grid-column: 1 / -1;
-  background: linear-gradient(180deg, #fafbff 0%, #ffffff 60%);
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  background: var(--fi-surface, #FFFcf7);
+  border: 1px solid var(--fi-stone, #E5E0D7);
+  border-radius: 4px;
   padding: 8px 10px 12px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  box-shadow: none;
 }
 details.spend-growth > summary {
   font-weight: 700;

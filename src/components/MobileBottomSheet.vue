@@ -56,13 +56,15 @@ const { isMobile, open, close } = useMobileDock()
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1999; }
 .sheet {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
-  max-height: 82vh; display: grid;
-  grid-template-rows: auto 1fr; overflow: hidden;
+  max-height: min(82vh, calc(100dvh - 16px));
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: visible;
 }
-.sheet-header { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--fi-stone); }
-.title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--fi-midnight); }
-.close { margin-left: auto; }
-.body { min-height: 0; overflow: auto; padding: 8px; }
+.sheet-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--fi-stone); }
+.title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--fi-midnight); min-width: 0; }
+.close { margin-left: auto; min-width: 44px; min-height: 44px; }
+.body { min-height: 0; overflow: auto; padding: 8px 12px calc(env(safe-area-inset-bottom) + 12px); }
 .panel { height: 100%; }
 
 /* Make banner render inline inside the sheet */

@@ -294,7 +294,8 @@ watch(dontShowAgain, (value) => {
   padding: 18px 22px;
   display: flex;
   position: relative;
-  overflow: hidden;
+  overflow: auto;
+  max-height: calc(100dvh - 32px);
 }
 
 .notification-container.mobile {
@@ -328,18 +329,7 @@ watch(dontShowAgain, (value) => {
 
 .visual-orb,
 .visual-orb--secondary {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.55), rgba(34, 211, 238, 0.4));
-  filter: blur(0.5px);
-  animation: orbPulse 6s ease-in-out infinite;
-}
-
-.visual-orb--secondary {
-  inset: 4px;
-  background: linear-gradient(135deg, rgba(129, 140, 248, 0.5), rgba(59, 130, 246, 0.4));
-  animation-delay: -2s;
+  display: none;
 }
 
 .visual-icon {
@@ -396,7 +386,9 @@ watch(dontShowAgain, (value) => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-width: 220px;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
 }
 
 .tab-chip__text {
@@ -456,13 +448,12 @@ watch(dontShowAgain, (value) => {
   accent-color: var(--fi-midnight);
 }
 
-@keyframes orbPulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.08); opacity: 0.65; }
-}
-
 /* Responsive */
 @media (max-width: 768px) {
+  .tax-breakdown-notification {
+    inset: auto 8px 8px 8px;
+  }
+
   .notification-content {
     flex-direction: column;
     align-items: flex-start;
@@ -521,10 +512,6 @@ watch(dontShowAgain, (value) => {
     transition: none;
   }
 
-  .visual-orb,
-  .visual-orb--secondary {
-    animation: none;
-  }
 }
 
 @media (forced-colors: active) {

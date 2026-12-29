@@ -28,7 +28,7 @@
       v-else
       class="no-data"
     >
-      <p>No budget data available to display.</p>
+      <p>{{ t('federalBudget.noChartData') }}</p>
     </div>
   </div>
 </template>
@@ -39,7 +39,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
 import { Pie } from 'vue-chartjs'
 import { storeToRefs } from 'pinia'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
-import { generateColors } from '@/domains/calculator/utils/chartUtils.js'
+import { generateColors, formatCurrency, formatPercent } from '@/domains/calculator/utils/chartUtils.js'
 import { htmlLegendPlugin } from '@/domains/calculator/utils/htmlLegendPlugin.js'
 import { federalBudget2024Data } from '@/domains/calculator/constants/taxData.js'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
@@ -120,12 +120,8 @@ const chartOptions = computed(() => ({
           const val = ctx.parsed
           const ds = ctx.dataset.data
           const total = ds.reduce((a, b) => a + b, 0)
-          const perc = total ? ((val / total) * 100).toFixed(2) : '0.00'
-          const formattedVal = val.toLocaleString('en-CA', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })
-          return `${ctx.label}: $${formattedVal} (${perc}%)`
+          const perc = total ? ((val / total) * 100) : 0
+          return `${ctx.label}: ${formatCurrency(val)} (${formatPercent(perc)})`
         },
       },
     },
@@ -238,6 +234,6 @@ const chartOptions = computed(() => ({
   }
   
   .pie-chart-container { height: clamp(200px, 70vw, 300px); }
-  .legend-container { font-size: clamp(9px, 0.5vw + 8px, 11px); }
+  .legend-container { font-size: 13px; }
 }
 </style> 

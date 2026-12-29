@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="tour-controls">
     <button 
       v-if="!isTourActive" 
       class="tour-button fi-button"
@@ -641,7 +641,7 @@ export default {
           transform: translateY(-12px);
         }
         
-        .tour-button { position: fixed; bottom: 20px; left: 20px; z-index: 1000; display: flex; align-items: center; gap: 8px; }
+        .tour-button { position: static; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
 
         .tour-button i {
           font-size: 0.9rem;
@@ -690,10 +690,18 @@ export default {
 </script>
 
 <style scoped>
-.tour-button {
-  transition: background-color 0.3s ease;
+.tour-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
 }
-.tour-reset-button { position: fixed; bottom: 20px; left: 170px; }
+.tour-button {
+  position: static;
+  transition: none;
+}
+.tour-reset-button { position: static; }
 .tour-reset-button .material-icons { font-size: 18px; }
 .tour-options-overlay { position: fixed; inset: 0; background: rgba(16, 35, 49, 0.55); display: grid; place-items: center; z-index: 10000; }
 .tour-options { width: 320px; max-width: 90vw; padding: 16px; }

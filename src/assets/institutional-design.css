@@ -909,7 +909,7 @@
 
 .fi-design .fi-icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
   gap: var(--fi-space-4);
 }
 
@@ -917,9 +917,11 @@
   display: grid;
   justify-items: start;
   gap: 8px;
+  min-width: 0;
   padding: var(--fi-space-4);
   border: 1px solid var(--fi-stone);
   background: var(--fi-surface);
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 1280px) {

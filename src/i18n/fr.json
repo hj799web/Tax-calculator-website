@@ -1,6 +1,7 @@
 {
   "socialShare": {
     "title": "Partager votre budget",
+    "previewTitle": "Résumé du budget",
     "closeModal": "Fermer la fenêtre",
     "shareOnFacebook": "Partager sur Facebook",
     "shareOnFacebookTitle": "Partager votre budget sur Facebook",
@@ -256,6 +257,28 @@
         }
       ]
     },
+    "simulator": {
+      "title": "Essayez le simulateur budgétaire du ministre des Finances",
+      "description": "Ajustez les recettes et les dépenses fédérales par rapport aux montants réels officiels de l'exercice choisi, puis examinez le solde budgétaire, les frais de la dette et la répartition des dépenses.",
+      "cta": "Lancer le simulateur",
+      "features": [
+        {
+          "icon": "trending_up",
+          "title": "Suivre les totaux budgétaires",
+          "description": "Consultez les recettes, les dépenses, les frais de la dette et l'excédent ou le déficit qui en résulte lorsque vous ajustez les montants réels officiels."
+        },
+        {
+          "icon": "account_balance",
+          "title": "Utiliser les montants réels officiels",
+          "description": "Partez des montants réels fédéraux publiés pour l'exercice choisi et conservez les montants sous-jacents jusqu'à ce que vous modifiiez une commande."
+        },
+        {
+          "icon": "menu_book",
+          "title": "Essayer des scénarios éducatifs",
+          "description": "Appliquez des scénarios illustratifs d'un seul exercice qui modifient les montants réels officiels comme exemples arithmétiques, et non comme prévisions."
+        }
+      ]
+    },
     "footer": {
       "cta": "Essayez le calculateur d'impôt du Canada maintenant",
       "links": {
@@ -264,7 +287,7 @@
         "feedback": "Commentaires",
         "cra": "ARC"
       },
-      "copyright": "© 2025 Fiscal Insights. Tous droits réservés. | Dernière mise à jour : mai 2025"
+      "copyright": "© 2026 Fiscal Insights. Tous droits réservés. | Dernière mise à jour : décembre 2026"
     }
   },
   "calculator": {
@@ -1039,6 +1062,7 @@
     },
     "chartsTitle": "Visualisations budgétaires",
     "noData": "Aucun impôt fédéral à illustrer",
+    "noChartData": "Aucune donnée budgétaire à afficher.",
     "total": {
       "title": "Total des impôts fédéraux répartis",
       "label": "Total des impôts fédéraux répartis :"
@@ -1617,7 +1641,7 @@
         "current": "Actuel:",
         "resetTooltip": "Réinitialiser avec la ligne de base",
         "expand": "Développer",
-        "collapse": "Effondrement",
+        "collapse": "Réduire",
         "taxImpact": "Impact des dépenses fiscales:"
       },
       "revenue": {
@@ -2300,7 +2324,7 @@
       },
       "buttons": {
         "expand": "Développer",
-        "collapse": "Effondrement"
+        "collapse": "Réduire"
       },
       "ariaLabels": {
         "displayMode": "Mode d'affichage"
@@ -2416,8 +2440,8 @@
     },
     "chaosWarning": "Indignation du public: système de revenus dans le chaos!",
     "description": {
-      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les sources de revenus et les priorités de dépenses pour équilibrer le budget tout en tenant compte du sentiment public dans les régions et les secteurs.",
-      "disclaimer": "*Le simulateur budgétaire utilise les données budgétaires fédérales des Comptes publics du Canada et du Budget 2024, les chiffres de déficit des Tableaux de référence financières du ministère des Finances, les ratios dette/PIB des séries FRED/Banque mondiale et les projections du directeur parlementaire du budget."
+      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
+      "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les perspectives sur cinq ans utilisent la trajectoire de référence publiée du budget de 2026. Les scénarios éducatifs modifient ces montants réels comme un exercice arithmétique illustratif. Le sentiment, les élasticités personnalisées et les calculs de refinancement restent désactivés."
     },
     "shareTitle": "Mon budget en tant que ministre des Finances a un",
     "shareTitleSurplus": "surplus",
@@ -2425,7 +2449,7 @@
     "shareTitleAmount": "de",
     "common": {
       "expand": "Développer",
-      "collapse": "Effondrement",
+      "collapse": "Réduire",
       "totalRevenue": "Revenus totaux",
       "totalSpending": "Dépenses totales",
       "revenueImpact": "Impact sur les revenus",
@@ -3092,6 +3116,10 @@
     "title": "Changements budgétaires",
     "ariaLabel": "Changements budgétaires",
     "closeAria": "Fermer"
+  },
+  "mobileDock": {
+    "label": "Changements",
+    "openAria": "Ouvrir les changements budgétaires, {count} enregistrés"
   },
   "electoral": {
     "title": "Explorateur de données électorales",

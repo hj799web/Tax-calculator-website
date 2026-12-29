@@ -308,12 +308,12 @@ const tableSortedCategories = computed(() => {
 
 /* Mobile refinements */
 @media (max-width: 768px) {
-  .federal-budget-section, .allocation-table-section { padding: 1.25rem; border-radius: var(--fi-radius); }
-  .allocation-insulated { padding: 1rem; }
+  .federal-budget-section, .allocation-table-section { padding: 0.75rem; border-radius: var(--fi-radius); }
+  .allocation-insulated { padding: 0.75rem; }
 }
 
 @media (max-width: 480px) {
   .charts-wrapper { grid-template-columns: 1fr; gap: 1rem; }
-  .allocation-table th, .allocation-table td { padding: 0.75rem; }
+  .allocation-table th, .allocation-table td { padding: 0.6rem 0.5rem; }
 }
 </style>

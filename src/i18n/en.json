@@ -27,6 +27,7 @@
   },
   "socialShare": {
     "title": "Share Your Budget",
+    "previewTitle": "Budget summary",
     "closeModal": "Close modal",
     "shareOnFacebook": "Share on Facebook",
     "shareOnFacebookTitle": "Share your budget on Facebook",
@@ -284,23 +285,23 @@
     },
     "simulator": {
       "title": "Try the Finance Minister Budget Simulator",
-      "description": "Step into the shoes of Canada's Finance Minister! Create your own federal budget by adjusting tax rates and spending priorities. See how your decisions impact the economy, debt levels, and different segments of society.",
+      "description": "Adjust federal revenue and spending relative to the selected year's official actuals, then review the resulting fiscal balance, debt charges, and spending allocation.",
       "cta": "Launch Simulator",
       "features": [
         {
           "icon": "trending_up",
-          "title": "Track Economic Impact",
-          "description": "Monitor GDP growth, debt-to-GDP ratio, and fiscal balance as you make budget decisions."
+          "title": "Track fiscal totals",
+          "description": "Review revenue, spending, debt charges, and the resulting surplus or deficit as you adjust the official actuals."
         },
         {
-          "icon": "people",
-          "title": "Public Sentiment",
-          "description": "See how different demographic groups react to your budget choices."
+          "icon": "account_balance",
+          "title": "Use official actuals",
+          "description": "Start from published federal actuals for the selected fiscal year and keep the underlying amounts unchanged until you edit a control."
         },
         {
-          "icon": "emoji_events",
-          "title": "Earn Badges",
-          "description": "Achieve special badges for creating balanced budgets and making impactful decisions."
+          "icon": "menu_book",
+          "title": "Try educational scenarios",
+          "description": "Apply illustrative single-year scenarios that change the official actuals as arithmetic examples, not forecasts."
         }
       ]
     },
@@ -312,7 +313,7 @@
         "feedback": "Feedback",
         "cra": "CRA"
       },
-      "copyright": "© 2025 Fiscal Insights. All rights reserved. | Last Updated: May 2025"
+      "copyright": "© 2026 Fiscal Insights. All rights reserved. | Last Updated: December 2026"
     }
   },
   "calculator": {
@@ -2008,6 +2009,7 @@
     },
     "chartsTitle": "Budget Visualizations",
     "noData": "No federal taxes to visualize",
+    "noChartData": "No budget data available to display.",
     "total": {
       "title": "Total Federal Tax Allocated",
       "label": "Total Federal Tax Allocated:"
@@ -2447,6 +2449,10 @@
     "title": "Budget Changes",
     "ariaLabel": "Budget changes",
     "closeAria": "Close"
+  },
+  "mobileDock": {
+    "label": "Changes",
+    "openAria": "Open budget changes, {count} recorded"
   },
   "electoral": {
     "title": "Electoral Evidence Explorer",

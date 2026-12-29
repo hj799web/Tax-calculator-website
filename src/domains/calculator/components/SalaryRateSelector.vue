@@ -59,8 +59,8 @@ const localizedSalaryOptions = computed(() =>
   background: var(--fi-surface);
   backdrop-filter: none;
   border-radius: var(--fi-radius);
-  padding: 2rem;
-  margin: 2rem 0;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
   box-shadow: none;
   border: 1px solid var(--fi-stone);
   animation: none;
@@ -86,48 +86,37 @@ const localizedSalaryOptions = computed(() =>
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 1.5rem;
-  perspective: 1000px;
+  margin-bottom: 0.75rem;
   position: relative;
 }
 
 .salary-selector {
   display: flex;
-  gap: 1rem;
-  padding: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(52, 152, 219, 0.5) transparent;
-  transform-style: preserve-3d;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  overflow: visible;
   max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-}
-
-.salary-selector::-webkit-scrollbar {
-  height: 6px;
-}
-
-.salary-selector::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-.salary-selector::-webkit-scrollbar-thumb {
-  background: rgba(52, 152, 219, 0.5);
-  border-radius: 3px;
-  transition: background 0.3s ease;
-}
-
-.salary-selector::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 152, 219, 0.7);
 }
 
 .salary-option {
   cursor: pointer;
-  white-space: nowrap;
-  min-width: 120px;
+  white-space: normal;
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 7.5rem;
   text-align: center;
+}
+
+@media (max-width: 390px) {
+  .salary-selector-section {
+    padding: 1rem;
+  }
+
+  .salary-option {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
 }
 
 @keyframes fadeIn {

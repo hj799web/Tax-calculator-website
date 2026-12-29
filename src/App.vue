@@ -166,7 +166,7 @@
                       {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
                     </p>
                     <ErrorBoundary component-name="BudgetCategoriesView">
-                      <BudgetCategoriesView />
+                      <BudgetCategoriesView :key="currentLocale" />
                     </ErrorBoundary>
                   </div>
                 </transition>
@@ -311,7 +311,7 @@
           <p>
             {{ t('home.footer.bottom.contact') }} <a
               href="mailto:fiscal-insights@outlook.com"
-              class="text-blue-600 hover:text-blue-800"
+              class="fi-link"
             >fiscal-insights@outlook.com</a>
           </p>
           <p>&copy; {{ new Date().getFullYear() }} {{ t('home.footer.bottom.copy') }}</p>
@@ -561,7 +561,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 
 /* Improve crispness for all text elements */
@@ -596,20 +596,17 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   .resources-section,
   .year-selector-container,
   .simulator-card {
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    transform: none;
+    backface-visibility: visible;
   }
 }
 
-/* Mobile scaling */
+/* Keep the live layout at native size on small screens. */
 @media (max-width: 768px) {
   #app {
-    transform: scale(0.9);
-    transform-origin: top center;
-    width: 111.11%; /* Compensate for the 10% scale down (100/0.9) */
-    margin-left: -5.55%; /* Center the scaled content */
+    transform: none;
+    width: 100%;
+    margin-left: 0;
   }
 }
 
@@ -720,17 +717,14 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .salary-selector {
   display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.salary-selector::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
 }
 
 .salary-option {
-  margin: 0 5px;
-  white-space: nowrap;
+  margin: 0;
+  white-space: normal;
 }
 
 .input-field::placeholder {
@@ -761,8 +755,9 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   border-radius: var(--fi-radius);
   box-shadow: none;
   border: 1px solid var(--fi-stone);
-  flex: 1;
-  min-width: 300px;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
   transition: none;
 }
 
@@ -798,8 +793,8 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .input-group:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .select-region,
@@ -1044,12 +1039,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 /* Footer Styles */
 .site-footer {
-  background-color: #000000;
-  color: #ecf0f1;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
   padding: 40px 20px 20px;
   margin-top: 60px;
-  border-radius: 10px 10px 0 0;
-  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid var(--fi-stone);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .footer-content {
@@ -1068,7 +1064,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .footer-section h3 {
-  color: #27ae60;
+  color: var(--fi-midnight);
   margin-bottom: 20px;
   font-size: 20px;
   position: relative;
@@ -1083,11 +1079,11 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   bottom: 0;
   width: 50px;
   height: 2px;
-  background-color: #27ae60;
+  background-color: var(--fi-bronze);
 }
 
 .footer-section p {
-  color: #bdc3c7;
+  color: var(--fi-muted-text);
   line-height: 1.6;
   margin-bottom: 10px;
 }
@@ -1102,12 +1098,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .social-link {
   display: flex;
   align-items: center;
-  color: #bdc3c7;
+  color: var(--fi-midnight);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: none;
   padding: 10px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--fi-radius);
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
 }
 
 .social-icon {
@@ -1115,34 +1112,34 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   height: 32px;
   margin-right: 15px;
   object-fit: contain;
-  transition: transform 0.3s ease;
-  border-radius: 6px;
+  transition: none;
+  border-radius: var(--fi-radius);
   padding: 3px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  filter: brightness(0) invert(1);
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  filter: none;
 }
 
 .social-link:hover .social-icon {
-  transform: scale(1.2);
-  background-color: rgba(255, 255, 255, 0.2);
+  transform: none;
+  background-color: var(--fi-stone);
 }
 
 .social-link:hover {
-  color: #27ae60;
-  transform: translateX(5px);
-  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--fi-midnight);
+  transform: none;
+  background-color: var(--fi-stone);
 }
 
 .footer-bottom {
   text-align: center;
   padding-top: 20px;
   margin-top: 20px;
-  border-top: 1px solid #1a1a1a;
+  border-top: 1px solid var(--fi-stone);
 }
 
 .footer-bottom p {
-  color: #95a5a6;
+  color: var(--fi-muted-text);
   font-size: 14px;
 }
 
@@ -1166,29 +1163,18 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 footer {
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  margin-top: 60px;
+  background: var(--fi-ivory);
+  padding: 24px 16px;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
+  margin-top: 40px;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-footer:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 footer p {
-  color: #7f8c8d;
+  color: var(--fi-muted-text);
   margin: 10px 0;
-  transition: transform 0.3s ease;
-}
-
-footer p:hover {
-  transform: translateX(5px);
-  color: #34495e;
 }
 
 .calculator-section {
@@ -1220,39 +1206,42 @@ footer p:hover {
 }
 
 .faq-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .faq-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-item {
-  background: #f8f9fa;
+  background: var(--fi-ivory);
   padding: 20px;
-  border-radius: 10px;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
   margin: 15px 0;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: none;
 }
 
 .faq-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .resources-section {
   margin: 40px auto;
   padding: 20px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19);
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
   text-align: center;
 }
 
@@ -1267,22 +1256,23 @@ footer p:hover {
 .resource-link {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #ecf0f1;
-  color: #34495e;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
   text-decoration: none;
-  border-radius: 30px;
-  transition: all 0.3s ease;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
 }
 
 .beta-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
+  position: static;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 16px auto 24px;
 }
 
 .beta-subtext {
@@ -1329,8 +1319,12 @@ footer p:hover {
   }
   
   .calculator-section, .faq-section, .budget-categories-section, .resources-section {
-    padding: 1.5rem;
-    margin: 1.5rem 0;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .main-container {
+    padding: 0 12px;
   }
   
   .section-title {
@@ -1391,8 +1385,6 @@ footer p:hover {
   .beta-button {
     padding: 0.75rem 1.25rem;
     font-size: 14px;
-    bottom: 1.5rem;
-    right: 1.5rem;
   }
   
   .beta-subtext {
@@ -1506,8 +1498,7 @@ button::before, .button::before {
 }
 
 .year-selector-section {
-  margin: 2rem 0;
-  perspective: 1000px;
+  margin: 1.25rem 0;
 }
 
 .year-selector-container {
@@ -1624,21 +1615,11 @@ button::before, .button::before {
 }
 
 .tax-highlight {
-  animation: taxHighlightPulse 1.6s ease forwards;
-  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35);
-  border-radius: 20px;
-}
-
-@keyframes taxHighlightPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
-  }
-  55% {
-    box-shadow: 0 0 0 18px rgba(34, 211, 238, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
-  }
+  animation: none;
+  box-shadow: none;
+  outline: 2px solid var(--fi-bronze);
+  outline-offset: 2px;
+  border-radius: var(--fi-radius);
 }
 
 /* Loading and Error States for Lazy Components */
@@ -1657,14 +1638,21 @@ button::before, .button::before {
   margin: 2rem auto;
   max-width: 600px;
   box-shadow: none;
-  animation: loadingPulse 1.5s ease-in-out infinite;
+  animation: none;
 }
 
 .loading-view::before {
   content: "⏳";
   margin-right: 0.75rem;
   font-size: 1.5em;
-  animation: spin 2s linear infinite;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-view,
+  .loading-view::before {
+    animation: none;
+  }
 }
 
 .error-view {

@@ -8,6 +8,23 @@
 
       <!-- Main Navigation -->
       <MainNavigation />
+      <div
+        class="language-switcher fi-lang"
+        role="group"
+        :aria-label="t('home.language.switchLabel')"
+      >
+        <button
+          v-for="lng in locales"
+          :key="lng.code"
+          type="button"
+          class="language-button"
+          :class="{ active: currentLocale === lng.code }"
+          :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
+          @click="setLocale(lng.code)"
+        >
+          {{ t(lng.labelKey) }}
+        </button>
+      </div>
       
       <div class="toc animate-in">
         <h2>{{ t('how.toc.title') }}</h2>
@@ -481,8 +498,9 @@ export default {
     initAllAnimations();
   },
   setup() {
-    const { t } = useI18n()
-    return { t }
+    const { t, locale, setLocale, locales } = useI18n()
+    const currentLocale = locale
+    return { t, currentLocale, setLocale, locales }
   },
   methods: {
     scrollToSection(sectionId) {
@@ -511,6 +529,12 @@ export default {
   margin-bottom: 10px;
   text-align: center;
   text-shadow: none;
+}
+
+.language-switcher {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1.25rem;
 }
 
 h2 {
