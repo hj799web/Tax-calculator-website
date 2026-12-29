@@ -19,9 +19,22 @@
   --fi-error: #7A2E2E;
   --fi-error-bg: #F6EBE7;
   --fi-warning: #765B31;
+  --fi-success: #2F5D50;
+  --fi-unavailable: #505D68;
   --fi-radius: 4px;
   --fi-radius-pill: 999px;
   --fi-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fi-font-editorial: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --fi-chart-1: #102331;
+  --fi-chart-2: #64717C;
+  --fi-chart-3: #927545;
+  --fi-chart-4: #48695F;
+  --fi-chart-5: #765D75;
+  --fi-chart-6: #8A5A44;
+  --fi-chart-actual: #102331;
+  --fi-chart-projection: #765B31;
+  --fi-chart-simulation: #48695F;
+  --fi-chart-unavailable: #64717C;
 }
 
 @font-face {
@@ -29,5 +42,21 @@
   src: url("../design-system/fonts/inter/inter-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../design-system/fonts/libre-baskerville/libre-baskerville-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../design-system/fonts/libre-baskerville/libre-baskerville-italic-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
 }

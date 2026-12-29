@@ -1,6 +1,6 @@
 ﻿<template>
   <section
-    class="simulator-card spending-card w-full"
+    class="simulator-card spending-card fi-panel w-full"
     style="min-height: 1440px; display: flex; flex-direction: column;"
     @focusout="debouncedUpdateCategory.flush()"
   >
@@ -35,7 +35,7 @@
             <div
               v-for="category in mainCategoriesList"
               :key="category.id"
-              class="main-category-item"
+              class="main-category-item fi-tile"
             >
               <div class="main-category-header">
                 <h4>{{ localizedName(category.id, 'spending', category.name) }}</h4>
@@ -129,7 +129,7 @@
               <div
                 v-for="group in otherCategoriesGroups"
                 :key="group.id"
-                class="other-category-item"
+                class="other-category-item fi-tile"
               >
                 <div class="other-category-header">
                   <h4>{{ localizedName(group.id, 'spending', group.name) }}</h4>
@@ -176,7 +176,7 @@
                     <div
                       v-for="child in getGroupChildren(group.id)"
                       :key="child.id"
-                      class="subcategory-item"
+                      class="subcategory-item fi-tile"
                     >
                       <div class="subcategory-header">
                         <h4>{{ localizedName(child.id, 'spending', child.name, child) }}</h4>
@@ -264,11 +264,11 @@
         >
           <p>{{ i18nText('simulator.controls.spending.fixedAccountingIntro', 'Public debt charges and net actuarial losses stay at the selected year’s official actuals. They are included in total expenses.') }}</p>
           <div class="subcategories-grid">
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.publicDebtCharges', 'Public debt charges') }}</h4>
               <div>${{ formatAmount(budgetStore.debtServicing) }}B</div>
             </div>
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.netActuarialLosses', 'Net actuarial losses') }}</h4>
               <div>${{ formatAmount(budgetStore.actuarialLosses) }}B</div>
             </div>
@@ -296,7 +296,7 @@
               <div
                 v-for="child in sortedGovOpsChildren"
                 :key="child.id"
-                class="gov-ops-item"
+                class="gov-ops-item fi-tile"
               >
                 <div class="gov-ops-header">
                   <h4 :title="localizedName(child.id, 'spending.subcategories', child.name)">
@@ -394,7 +394,7 @@
             <div
               v-for="expenditure in taxExpendituresArray"
               :key="expenditure.id"
-              class="tax-expenditure-item"
+              class="tax-expenditure-item fi-tile"
             >
               <div class="tax-expenditure-header">
                 <h4>{{ localizedName(expenditure.id, 'taxExpenditures', expenditure.name) }}</h4>
@@ -848,13 +848,11 @@ function hideTooltip() {
 }
 
 .simulator-card {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
+  background-color: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   overflow: hidden;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: none;
   display: flex;
   flex-direction: column;
   min-height: 1440px;
@@ -864,10 +862,8 @@ function hideTooltip() {
 }
 
 .simulator-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .card-title, .card-content, .main-category-header, .main-category-item, .other-category-header, .other-category-item, .subcategory-header, .subcategory-item, .gov-ops-header, .gov-ops-item, .tax-expenditure-header, .tax-expenditure-item, .impact-value, .reset-button {
@@ -955,14 +951,14 @@ function hideTooltip() {
 .other-category-item,
 .subcategory-item,
 .gov-ops-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.33rem;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   overflow: hidden;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background-color: white;
+  background-color: var(--fi-surface-strong);
+  box-shadow: none;
 }
 
 .tax-expenditure-item:hover,
@@ -970,10 +966,8 @@ function hideTooltip() {
 .other-category-item:hover,
 .subcategory-item:hover,
 .gov-ops-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .tax-expenditure-header,
@@ -1385,13 +1379,11 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: none;
   contain: content;
   /* Improve crispness */
   backface-visibility: hidden;
@@ -1399,10 +1391,8 @@ function hideTooltip() {
 }
 
 .spending-controls:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .spending-group {
@@ -1410,22 +1400,19 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   /* Improve crispness */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-group:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .group-header {
@@ -1473,17 +1460,17 @@ function hideTooltip() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #f7fafc;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-item:hover {
-  background: #edf2f7;
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 .source-caption,

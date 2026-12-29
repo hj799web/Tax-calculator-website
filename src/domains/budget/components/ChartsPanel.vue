@@ -1,9 +1,9 @@
 <template>
-  <div class="charts-panel">
+  <div class="charts-panel fi-panel">
     <!-- Revenue Sources Chart Section -->
-    <div class="chart-section">
+    <div class="chart-section fi-chart">
       <div class="section-header">
-        <h2 class="section-title">
+        <h2 class="section-title fi-editorial">
           <span class="material-icons icon">bar_chart</span>
           {{ i18nText('chartsPanel.sections.revenueSources', 'Revenue Sources') }}
         </h2>
@@ -27,7 +27,7 @@
         <!-- Display Toggle -->
         <div class="display-toggle">
           <div
-            class="toggle-group"
+            class="toggle-group fi-segmented"
             role="group"
             :aria-label="i18nText('chartsPanel.ariaLabels.displayMode', 'Display mode')"
           >
@@ -64,13 +64,13 @@
         </div>
 
         <!-- Categories Legend -->
-        <div class="chart-legend">
+        <div class="chart-legend fi-legend">
           <!-- Income Tax Category -->
           <div class="category-group">
             <div class="category-header">
               <span
                 class="legend-color"
-                style="background-color: #2B6CB0"
+                style="background-color: #102331"
                 aria-hidden="true"
               />
               <span class="legend-label">{{ i18nText('chartsPanel.legend.incomeTax', "Income Tax") }}</span>
@@ -93,7 +93,7 @@
               >
                 <span
                   class="legend-color"
-                  :style="{ backgroundColor: source.color }"
+                  :style="{ backgroundColor: sourceDisplayColor(source) }"
                   aria-hidden="true"
                 />
                 <span
@@ -117,7 +117,7 @@
             <div class="category-header">
               <span
                 class="legend-color"
-                style="background-color: #2F855A"
+                style="background-color: #64717C"
                 aria-hidden="true"
               />
               <span class="legend-label">{{ i18nText('chartsPanel.legend.consumptionTax', "Consumption Tax") }}</span>
@@ -140,7 +140,7 @@
               >
                 <span
                   class="legend-color"
-                  :style="{ backgroundColor: source.color }"
+                  :style="{ backgroundColor: sourceDisplayColor(source) }"
                   aria-hidden="true"
                 />
                 <span
@@ -164,7 +164,7 @@
             <div class="category-header">
               <span
                 class="legend-color"
-                style="background-color: #C05621"
+                style="background-color: #927545"
                 aria-hidden="true"
               />
               <span class="legend-label">{{ i18nText('chartsPanel.legend.otherRevenue', "Other Revenue Sources") }}</span>
@@ -187,7 +187,7 @@
               >
                 <span
                   class="legend-color"
-                  :style="{ backgroundColor: source.color }"
+                  :style="{ backgroundColor: sourceDisplayColor(source) }"
                   aria-hidden="true"
                 />
                 <span
@@ -210,9 +210,9 @@
     </div>
     
     <!-- Spending Breakdown Section -->
-    <div class="chart-section">
+    <div class="chart-section fi-chart">
       <div class="section-header">
-        <h2 class="section-title">
+        <h2 class="section-title fi-editorial">
           <span class="material-icons icon">bar_chart</span>
           {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
         </h2>
@@ -264,6 +264,7 @@ import SpendingPieChart from '@/domains/budget/components/SpendingPieChart.vue';
 import { debounce } from 'lodash-es';
 import { handleError } from '@/utils/errorHandler.js';
 import { useI18n, getCategoryName } from '@/i18n';
+import { chartColor } from '@/design-system/chartPalette.js';
 
 // i18n setup
 const { t } = useI18n();
@@ -340,6 +341,11 @@ function getOtherRevenueTotal() {
   }
 }
 
+function sourceDisplayColor(source) {
+  const index = revenueSources.value.findIndex((item) => item.id === source.id);
+  return chartColor(index < 0 ? 0 : index);
+}
+
 function getTotalRevenue() {
   try {
     const total = Number(budgetStore.totalRevenue) || 0;
@@ -389,8 +395,8 @@ const revenueChartData = computed(() => {
     datasets: [
       {
         data,
-        backgroundColor: sources.map(source => source.color || '#cccccc'),
-        borderColor: sources.map(source => source.color || '#cccccc'),
+        backgroundColor: sources.map((source, index) => chartColor(index)),
+        borderColor: sources.map((source, index) => chartColor(index)),
         borderWidth: 1,
       }
     ]
@@ -450,8 +456,8 @@ const revenueChartOptions = computed(() => {
         title: {
           display: true,
           text: displayMode.value === 'amount'
-            ? t('chartsPanel.axis.amountLabel')
-            : t('chartsPanel.axis.percentageLabel'),
+            ? i18nText('simulator.chartsPanel.axis.amountLabel', i18nText('chartsPanel.axis.amountLabel', 'Billions of Dollars'))
+            : i18nText('simulator.chartsPanel.axis.percentageLabel', i18nText('chartsPanel.axis.percentageLabel', 'Percentage of Total Revenue')),
           font: { 
             size: isMobile.value ? 11 : 12,
             family: "'Inter', sans-serif"
@@ -508,42 +514,33 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
   contain: content;
 }
 
 .charts-panel:hover {
-  transform: translateY(-5px) translateZ(0);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .chart-section {
-  background: white;
-  border-radius: 0.75rem;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1.25rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
 .chart-section:hover {
-  transform: translateY(-2px) translateZ(0);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .section-header {
@@ -551,7 +548,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: #f8f9fa;
+  background-color: var(--fi-ivory);
   border-bottom: 1px solid #e9ecef;
 }
 
@@ -641,13 +638,13 @@ onUnmounted(() => {
 }
 
 .toggle-option:hover {
-  background-color: #f7fafc;
+  background-color: var(--fi-stone);
 }
 
 .toggle-option.active {
-  background-color: #4299e1;
-  color: white;
-  border-color: #4299e1;
+  background-color: var(--fi-midnight);
+  color: var(--fi-ivory);
+  border-color: var(--fi-midnight);
 }
 
 .chart-wrapper {

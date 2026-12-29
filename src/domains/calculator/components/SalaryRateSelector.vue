@@ -56,33 +56,30 @@ const localizedSalaryOptions = computed(() =>
 
 <style scoped>
 .salary-selector-section {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
   margin: 2rem 0;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  perspective: 1000px;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .section-title {
-  color: #2c3e50;
+  color: var(--fi-midnight);
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  transition: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .section-title:hover {
-  transform: scale(1.02) translateZ(20px);
+  transform: none;
 }
 
 .salary-selector-wrapper {

@@ -1,8 +1,8 @@
 <template>
-  <div class="result-box">
+  <div class="result-box fi-panel">
     <h2
       v-if="canCalculate"
-      class="result-title"
+      class="result-title fi-editorial"
     >
       {{ t('result.title') }}
     </h2>
@@ -25,7 +25,9 @@
           :data-result="row.key"
         >
           <dt>{{ row.label }}</dt>
-          <dd>{{ row.formattedAmount }} ({{ row.formattedShare }})</dd>
+          <dd class="fi-number">
+            {{ row.formattedAmount }} ({{ row.formattedShare }})
+          </dd>
         </div>
       </dl>
 
@@ -91,7 +93,7 @@ onBeforeUnmount(() => throttledExportToPDF.cancel())
 <style scoped>
 /* Typography and spacing improvements */
 .result-title { font-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.75rem); text-align: center; margin-bottom: 1rem; }
-.result-box { background: rgba(255,255,255,0.75); border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.result-box { background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 1.25rem; box-shadow: none; }
 .result-item { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .result-item dd { margin: 0; text-align: right; }
 .result-context, .result-notes { color: #475569; font-size: 0.9rem; }

@@ -1,6 +1,8 @@
 <template>
-  <div class="panel-container educational-presets">
-    <h3>{{ t('simulator.educationalPresets.title', 'Educational scenarios') }}</h3>
+  <div class="panel-container educational-presets fi-panel">
+    <h3 class="fi-editorial">
+      {{ t('simulator.educationalPresets.title', 'Educational scenarios') }}
+    </h3>
     <p class="note">
       {{ t('simulator.educationalPresets.intro', 'These single-year scenarios change the selected official actuals. They are illustrative arithmetic, not tax rates, forecasts, political platforms, or estimates of economic effects.') }}
     </p>
@@ -143,14 +145,20 @@
       </p>
       <table
         v-else
-        class="preset-preview-table"
+        class="preset-preview-table fi-table"
       >
         <thead>
           <tr>
             <th>{{ t('simulator.educationalPresets.line', 'Line') }}</th>
-            <th>{{ t('simulator.educationalPresets.actual', 'Official actual') }}</th>
-            <th>{{ t('simulator.educationalPresets.factor', 'Factor') }}</th>
-            <th>{{ t('simulator.educationalPresets.scenarioAmount', 'Scenario amount') }}</th>
+            <th class="fi-num">
+              {{ t('simulator.educationalPresets.actual', 'Official actual') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.educationalPresets.factor', 'Factor') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.educationalPresets.scenarioAmount', 'Scenario amount') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -159,9 +167,15 @@
             :key="`${line.side}:${line.id}`"
           >
             <td>{{ lineLabel(line) }}</td>
-            <td>${{ line.actualAmount.toFixed(3) }}B</td>
-            <td>{{ (line.factor * 100).toFixed(2) }}%</td>
-            <td>${{ line.simulatedAmount.toFixed(3) }}B</td>
+            <td class="fi-num">
+              ${{ line.actualAmount.toFixed(3) }}B
+            </td>
+            <td class="fi-num">
+              {{ (line.factor * 100).toFixed(2) }}%
+            </td>
+            <td class="fi-num">
+              ${{ line.simulatedAmount.toFixed(3) }}B
+            </td>
           </tr>
         </tbody>
       </table>
@@ -400,7 +414,7 @@ function formatBalance(value) {
 </script>
 
 <style scoped>
-.panel-container { display: grid; gap: 12px; padding: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+.panel-container { display: grid; gap: 12px; padding: 12px; background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); }
 h3, h4 { margin: 0; color: #111827; }
 h3 { font-size: 1rem; }
 h4 { font-size: 0.95rem; }
@@ -414,10 +428,10 @@ label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
 .error { margin: 0; color: #b91c1c; }
 .preset-preview { display: grid; gap: 8px; }
 .preview-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 0; }
-.preview-totals div { padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; }
+.preview-totals div { padding: 8px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); }
 .preview-totals dt { color: #4b5563; font-size: 0.8rem; }
 .preview-totals dd { margin: 4px 0 0; font-weight: 600; }
 .preset-preview-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-.preset-preview-table th, .preset-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.preset-preview-table th, .preset-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--fi-stone); }
 .unchanged-lines { margin: 0; padding-left: 18px; max-height: 180px; overflow: auto; color: #4b5563; }
 </style>

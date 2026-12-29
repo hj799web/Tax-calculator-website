@@ -554,7 +554,7 @@ export default {
 
 body {
   font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: var(--bg);
+  background: var(--fi-ivory);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -757,21 +757,19 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .budget-categories-section,
 .resources-section,
 .year-selector-container {
-  background: var(--surface) !important;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
+  background: var(--fi-surface) !important;
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
   flex: 1;
   min-width: 300px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .calculator-container:hover,
 .result-box:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .title {
@@ -866,12 +864,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   height: 400px;
   width: 100%;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .tax-pie-chart-container:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 /*.tax-pie-chart-container canvas {
@@ -944,22 +942,22 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .allocation-table th,
 .allocation-table td {
-  border: 1px solid #bdc3c7;
+  border: 1px solid var(--fi-stone);
   padding: 10px;
   text-align: left;
 }
 
 .allocation-table th {
-  background-color: #34495e;
-  color: #ffffff;
+  background-color: var(--fi-ivory);
+  color: var(--fi-muted-text);
 }
 
 .allocation-table tbody tr:nth-child(even) {
-  background-color: #f2f2f2;
+  background-color: var(--fi-ivory);
 }
 
 .allocation-table tbody tr:hover {
-  background-color: #e0e0e0;
+  background-color: var(--fi-stone);
 }
 
 .toggle-all-button {
@@ -1194,31 +1192,31 @@ footer p:hover {
 }
 
 .calculator-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .calculator-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .budget-categories-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .budget-categories-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-section {
@@ -1513,32 +1511,29 @@ button::before, .button::before {
 }
 
 .year-selector-container {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  transform-style: preserve-3d;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .year-selector-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-midnight);
   margin-bottom: 1.5rem;
   text-align: center;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  transition: none;
 }
 
 .year-selector-title:hover {
-  transform: scale(1.02) translateZ(20px);
+  transform: none;
 }
 
 .year-selector {
@@ -1556,18 +1551,19 @@ button::before, .button::before {
 
 .year-selector-note {
   text-align: center;
-  color: #4a5568;
+  color: var(--fi-muted-text);
   font-size: 0.9rem;
   margin-top: 1rem;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
 }
 
 .year-selector-note:hover {
-  background: rgba(255, 255, 255, 0.7);
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 /* Touch Device Optimizations */
@@ -1605,25 +1601,23 @@ button::before, .button::before {
 
 /* 1. Add new highlight classes */
 .main-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .subtitle--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
 .section-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .section-description--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
-
-/* Background is handled by public/index.html */
 
 .calculator-tabs {
   margin-top: 2.5rem;
@@ -1656,12 +1650,13 @@ button::before, .button::before {
   color: #3498db;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   animation: loadingPulse 1.5s ease-in-out infinite;
 }
 
@@ -1680,13 +1675,13 @@ button::before, .button::before {
   color: #e74c3c;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 245, 245, 0.95);
-  border: 2px solid #e74c3c;
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-error-bg);
+  border: 1px solid var(--fi-error);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(231, 76, 60, 0.2);
+  box-shadow: none;
 }
 
 .error-view::before {

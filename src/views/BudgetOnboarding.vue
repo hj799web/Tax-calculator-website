@@ -620,8 +620,9 @@ onBeforeUnmount(() => {
 <style scoped>
 .budget-onboarding {
   min-height: 100vh;
-  background: linear-gradient(180deg, #0c1c3d 0%, #112d5f 40%, #fff 100%);
-  color: #0f172a;
+  background: var(--fi-ivory);
+  background-image: none;
+  color: var(--fi-midnight);
   padding: clamp(1.5rem, 3vw, 3rem);
   display: flex;
   flex-direction: column;
@@ -633,7 +634,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-  color: #f8fafc;
+  color: var(--fi-midnight);
 }
 
 .headline-group h1 {
@@ -649,25 +650,25 @@ onBeforeUnmount(() => {
 }
 
 .skip-button {
-  background: transparent;
-  border: 2px solid rgba(248, 250, 252, 0.8);
-  color: #f8fafc;
-  border-radius: 999px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-midnight);
+  color: var(--fi-midnight);
+  border-radius: var(--fi-radius);
   padding: 0.5rem 1.25rem;
   font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  box-shadow: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .skip-button:hover,
 .skip-button:focus-visible {
-  background: #f8fafc;
-  color: #0c1c3d;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
 }
 
 .skip-button:focus-visible {
-  outline: 2px solid rgba(248, 250, 252, 0.8);
+  outline: 2px solid var(--fi-focus);
   outline-offset: 2px;
-  transition: outline-offset 0.2s ease;
 }
 
 .skip-button:active {
@@ -694,7 +695,7 @@ onBeforeUnmount(() => {
 
 .progress-fill {
   height: 8px;
-  background: linear-gradient(90deg, #2563eb, #22d3ee);
+  background: var(--fi-midnight);
   transition: width 0.25s ease;
   position: relative;
 }
@@ -720,10 +721,11 @@ onBeforeUnmount(() => {
 }
 
 .question-card {
-  background: rgba(248, 250, 252, 0.92);
-  border-radius: 24px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.15);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -805,11 +807,12 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 1.25rem;
   padding: clamp(1.35rem, 3vw, 2rem);
-  border-radius: 26px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.88));
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(10px);
+  border-radius: var(--fi-radius);
+  background: var(--fi-surface);
+  background-image: none;
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .preview-header h3 {
@@ -876,12 +879,10 @@ onBeforeUnmount(() => {
 }
 
 .preview-item {
-  border-radius: 20px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  animation: preview-card-enter 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  background: var(--fi-surface-strong);
+  box-shadow: none;
 }
 
 .preview-item:nth-child(1) { animation-delay: 0ms; }
@@ -917,7 +918,8 @@ onBeforeUnmount(() => {
 }
 
 .preview-item.active {
-  box-shadow: 0 24px 48px rgba(37, 99, 235, 0.24);
+  border-color: var(--fi-midnight);
+  box-shadow: none;
 }
 
 .preview-item-button {
@@ -1024,11 +1026,11 @@ onBeforeUnmount(() => {
 }
 
 .preview-bar.up {
-  background: linear-gradient(90deg, #22c55e, #16a34a);
+  background: var(--fi-success);
 }
 
 .preview-bar.down {
-  background: linear-gradient(90deg, #f87171, #ef4444);
+  background: var(--fi-error);
 }
 
 .preview-placeholder {
@@ -1170,9 +1172,9 @@ onBeforeUnmount(() => {
 .philosophy-preview-section {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background: rgba(241, 245, 249, 0.6);
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
 }
 
 .philosophy-title {
@@ -1195,9 +1197,9 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0.75rem;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: var(--fi-surface-strong);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
   transition: border-color 0.2s ease;
 }
 

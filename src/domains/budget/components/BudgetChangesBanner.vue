@@ -1,6 +1,6 @@
 <template>
   <div 
-    class="budget-changes-banner"
+    class="budget-changes-banner fi-banner"
     :class="{ 'banner-collapsed': isCollapsed, 'no-changes': !hasChanges }"
   >
     <!-- Banner Header -->
@@ -376,10 +376,10 @@ export default {
   max-width: 1100px;
   margin: 0 auto 12px;
   max-height: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   /* Stay below the sticky panel tabs so a tall in-flow banner cannot cover them. */
   z-index: 1;
   transition: all 0.3s ease;

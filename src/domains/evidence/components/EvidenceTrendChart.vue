@@ -1,5 +1,5 @@
 <template>
-  <div class="evidence-chart">
+  <div class="evidence-chart fi-chart">
     <div
       class="evidence-chart-canvas"
       role="img"
@@ -10,7 +10,7 @@
         :options="chartOptions"
       />
     </div>
-    <p class="evidence-chart-note">
+    <p class="evidence-chart-note fi-source">
       {{ note }}
     </p>
   </div>
@@ -18,6 +18,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { FI_CHART_ACTUAL } from '@/design-system/chartPalette.js';
 import { Line } from 'vue-chartjs';
 import {
   Chart as ChartJS,
@@ -50,8 +51,8 @@ const chartData = computed(() => ({
     {
       label: props.label,
       data: props.values,
-      borderColor: '#1f4e79',
-      backgroundColor: '#1f4e79',
+      borderColor: FI_CHART_ACTUAL,
+      backgroundColor: FI_CHART_ACTUAL,
       spanGaps: false,
       tension: 0,
       pointRadius: props.values.map((_, index) => (index === props.inspectIndex ? 5 : 3)),

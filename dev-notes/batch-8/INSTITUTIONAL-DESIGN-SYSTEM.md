@@ -33,7 +33,7 @@ Accessible darker variants:
 
 Bronze on ivory is about 3.87:1 and slate on ivory about 4.48:1, so small text uses the darker variants. Midnight on ivory is about 14.37:1. Stone rules are decorative; inputs use the stronger slate control border.
 
-Semantic tokens live in `src/assets/institutional-design.css` under `.fi-design` and cover backgrounds, text, borders, buttons, controls, focus, errors, warnings, research notices, and chart colours.
+Shared colour, radius, type, and chart tokens live in `src/assets/institutional-tokens.css`. The development showcase still scopes additional semantic tokens under `.fi-design` in `src/assets/institutional-design.css`.
 
 ## Typography
 
@@ -95,7 +95,11 @@ D1.2A applies the approved button, link, and form-control language to live pages
 
 ## D1.2B live chrome
 
-D1.2B applies the same institutional language to live navigation, tabs, language selectors, dialogs, tooltips, and popovers through `src/assets/institutional-chrome.css`. Shared tokens live in `src/assets/institutional-tokens.css`. Panels, tables, charts, and the homepage remain later batches. Inventory and coverage: `D1.2B-COMPONENT-INVENTORY.md`, `D1.2B-COVERAGE.md`.
+D1.2B applies the same institutional language to live navigation, tabs, language selectors, dialogs, tooltips, and popovers through `src/assets/institutional-chrome.css`. Shared tokens live in `src/assets/institutional-tokens.css`. Inventory and coverage: `D1.2B-COMPONENT-INVENTORY.md`, `D1.2B-COVERAGE.md`.
+
+## D1.2C live financial displays
+
+D1.2C applies the same institutional language to live metrics, panels, tables, and charts through `src/assets/institutional-displays.css`. Live pages are not wrapped in `.fi-design`. Chart datasets, signs, scales, and missing-value labels stay unchanged. The homepage remains a later batch. Inventory, coverage, and accessibility notes: `D1.2C-COMPONENT-INVENTORY.md`, `D1.2C-COVERAGE.md`, `D1.2C-ACCESSIBILITY-FINDINGS.md`.
 
 ## Page standards
 

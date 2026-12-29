@@ -62,7 +62,7 @@
           >
             <div class="budget-summary metrics-grid">
               <div
-                class="metric-card"
+                class="metric-card fi-metric"
                 :class="budgetData.surplus >= 0 ? 'positive' : 'negative'"
               >
                 <div class="metric-icon">
@@ -78,7 +78,7 @@
                 </div>
               </div>
 
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">payments</span>
                 </div>
@@ -91,7 +91,7 @@
                   </div>
                 </div>
               </div>
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">trending_down</span>
                 </div>
@@ -105,7 +105,7 @@
                 </div>
               </div>
 
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">account_balance</span>
                 </div>
@@ -484,28 +484,29 @@ const applyBudget = () => {
 }
 
 .metric-card {
-  background-color: #f7fafc;
-  border-radius: 8px;
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1rem;
   display: flex;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: none;
+  transition: none;
 }
 
 .metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .metric-card.positive {
-  background-color: #f0fff4;
-  border-left: 4px solid #48bb78;
+  background-color: var(--fi-surface);
+  border-left: 3px solid var(--fi-success);
 }
 
 .metric-card.negative {
-  background-color: #fff5f5;
-  border-left: 4px solid #f56565;
+  background-color: var(--fi-surface);
+  border-left: 3px solid var(--fi-error);
 }
 
 .metric-icon {

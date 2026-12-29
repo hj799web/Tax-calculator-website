@@ -1,6 +1,6 @@
 # Fiscal Insights chart design standards (D1)
 
-These standards apply to future presentation work. D1 does not restyle production charts.
+These standards apply to live chart presentation. D1.2C restyles production chart colours, labels, legends, gridlines, and series patterns. Dataset values, signs, scales, and missing-value handling stay unchanged.
 
 ## Purpose
 
