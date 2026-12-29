@@ -656,10 +656,10 @@ function focusFirstPlannable() {
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  color: #fff;
-  border-color: #1d4ed8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  background: var(--fi-midnight, #102331);
+  color: var(--fi-ivory, #F5F2EB);
+  border-color: var(--fi-midnight, #102331);
+  box-shadow: none;
 }
 
 .btn.primary:hover {

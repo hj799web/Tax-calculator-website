@@ -12,7 +12,7 @@
       :min="min"
       :max="max" 
       :step="step" 
-      class="slider"
+      class="slider fi-slider"
       :disabled="disabled"
       :aria-label="sliderLabel"
       @input="onSliderInput($event.target.value)"
@@ -25,7 +25,7 @@
           :min="min"
           :max="max"
           :step="step"
-          class="percentage-input"
+          class="percentage-input fi-input fi-input-numeric"
           :disabled="disabled"
           inputmode="decimal"
           @input="editing = 'pct'"
@@ -39,7 +39,7 @@
         <input 
           v-model="amount"
           type="number"
-          class="amount-input"
+          class="amount-input fi-input fi-input-numeric"
           :step="0.1"
           :disabled="disabled"
           inputmode="decimal"
@@ -151,6 +151,8 @@ function commitEdit() {
 .slider-labels {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
   font-size: 0.7rem;
   color: #718096;
   margin-bottom: 2px;
@@ -212,17 +214,6 @@ function commitEdit() {
 
 .percentage-input, .amount-input {
   width: 100%;
-  padding: 4px 24px 4px 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.percentage-input:focus, .amount-input:focus {
-  border-color: #4299e1;
-  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.1);
 }
 
 .input-suffix {
@@ -234,6 +225,9 @@ function commitEdit() {
 }
 
 .current-rate {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
   font-weight: 500;
 }
 
@@ -244,19 +238,28 @@ function commitEdit() {
 }
 
 .percentage-input:disabled, .amount-input:disabled {
-  opacity: 0.5;
   cursor: not-allowed;
-  background-color: #f7fafc;
 }
 
 @media (max-width: 600px) {
-  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
+  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount {
     writing-mode: initial !important;
     text-orientation: initial !important;
     transform: none !important;
     display: block !important;
     white-space: normal !important;
     word-break: break-word !important;
+  }
+
+  .slider-labels {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    writing-mode: initial !important;
+    text-orientation: initial !important;
+    transform: none !important;
+    white-space: normal !important;
   }
 }
 </style>

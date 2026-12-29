@@ -1,5 +1,5 @@
 <template>
-  <div class="pie-chart-container">
+  <div class="pie-chart-container fi-chart">
     <div v-if="canCalculate">
       <div class="pie-chart-inner-container">
         <Pie
@@ -17,7 +17,7 @@
       v-else
       class="no-data"
     >
-      <p>No budget data available to display.</p>
+      <p>{{ t('federalBudget.noChartData') }}</p>
     </div>
   </div>
 </template>
@@ -38,7 +38,7 @@ ChartJS.register(ArcElement, Tooltip, Legend)
 
 const legendRef = ref(null)
 
-const { netFederalTaxPerPeriod, totalTaxPerPeriod } = storeToRefs(useCalculatorStore())
+const { netFederalTaxPerPeriod } = storeToRefs(useCalculatorStore())
 const { canCalculate } = useCalculator()
 const { t } = useI18n()
 
@@ -112,15 +112,16 @@ const chartOptions = computed(() => ({
   max-width: 412px;
   margin: 10px auto;
   padding: 10px;
-  background: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   position: relative;
   z-index: 1;
 }
 
-.pie-chart-container:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); }
+.pie-chart-container:hover { transform: none; box-shadow: none; }
 
 .pie-chart-inner-container {
   width: 100%;
@@ -139,15 +140,16 @@ const chartOptions = computed(() => ({
   text-align: left;
   margin: 5px auto;
   padding: 10px;
-  background: #f8f9fa;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   overflow-y: auto;
   max-height: 200px;
 }
 
-.legend-container:hover { transform: scale(1.01); }
+.legend-container:hover { transform: none; }
 
 .no-data { padding: 15px; color: #7f8c8d; font-size: 14px; text-align: center; background: #f8f9fa; border-radius: 10px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
 

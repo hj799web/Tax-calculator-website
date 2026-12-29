@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "status": "research transcription; separate source review required before publication",
+  "source": {
+    "publisher": "Finance Canada",
+    "title": "Fiscal Reference Tables 2026",
+    "vintage": "2026-11-06",
+    "retrievedOn": "2026-12-25",
+    "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html",
+    "tables": [
+      10,
+      11
+    ]
+  },
+  "moneyUnit": "nominal CAD millions",
+  "notes": [
+    "Null is blank/not separately reported; preserve null in UI. Negative values are signed reported adjustments. For reconciliation only, sum reported components.",
+    "CHST introduced in 1996–97, replacing Canada Assistance Plan, education support and insurance/medical care; small signed legacy amounts remain in transition years. From April 2004 the published combined column includes CHT and CST. It is not a standalone healthcare spending series.",
+    "Family allowance and children's benefits, EI and support measures reflect evolving programs; do not imply constant eligibility or benefit levels. COVID worker support is included in direct program other transfers from 2024–25, not separately reported. Heating relief only separately reported in 2000–01 and 2001–02 in this window.",
+    "Fiscal arrangements are broader than equalization. Other transfers and Quebec abatement must remain separate. All transfers are federal public accounts basis, not consolidated provincial expenditures."
+  ],
+  "years": [
+    {
+      "fiscalYearEnd": 1984,
+      "persons": {
+        "oldAgeSecurity": 10406,
+        "familyAllowanceChildrensBenefits": 2326,
+        "employmentInsuranceAndSupport": 9782,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 22514
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 6208,
+        "insuranceMedicalCare": 5564,
+        "educationSupport": 2065,
+        "canadaAssistancePlan": 3288,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 17125
+      }
+    },
+    {
+      "fiscalYearEnd": 1985,
+      "persons": {
+        "oldAgeSecurity": 11418,
+        "familyAllowanceChildrensBenefits": 2418,
+        "employmentInsuranceAndSupport": 10052,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 23888
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 6208,
+        "insuranceMedicalCare": 6330,
+        "educationSupport": 2265,
+        "canadaAssistancePlan": 3745,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 18548
+      }
+    },
+    {
+      "fiscalYearEnd": 1986,
+      "persons": {
+        "oldAgeSecurity": 12525,
+        "familyAllowanceChildrensBenefits": 2501,
+        "employmentInsuranceAndSupport": 10036,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 25062
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 6286,
+        "insuranceMedicalCare": 6400,
+        "educationSupport": 2277,
+        "canadaAssistancePlan": 3916,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 18879
+      }
+    },
+    {
+      "fiscalYearEnd": 1987,
+      "persons": {
+        "oldAgeSecurity": 13445,
+        "familyAllowanceChildrensBenefits": 2534,
+        "employmentInsuranceAndSupport": 10444,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 26423
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 6679,
+        "insuranceMedicalCare": 6607,
+        "educationSupport": 2232,
+        "canadaAssistancePlan": 4051,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 19569
+      }
+    },
+    {
+      "fiscalYearEnd": 1988,
+      "persons": {
+        "oldAgeSecurity": 14349,
+        "familyAllowanceChildrensBenefits": 2564,
+        "employmentInsuranceAndSupport": 10487,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 27400
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 7472,
+        "insuranceMedicalCare": 6558,
+        "educationSupport": 2242,
+        "canadaAssistancePlan": 4246,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 20518
+      }
+    },
+    {
+      "fiscalYearEnd": 1989,
+      "persons": {
+        "oldAgeSecurity": 15202,
+        "familyAllowanceChildrensBenefits": 2606,
+        "employmentInsuranceAndSupport": 10972,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 28780
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 8684,
+        "insuranceMedicalCare": 6678,
+        "educationSupport": 2227,
+        "canadaAssistancePlan": 4556,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 22145
+      }
+    },
+    {
+      "fiscalYearEnd": 1990,
+      "persons": {
+        "oldAgeSecurity": 16154,
+        "familyAllowanceChildrensBenefits": 2653,
+        "employmentInsuranceAndSupport": 11694,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 30501
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 9582,
+        "insuranceMedicalCare": 6663,
+        "educationSupport": 2166,
+        "canadaAssistancePlan": 5006,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 23417
+      }
+    },
+    {
+      "fiscalYearEnd": 1991,
+      "persons": {
+        "oldAgeSecurity": 17039,
+        "familyAllowanceChildrensBenefits": 2639,
+        "employmentInsuranceAndSupport": 14665,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 34343
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 9245,
+        "insuranceMedicalCare": 6033,
+        "educationSupport": 1862,
+        "canadaAssistancePlan": 5788,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 22928
+      }
+    },
+    {
+      "fiscalYearEnd": 1992,
+      "persons": {
+        "oldAgeSecurity": 18168,
+        "familyAllowanceChildrensBenefits": 2606,
+        "employmentInsuranceAndSupport": 18126,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 38900
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 9935,
+        "insuranceMedicalCare": 6689,
+        "educationSupport": 2142,
+        "canadaAssistancePlan": 6099,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 24865
+      }
+    },
+    {
+      "fiscalYearEnd": 1993,
+      "persons": {
+        "oldAgeSecurity": 18758,
+        "familyAllowanceChildrensBenefits": 3179,
+        "employmentInsuranceAndSupport": 19065,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 41002
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 8664,
+        "insuranceMedicalCare": 8307,
+        "educationSupport": 2887,
+        "canadaAssistancePlan": 6686,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 26544
+      }
+    },
+    {
+      "fiscalYearEnd": 1994,
+      "persons": {
+        "oldAgeSecurity": 19578,
+        "familyAllowanceChildrensBenefits": 5203,
+        "employmentInsuranceAndSupport": 17626,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 42407
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 10101,
+        "insuranceMedicalCare": 7232,
+        "educationSupport": 2378,
+        "canadaAssistancePlan": 7236,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 26947
+      }
+    },
+    {
+      "fiscalYearEnd": 1995,
+      "persons": {
+        "oldAgeSecurity": 20143,
+        "familyAllowanceChildrensBenefits": 5322,
+        "employmentInsuranceAndSupport": 14815,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 40280
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 8870,
+        "insuranceMedicalCare": 7691,
+        "educationSupport": 2486,
+        "canadaAssistancePlan": 7266,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": null,
+        "total": 26313
+      }
+    },
+    {
+      "fiscalYearEnd": 1996,
+      "persons": {
+        "oldAgeSecurity": 20430,
+        "familyAllowanceChildrensBenefits": 5215,
+        "employmentInsuranceAndSupport": 13476,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 39121
+      },
+      "governments": {
+        "healthAndSocialTransfers": null,
+        "fiscalArrangements": 9822,
+        "insuranceMedicalCare": 7115,
+        "educationSupport": 2365,
+        "canadaAssistancePlan": 7191,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": -417,
+        "total": 26076
+      }
+    },
+    {
+      "fiscalYearEnd": 1997,
+      "persons": {
+        "oldAgeSecurity": 21207,
+        "familyAllowanceChildrensBenefits": 5239,
+        "employmentInsuranceAndSupport": 12380,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 38826
+      },
+      "governments": {
+        "healthAndSocialTransfers": 14911,
+        "fiscalArrangements": 9863,
+        "insuranceMedicalCare": -217,
+        "educationSupport": -41,
+        "canadaAssistancePlan": 105,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": -2459,
+        "total": 22162
+      }
+    },
+    {
+      "fiscalYearEnd": 1998,
+      "persons": {
+        "oldAgeSecurity": 21758,
+        "familyAllowanceChildrensBenefits": 5352,
+        "employmentInsuranceAndSupport": 11842,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 38952
+      },
+      "governments": {
+        "healthAndSocialTransfers": 12421,
+        "fiscalArrangements": 10464,
+        "insuranceMedicalCare": 162,
+        "educationSupport": 5,
+        "canadaAssistancePlan": 24,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": -2572,
+        "total": 20504
+      }
+    },
+    {
+      "fiscalYearEnd": 1999,
+      "persons": {
+        "oldAgeSecurity": 22285,
+        "familyAllowanceChildrensBenefits": 5715,
+        "employmentInsuranceAndSupport": 11884,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 39884
+      },
+      "governments": {
+        "healthAndSocialTransfers": 16018,
+        "fiscalArrangements": 12121,
+        "insuranceMedicalCare": 2,
+        "educationSupport": null,
+        "canadaAssistancePlan": 8,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": -2626,
+        "total": 25523
+      }
+    },
+    {
+      "fiscalYearEnd": 2000,
+      "persons": {
+        "oldAgeSecurity": 22856,
+        "familyAllowanceChildrensBenefits": 6000,
+        "employmentInsuranceAndSupport": 11301,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 40157
+      },
+      "governments": {
+        "healthAndSocialTransfers": 14891,
+        "fiscalArrangements": 11254,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": 56,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": null,
+        "quebecAbatement": -2958,
+        "total": 23243
+      }
+    },
+    {
+      "fiscalYearEnd": 2001,
+      "persons": {
+        "oldAgeSecurity": 23668,
+        "familyAllowanceChildrensBenefits": 6783,
+        "employmentInsuranceAndSupport": 11444,
+        "covidWorkerSupport": null,
+        "heatingRelief": 1459,
+        "total": 43354
+      },
+      "governments": {
+        "healthAndSocialTransfers": 13500,
+        "fiscalArrangements": 13016,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 1217,
+        "quebecAbatement": -3009,
+        "total": 24724
+      }
+    },
+    {
+      "fiscalYearEnd": 2002,
+      "persons": {
+        "oldAgeSecurity": 24641,
+        "familyAllowanceChildrensBenefits": 7471,
+        "employmentInsuranceAndSupport": 13726,
+        "covidWorkerSupport": null,
+        "heatingRelief": 42,
+        "total": 45880
+      },
+      "governments": {
+        "healthAndSocialTransfers": 17300,
+        "fiscalArrangements": 12188,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 359,
+        "quebecAbatement": -3247,
+        "total": 26600
+      }
+    },
+    {
+      "fiscalYearEnd": 2003,
+      "persons": {
+        "oldAgeSecurity": 25692,
+        "familyAllowanceChildrensBenefits": 7823,
+        "employmentInsuranceAndSupport": 14496,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 48011
+      },
+      "governments": {
+        "healthAndSocialTransfers": 21100,
+        "fiscalArrangements": 11397,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 982,
+        "quebecAbatement": -2839,
+        "total": 30640
+      }
+    },
+    {
+      "fiscalYearEnd": 2004,
+      "persons": {
+        "oldAgeSecurity": 26902,
+        "familyAllowanceChildrensBenefits": 8062,
+        "employmentInsuranceAndSupport": 15058,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 50022
+      },
+      "governments": {
+        "healthAndSocialTransfers": 22341,
+        "fiscalArrangements": 10004,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 320,
+        "quebecAbatement": -3295,
+        "total": 29370
+      }
+    },
+    {
+      "fiscalYearEnd": 2005,
+      "persons": {
+        "oldAgeSecurity": 27871,
+        "familyAllowanceChildrensBenefits": 8688,
+        "employmentInsuranceAndSupport": 14748,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 51307
+      },
+      "governments": {
+        "healthAndSocialTransfers": 28031,
+        "fiscalArrangements": 13467,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 3779,
+        "quebecAbatement": -3350,
+        "total": 41927
+      }
+    },
+    {
+      "fiscalYearEnd": 2006,
+      "persons": {
+        "oldAgeSecurity": 28992,
+        "familyAllowanceChildrensBenefits": 9200,
+        "employmentInsuranceAndSupport": 14417,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 52609
+      },
+      "governments": {
+        "healthAndSocialTransfers": 27225,
+        "fiscalArrangements": 12977,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 3882,
+        "quebecAbatement": -3327,
+        "total": 40757
+      }
+    },
+    {
+      "fiscalYearEnd": 2007,
+      "persons": {
+        "oldAgeSecurity": 30284,
+        "familyAllowanceChildrensBenefits": 11214,
+        "employmentInsuranceAndSupport": 14084,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 55582
+      },
+      "governments": {
+        "healthAndSocialTransfers": 28640,
+        "fiscalArrangements": 13740,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 3985,
+        "quebecAbatement": -3884,
+        "total": 42481
+      }
+    },
+    {
+      "fiscalYearEnd": 2008,
+      "persons": {
+        "oldAgeSecurity": 31955,
+        "familyAllowanceChildrensBenefits": 11894,
+        "employmentInsuranceAndSupport": 14298,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 58147
+      },
+      "governments": {
+        "healthAndSocialTransfers": 31346,
+        "fiscalArrangements": 15178,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2923,
+        "quebecAbatement": -3328,
+        "total": 46119
+      }
+    },
+    {
+      "fiscalYearEnd": 2009,
+      "persons": {
+        "oldAgeSecurity": 33377,
+        "familyAllowanceChildrensBenefits": 11901,
+        "employmentInsuranceAndSupport": 16308,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 61586
+      },
+      "governments": {
+        "healthAndSocialTransfers": 33327,
+        "fiscalArrangements": 15807,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 985,
+        "quebecAbatement": -3643,
+        "total": 46476
+      }
+    },
+    {
+      "fiscalYearEnd": 2010,
+      "persons": {
+        "oldAgeSecurity": 34653,
+        "familyAllowanceChildrensBenefits": 12340,
+        "employmentInsuranceAndSupport": 21586,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 68579
+      },
+      "governments": {
+        "healthAndSocialTransfers": 35678,
+        "fiscalArrangements": 16789,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 7772,
+        "quebecAbatement": -3299,
+        "total": 56940
+      }
+    },
+    {
+      "fiscalYearEnd": 2011,
+      "persons": {
+        "oldAgeSecurity": 35629,
+        "familyAllowanceChildrensBenefits": 12656,
+        "employmentInsuranceAndSupport": 19850,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 68135
+      },
+      "governments": {
+        "healthAndSocialTransfers": 37210,
+        "fiscalArrangements": 17577,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 1751,
+        "quebecAbatement": -3751,
+        "total": 52787
+      }
+    },
+    {
+      "fiscalYearEnd": 2012,
+      "persons": {
+        "oldAgeSecurity": 38045,
+        "familyAllowanceChildrensBenefits": 12726,
+        "employmentInsuranceAndSupport": 17647,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 68418
+      },
+      "governments": {
+        "healthAndSocialTransfers": 38688,
+        "fiscalArrangements": 19188,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2847,
+        "quebecAbatement": -3929,
+        "total": 56794
+      }
+    },
+    {
+      "fiscalYearEnd": 2013,
+      "persons": {
+        "oldAgeSecurity": 40255,
+        "familyAllowanceChildrensBenefits": 12975,
+        "employmentInsuranceAndSupport": 17099,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 70329
+      },
+      "governments": {
+        "healthAndSocialTransfers": 40772,
+        "fiscalArrangements": 19688,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2003,
+        "quebecAbatement": -4093,
+        "total": 58370
+      }
+    },
+    {
+      "fiscalYearEnd": 2014,
+      "persons": {
+        "oldAgeSecurity": 41786,
+        "familyAllowanceChildrensBenefits": 13136,
+        "employmentInsuranceAndSupport": 17300,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 72222
+      },
+      "governments": {
+        "healthAndSocialTransfers": 42758,
+        "fiscalArrangements": 19833,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2107,
+        "quebecAbatement": -4223,
+        "total": 60475
+      }
+    },
+    {
+      "fiscalYearEnd": 2015,
+      "persons": {
+        "oldAgeSecurity": 44103,
+        "familyAllowanceChildrensBenefits": 14303,
+        "employmentInsuranceAndSupport": 18052,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 76458
+      },
+      "governments": {
+        "healthAndSocialTransfers": 44696,
+        "fiscalArrangements": 20505,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2142,
+        "quebecAbatement": -4234,
+        "total": 63109
+      }
+    },
+    {
+      "fiscalYearEnd": 2016,
+      "persons": {
+        "oldAgeSecurity": 45461,
+        "familyAllowanceChildrensBenefits": 18025,
+        "employmentInsuranceAndSupport": 19419,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 82905
+      },
+      "governments": {
+        "healthAndSocialTransfers": 46984,
+        "fiscalArrangements": 21344,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 1973,
+        "quebecAbatement": -4451,
+        "total": 65850
+      }
+    },
+    {
+      "fiscalYearEnd": 2017,
+      "persons": {
+        "oldAgeSecurity": 48162,
+        "familyAllowanceChildrensBenefits": 22065,
+        "employmentInsuranceAndSupport": 20711,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 90938
+      },
+      "governments": {
+        "healthAndSocialTransfers": 49405,
+        "fiscalArrangements": 21596,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2102,
+        "quebecAbatement": -4451,
+        "total": 68652
+      }
+    },
+    {
+      "fiscalYearEnd": 2018,
+      "persons": {
+        "oldAgeSecurity": 50644,
+        "familyAllowanceChildrensBenefits": 23432,
+        "employmentInsuranceAndSupport": 19715,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 93791
+      },
+      "governments": {
+        "healthAndSocialTransfers": 50872,
+        "fiscalArrangements": 22314,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 2072,
+        "quebecAbatement": -4739,
+        "total": 70519
+      }
+    },
+    {
+      "fiscalYearEnd": 2019,
+      "persons": {
+        "oldAgeSecurity": 53366,
+        "familyAllowanceChildrensBenefits": 23882,
+        "employmentInsuranceAndSupport": 18888,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 96136
+      },
+      "governments": {
+        "healthAndSocialTransfers": 52729,
+        "fiscalArrangements": 22975,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 5267,
+        "quebecAbatement": -5046,
+        "total": 75925
+      }
+    },
+    {
+      "fiscalYearEnd": 2020,
+      "persons": {
+        "oldAgeSecurity": 56227,
+        "familyAllowanceChildrensBenefits": 24344,
+        "employmentInsuranceAndSupport": 21750,
+        "covidWorkerSupport": 4739,
+        "heatingRelief": null,
+        "total": 107060
+      },
+      "governments": {
+        "healthAndSocialTransfers": 55457,
+        "fiscalArrangements": 23841,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 5688,
+        "quebecAbatement": -5811,
+        "total": 79175
+      }
+    },
+    {
+      "fiscalYearEnd": 2021,
+      "persons": {
+        "oldAgeSecurity": 58529,
+        "familyAllowanceChildrensBenefits": 27370,
+        "employmentInsuranceAndSupport": 58356,
+        "covidWorkerSupport": 55832,
+        "heatingRelief": null,
+        "total": 200087
+      },
+      "governments": {
+        "healthAndSocialTransfers": 60903,
+        "fiscalArrangements": 24881,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": null,
+        "otherIntergovernmentalTransfers": 26451,
+        "quebecAbatement": -5582,
+        "total": 106653
+      }
+    },
+    {
+      "fiscalYearEnd": 2022,
+      "persons": {
+        "oldAgeSecurity": 60774,
+        "familyAllowanceChildrensBenefits": 26226,
+        "employmentInsuranceAndSupport": 38923,
+        "covidWorkerSupport": 15582,
+        "heatingRelief": null,
+        "total": 141505
+      },
+      "governments": {
+        "healthAndSocialTransfers": 60607,
+        "fiscalArrangements": 25378,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": 2948,
+        "otherIntergovernmentalTransfers": 5710,
+        "quebecAbatement": -6257,
+        "total": 88386
+      }
+    },
+    {
+      "fiscalYearEnd": 2023,
+      "persons": {
+        "oldAgeSecurity": 69392,
+        "familyAllowanceChildrensBenefits": 24553,
+        "employmentInsuranceAndSupport": 21836,
+        "covidWorkerSupport": -3544,
+        "heatingRelief": null,
+        "total": 112237
+      },
+      "governments": {
+        "healthAndSocialTransfers": 63079,
+        "fiscalArrangements": 27141,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": 4489,
+        "otherIntergovernmentalTransfers": 3485,
+        "quebecAbatement": -7410,
+        "total": 90784
+      }
+    },
+    {
+      "fiscalYearEnd": 2024,
+      "persons": {
+        "oldAgeSecurity": 76036,
+        "familyAllowanceChildrensBenefits": 26339,
+        "employmentInsuranceAndSupport": 23130,
+        "covidWorkerSupport": -4838,
+        "heatingRelief": null,
+        "total": 120667
+      },
+      "governments": {
+        "healthAndSocialTransfers": 65848,
+        "fiscalArrangements": 28841,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": 5612,
+        "otherIntergovernmentalTransfers": 6975,
+        "quebecAbatement": -7103,
+        "total": 100173
+      }
+    },
+    {
+      "fiscalYearEnd": 2025,
+      "persons": {
+        "oldAgeSecurity": 80294,
+        "familyAllowanceChildrensBenefits": 28574,
+        "employmentInsuranceAndSupport": 24880,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 133748
+      },
+      "governments": {
+        "healthAndSocialTransfers": 68979,
+        "fiscalArrangements": 30457,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": 6639,
+        "otherIntergovernmentalTransfers": 6568,
+        "quebecAbatement": -7542,
+        "total": 105101
+      }
+    },
+    {
+      "fiscalYearEnd": 2026,
+      "persons": {
+        "oldAgeSecurity": 82741,
+        "familyAllowanceChildrensBenefits": 30100,
+        "employmentInsuranceAndSupport": 28830,
+        "covidWorkerSupport": null,
+        "heatingRelief": null,
+        "total": 141671
+      },
+      "governments": {
+        "healthAndSocialTransfers": 72078,
+        "fiscalArrangements": 31703,
+        "insuranceMedicalCare": null,
+        "educationSupport": null,
+        "canadaAssistancePlan": null,
+        "earlyLearningChildCareTransfers": 7903,
+        "otherIntergovernmentalTransfers": 7176,
+        "quebecAbatement": -8019,
+        "total": 110841
+      }
+    }
+  ]
+}

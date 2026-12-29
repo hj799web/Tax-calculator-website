@@ -21,14 +21,22 @@
       <p class="note">
         {{ t('simulator.referenceProjection.statcanIntro', 'These recomputed ratios use the 2026-11-30 Statistics Canada GDP extract. They are shown beside the official Fiscal Reference Table ratios and do not replace them.') }}
       </p>
-      <table class="statcan-gdp-table">
+      <table class="statcan-gdp-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
-            <th>{{ t('simulator.referenceProjection.calendarYear', 'Calendar year') }}</th>
-            <th>{{ t('simulator.referenceProjection.revisedGdp', 'Revised GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.publishedRatio', 'Published debt-to-GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.recomputedRatio', 'Recomputed debt-to-GDP') }}</th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.calendarYear', 'Calendar year') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revisedGdp', 'Revised GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.publishedRatio', 'Published debt-to-GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.recomputedRatio', 'Recomputed debt-to-GDP') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -37,10 +45,18 @@
             :key="year.fiscalYearEnd"
           >
             <td>{{ year.fiscalYear }}</td>
-            <td>{{ year.calendarYear }}</td>
-            <td>${{ (year.revisedNominalGdpMillions / 1000).toFixed(3) }}B</td>
-            <td>{{ year.publishedDebtToGdpPercent.toFixed(1) }}%</td>
-            <td>{{ year.recomputedDebtToGdpPercent.toFixed(4) }}% ({{ year.recomputedDebtToGdpPercent.toFixed(1) }}%)</td>
+            <td class="fi-num">
+              {{ year.calendarYear }}
+            </td>
+            <td class="fi-num">
+              ${{ (year.revisedNominalGdpMillions / 1000).toFixed(3) }}B
+            </td>
+            <td class="fi-num">
+              {{ year.publishedDebtToGdpPercent.toFixed(1) }}%
+            </td>
+            <td class="fi-num">
+              {{ year.recomputedDebtToGdpPercent.toFixed(4) }}% ({{ year.recomputedDebtToGdpPercent.toFixed(1) }}%)
+            </td>
           </tr>
         </tbody>
       </table>
@@ -51,17 +67,29 @@
       <p class="note">
         {{ t('simulator.referenceProjection.interestNote', 'Additional borrowing interest is not included. Public debt charges follow the published path.') }}
       </p>
-      <table class="reference-proj-table">
+      <table class="reference-proj-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
             <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-            <th>{{ t('simulator.referenceProjection.revenue', 'Revenue') }}</th>
-            <th>{{ t('simulator.referenceProjection.expense', 'Expense') }}</th>
-            <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-            <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-            <th>{{ t('simulator.referenceProjection.gdp', 'GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revenue', 'Revenue') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.expense', 'Expense') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.balance', 'Balance') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.gdp', 'GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -71,12 +99,24 @@
           >
             <td>{{ label(year.fiscalYearEnd) }}</td>
             <td>{{ kindLabel(year.kind) }}</td>
-            <td>{{ formatAmount(year.revenue) }}</td>
-            <td>{{ formatAmount(year.totalExpense) }}</td>
-            <td>{{ formatBalance(year.signedBalance) }}</td>
-            <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-            <td>${{ year.nominalGdp }}B</td>
-            <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
+            <td class="fi-num">
+              {{ formatAmount(year.revenue) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.totalExpense) }}
+            </td>
+            <td class="fi-num">
+              {{ formatBalance(year.signedBalance) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.closingFederalDebt) }}
+            </td>
+            <td class="fi-num">
+              ${{ year.nominalGdp }}B
+            </td>
+            <td class="fi-num">
+              {{ year.debtToGdpPercent.toFixed(1) }}%
+            </td>
           </tr>
         </tbody>
       </table>
@@ -95,18 +135,33 @@
           ? t('simulator.referenceProjection.proxyLimitation', 'The optional incremental interest proxy is an illustrative sensitivity. Existing public debt charges stay on the published path. Only opening cumulative incremental debt bears the published 10-year rate. There is no same-year feedback, and maturity structure is omitted.')
           : t('simulator.referenceProjection.interestNote', 'Additional borrowing interest is not included. Public debt charges follow the published path.') }}
       </p>
-      <table class="plan-proj-table">
+      <table class="plan-proj-table fi-table">
         <thead>
           <tr>
             <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
             <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-            <th>{{ t('simulator.referenceProjection.revenue', 'Revenue') }}</th>
-            <th>{{ t('simulator.referenceProjection.expense', 'Expense') }}</th>
-            <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-            <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-            <th>{{ t('simulator.referenceProjection.gdp', 'GDP') }}</th>
-            <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
-            <th v-if="planStore.plan.interestMode === 'incrementalProxy'">
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.revenue', 'Revenue') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.expense', 'Expense') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.balance', 'Balance') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.gdp', 'GDP') }}
+            </th>
+            <th class="fi-num">
+              {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+            </th>
+            <th
+              v-if="planStore.plan.interestMode === 'incrementalProxy'"
+              class="fi-num"
+            >
               {{ t('simulator.referenceProjection.incrementalInterest', 'Incremental interest') }}
             </th>
           </tr>
@@ -118,13 +173,28 @@
           >
             <td>{{ label(year.fiscalYearEnd) }}</td>
             <td>{{ kindLabel(year.kind) }}</td>
-            <td>{{ formatAmount(year.revenue) }}</td>
-            <td>{{ formatAmount(year.totalExpense) }}</td>
-            <td>{{ formatBalance(year.signedBalance) }}</td>
-            <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-            <td>${{ year.nominalGdp }}B</td>
-            <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
-            <td v-if="planStore.plan.interestMode === 'incrementalProxy'">
+            <td class="fi-num">
+              {{ formatAmount(year.revenue) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.totalExpense) }}
+            </td>
+            <td class="fi-num">
+              {{ formatBalance(year.signedBalance) }}
+            </td>
+            <td class="fi-num">
+              {{ formatAmount(year.closingFederalDebt) }}
+            </td>
+            <td class="fi-num">
+              ${{ year.nominalGdp }}B
+            </td>
+            <td class="fi-num">
+              {{ year.debtToGdpPercent.toFixed(1) }}%
+            </td>
+            <td
+              v-if="planStore.plan.interestMode === 'incrementalProxy'"
+              class="fi-num"
+            >
               {{ formatAmount(year.incrementalInterest) }}
             </td>
           </tr>
@@ -139,6 +209,7 @@
       </p>
       <label class="proxy-toggle">
         <input
+          class="fi-check-input"
           type="checkbox"
           :checked="planStore.plan.interestMode === 'incrementalProxy'"
           @change="toggleProxy"
@@ -151,7 +222,10 @@
       <div class="control-grid">
         <label>
           {{ t('simulator.referenceProjection.line', 'Line') }}
-          <select v-model="selectedLine">
+          <select
+            v-model="selectedLine"
+            class="fi-select"
+          >
             <option
               v-for="line in lines"
               :key="line.id"
@@ -163,14 +237,20 @@
         </label>
         <label>
           {{ t('simulator.referenceProjection.scope', 'Scope') }}
-          <select v-model="scope">
+          <select
+            v-model="scope"
+            class="fi-select"
+          >
             <option value="recurring">{{ t('simulator.referenceProjection.recurring', 'Recurring') }}</option>
             <option value="annual">{{ t('simulator.referenceProjection.oneOff', 'One year') }}</option>
           </select>
         </label>
         <label v-if="scope === 'annual'">
           {{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}
-          <select v-model="selectedYear">
+          <select
+            v-model="selectedYear"
+            class="fi-select"
+          >
             <option
               v-for="year in forecastYears"
               :key="year"
@@ -184,6 +264,7 @@
           {{ t('simulator.referenceProjection.delta', 'Change, CAD billions') }}
           <input
             v-model="deltaInput"
+            class="fi-input fi-input-numeric"
             type="number"
             step="0.1"
           >
@@ -192,18 +273,21 @@
       <div class="actions">
         <button
           type="button"
+          class="fi-button"
           @click="applyDelta"
         >
           {{ t('simulator.referenceProjection.apply', 'Apply change') }}
         </button>
         <button
           type="button"
+          class="fi-button fi-button--outline"
           @click="clearYear"
         >
           {{ t('simulator.referenceProjection.clearYear', 'Clear year override') }}
         </button>
         <button
           type="button"
+          class="fi-button fi-button--danger"
           @click="planStore.clearPlan()"
         >
           {{ t('simulator.referenceProjection.clearPlan', 'Clear plan') }}
@@ -225,6 +309,7 @@
       </p>
       <button
         type="button"
+        class="fi-button fi-button--outline"
         :disabled="budgetStore.currentYear !== 2026"
         @click="showCarryPreview"
       >
@@ -238,7 +323,7 @@
       </p>
       <div
         v-if="planStore.carryPreview"
-        class="carry-preview"
+        class="carry-preview fi-consent"
       >
         <h4>{{ t('simulator.referenceProjection.carryPreviewTitle', 'Carry-forward preview') }}</h4>
         <p>
@@ -267,6 +352,7 @@
         >
           <input
             v-model="omitUnsupported"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.referenceProjection.omitUnsupportedChoice', 'Omit the unsupported historical edits and carry only the mapped dollar changes') }}
@@ -289,21 +375,28 @@
         >
           <input
             v-model="replaceExisting"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.referenceProjection.replacePlanChoice', 'Replace the current illustrative plan with this carry-forward') }}
         </label>
         <table
           v-if="planStore.carryPreview.years.length"
-          class="carry-preview-table"
+          class="carry-preview-table fi-table"
         >
           <thead>
             <tr>
               <th>{{ t('simulator.referenceProjection.fiscalYear', 'Fiscal year') }}</th>
               <th>{{ t('simulator.referenceProjection.kind', 'Kind') }}</th>
-              <th>{{ t('simulator.referenceProjection.balance', 'Balance') }}</th>
-              <th>{{ t('simulator.referenceProjection.debt', 'Closing debt') }}</th>
-              <th>{{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}</th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.balance', 'Balance') }}
+              </th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.debt', 'Closing debt') }}
+              </th>
+              <th class="fi-num">
+                {{ t('simulator.referenceProjection.ratio', 'Debt/GDP') }}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -313,15 +406,22 @@
             >
               <td>{{ label(year.fiscalYearEnd) }}</td>
               <td>{{ kindLabel(year.kind) }}</td>
-              <td>{{ formatBalance(year.signedBalance) }}</td>
-              <td>{{ formatAmount(year.closingFederalDebt) }}</td>
-              <td>{{ year.debtToGdpPercent.toFixed(1) }}%</td>
+              <td class="fi-num">
+                {{ formatBalance(year.signedBalance) }}
+              </td>
+              <td class="fi-num">
+                {{ formatAmount(year.closingFederalDebt) }}
+              </td>
+              <td class="fi-num">
+                {{ year.debtToGdpPercent.toFixed(1) }}%
+              </td>
             </tr>
           </tbody>
         </table>
         <div class="actions">
           <button
             type="button"
+            class="fi-button"
             :disabled="!canConfirmCarry"
             @click="confirmCarry"
           >
@@ -329,6 +429,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelCarry"
           >
             {{ t('simulator.referenceProjection.carryCancel', 'Cancel') }}
@@ -513,7 +614,7 @@ function cancelCarry() {
 
 <style scoped>
 .panel-container { display: grid; gap: 14px; }
-.kind-block { display: grid; gap: 8px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; overflow-x: auto; }
+.kind-block { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); background: var(--fi-surface); overflow-x: auto; box-shadow: none; }
 h3, h4 { margin: 0; color: #111827; }
 h3 { font-size: 1rem; }
 h4 { font-size: 0.95rem; }
@@ -522,15 +623,11 @@ h4 { font-size: 0.95rem; }
 .reference-proj-table th, .reference-proj-table td,
 .plan-proj-table th, .plan-proj-table td,
 .statcan-gdp-table th, .statcan-gdp-table td,
-.carry-preview-table th, .carry-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.carry-preview-table th, .carry-preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--fi-stone); }
 .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 label { display: grid; gap: 4px; font-size: 0.85rem; color: #374151; }
 .proxy-toggle { display: flex; align-items: center; gap: 8px; }
-select, input[type="number"] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
-button:hover { background: #f3f4f6; color: #111827; }
-button:disabled { color: #6b7280; background: #f9fafb; }
 .error { margin: 0; color: #b91c1c; }
 .carry-preview { display: grid; gap: 8px; }
 .carry-preview ul { margin: 0; padding-left: 18px; }

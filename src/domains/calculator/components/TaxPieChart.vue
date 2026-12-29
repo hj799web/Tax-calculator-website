@@ -1,6 +1,8 @@
 <template>
-  <div class="pie-chart-container">
-    <h3>{{ t('result.chartTitle') }}</h3>
+  <div class="pie-chart-container fi-chart">
+    <h3 class="fi-editorial">
+      {{ t('result.chartTitle') }}
+    </h3>
     <div
       v-if="hasSlices"
       class="pie-chart-inner-container"
@@ -14,14 +16,14 @@
     <p v-else>
       {{ t('result.chartUnavailable') }}
     </p>
-    <ul class="tax-legend">
+    <ul class="tax-legend fi-legend">
       <li
         v-for="row in slices"
         :key="row.key"
       >
         <span
           class="tax-legend-swatch"
-          :style="{ backgroundColor: row.color }"
+          :style="{ backgroundColor: taxSliceColor(row) }"
           aria-hidden="true"
         />
         {{ sliceText(row) }}
@@ -35,6 +37,7 @@ import { computed } from 'vue'
 import { Chart, ArcElement, Tooltip } from 'chart.js'
 import { Pie } from 'vue-chartjs'
 import { useI18n } from '@/i18n'
+import { taxSliceColor } from '@/design-system/chartPalette.js'
 
 Chart.register(ArcElement, Tooltip)
 
@@ -55,7 +58,7 @@ const chartData = computed(() => ({
   labels: slices.value.map((row) => row.label),
   datasets: [{
     data: slices.value.map((row) => row.amount),
-    backgroundColor: slices.value.map((row) => row.color),
+    backgroundColor: slices.value.map((row) => taxSliceColor(row)),
     borderWidth: 1,
   }],
 }))

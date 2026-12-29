@@ -1,29 +1,32 @@
 <template>
   <div class="overview">
-    <header class="kpi-header">
-      <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.totalRevenue') }}</span>
-        <strong>{{ fmtB(budget.totalRevenue) }}</strong>
+    <header class="kpi-header fi-metric-grid">
+      <div class="kpi fi-metric">
+        <span class="label fi-metric__label">{{ t('simulator.overview.labels.totalRevenue') }}</span>
+        <strong class="fi-metric__value fi-number">{{ fmtB(budget.totalRevenue) }}</strong>
       </div>
-      <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.totalSpending') }}</span>
-        <strong>{{ fmtB(budget.totalSpending) }}</strong>
+      <div class="kpi fi-metric">
+        <span class="label fi-metric__label">{{ t('simulator.overview.labels.totalSpending') }}</span>
+        <strong class="fi-metric__value fi-number">{{ fmtB(budget.totalSpending) }}</strong>
       </div>
-      <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.debtServicing') }}</span>
-        <strong>{{ fmtB(budget.debtServicing) }}</strong>
+      <div class="kpi fi-metric">
+        <span class="label fi-metric__label">{{ t('simulator.overview.labels.debtServicing') }}</span>
+        <strong class="fi-metric__value fi-number">{{ fmtB(budget.debtServicing) }}</strong>
       </div>
-      <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.surplusDeficit') }}</span>
-        <strong :class="{ neg: deficit > 0, pos: deficit <= 0 }">{{ fmtB(deficit) }}</strong>
+      <div class="kpi fi-metric">
+        <span class="label fi-metric__label">{{ t('simulator.overview.labels.surplusDeficit') }}</span>
+        <strong
+          class="fi-metric__value fi-number"
+          :class="{ neg: deficit > 0, pos: deficit <= 0 }"
+        >{{ fmtB(deficit) }}</strong>
       </div>
-      <div class="kpi">
-        <span class="label">{{ t('simulator.overview.labels.closingDebt', 'Closing accumulated deficit') }}</span>
-        <strong>${{ Number(budget.currentDebt || 0).toFixed(1) }}B</strong>
+      <div class="kpi fi-metric">
+        <span class="label fi-metric__label">{{ t('simulator.overview.labels.closingDebt', 'Closing accumulated deficit') }}</span>
+        <strong class="fi-metric__value fi-number">${{ Number(budget.currentDebt || 0).toFixed(1) }}B</strong>
       </div>
     </header>
 
-    <section class="mini-projections">
+    <section class="mini-projections fi-panel">
       <p class="kind">
         {{ t('simulator.referenceProjection.historicalTitle', 'Historical actual') }}
       </p>
@@ -97,12 +100,12 @@ function formatBalance(value) {
 <style scoped>
 .overview { display: grid; gap: 14px; }
 .kpi-header { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-.kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
-.kpi .label { display: block; font-size: .8rem; color: #6b7280; margin-bottom: 4px; }
-.kpi strong { font-size: 1.05rem; color: #111827; }
-.neg { color: #b91c1c; }
-.pos { color: #047857; }
-.mini-projections { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; display: grid; gap: 6px; }
+.kpi { background: transparent; border: 0; border-bottom: 1px solid var(--fi-stone); border-radius: 0; padding: 10px 0; box-shadow: none; }
+.kpi .label { display: block; font-size: .8rem; color: var(--fi-muted-text); margin-bottom: 4px; }
+.kpi strong { font-size: 1.05rem; color: var(--fi-midnight); }
+.neg { color: var(--fi-error); }
+.pos { color: var(--fi-success); }
+.mini-projections { border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); display: grid; gap: 6px; box-shadow: none; }
 .mini-projections p { margin: 0; }
 .kind { font-size: .8rem; color: #6b7280; }
 </style>

@@ -6,7 +6,7 @@
     >
       <div
         v-if="modelValue"
-        class="shared-budget-modal"
+        class="shared-budget-modal fi-dialog"
         aria-modal="true"
         role="dialog"
         tabindex="-1"
@@ -18,10 +18,10 @@
         />
 
         <!-- Modal Container -->
-        <div class="modal-container">
+        <div class="modal-container fi-dialog-panel">
           <!-- Modal Header with optional party color styling -->
           <div
-            class="modal-header"
+            class="modal-header fi-dialog-header"
             :style="partyHeaderStyle"
           >
             <h2 class="modal-title">
@@ -29,7 +29,7 @@
               <span v-if="budgetData"> · {{ budgetData.fiscalYear }}</span>
             </h2>
             <button
-              class="close-button"
+              class="close-button fi-button fi-button--icon fi-button--ghost"
               :aria-label="t('simulator.sharedBudgetDetailModal.ariaLabels.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
             >
@@ -62,7 +62,7 @@
           >
             <div class="budget-summary metrics-grid">
               <div
-                class="metric-card"
+                class="metric-card fi-metric"
                 :class="budgetData.surplus >= 0 ? 'positive' : 'negative'"
               >
                 <div class="metric-icon">
@@ -78,7 +78,7 @@
                 </div>
               </div>
 
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">payments</span>
                 </div>
@@ -91,7 +91,7 @@
                   </div>
                 </div>
               </div>
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">trending_down</span>
                 </div>
@@ -105,7 +105,7 @@
                 </div>
               </div>
 
-              <div class="metric-card">
+              <div class="metric-card fi-metric">
                 <div class="metric-icon">
                   <span class="material-icons">account_balance</span>
                 </div>
@@ -312,14 +312,14 @@
           <div class="action-buttons">
             <button
               v-if="budgetData"
-              class="apply-button"
+              class="apply-button fi-button"
               @click="applyBudget"
             >
               <span class="material-icons">play_arrow</span>
               {{ t('simulator.sharedBudgetDetailModal.buttons.apply') }}
             </button>
             <button
-              class="cancel-button"
+              class="cancel-button fi-button fi-button--outline"
               @click="$emit('update:modelValue', false)"
             >
               {{ t('simulator.sharedBudgetDetailModal.buttons.createCustom') }}
@@ -361,24 +361,12 @@ const sharedProjectionYears = computed(() => {
 const partyHeaderStyle = computed(() => {
   if (props.budgetData?.partyColor) {
     return {
-      background: `linear-gradient(135deg, ${props.budgetData.partyColor}, ${lightenColor(props.budgetData.partyColor, 20)})`,
+      background: props.budgetData.partyColor,
       color: '#ffffff'
     };
   }
   return {};
 });
-
-// Helper function to lighten a color for the gradient
-function lightenColor(color, percent) {
-  const num = parseInt(color.replace("#", ""), 16);
-  const amt = Math.round(2.55 * percent);
-  const R = (num >> 16) + amt;
-  const G = (num >> 8 & 0x00FF) + amt;
-  const B = (num & 0x0000FF) + amt;
-  return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
-    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
-    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
-}
 
 // Format currency for display
 function formatCurrency(value) {
@@ -433,8 +421,8 @@ const applyBudget = () => {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
+  background-color: rgba(16, 35, 49, 0.55);
+  backdrop-filter: none;
 }
 
 .modal-container {
@@ -442,21 +430,9 @@ const applyBudget = () => {
   width: 90%;
   max-width: 800px;
   max-height: 90vh;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
 }
 
 .modal-title {
@@ -466,21 +442,8 @@ const applyBudget = () => {
 }
 
 .close-button {
-  background: transparent;
-  border: none;
-  color: white;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.close-button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--fi-ivory);
+  flex: 0 0 auto;
 }
 
 .modal-body {
@@ -509,28 +472,29 @@ const applyBudget = () => {
 }
 
 .metric-card {
-  background-color: #f7fafc;
-  border-radius: 8px;
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1rem;
   display: flex;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: none;
+  transition: none;
 }
 
 .metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .metric-card.positive {
-  background-color: #f0fff4;
-  border-left: 4px solid #48bb78;
+  background-color: var(--fi-surface);
+  border-left: 3px solid var(--fi-success);
 }
 
 .metric-card.negative {
-  background-color: #fff5f5;
-  border-left: 4px solid #f56565;
+  background-color: var(--fi-surface);
+  border-left: 3px solid var(--fi-error);
 }
 
 .metric-icon {
@@ -710,21 +674,8 @@ const applyBudget = () => {
 }
 
 .apply-button {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
   display: flex;
   align-items: center;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.apply-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .apply-button .material-icons {
@@ -732,18 +683,7 @@ const applyBudget = () => {
 }
 
 .cancel-button {
-  padding: 0.75rem 1.5rem;
-  background-color: #e2e8f0;
-  color: #4a5568;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.cancel-button:hover {
-  background-color: #cbd5e0;
 }
 
 .no-data-message {
@@ -895,15 +835,6 @@ const applyBudget = () => {
 
   .badge-description {
     color: #a0aec0;
-  }
-
-  .cancel-button {
-    background-color: #4a5568;
-    color: #e2e8f0;
-  }
-
-  .cancel-button:hover {
-    background-color: #2d3748;
   }
 
   .no-data-message {

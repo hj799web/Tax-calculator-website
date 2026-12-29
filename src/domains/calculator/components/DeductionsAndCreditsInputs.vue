@@ -61,7 +61,7 @@
       <select
         id="maritalStatus"
         v-model="maritalStatus"
-        class="input-field"
+        class="input-field fi-select"
         :aria-label="t('calculator.inputs.deductions.maritalStatus.aria')"
         aria-describedby="family-inputs-help"
       >
@@ -103,7 +103,7 @@
         type="text"
         inputmode="numeric"
         pattern="[0-9]*"
-        class="input-field"
+        class="input-field fi-input fi-input-numeric"
         :class="{ 'input-error-field': v$.numberOfDependents.$invalid }"
         :placeholder="t('calculator.inputs.deductions.dependents.placeholder')"
         :aria-label="t('calculator.inputs.deductions.dependents.aria')"
@@ -144,7 +144,7 @@
         type="text"
         inputmode="numeric"
         pattern="[0-9]*"
-        class="input-field"
+        class="input-field fi-input fi-input-numeric"
         :class="{ 'input-error-field': v$.numberOfChildrenUnder18.$invalid }"
         :placeholder="t('calculator.inputs.deductions.children.placeholder')"
         :aria-label="t('calculator.inputs.deductions.children.aria')"
@@ -185,7 +185,7 @@
         type="text"
         inputmode="numeric"
         pattern="[0-9]*"
-        class="input-field"
+        class="input-field fi-input fi-input-numeric"
         :class="{ 'input-error-field': v$.numberOfDependentsWithDisabilities.$invalid }"
         :placeholder="t('calculator.inputs.deductions.dependentsDisability.placeholder')"
         :aria-label="t('calculator.inputs.deductions.dependentsDisability.aria')"
@@ -306,27 +306,6 @@ const setNumberOfDependentsWithDisabilities = ($event) => {
 
 .input-field {
   width: 100%;
-  padding: 0.875rem;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 0.75rem;
-  font-size: 1rem;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  color: #2c3e50;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-.input-field:focus {
-  outline: none;
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-  transform: translateY(-1px);
-}
-
-.input-field:hover {
-  border-color: #3498db;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
 .input-error-field {

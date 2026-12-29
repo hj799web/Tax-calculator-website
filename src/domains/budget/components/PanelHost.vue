@@ -7,7 +7,7 @@
       :compact="isCompact"
     />
 
-    <div class="panel-body">
+    <div class="panel-body fi-panel">
       <KeepAlive>
         <component
           :is="currentComp"
@@ -137,7 +137,7 @@ function openPlan(item) {
 
 <style scoped>
 .panel-host { display: grid; gap: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
-.panel-body { min-height: 320px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+.panel-body { min-height: 320px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); box-shadow: none; }
 </style>
 
 

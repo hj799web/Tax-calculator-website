@@ -52,7 +52,7 @@
           {{ t('terms.sections.publicUse.permissionIntro') }}
           <a
             :href="mailtoLink"
-            class="text-blue-600 hover:text-blue-800"
+            class="text-blue-600 hover:text-blue-800 fi-link"
           >{{ contactEmail }}</a>
         </p>
 
@@ -61,7 +61,7 @@
           {{ t('terms.sections.contact.body') }}
           <a
             :href="mailtoLink"
-            class="text-blue-600 hover:text-blue-800"
+            class="text-blue-600 hover:text-blue-800 fi-link"
           >{{ contactEmail }}</a>
         </p>
       </div>
@@ -105,7 +105,9 @@ export default {
 <style scoped>
 .terms-of-service {
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: var(--fi-ivory);
+  background-image: none;
+  color: var(--fi-midnight);
 }
 
 .prose h2 {

@@ -1,0 +1,284 @@
+/* D1.2A/B — live buttons, links, and form controls.
+ * Tokens live in institutional-tokens.css.
+ * Competing legacy button gradients and 3D hover rules are removed in D1.2B,
+ * so these selectors no longer repeat the opt-in class.
+ */
+
+@import "./institutional-tokens.css";
+
+button.fi-button,
+a.fi-button,
+[role="button"].fi-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  box-shadow: none;
+  font-family: var(--fi-font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  cursor: pointer;
+  transform: none;
+  animation: none;
+}
+
+button.fi-button.fi-button--outline,
+a.fi-button.fi-button--outline,
+[role="button"].fi-button.fi-button--outline {
+  background: var(--fi-ivory);
+  background-image: none;
+  color: var(--fi-midnight);
+}
+
+button.fi-button.fi-button--ghost,
+a.fi-button.fi-button--ghost,
+[role="button"].fi-button.fi-button--ghost {
+  background: transparent;
+  background-image: none;
+  border-color: transparent;
+  color: var(--fi-midnight);
+  padding-inline: 10px;
+}
+
+button.fi-button.fi-button--danger,
+a.fi-button.fi-button--danger {
+  background: var(--fi-error-bg);
+  background-image: none;
+  border-color: var(--fi-error);
+  color: var(--fi-error);
+}
+
+button.fi-button.fi-button--icon,
+a.fi-button.fi-button--icon {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+
+button.fi-button.reset-button,
+button.fi-button.reset-all-button {
+  min-width: 44px;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+button.fi-button:not(:disabled):not([aria-disabled="true"]):hover,
+a.fi-button:not([aria-disabled="true"]):hover,
+[role="button"].fi-button:hover {
+  background: var(--fi-hover-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  transform: none;
+}
+
+button.fi-button.fi-button--outline:not(:disabled):not([aria-disabled="true"]):hover,
+a.fi-button.fi-button--outline:hover,
+[role="button"].fi-button.fi-button--outline:hover,
+button.fi-button.fi-button--ghost:not(:disabled):not([aria-disabled="true"]):hover,
+a.fi-button.fi-button--ghost:hover,
+[role="button"].fi-button.fi-button--ghost:hover {
+  background: var(--fi-midnight);
+  background-image: none;
+  color: var(--fi-ivory);
+  transform: none;
+}
+
+button.fi-button.fi-button--danger:not(:disabled):not([aria-disabled="true"]):hover,
+a.fi-button.fi-button--danger:hover {
+  background: var(--fi-error);
+  background-image: none;
+  color: var(--fi-ivory);
+  transform: none;
+}
+
+button.fi-button:not(:disabled):active,
+a.fi-button:active,
+[role="button"].fi-button:active {
+  background: #0B1A24;
+  background-image: none;
+  color: var(--fi-ivory);
+  transform: none;
+}
+
+button.fi-button:disabled,
+button.fi-button[aria-disabled="true"],
+a.fi-button[aria-disabled="true"],
+[role="button"].fi-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+button.fi-button[aria-busy="true"],
+a.fi-button[aria-busy="true"] {
+  pointer-events: none;
+  cursor: progress;
+}
+
+button.fi-button:focus-visible,
+a.fi-button:focus-visible,
+[role="button"].fi-button:focus-visible,
+a.fi-link:focus-visible,
+input.fi-input:focus-visible,
+select.fi-select:focus-visible,
+textarea.fi-textarea:focus-visible,
+input.fi-slider:focus-visible,
+.fi-check input:focus-visible,
+.fi-radio input:focus-visible,
+input.fi-check-input:focus-visible,
+input.fi-radio-input:focus-visible,
+.fi-nav-link:focus-visible,
+.fi-lang .language-button:focus-visible,
+.fi-tab:focus-visible,
+.fi-dialog button:focus-visible {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 3px;
+}
+
+a.fi-link {
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+a.fi-link:hover {
+  color: var(--fi-bronze-text);
+}
+
+input.fi-input,
+select.fi-select,
+textarea.fi-textarea {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--fi-surface-strong);
+  background-image: none;
+  border: 1px solid var(--fi-control-border);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+input.fi-input.fi-input-numeric,
+input.fi-input.percentage-input,
+input.fi-input.amount-input {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+input.fi-input.percentage-input,
+input.fi-input.amount-input {
+  width: 100%;
+  min-width: 3.5rem;
+  padding: 8px 22px 8px 6px;
+  font-size: 0.875rem;
+}
+
+input.fi-input[aria-invalid="true"],
+select.fi-select[aria-invalid="true"],
+input.fi-input.input-error-field {
+  border-color: var(--fi-error);
+  border-width: 2px;
+}
+
+input.fi-input:disabled,
+select.fi-select:disabled,
+input.fi-slider:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+label.fi-check,
+label.fi-radio,
+.fi-check,
+.fi-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--fi-font-ui);
+  color: var(--fi-midnight);
+}
+
+.fi-check input,
+.fi-radio input,
+label.fi-check input,
+label.fi-radio input,
+input.fi-check-input,
+input.fi-radio-input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--fi-midnight);
+  flex: 0 0 auto;
+}
+
+input.fi-slider {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--fi-midnight);
+  background: transparent;
+}
+
+input.fi-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--fi-stone);
+  border-radius: var(--fi-radius);
+}
+
+input.fi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
+  background: var(--fi-ivory);
+}
+
+input.fi-slider::-moz-range-track {
+  height: 4px;
+  background: var(--fi-stone);
+  border-radius: var(--fi-radius);
+}
+
+input.fi-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
+  background: var(--fi-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.fi-button,
+  a.fi-button,
+  [role="button"].fi-button,
+  input.fi-input,
+  select.fi-select,
+  input.fi-slider {
+    transition: none;
+  }
+}

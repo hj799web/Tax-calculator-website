@@ -42,14 +42,14 @@
       <button
         v-if="!legacyReplacePending"
         type="button"
-        class="legacy-replace-button"
+        class="legacy-replace-button fi-button fi-button--outline"
         @click="beginLegacyReplaceConsent"
       >
         {{ t('simulator.legacyStateReplace', 'Replace saved budget') }}
       </button>
       <div
         v-else
-        class="legacy-replace-consent"
+        class="legacy-replace-consent fi-consent"
         role="group"
         :aria-label="t('simulator.legacyStateReplace', 'Replace saved budget')"
       >
@@ -59,6 +59,7 @@
         <label class="consent-toggle">
           <input
             v-model="legacyReplaceConfirmed"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.legacyStateReplaceChoice', 'Replace the preserved legacy save') }}
@@ -66,6 +67,7 @@
         <div class="reset-consent-actions">
           <button
             type="button"
+            class="fi-button"
             :disabled="!legacyReplaceConfirmed"
             @click="confirmLegacyReplace"
           >
@@ -73,6 +75,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelLegacyReplace"
           >
             {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
@@ -162,7 +165,7 @@
             </label>
             <select
               id="simulator-language-switch"
-              class="language-select"
+              class="language-select fi-select"
               :value="locale"
               :aria-label="t('home.language.switchLabel')"
               @change="handleLocaleChange"
@@ -180,6 +183,15 @@
       </div>
 
       <MainNavigation />
+
+      <p
+        v-if="evidenceAvailable"
+        class="evidence-context-link"
+      >
+        <router-link to="/evidence">
+          {{ t('simulator.evidenceLink') }}
+        </router-link>
+      </p>
 
       <p class="description">
         {{ t('simulator.description.intro') }}
@@ -209,7 +221,7 @@
       </p>
       <div
         v-if="resetConsentPending"
-        class="reset-consent"
+        class="reset-consent fi-consent"
         role="group"
         :aria-label="t('simulator.results.actions.resetBudget')"
       >
@@ -228,6 +240,7 @@
         <label class="consent-toggle">
           <input
             v-model="resetReplaceExisting"
+            class="fi-check-input"
             type="checkbox"
           >
           {{ t('simulator.results.actions.resetReplaceChoice', 'Replace the current historical adjustments and any preserved legacy save') }}
@@ -235,6 +248,7 @@
         <div class="reset-consent-actions">
           <button
             type="button"
+            class="fi-button fi-button--danger"
             :disabled="!resetReplaceExisting"
             @click="confirmResetBudget"
           >
@@ -242,6 +256,7 @@
           </button>
           <button
             type="button"
+            class="fi-button fi-button--outline"
             @click="cancelResetBudget"
           >
             {{ t('simulator.results.actions.cancelReset', 'Cancel') }}
@@ -304,6 +319,7 @@
           {{ t('simulator.nav.analysis') }}
         </a>
         <a
+          v-if="FEATURES.SENTIMENT"
           class="sub-nav-link"
           @click="scrollToSection('public-sentiment')"
         >
@@ -529,6 +545,7 @@
         
         <!-- Public Sentiment Section -->
         <section
+          v-if="FEATURES.SENTIMENT"
           id="public-sentiment"
           class="simulator-card sentiment-card"
         >
@@ -605,6 +622,7 @@ import MainNavigation from '@/components/MainNavigation.vue'
 import logoImage from '@/assets/fiscal-insights-logo.webp'
 import OnboardingTour from '@/components/OnboardingTour.vue'
 import { FEATURES } from '@/features.js'
+import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
 import MobileDockBar from '@/components/MobileDockBar.vue'
 import MobileBottomSheet from '@/components/MobileBottomSheet.vue'
 import PanelHost from '@/domains/budget/components/BudgetPanelHost.vue'
@@ -675,6 +693,7 @@ import { useProjectionPlanStore } from '@/domains/budget/store/projectionPlan.js
 import { handleError } from '@/utils/errorHandler.js'
 
 const route = useRoute();
+const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query));
 const router = useRouter();
 const budgetStore = useBudgetSimulatorStore();
 const projectionStore = useProjectionPlanStore();
@@ -1570,18 +1589,7 @@ const handleLocaleChange = (event) => {
   }
 
   .language-select {
-    padding: 0.35rem 0.6rem;
-    border-radius: 6px;
-    border: 1px solid rgba(52, 152, 219, 0.35);
-    background: #fff;
-    color: var(--fg);
     font-weight: 500;
-  }
-
-  .language-select:focus {
-    outline: none;
-    border-color: #27ae60;
-    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.25);
   }
 
 .finance-minister-simulator, .simulator-card, .sentiment-card {
@@ -1666,24 +1674,24 @@ const handleLocaleChange = (event) => {
 
 /* 2. Glassmorphism Cards */
 .simulator-card, .sentiment-card {
-  background: var(--surface) !important;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  background: var(--fi-surface) !important;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
+  overflow: visible;
   padding: 1.5rem 1.25rem;
   margin-bottom: 1.5rem;
-  transition: box-shadow 0.25s ease;
+  transition: none;
 }
 .simulator-card:hover, .sentiment-card:hover {
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 
 /* Disable hover transforms on touch devices */
 @media (hover: none) and (pointer: coarse) {
   .simulator-card:hover, .sentiment-card:hover {
     transform: none;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    box-shadow: none;
   }
 }
 
@@ -1750,10 +1758,9 @@ input[type="range"], .slider {
   appearance: none;
   width: 100%;
   height: 6px;
-  background: linear-gradient(90deg, #27ae60 0%, #3498db 100%);
+  background: var(--fi-stone);
   border-radius: 6px;
   outline: none;
-  transition: background 0.2s;
   margin: 0.5rem 0;
 }
 input[type="range"]::-webkit-slider-thumb {
@@ -1762,52 +1769,53 @@ input[type="range"]::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-webkit-slider-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-moz-range-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]::-ms-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-ms-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]:focus {
   outline: none;
 }
 
-input, select, textarea {
+input:not(.fi-input):not(.fi-check-input):not(.fi-slider),
+select:not(.fi-select),
+textarea:not(.fi-textarea) {
   border-radius: 8px;
   border: 1.5px solid #e0e7ef;
   padding: 0.7rem 1rem;
   font-size: 1rem;
   margin-bottom: 1rem;
-  background: rgba(255,255,255,0.7);
+  background: var(--fi-surface-strong);
   transition: border 0.2s, box-shadow 0.2s;
 }
-input:focus, select:focus, textarea:focus {
+input:not(.fi-input):not(.fi-check-input):not(.fi-slider):focus,
+select:not(.fi-select):focus,
+textarea:not(.fi-textarea):focus {
   border: 1.5px solid #3498db;
   box-shadow: 0 2px 8px rgba(52, 152, 219, 0.12);
   outline: none;
@@ -1815,7 +1823,7 @@ input:focus, select:focus, textarea:focus {
 
 /* 6. Section Spacing & Animations */
 .simulator-card, .sentiment-card {
-  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: none;
 }
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(30px); }
@@ -1921,7 +1929,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .simulator-grid > * {
-  background: rgba(255,255,255,0.5) !important;
+  background: var(--fi-surface) !important;
 }
 
 .finance-minister-simulator .calculator-container,
@@ -1931,11 +1939,11 @@ input:focus, select:focus, textarea:focus {
 .finance-minister-simulator .budget-categories-section,
 .finance-minister-simulator .resources-section,
 .finance-minister-simulator .year-selector-container {
-  background: rgba(255,255,255,0.5) !important;
+  background: var(--fi-surface) !important;
 }
 
 .finance-minister-simulator {
-  background: rgba(255,255,255,0.2);
+  background: var(--fi-ivory);
   position: relative;
   z-index: 1;
   padding: 1rem;
@@ -1960,10 +1968,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .main-title {
-  background: rgba(255,255,255,0.92);
-  border-radius: 12px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.7rem 2rem;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #222;
   font-size: clamp(1.2rem, 2.2vw + 0.8rem, 1.75rem);
   font-weight: 700;
@@ -1984,7 +1993,7 @@ input:focus, select:focus, textarea:focus {
 
 .simulator-card,
 .sentiment-card {
-  background: rgba(255,255,255,0.75);
+  background: var(--fi-surface);
   border-radius: 0.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -2151,9 +2160,9 @@ input:focus, select:focus, textarea:focus {
   transition: all 0.3s ease;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .finance-minister-simulator {
-    padding: 1.5rem;
+    padding: 1rem;
   }
   /* Reserve space for MobileDockBar/BottomSheet so content isn't obscured */
   .finance-minister-simulator,
@@ -2277,10 +2286,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .description {
-  background: rgba(255,255,255,0.85);
-  border-radius: 14px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 1rem 1.5rem;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   margin: 1rem auto 1.5rem;
   max-width: 800px;
   color: #222;
@@ -2309,12 +2319,8 @@ input:focus, select:focus, textarea:focus {
 .main-navigation {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 8px;
   margin: 0;
-  padding: 0;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
 }
 
 .logo-container {
@@ -2359,13 +2365,8 @@ input:focus, select:focus, textarea:focus {
   color: #9b2c2c;
 }
 
-.reset-consent {
-  margin: 0.75rem 0 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #f8fafc;
-  color: #2d3748;
+.reset-consent,
+.legacy-replace-consent {
   display: grid;
   gap: 0.6rem;
 }
@@ -2386,18 +2387,7 @@ input:focus, select:focus, textarea:focus {
   gap: 0.5rem;
 }
 
-.reset-consent-actions button {
-  border: 1px solid #cbd5e0;
-  background: #fff;
-  color: #2d3748;
-  border-radius: 6px;
-  padding: 0.35rem 0.7rem;
-  cursor: pointer;
-}
-
 .reset-consent-actions button:disabled {
-  color: #6b7280;
-  background: #f9fafb;
   cursor: not-allowed;
 }
 
@@ -2445,25 +2435,25 @@ input:focus, select:focus, textarea:focus {
 }
 
 .section-control-btn {
-  background: linear-gradient(135deg, #27ae60, #3498db);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  padding: 8px 12px;
+  min-height: 44px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   gap: 4px;
-  box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+  box-shadow: none;
 }
 
 .section-control-btn:hover {
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+  background: var(--fi-stone);
+  transform: none;
+  box-shadow: none;
 }
 
 .section-control-btn .material-icons {
@@ -2531,10 +2521,11 @@ input:focus, select:focus, textarea:focus {
 
 /* Add solid background to 'Your Achievements' title */
 .badges-title {
-  background: rgba(255,255,255,0.92);
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.4rem 1rem;
-  box-shadow: 0 1px 4px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #27ae60;
   font-weight: 700;
   font-size: 1.1rem;
@@ -2547,17 +2538,19 @@ input:focus, select:focus, textarea:focus {
   align-items: stretch;
   min-width: 220px;
   max-width: 300px;
-  background: rgba(255,255,255,0.85);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(52, 152, 219, 0.08);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   padding-bottom: 1rem;
 }
 .no-badges-message {
   margin: 0.75rem 1rem 0.5rem 1rem;
-  background: rgba(255,255,255,0.92);
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 0.7rem 1.2rem;
-  box-shadow: 0 1px 4px rgba(52, 152, 219, 0.08);
+  box-shadow: none;
   color: #718096;
   font-style: italic;
   text-align: center;
@@ -2574,10 +2567,19 @@ input:focus, select:focus, textarea:focus {
   padding: 2rem;
   color: #3498db;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--fi-surface);
   border-radius: 8px;
   /* Avoid backdrop-filter to preserve text AA */
-  animation: pulse 1.5s ease-in-out infinite;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulator-card,
+  .sentiment-card,
+  .loading-component {
+    animation: none;
+    transition: none;
+  }
 }
 
 .loading-component::before {

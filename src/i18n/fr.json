@@ -1,6 +1,7 @@
 {
   "socialShare": {
     "title": "Partager votre budget",
+    "previewTitle": "Résumé du budget",
     "closeModal": "Fermer la fenêtre",
     "shareOnFacebook": "Partager sur Facebook",
     "shareOnFacebookTitle": "Partager votre budget sur Facebook",
@@ -93,6 +94,8 @@
       "home": "Accueil",
       "howItWorks": "Comment ça fonctionne",
       "simulator": "Essayer le simulateur budgétaire",
+      "evidence": "Explorateur historique",
+      "electoral": "Données électorales",
       "cra": "ARC"
     },
     "alt": {
@@ -254,6 +257,28 @@
         }
       ]
     },
+    "simulator": {
+      "title": "Essayez le simulateur budgétaire du ministre des Finances",
+      "description": "Ajustez les recettes et les dépenses fédérales par rapport aux montants réels officiels de l'exercice choisi, puis examinez le solde budgétaire, les frais de la dette et la répartition des dépenses.",
+      "cta": "Lancer le simulateur",
+      "features": [
+        {
+          "icon": "trending_up",
+          "title": "Suivre les totaux budgétaires",
+          "description": "Consultez les recettes, les dépenses, les frais de la dette et l'excédent ou le déficit qui en résulte lorsque vous ajustez les montants réels officiels."
+        },
+        {
+          "icon": "account_balance",
+          "title": "Utiliser les montants réels officiels",
+          "description": "Partez des montants réels fédéraux publiés pour l'exercice choisi et conservez les montants sous-jacents jusqu'à ce que vous modifiiez une commande."
+        },
+        {
+          "icon": "menu_book",
+          "title": "Essayer des scénarios éducatifs",
+          "description": "Appliquez des scénarios illustratifs d'un seul exercice qui modifient les montants réels officiels comme exemples arithmétiques, et non comme prévisions."
+        }
+      ]
+    },
     "footer": {
       "cta": "Essayez le calculateur d'impôt du Canada maintenant",
       "links": {
@@ -262,7 +287,7 @@
         "feedback": "Commentaires",
         "cra": "ARC"
       },
-      "copyright": "© 2025 Fiscal Insights. Tous droits réservés. | Dernière mise à jour : mai 2025"
+      "copyright": "© 2026 Fiscal Insights. Tous droits réservés. | Dernière mise à jour : décembre 2026"
     }
   },
   "calculator": {
@@ -1037,6 +1062,7 @@
     },
     "chartsTitle": "Visualisations budgétaires",
     "noData": "Aucun impôt fédéral à illustrer",
+    "noChartData": "Aucune donnée budgétaire à afficher.",
     "total": {
       "title": "Total des impôts fédéraux répartis",
       "label": "Total des impôts fédéraux répartis :"
@@ -1604,6 +1630,7 @@
     }
   },
   "simulator": {
+    "evidenceLink": "Consulter les finances fédérales historiques",
     "title": "Simulateur du ministre des finances",
     "controls": {
       "previousYear": "Année précédente",
@@ -1614,7 +1641,7 @@
         "current": "Actuel:",
         "resetTooltip": "Réinitialiser avec la ligne de base",
         "expand": "Développer",
-        "collapse": "Effondrement",
+        "collapse": "Réduire",
         "taxImpact": "Impact des dépenses fiscales:"
       },
       "revenue": {
@@ -2297,7 +2324,7 @@
       },
       "buttons": {
         "expand": "Développer",
-        "collapse": "Effondrement"
+        "collapse": "Réduire"
       },
       "ariaLabels": {
         "displayMode": "Mode d'affichage"
@@ -2413,8 +2440,8 @@
     },
     "chaosWarning": "Indignation du public: système de revenus dans le chaos!",
     "description": {
-      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les sources de revenus et les priorités de dépenses pour équilibrer le budget tout en tenant compte du sentiment public dans les régions et les secteurs.",
-      "disclaimer": "*Le simulateur budgétaire utilise les données budgétaires fédérales des Comptes publics du Canada et du Budget 2024, les chiffres de déficit des Tableaux de référence financières du ministère des Finances, les ratios dette/PIB des séries FRED/Banque mondiale et les projections du directeur parlementaire du budget."
+      "intro": "Découvrez ce que signifie gérer le budget fédéral canadien. Ajustez les recettes et les dépenses par rapport aux montants réels officiels de l'exercice choisi.",
+      "disclaimer": "*Le simulateur budgétaire utilise les montants réels fédéraux consolidés des Tableaux de référence financiers de novembre 2026 de Finances Canada, selon la comptabilité d'exercice des Comptes publics. Les contrôles ajustables mettent ces montants à l'échelle. Les perspectives sur cinq ans utilisent la trajectoire de référence publiée du budget de 2026. Les scénarios éducatifs modifient ces montants réels comme un exercice arithmétique illustratif. Le sentiment, les élasticités personnalisées et les calculs de refinancement restent désactivés."
     },
     "shareTitle": "Mon budget en tant que ministre des Finances a un",
     "shareTitleSurplus": "surplus",
@@ -2422,7 +2449,7 @@
     "shareTitleAmount": "de",
     "common": {
       "expand": "Développer",
-      "collapse": "Effondrement",
+      "collapse": "Réduire",
       "totalRevenue": "Revenus totaux",
       "totalSpending": "Dépenses totales",
       "revenueImpact": "Impact sur les revenus",
@@ -3089,5 +3116,497 @@
     "title": "Changements budgétaires",
     "ariaLabel": "Changements budgétaires",
     "closeAria": "Fermer"
+  },
+  "mobileDock": {
+    "label": "Changements",
+    "openAria": "Ouvrir les changements budgétaires, {count} enregistrés"
+  },
+  "electoral": {
+    "title": "Explorateur de données électorales",
+    "lead": "Archive en lecture seule des évaluations du directeur parlementaire du budget pour les propositions des élections fédérales canadiennes.",
+    "independenceNotice": "Ces chiffres sont des estimations historiques du DPB. Ils ne sont pas appliqués au calculateur d’impôt, au simulateur budgétaire ni au modèle de projection, et ils ne constituent pas des totaux de programme de parti.",
+    "viewsLabel": "Vues de l’explorateur",
+    "views": {
+      "archive": "Archive des propositions",
+      "analysis": "Analyse de politique",
+      "comparison": "Comparaison côte à côte"
+    },
+    "coverage": {
+      "title": "Couverture de la recherche",
+      "indexed": "{count} propositions indexées",
+      "costed": "{count} évaluations financières détaillées",
+      "pending": "{count} propositions dont l’extraction financière est en attente",
+      "visual": "{count} dossiers d’évaluation vérifiés visuellement",
+      "outcomes": "{count} dossiers avec des preuves documentées de résultat de politique"
+    },
+    "filters": {
+      "electionYear": "Année électorale",
+      "notImported": "non importée",
+      "party": "Parti politique",
+      "topic": "Sujet de politique",
+      "status": "État de mise en œuvre",
+      "financial": "Données financières",
+      "financialAvailable": "Évaluation détaillée disponible",
+      "financialPending": "Extraction financière en attente",
+      "keyword": "Recherche par mot-clé",
+      "keywordPlaceholder": "Rechercher une proposition, un parti ou un identifiant",
+      "all": "Tous"
+    },
+    "convention": {
+      "legend": "Convention de signe",
+      "cost": "Coût budgétaire",
+      "budgetaryImpact": "Incidence budgétaire",
+      "help": {
+        "cost": "Un coût budgétaire positif détériore le solde budgétaire. Un coût négatif l’améliore.",
+        "budgetaryImpact": "Une incidence budgétaire positive améliore le solde budgétaire. Une incidence négative le détériore."
+      },
+      "axis": {
+        "cost": "Coût budgétaire, millions de dollars canadiens",
+        "budgetaryImpact": "Incidence budgétaire, millions de dollars canadiens"
+      }
+    },
+    "resultsCount": "{count} propositions affichées",
+    "pagination": {
+      "label": "Pages de l’archive des propositions",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "status": "Page {page} de {pages}"
+    },
+    "cells": {
+      "reported": "Valeur déclarée",
+      "sourceBlank": "Case vide dans la source",
+      "sourceDash": "Tiret imprimé",
+      "unavailable": "Observation non disponible"
+    },
+    "exportCsv": "Exporter le CSV filtré",
+    "archiveCaption": "Propositions électorales indexées",
+    "columns": {
+      "party": "Parti",
+      "proposal": "Proposition",
+      "topic": "Sujet de politique",
+      "fiveYear": "Incidence budgétaire sur cinq ans",
+      "status": "État de mise en œuvre",
+      "source": "Source du DPB",
+      "open": "Analyse",
+      "year": "Année"
+    },
+    "financialPending": "Estimation financière non disponible",
+    "openAnalysis": "Ouvrir l’analyse",
+    "unavailable": "Non disponible",
+    "yes": "Oui",
+    "no": "Non",
+    "pbo": "Bureau du directeur parlementaire du budget",
+    "frenchSourceNote": "Les libellés et résumés français sont des traductions d’interface de paraphrases de recherche. Les titres officiels français du DPB et le texte officiel des évaluations n’ont pas été transcrits.",
+    "extraction": {
+      "pdfTextAndScreenshot": "Texte du PDF et capture de la première page vérifiés",
+      "officialPdfTextAndScreenshot": "Texte du PDF officiel et capture de la première page vérifiés",
+      "pdfTextScreenshotFailed": "Texte du PDF vérifié; la récupération de la capture de la première page a échoué",
+      "pdfTextScreenshotUnavailable": "Texte du PDF vérifié; capture d’écran non disponible",
+      "officialPdfTextScreenshotUnavailable": "Texte du PDF officiel vérifié; capture d’écran non disponible",
+      "pdfTableAndScreenshot": "Texte du tableau PDF et capture d’écran vérifiés",
+      "extractionPending": "Extraction financière en attente"
+    },
+    "idStatus": {
+      "indexSearchIdentified": "Repéré dans l’index ou par recherche; la page individuelle doit encore être vérifiée avant publication",
+      "pdfTitleMatched": "Titre, date et identifiant du PDF concordants; parti tiré de l’index officiel",
+      "officialIndexChecked": "Lien de l’index officiel et page de destination vérifiés",
+      "officialIndexUnavailable": "Cible du lien de l’index officiel; récupération de la page non disponible à la première tentative",
+      "officialPageAndPdfChecked": "Page officielle du DPB et identité du document PDF vérifiées",
+      "officialPartyLandingChecked": "Page d’accueil officielle du parti, identité du PDF et date de publication vérifiées"
+    },
+    "analysis": {
+      "select": "Choisir une proposition"
+    },
+    "fields": {
+      "sourceInstitution": "Institution source",
+      "documentId": "Identifiant du document du DPB",
+      "publishedOn": "Date de publication",
+      "sourceLink": "Lien vers la source originale",
+      "policy": "Description et paramètres de la proposition",
+      "translatedResearchSummary": "Résumé de recherche traduit. Ce texte n’est pas le texte officiel du DPB.",
+      "costingPeriodLabel": "Période d’évaluation",
+      "policyDatesNotInferred": "Les dates de mise en œuvre de la politique sont indiquées seulement lorsqu’elles sont documentées dans la description de la proposition. Les dates manquantes ne sont pas déduites.",
+      "moneyUnit": "Unités monétaires",
+      "documentPage": "Page originale du document du DPB",
+      "schedule": "Calendrier de mise en œuvre",
+      "costingPeriod": "Période d’évaluation de {start} à {end}",
+      "methodology": "Méthodologie d’estimation",
+      "behaviour": "Hypothèses comportementales",
+      "behaviourNotDocumented": "Aucune hypothèse comportementale distincte n’est documentée au-delà de la note méthodologique.",
+      "uncertainty": "Principales sources d’incertitude",
+      "accountingBasis": "Base comptable",
+      "basisUnavailable": "Base comptable non consignée dans le dossier extrait",
+      "baseline": "Scénario de référence original de l’évaluation",
+      "publishedTotal": "Incidence budgétaire cumulative publiée",
+      "rounding": "Écart d’arrondi publié : {value} millions de dollars canadiens. Le total publié n’est pas recalculé à partir des chiffres annuels.",
+      "roundingNone": "Le total publié correspond à la somme des estimations annuelles.",
+      "roundingIncomplete": "La série annuelle est incomplète. Le total publié est conservé et n’est pas recalculé à partir des cases annuelles déclarées.",
+      "cashAlternative": "Estimations en comptabilité de caisse",
+      "cashNote": "Les estimations de caisse sont présentées séparément des estimations d’exercice et ne sont pas combinées.",
+      "components": "Évaluations des composantes et effets d’interaction",
+      "componentTable": "Estimations annuelles pour {name}",
+      "pdf": "PDF original de l’évaluation",
+      "extraction": "État d’extraction et de vérification",
+      "visual": "Vérification visuelle terminée",
+      "outcome": "Résultat de politique documenté",
+      "outcomeDistinction": "L’adoption législative se distingue de la mise en œuvre opérationnelle et des résultats budgétaires réels. Les chiffres du DPB demeurent des estimations historiques.",
+      "law": "Loi",
+      "eventDate": "Date de l’événement documenté",
+      "noOutcomeEvidence": "L’état de mise en œuvre n’a pas encore fait l’objet de recherches. Aucune source de résultat n’est consignée.",
+      "idStatus": "État d’identification du document",
+      "eligibility": "Conditions d’admissibilité, lorsqu’elles sont documentées"
+    },
+    "incomplete": {
+      "title": "Dossier incomplet",
+      "policy": "Paramètres de politique et calendrier de mise en œuvre : non disponibles",
+      "annual": "Incidence budgétaire annuelle : non disponible",
+      "total": "Incidence budgétaire cumulative publiée : non disponible",
+      "method": "Méthodologie d’estimation et incertitude : non disponibles",
+      "basis": "Base comptable : non disponible"
+    },
+    "limitations": "Limites de la recherche : extraction partielle des évaluations, vérifications visuelles incomplètes et examen de la mise en œuvre limité aux sources documentées. Ne pas additionner les propositions en totaux de parti.",
+    "chart": {
+      "annualCaption": "Incidence budgétaire annuelle",
+      "annualTable": "Tableau de l’incidence budgétaire annuelle",
+      "cashCaption": "Estimations annuelles de caisse",
+      "cashTable": "Tableau des estimations annuelles de caisse",
+      "comparisonCaption": "Comparaison de l’incidence budgétaire annuelle",
+      "comparisonTable": "Tableau de comparaison annuelle"
+    },
+    "comparison": {
+      "independenceNote": "Choisissez deux propositions de façon indépendante. Un sujet commun ne signifie pas que les propositions sont équivalentes.",
+      "left": "Première proposition",
+      "right": "Deuxième proposition",
+      "suggested": "Comparaisons connexes",
+      "methodNote": "Les différences méthodologiques, l’incertitude et les résultats documentés sont indiqués pour chaque proposition. Les échelles des graphiques sont communes.",
+      "sameProposal": "La même proposition est choisie des deux côtés. Il ne s’agit pas d’une comparaison de deux mesures différentes.",
+      "neitherCosted": "Aucune des propositions choisies n’a de données financières. Les estimations annuelles et cumulatives ne sont pas disponibles.",
+      "partialCosting": "Une seule proposition choisie a des données financières. L’autre colonne demeure non disponible et les estimations ne sont pas traitées comme une comparaison complète.",
+      "basisDiffers": "Les propositions choisies n’ont pas la même base comptable consignée. Les estimations ne sont pas traitées comme directement comparables.",
+      "cashNotCompared": "La comparaison utilise les estimations publiées principales. Les estimations de caisse présentées séparément ne sont pas combinées aux estimations d’exercice.",
+      "methodDiffers": "Les propositions choisies n’ont pas la même méthodologie d’estimation consignée. Les estimations ne sont pas traitées comme directement comparables.",
+      "pairs": {
+        "pit-reductions": "Réductions d’impôt sur le revenu libérale et conservatrice",
+        "housing-gst": "Remboursements de TPS sur le logement libéral et conservateur",
+        "disability-benefit": "Élargissements de la prestation d’invalidité du Parti vert et du NPD",
+        "oil-gas-deductions": "Réformes des déductions pétrolières et gazières du Bloc et du Parti vert"
+      }
+    },
+    "parties": {
+      "Green": "Parti vert",
+      "Bloc": "Bloc Québécois",
+      "Conservative": "Parti conservateur",
+      "NDP": "NPD",
+      "Liberal": "Parti libéral"
+    },
+    "status": {
+      "unknown": "Inconnu ou pas encore recherché",
+      "announced": "Annoncé",
+      "legislativelyEnacted": "Adopté par voie législative",
+      "partiallyImplemented": "Partiellement mis en œuvre",
+      "fullyImplemented": "Entièrement mis en œuvre",
+      "modified": "Modifié",
+      "withdrawn": "Retiré",
+      "predatingElection": "Résultat de politique correspondant antérieur à l’élection"
+    },
+    "basis": {
+      "accrual": "Comptabilité d’exercice",
+      "cash": "Comptabilité de caisse"
+    },
+    "topics": {
+      "guaranteedIncome": "Revenu garanti",
+      "disabilityBenefit": "Prestation d’invalidité",
+      "corporateCapitalTax": "Impôt sur le capital des sociétés",
+      "canadaHealthTransfer": "Transfert canadien en matière de santé",
+      "seniorsBenefits": "Prestations aux aînés",
+      "resourceTax": "Fiscalité des ressources",
+      "retirementSavings": "Épargne-retraite",
+      "governmentOperations": "Fonctionnement du gouvernement",
+      "housingTax": "Fiscalité du logement",
+      "personalIncomeTax": "Impôt sur le revenu des particuliers",
+      "mentalHealth": "Santé mentale",
+      "wealthTax": "Impôt sur la fortune",
+      "capitalGains": "Gains en capital",
+      "innovation": "Innovation",
+      "defence": "Défense",
+      "corporateDeductions": "Déductions des sociétés",
+      "financialTransactionTax": "Taxe sur les transactions financières",
+      "employmentTraining": "Formation liée à l’emploi",
+      "housing": "Programmes de logement",
+      "alcoholDuty": "Droits sur l’alcool",
+      "infrastructure": "Infrastructure",
+      "taxAdministration": "Administration fiscale",
+      "environment": "Environnement",
+      "corporateIncomeTax": "Impôt sur le revenu des sociétés",
+      "digitalServicesTax": "Taxe sur les services numériques",
+      "governmentFinancing": "Financement gouvernemental",
+      "labour": "Travail",
+      "unclassified": "Non classé",
+      "businessFinancing": "Financement des entreprises",
+      "businessInvestment": "Investissement des entreprises",
+      "caregiverTaxCredit": "Crédit d’impôt pour aidants naturels",
+      "climate": "Climat",
+      "exciseTax": "Taxe d’accise",
+      "housingSupply": "Offre de logements",
+      "publicDebt": "Dette publique",
+      "researchInnovation": "Recherche et innovation",
+      "seniors": "Aînés",
+      "skillsTraining": "Formation professionnelle",
+      "taxCompliance": "Observation fiscale",
+      "transport": "Transport"
+    }
+  },
+  "evidence": {
+    "kicker": "Finances fédérales historiques",
+    "title": "Explorateur de données historiques",
+    "lead": "Consultez les finances fédérales publiées de 1983-84 à 2025-26. Cet outil est en lecture seule et ne modifie pas le calculateur d’impôt, le simulateur budgétaire ni les plans de projection.",
+    "reviewNotice": "Les transcriptions historiques ont passé le rapprochement arithmétique et attendent encore un examen indépendant des sources. L’explorateur public reste désactivé jusqu’à cette approbation.",
+    "unavailable": {
+      "title": "Explorateur historique non publié",
+      "body": "L’explorateur de données historiques reste derrière un indicateur de publication désactivé par défaut jusqu’à l’examen indépendant des sources.",
+      "back": "Retour au calculateur"
+    },
+    "collections": {
+      "label": "Collections de données",
+      "historicalFinances": "Finances fédérales historiques",
+      "electoralCommitments": "Engagements électoraux",
+      "publicOpinion": "Recherche sur l’opinion publique",
+      "unavailable": "Non disponible",
+      "publicOpinionUnavailable": "La recherche sur l’opinion publique n’est pas importée. Cette collection demeure non disponible."
+    },
+    "headline": {
+      "aria": "Indicateurs principaux",
+      "flow": "Flux annuel",
+      "stock": "Stock au 31 mars"
+    },
+    "controls": {
+      "aria": "Filtres historiques",
+      "series": "Indicateur fiscal",
+      "measure": "Mesure",
+      "start": "Année de début",
+      "end": "Année de fin",
+      "inspect": "Année inspectée",
+      "reset": "Réinitialiser les filtres",
+      "invalidPeriod": "La période de comparaison n’est pas valide. L’année de début doit précéder l’année de fin."
+    },
+    "modes": {
+      "nominal": "Dollars canadiens nominaux",
+      "constant2025": "Dollars constants de 2025 (approximation civile)",
+      "nominalPerResident": "Dollars nominaux par résident (approximation civile)",
+      "constant2025PerResident": "Dollars constants de 2025 par résident (approximation civile)",
+      "pctGdp": "Pourcentage du PIB publié",
+      "shareOfTotal": "Part du total fédéral correspondant",
+      "gdpUnavailable": "Aucun ratio du PIB publié n’est disponible pour cette série. Aucun dénominateur du PIB n’est estimé.",
+      "shareUnavailable": "Cette série n’est pas une part d’un total de revenus ou de dépenses. Le solde et le stock de dette sont présentés séparément."
+    },
+    "proxyNotice": "Cette mesure utilise l’IPC de l’année civile et la population au 1er juillet de l’année où commence l’exercice. Il s’agit d’une approximation de recherche, et non d’une mesure exacte de l’exercice financier.",
+    "stockNotice": "Le déficit accumulé de clôture est un stock au 31 mars. Il est distinct des revenus, des dépenses et des frais de la dette de l’exercice.",
+    "chart": {
+      "title": "Tendance historique",
+      "aria": "Graphique historique de {series}",
+      "note": "Les observations non déclarées interrompent la ligne. Une cellule vide n’est pas un zéro.",
+      "inspect": "{year} : {value}"
+    },
+    "units": {
+      "nominal": "Millions de dollars canadiens, nominaux",
+      "constant2025": "Millions de dollars canadiens, approximation civile de 2025",
+      "nominalPerResident": "Dollars canadiens par résident, approximation civile",
+      "constant2025PerResident": "Dollars canadiens par résident, approximation civile de 2025",
+      "pctGdp": "Pourcentage du PIB, tel que publié",
+      "shareOfTotal": "Pourcentage du total correspondant"
+    },
+    "compare": {
+      "title": "Comparaison de deux années",
+      "absolute": "Variation absolue",
+      "percent": "Variation en pourcentage",
+      "points": "Variation en points de pourcentage",
+      "note": "La variation en pourcentage n’est pas calculée lorsque les valeurs traversent zéro ou changent de signe. Les parts du PIB utilisent des points de pourcentage.",
+      "signedNote": "Les valeurs choisies comprennent zéro ou des signes opposés. La variation absolue est indiquée, et la variation en pourcentage demeure non disponible.",
+      "stockNote": "Cette comparaison porte sur un stock au 31 mars. Ce n’est pas un flux fiscal annuel."
+    },
+    "composition": {
+      "title": "Composition en {year}",
+      "revenue": "Composition des revenus",
+      "spending": "Composition des dépenses",
+      "note": "Les totaux parents ne sont pas additionnés à leurs composantes. Les charges de programmes directes comprennent d’autres paiements de transfert."
+    },
+    "breakdown": {
+      "title": "Ventilation historique des catégories"
+    },
+    "table": {
+      "title": "Tableau de données",
+      "export": "Exporter le CSV",
+      "caption": "Série sélectionnée : {series}",
+      "year": "Exercice",
+      "category": "Catégorie",
+      "value": "Valeur",
+      "nominal": "Montant nominal publié",
+      "status": "État",
+      "unavailable": "Non déclaré",
+      "reported": "Déclaré"
+    },
+    "groups": {
+      "headline": "Indicateurs principaux",
+      "revenue": "Sources de revenus",
+      "expense": "Catégories de dépenses",
+      "transfer": "Transferts historiques"
+    },
+    "series": {
+      "headline": {
+        "revenue": "Revenus totaux",
+        "expenditure": "Dépenses totales",
+        "signedBalance": "Solde budgétaire",
+        "closingAccumulatedDeficit": "Déficit accumulé de clôture",
+        "publicDebtCharges": "Frais de la dette publique"
+      },
+      "revenue": {
+        "totalRevenue": "Revenus totaux",
+        "totalTaxRevenue": "Total des revenus fiscaux",
+        "personalIncomeTax": "Impôt sur le revenu des particuliers",
+        "corporateIncomeTax": "Impôt sur le revenu des sociétés",
+        "nonResidentIncomeTax": "Impôt sur le revenu des non-résidents",
+        "otherTaxesAndDuties": "Autres taxes et droits",
+        "gst": "Taxe sur les produits et services",
+        "historicalSalesTax": "Taxe de vente historique",
+        "customsDuties": "Droits de douane à l’importation",
+        "energyTaxes": "Taxes sur l’énergie",
+        "otherExciseTaxes": "Autres taxes et droits d’accise",
+        "eiPremiums": "Cotisations d’assurance-emploi",
+        "pollutionPricingProceeds": "Produits de la tarification de la pollution",
+        "otherRevenue": "Autres revenus"
+      },
+      "expense": {
+        "totalExpense": "Dépenses totales",
+        "totalProgramExpenses": "Total des charges de programmes",
+        "majorTransfersToPersons": "Principaux transferts aux particuliers",
+        "majorTransfersToGovernments": "Principaux transferts aux gouvernements",
+        "pollutionPricingReturned": "Produits de la tarification de la pollution retournés",
+        "directProgramExpenses": "Charges de programmes directes",
+        "netActuarialLosses": "Pertes actuarielles nettes",
+        "publicDebtCharges": "Frais de la dette publique"
+      },
+      "transfer": {
+        "persons": {
+          "oldAgeSecurity": "Sécurité de la vieillesse",
+          "familyAllowanceChildrensBenefits": "Allocations familiales et prestations pour enfants",
+          "employmentInsuranceAndSupport": "Assurance-emploi et mesures de soutien",
+          "covidWorkerSupport": "Soutien aux travailleurs lié à la COVID-19",
+          "heatingRelief": "Aide pour les frais de chauffage"
+        },
+        "governments": {
+          "healthAndSocialTransfers": "Transfert canadien en matière de santé et de programmes sociaux",
+          "fiscalArrangements": "Arrangements fiscaux",
+          "insuranceMedicalCare": "Assurance et soins médicaux",
+          "educationSupport": "Aide à l’éducation",
+          "canadaAssistancePlan": "Régime d’assistance publique du Canada",
+          "earlyLearningChildCareTransfers": "Transferts pour l’apprentissage et la garde des jeunes enfants",
+          "otherIntergovernmentalTransfers": "Autres transferts intergouvernementaux",
+          "quebecAbatement": "Abattement du Québec"
+        }
+      }
+    },
+    "breaks": {
+      "gst": "La TPS et l’ancienne taxe de vente fédérale sont des séries distinctes. Les deux sont déclarées en 1990-91. Elles ne sont pas historiquement équivalentes, et les cellules vides avant ou après cette transition ne sont pas des zéros.",
+      "chst": "Le Transfert canadien en matière de santé et de programmes sociaux a commencé en 1996-97 et a remplacé le Régime d’assistance publique du Canada, l’aide à l’éducation et l’assurance et les soins médicaux. Ces programmes antérieurs ne sont pas équivalents au transfert combiné ultérieur. De petits montants résiduels signés demeurent pendant la transition.",
+      "chtCst": "À partir d’avril 2004, la colonne combinée publiée comprend le Transfert canadien en matière de santé et le Transfert canadien en matière de programmes sociaux. Ce n’est pas une série autonome de dépenses de santé, et les deux transferts ne sont équivalents ni l’un à l’autre ni à l’ancienne colonne du TCSPS. Ils ne sont pas transcrits séparément dans ce jeu de données.",
+      "actuarial": "Les pertes actuarielles nettes sont déclarées séparément à partir de 2008-09. Auparavant, elles étaient incluses dans les charges de programmes directes. La ligne distincte ultérieure n’est pas la continuation d’une série actuarielle déjà publiée, et les blancs antérieurs restent non déclarés plutôt que nuls.",
+      "pandemic": "Le soutien temporaire aux travailleurs lié à la COVID-19 est déclaré séparément de 2019-20 à 2023-24, y compris des recouvrements signés. À partir de 2024-25, ces montants sont inclus dans d’autres transferts. La ligne combinée ultérieure n’est pas équivalente à l’ancienne série pandémique déclarée séparément.",
+      "signedAdjustments": "Les rajustements comptables signés, l’abattement du Québec, les recouvrements de tarification de la pollution et les soldes négatifs sont des valeurs déclarées. Un montant négatif n’est pas une observation manquante et n’est pas converti en flux positif."
+    },
+    "sources": {
+      "title": "Sources et méthodologie",
+      "institution": "Institution source",
+      "publication": "Publication de Finances Canada",
+      "tables": "Tableaux d’origine",
+      "tableList": "Tableaux de référence financiers 1, 2, 3, 4, 6, 7, 8, 10 et 11; IPC 18-10-0005-01; population 17-10-0005-01",
+      "url": "URL de la source originale",
+      "vintage": "Millésime de publication",
+      "statcan": "Tableaux de Statistique Canada",
+      "statcanNone": "Aucun tableau de Statistique Canada n’est utilisé pour cette mesure.",
+      "valueOrigin": "Publié ou dérivé",
+      "origin": {
+        "published": "Chiffre officiel publié",
+        "derived": "Calcul dérivé de Fiscal Insights",
+        "unavailable": "Observation non disponible"
+      },
+      "verification": "État de la vérification indépendante",
+      "verificationPending": "Le rapprochement arithmétique a réussi; l’examen indépendant des sources est en attente.",
+      "units": "Unités",
+      "unitNote": "Les montants sources sont en millions de dollars canadiens nominaux. L’affichage convertit en milliards uniquement pour la lecture. Les ratios du PIB sont ceux publiés par Finances Canada.",
+      "frtIndex": "Tableaux de référence financiers novembre 2026, table des matières",
+      "frt1": "Tableaux de référence financiers 2026, partie 1",
+      "frt2": "Tableaux de référence financiers 2026, partie 2",
+      "cpi": "Statistique Canada, IPC annuel 18-10-0005-01",
+      "methodology": "Méthodologie",
+      "modeMethodology": {
+        "pctGdp": "Cette mesure utilise le ratio du PIB publié par Finances Canada à la précision de la source. Aucun dénominateur du PIB n’est reconstitué à partir du ratio arrondi.",
+        "pctGdpUnavailable": "Aucun ratio du PIB publié n’est disponible pour cette série. Aucun dénominateur du PIB n’est estimé ni reconstitué.",
+        "shareOfTotal": "La part du total fédéral correspondant des revenus ou des dépenses publiés est un calcul de Fiscal Insights.",
+        "shareUnavailable": "Cette série n’est pas une part d’un total de revenus ou de dépenses. La part non disponible n’est pas une valeur publiée.",
+        "constant2025": "Les dollars constants de 2025 utilisent l’IPC de l’année civile où commence l’exercice. Il s’agit d’une approximation de recherche, et non d’une moyenne d’avril à mars.",
+        "nominalPerResident": "Les montants par résident utilisent la population au 1er juillet de l’année civile où commence l’exercice. La population de juillet n’est pas raccordée à la série du point médian d’octobre.",
+        "constant2025PerResident": "Les montants constants par résident utilisent l’approximation civile de l’IPC et la population au 1er juillet. Ce sont des approximations de recherche, et non des mesures de l’exercice."
+      },
+      "seriesMethodology": {
+        "headline": {
+          "revenue": "Revenus budgétaires fédéraux publiés, tirés des Tableaux de référence financiers de Finances Canada.",
+          "expenditure": "Dérivées comme les revenus publiés moins le solde budgétaire signé publié, puis rapprochées des charges de programmes, des frais de la dette publique et des pertes actuarielles déclarées séparément lorsqu’elles sont disponibles.",
+          "signedBalance": "Solde budgétaire signé publié. Un surplus est positif et un déficit est négatif.",
+          "closingAccumulatedDeficit": "Déficit accumulé de clôture publié, un stock au 31 mars. Les révisions comptables font que le stock ne peut pas toujours être reconstitué à partir des soldes annuels antérieurs.",
+          "publicDebtCharges": "Frais de la dette publique publiés, un flux annuel distinct du stock de déficit accumulé."
+        },
+        "revenue": {
+          "totalRevenue": "Revenus budgétaires totaux publiés.",
+          "totalTaxRevenue": "Total des revenus fiscaux publiés.",
+          "personalIncomeTax": "Revenus publiés de l’impôt sur le revenu des particuliers.",
+          "corporateIncomeTax": "Revenus publiés de l’impôt sur le revenu des sociétés.",
+          "nonResidentIncomeTax": "Revenus publiés de l’impôt sur le revenu des non-résidents.",
+          "otherTaxesAndDuties": "Autres taxes et droits publiés, y compris la TPS et l’ancienne taxe de vente fédérale comme lignes distinctes.",
+          "gst": "Taxe sur les produits et services publiée. Les cellules vides avant la déclaration de la TPS sont non disponibles, et non nulles. La TPS n’est pas historiquement équivalente à l’ancienne taxe de vente fédérale.",
+          "historicalSalesTax": "Ancienne taxe de vente fédérale publiée. Cette série n’est pas équivalente à la TPS.",
+          "customsDuties": "Droits de douane à l’importation publiés.",
+          "energyTaxes": "Taxes sur l’énergie publiées.",
+          "otherExciseTaxes": "Autres taxes et droits d’accise publiés.",
+          "eiPremiums": "Revenus publiés des cotisations d’assurance-emploi.",
+          "pollutionPricingProceeds": "Produits publiés de la tarification de la pollution, y compris les montants signés lorsqu’ils sont déclarés.",
+          "otherRevenue": "Autres revenus publiés."
+        },
+        "expense": {
+          "totalExpense": "Dérivées comme les revenus publiés moins le solde budgétaire signé publié, puis rapprochées des totaux de dépenses déclarés.",
+          "totalProgramExpenses": "Total des charges de programmes publié.",
+          "majorTransfersToPersons": "Principaux transferts aux particuliers publiés.",
+          "majorTransfersToGovernments": "Principaux transferts aux autres ordres de gouvernement publiés.",
+          "pollutionPricingReturned": "Produits publiés de la tarification de la pollution retournés.",
+          "directProgramExpenses": "Charges de programmes directes publiées, y compris d’autres paiements de transfert. Les pertes actuarielles nettes y sont incluses avant d’être déclarées séparément.",
+          "netActuarialLosses": "Pertes actuarielles nettes publiées à partir de 2008-09. Les années antérieures restent non déclarées plutôt que nulles. La ligne distincte ultérieure n’est pas la continuation d’une série actuarielle déjà publiée.",
+          "publicDebtCharges": "Frais de la dette publique publiés."
+        },
+        "transfer": {
+          "persons": {
+            "oldAgeSecurity": "Transferts publiés de la Sécurité de la vieillesse.",
+            "familyAllowanceChildrensBenefits": "Allocations familiales et prestations pour enfants publiées. Les définitions des programmes ont changé au cours de la période historique.",
+            "employmentInsuranceAndSupport": "Assurance-emploi et mesures de soutien publiées.",
+            "covidWorkerSupport": "Soutien publié aux travailleurs lié à la COVID-19, y compris des recouvrements signés. À partir de 2024-25, ces montants sont inclus dans d’autres transferts et ne sont plus déclarés séparément. La ligne combinée ultérieure n’est pas équivalente à l’ancienne série pandémique.",
+            "heatingRelief": "Aide publiée pour les frais de chauffage, déclarée séparément seulement en 2000-01 et 2001-02 dans cette période."
+          },
+          "governments": {
+            "healthAndSocialTransfers": "Colonne combinée publiée des transferts en matière de santé et de programmes sociaux. À partir d’avril 2004, elle comprend le Transfert canadien en matière de santé et le Transfert canadien en matière de programmes sociaux. Les deux transferts ne sont pas transcrits séparément et ne sont équivalents ni l’un à l’autre ni à l’ancienne colonne combinée.",
+            "fiscalArrangements": "Arrangements fiscaux publiés. Cette colonne est plus large que la péréquation.",
+            "insuranceMedicalCare": "Transferts publiés d’assurance et de soins médicaux avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "educationSupport": "Transferts publiés d’aide à l’éducation avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "canadaAssistancePlan": "Transferts publiés du Régime d’assistance publique du Canada avant le Transfert canadien en matière de santé et de programmes sociaux. Les montants résiduels ultérieurs sont des valeurs de transition, et non une série équivalente continue.",
+            "earlyLearningChildCareTransfers": "Transferts publiés pour l’apprentissage et la garde des jeunes enfants.",
+            "otherIntergovernmentalTransfers": "Autres transferts intergouvernementaux publiés.",
+            "quebecAbatement": "Abattement du Québec publié, un rajustement fiscal signé."
+          }
+        }
+      },
+      "publishedVsCalculated": "Les montants nominaux et les ratios du PIB publiés sont des chiffres officiels transcrits. Les parts des totaux, les dollars constants et les montants par résident sont des calculs de Fiscal Insights. Les dépenses totales sont dérivées des revenus moins le solde signé et rapprochées des charges déclarées.",
+      "limitations": "Aucun dénominateur du PIB, PIB réel ou taux de chômage de l’exercice n’est disponible pour l’ensemble de la période. Ces indicateurs restent non déclarés. Les approximations civiles ne remplacent pas les moyennes d’avril à mars.",
+      "populationSeparation": "La population au 1er juillet demeure la mesure civile utilisée par l’approximation de recherche par résident. La série de 43 ans au point médian d’octobre est conservée séparément comme donnée de recherche seulement, en attendant la vérification directe auprès de Statistique Canada. Les deux séries ne sont pas raccordées.",
+      "macroArchitecture": "L’architecture des données réserve l’IPC moyen d’avril à mars, la population au point médian d’octobre, le PIB nominal de l’exercice, le PIB réel de l’exercice et le chômage de l’année civile. Les observations manquantes restent non disponibles et ne sont pas estimées.",
+      "noCausation": "Ces figures décrivent des résultats fiscaux publiés. Elles n’établissent pas de causalité politique.",
+      "reserved": "Les engagements électoraux et l’opinion publique ne font pas partie de cette version. Aucune donnée privée de l’Étude électorale canadienne n’est importée."
+    }
   }
 }

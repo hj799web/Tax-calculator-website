@@ -1,6 +1,6 @@
 ﻿<template>
   <section
-    class="simulator-card spending-card w-full"
+    class="simulator-card spending-card fi-panel w-full"
     style="min-height: 1440px; display: flex; flex-direction: column;"
     @focusout="debouncedUpdateCategory.flush()"
   >
@@ -35,7 +35,7 @@
             <div
               v-for="category in mainCategoriesList"
               :key="category.id"
-              class="main-category-item"
+              class="main-category-item fi-tile"
             >
               <div class="main-category-header">
                 <h4>{{ localizedName(category.id, 'spending', category.name) }}</h4>
@@ -71,7 +71,7 @@
                   </p>
                   <button
                     v-if="category.adjustable !== false"
-                    class="reset-button" 
+                    class="reset-button fi-button fi-button--outline" 
                     :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                     @click="updateCategoryAdjustment(category.id, 100)"
                   >
@@ -129,7 +129,7 @@
               <div
                 v-for="group in otherCategoriesGroups"
                 :key="group.id"
-                class="other-category-item"
+                class="other-category-item fi-tile"
               >
                 <div class="other-category-header">
                   <h4>{{ localizedName(group.id, 'spending', group.name) }}</h4>
@@ -176,7 +176,7 @@
                     <div
                       v-for="child in getGroupChildren(group.id)"
                       :key="child.id"
-                      class="subcategory-item"
+                      class="subcategory-item fi-tile"
                     >
                       <div class="subcategory-header">
                         <h4>{{ localizedName(child.id, 'spending', child.name, child) }}</h4>
@@ -218,7 +218,7 @@
                           </p>
                           <button
                             v-if="child.adjustable !== false"
-                            class="reset-button"
+                            class="reset-button fi-button fi-button--icon fi-button--outline"
                             :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                             @click="updateCategoryAdjustment(child.id, 100)"
                           >
@@ -246,7 +246,7 @@
             <!-- {{ i18nText('simulator.controls.common.reset', 'Reset') }} button for Other Categories -->
             <div class="mt-2 flex justify-end">
               <button
-                class="action-button reset-button"
+                class="action-button reset-button fi-button fi-button--outline"
                 @click="resetOtherCategories"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} Other Categories
@@ -264,11 +264,11 @@
         >
           <p>{{ i18nText('simulator.controls.spending.fixedAccountingIntro', 'Public debt charges and net actuarial losses stay at the selected year’s official actuals. They are included in total expenses.') }}</p>
           <div class="subcategories-grid">
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.publicDebtCharges', 'Public debt charges') }}</h4>
               <div>${{ formatAmount(budgetStore.debtServicing) }}B</div>
             </div>
-            <div class="subcategory-item">
+            <div class="subcategory-item fi-tile">
               <h4>{{ i18nText('simulator.categories.spending.netActuarialLosses', 'Net actuarial losses') }}</h4>
               <div>${{ formatAmount(budgetStore.actuarialLosses) }}B</div>
             </div>
@@ -296,7 +296,7 @@
               <div
                 v-for="child in sortedGovOpsChildren"
                 :key="child.id"
-                class="gov-ops-item"
+                class="gov-ops-item fi-tile"
               >
                 <div class="gov-ops-header">
                   <h4 :title="localizedName(child.id, 'spending.subcategories', child.name)">
@@ -332,7 +332,7 @@
                       @update:model-value="updateCategoryAdjustment(child.id, $event)"
                     />
                     <button 
-                      class="reset-button gov-ops-reset" 
+                      class="reset-button gov-ops-reset fi-button fi-button--icon fi-button--outline" 
                       :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                       @click="updateCategoryAdjustment(child.id, 100)"
                     >
@@ -361,7 +361,7 @@
             <!-- {{ i18nText('simulator.controls.common.reset', 'Reset') }} button for Government Operations -->
             <div class="mt-4 flex justify-end">
               <button
-                class="action-button reset-button"
+                class="action-button reset-button fi-button fi-button--outline"
                 @click="resetGovernmentOperations"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} Government Ops
@@ -394,7 +394,7 @@
             <div
               v-for="expenditure in taxExpendituresArray"
               :key="expenditure.id"
-              class="tax-expenditure-item"
+              class="tax-expenditure-item fi-tile"
             >
               <div class="tax-expenditure-header">
                 <h4>{{ localizedName(expenditure.id, 'taxExpenditures', expenditure.name) }}</h4>
@@ -424,7 +424,7 @@
                     @update:model-value="handleTaxExpenditureUpdate(expenditure.id, $event)"
                   />
                   <button 
-                    class="reset-button" 
+                    class="reset-button fi-button fi-button--outline" 
                     :title="i18nText('simulator.controls.common.resetTooltip', 'Reset to baseline')"
                     @click="resetTaxExpenditure(expenditure.id)"
                   >
@@ -449,7 +449,7 @@
             <div class="summary-header">
               <h4>{{ t('simulator.common.totalImpactOnRevenue') }}</h4>
               <button
-                class="reset-all-button"
+                class="reset-all-button fi-button fi-button--outline"
                 @click="resetAllTaxExpenditures"
               >
                 {{ i18nText('simulator.controls.common.reset', 'Reset') }} All
@@ -490,7 +490,7 @@
   <Teleport to="body">
     <div 
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ 
         visibility: activeTooltip ? 'visible' : 'hidden',
         opacity: activeTooltip ? 1 : 0
@@ -848,13 +848,11 @@ function hideTooltip() {
 }
 
 .simulator-card {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
+  background-color: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   overflow: hidden;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: none;
   display: flex;
   flex-direction: column;
   min-height: 1440px;
@@ -864,10 +862,8 @@ function hideTooltip() {
 }
 
 .simulator-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .card-title, .card-content, .main-category-header, .main-category-item, .other-category-header, .other-category-item, .subcategory-header, .subcategory-item, .gov-ops-header, .gov-ops-item, .tax-expenditure-header, .tax-expenditure-item, .impact-value, .reset-button {
@@ -916,44 +912,9 @@ function hideTooltip() {
   z-index: 0;
 }
 
-.action-button {
-  padding: 0.5rem 1rem;
-  background: #3498db;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.action-button:hover {
-  background: #2980b9;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
+.action-button,
 .reset-button {
-  padding: 0.35rem 0.7rem;
-  background-color: #edf2f7;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.23rem;
-  font-size: 0.81rem;
-  color: #4a5568;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.reset-button:hover {
-  background-color: #e2e8f0;
 }
 
 .tax-expenditures-info,
@@ -990,14 +951,14 @@ function hideTooltip() {
 .other-category-item,
 .subcategory-item,
 .gov-ops-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.33rem;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   overflow: hidden;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background-color: white;
+  background-color: var(--fi-surface-strong);
+  box-shadow: none;
 }
 
 .tax-expenditure-item:hover,
@@ -1005,10 +966,8 @@ function hideTooltip() {
 .other-category-item:hover,
 .subcategory-item:hover,
 .gov-ops-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .tax-expenditure-header,
@@ -1083,20 +1042,13 @@ function hideTooltip() {
 }
 
 .tooltip-text {
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 9999;
   bottom: 20px;
   left: 20px;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   white-space: pre-line;
   word-wrap: break-word;
   /* Improve crispness */
@@ -1112,7 +1064,7 @@ function hideTooltip() {
   left: 20px;
   border-width: 5px;
   border-style: solid;
-  border-color: transparent transparent #2d3748 transparent;
+  border-color: transparent transparent var(--fi-midnight) transparent;
 }
 
 .tax-expenditure-content,
@@ -1155,22 +1107,7 @@ function hideTooltip() {
 }
 
 .reset-button {
-  padding: 0.35rem 0.7rem;
-  background-color: #edf2f7;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.23rem;
-  font-size: 0.81rem;
-  color: #4a5568;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.reset-button:hover {
-  background-color: #e2e8f0;
 }
 
 .tax-expenditure-impact,
@@ -1442,13 +1379,11 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: none;
   contain: content;
   /* Improve crispness */
   backface-visibility: hidden;
@@ -1456,10 +1391,8 @@ function hideTooltip() {
 }
 
 .spending-controls:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .spending-group {
@@ -1467,22 +1400,19 @@ function hideTooltip() {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   /* Improve crispness */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-group:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .group-header {
@@ -1530,17 +1460,17 @@ function hideTooltip() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #f7fafc;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  /* Improve crispness */
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spending-item:hover {
-  background: #edf2f7;
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 .source-caption,
@@ -1592,27 +1522,6 @@ function hideTooltip() {
 
 .amount-input {
   width: 120px;
-  padding: 0.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-  color: #2d3748;
-  background: white;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  /* Improve crispness */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.amount-input:focus {
-  outline: none;
-  border-color: #4299e1;
-  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
-}
-
-.amount-input:hover {
-  border-color: #4299e1;
 }
 
 .percentage-display {

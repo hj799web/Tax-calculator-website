@@ -1,6 +1,6 @@
 ﻿<template>
-  <section class="simulator-card results-card">
-    <h2 class="card-title">
+  <section class="simulator-card results-card fi-panel">
+    <h2 class="card-title fi-editorial">
       <span class="material-icons icon">analytics</span>
       {{ t('simulator.results.title') }}
     </h2>
@@ -27,7 +27,7 @@
         >🔴</span>
         <span class="warning-message">{{ deficitWarningMessage }}</span>
         <button
-          class="dismiss-button"
+          class="dismiss-button fi-button fi-button--icon fi-button--ghost"
           :aria-label="t('simulator.results.warnings.dismiss')"
           @click="dismissWarning"
         >
@@ -44,7 +44,7 @@
       <!-- Deficit Info Popover -->
       <div
         v-if="showDeficitInfo"
-        class="deficit-info-popover"
+        class="deficit-info-popover fi-popover"
       >
         <h3>{{ t('simulator.results.warnings.info') }}</h3>
         <p>{{ t('simulator.results.warnings.infoDescription') }}</p>
@@ -58,6 +58,7 @@
         </ul>
         <p>
           <a
+            class="fi-link"
             href="https://www.pbo-dpb.ca/en/research--recherche/research-publications--publications-de-recherche/fiscal-sustainability-report-2023--rapport-sur-la-viabilite-financiere-de-2023" 
             target="_blank" 
             rel="noopener noreferrer"
@@ -70,7 +71,7 @@
     
     <div class="card-content">
       <!-- Mobile Tab Navigation -->
-      <div class="mobile-tabs">
+      <div class="mobile-tabs fi-segmented">
         <button 
           :class="{ 'active-tab': activeTab === 'revenue' }" 
           class="tab-button"
@@ -102,14 +103,14 @@
               <span class="material-icons text-blue-500 mr-1 text-xs">trending_up</span>
               {{ t('simulator.results.labels.totalRevenue') }}
             </span>
-            <span class="font-medium text-blue-600 text-sm">
+            <span class="font-medium text-blue-600 text-sm fi-number">
               {{ formatCurrency(totalRevenueValue) }}
             </span>
           </div>
           
           <div class="toggle-details">
             <button
-              class="download-button"
+              class="download-button fi-button fi-button--icon fi-button--outline"
               :title="t('simulator.results.actions.downloadImage')"
               @click="throttledDownloadChart('revenue')"
             >
@@ -131,7 +132,7 @@
               {{ t('simulator.results.labels.totalSpending') }}
             </span>
             <span
-              class="font-medium text-red-600 text-sm tooltip-container"
+              class="font-medium text-red-600 text-sm tooltip-container fi-number"
               @mouseenter="showTooltip(formatPercentage(totalSpendingValue, totalRevenueValue) + ' ' + t('simulator.results.tooltips.ofTotalRevenue'))"
               @mouseleave="hideTooltip()"
             >
@@ -153,7 +154,7 @@
                 â“˜
               </span>
             </span>
-            <span class="font-medium text-gray-600 text-sm">
+            <span class="font-medium text-gray-600 text-sm fi-number">
               {{ formatCurrency(budgetStore.debtServicing) }}
             </span>
           </div>
@@ -174,7 +175,7 @@
               {{ t('simulator.results.labels.surplusDeficit') }}
             </span>
             <span
-              class="font-medium text-sm tooltip-container"
+              class="font-medium text-sm tooltip-container fi-number"
               :class="{
                 'text-green-600': surplusValue > 0,
                 'text-red-600': surplusValue < 0,
@@ -205,14 +206,14 @@
                 â“˜
               </span>
             </span>
-            <span class="font-medium text-gray-700 text-sm">
+            <span class="font-medium text-gray-700 text-sm fi-number">
               ${{ Number(budgetStore.currentDebt || 0).toFixed(1) }}B
             </span>
           </div>
           
           <div class="toggle-details">
             <button
-              class="download-button"
+              class="download-button fi-button fi-button--icon fi-button--outline"
               :title="t('simulator.budgetResults.tooltips.downloadImage')"
               @click="throttledDownloadChart('spending')"
             >
@@ -229,9 +230,8 @@
             {{ t('simulator.results.actions.title') }}
           </h3>
           <button
-            class="share-budget-button"
+            class="share-budget-button fi-button"
             :aria-label="t('simulator.results.actions.shareBudget')"
-            style="display: flex; align-items: center; gap: 4px; background: #4263eb; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; font-weight: 500; cursor: pointer; transition: background 0.2s;"
             @click="throttledShareBudget"
           >
             <span
@@ -243,14 +243,15 @@
         </div>
         <div class="action-buttons mt-2">
           <button
-            class="action-button reset-button"
+            class="action-button reset-button fi-button fi-button--danger"
             @click="throttledResetBudget"
           >
             {{ t('simulator.results.actions.resetBudget') }}
           </button>
           <div class="auto-balance-container">
-            <label class="auto-balance-label">
+            <label class="auto-balance-label fi-check">
               <input
+                class="fi-check-input"
                 type="checkbox"
                 :checked="simpleAutoBalanceActive"
                 @change="$emit('toggle-simple-auto-balance', $event.target.checked)"
@@ -266,7 +267,7 @@
             </div>
           </div>
           <button
-            class="action-button save-button"
+            class="action-button save-button fi-button fi-button--outline"
             @click="throttledSaveBudget"
           >
             {{ t('simulator.results.actions.saveBudget') }}
@@ -327,7 +328,7 @@
   <Teleport to="body">
     <div 
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ 
         visibility: activeTooltip ? 'visible' : 'hidden',
         opacity: activeTooltip ? 1 : 0
@@ -705,20 +706,13 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
 }
 
 .tooltip-text {
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 9999;
   bottom: 20px;
   left: 20px;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   white-space: pre-line;
   word-wrap: break-word;
 }
@@ -730,7 +724,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   left: 20px;
   border-width: 5px;
   border-style: solid;
-  border-color: transparent transparent #2d3748 transparent;
+  border-color: transparent transparent var(--fi-midnight) transparent;
 }
 
 .tooltip-container:hover {
@@ -739,17 +733,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
 
 /* Download Button */
 .download-button {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem;
-  color: #4a5568;
-  transition: color 0.2s;
   margin-left: 0.5rem;
-}
-
-.download-button:hover {
-  color: #2d3748;
 }
 
 /* Deficit Warning Banner Styles */
@@ -758,29 +742,32 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   top: 0;
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--fi-radius);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  opacity: 0.95;
+  box-shadow: none;
+  transition: none;
+  opacity: 1;
   z-index: 100;
 }
 
 .mild-warning {
-  background-color: rgba(255, 244, 141, 0.9);
-  border-left: 4px solid #f6e05e;
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-bronze);
 }
 
 .high-warning {
-  background-color: rgba(255, 213, 170, 0.9);
-  border-left: 4px solid #ed8936;
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-warning);
 }
 
 .critical-warning {
-  background-color: rgba(254, 178, 178, 0.9);
-  border-left: 4px solid #e53e3e;
+  background-color: var(--fi-error-bg);
+  border: 1px solid var(--fi-stone);
+  border-left: 4px solid var(--fi-error);
 }
 
 .warning-content {
@@ -830,9 +817,6 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   top: 100%;
   right: 0;
   width: 300px;
-  background: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   z-index: 10;
   margin-top: 0.5rem;
@@ -935,23 +919,19 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
   contain: content;
 }
 
 .budget-results:hover {
-  transform: translateY(-5px) translateZ(0);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .results-grid {
@@ -965,21 +945,17 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
 .result-card:hover {
-  transform: translateY(-2px) translateZ(0);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .result-header {
@@ -1104,7 +1080,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
   
   .budget-results:active,
   .result-card:active {
-    transform: translateY(-2px) translateZ(0);
+    transform: none;
   }
 }
 

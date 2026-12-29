@@ -1,5 +1,5 @@
 <template>
-  <div class="revenue-sliders">
+  <div class="revenue-sliders fi-panel">
     <details class="revenue-explanation mb-4 bg-gray-50 rounded-lg">
       <summary class="p-3 cursor-pointer text-gray-800 font-medium">
         {{ i18nText('simulator.controls.revenue.summaryTitle', 'About these sliders') }}
@@ -52,8 +52,7 @@
               <div
                 v-for="source in group.sources"
                 :key="source.id"
-                class="revenue-tile"
-                :style="{ '--tile-color': source.color || '#4299E1' }"
+                class="revenue-tile fi-tile"
               >
                 <div class="tile-header">
                   <div class="tile-title">
@@ -102,7 +101,7 @@
                     min="0"
                     max="200"
                     step="1"
-                    class="slider-input"
+                    class="slider-input fi-slider"
                     :aria-label="localizedName(source.id, 'revenue', source.name)"
                     @input="onSliderInput(source.id, localSliderValues[source.id])"
                   >
@@ -111,7 +110,7 @@
                       <input
                         v-model.number="revenueRates[source.id]"
                         type="number"
-                        class="percentage-input"
+                        class="percentage-input fi-input fi-input-numeric"
                         min="0"
                         max="200"
                         step="1"
@@ -123,7 +122,7 @@
                       <input
                         v-model.number="amountInputs[source.id]"
                         type="number"
-                        class="amount-input"
+                        class="amount-input fi-input fi-input-numeric"
                         step="0.1"
                         @change="updateAmountInput(source.id)"
                       >
@@ -163,7 +162,7 @@
   <Teleport to="body">
     <div
       v-if="activeTooltip"
-      class="tooltip-text"
+      class="tooltip-text fi-tooltip"
       :style="{ visibility: activeTooltip ? 'visible' : 'hidden', opacity: activeTooltip ? 1 : 0 }"
     >
       {{ activeTooltip }}
@@ -277,23 +276,18 @@ function formatCurrency(value, decimals = 1) {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.19),
-    0 6px 6px rgba(0, 0, 0, 0.23);
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
   contain: content;
 }
 
 .revenue-sliders:hover {
-  transform: translateY(-5px) translateZ(0);
-  box-shadow: 
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .slider-group {
@@ -301,21 +295,17 @@ function formatCurrency(value, decimals = 1) {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: translateZ(0);
-  transition: all 0.3s ease;
-  will-change: transform, box-shadow;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
 .slider-group:hover {
-  transform: translateY(-2px) translateZ(0);
-  box-shadow: 
-    0 6px 8px rgba(0, 0, 0, 0.12),
-    0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .slider-header {
@@ -422,11 +412,12 @@ function formatCurrency(value, decimals = 1) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.36rem;
+  gap: 0.5rem;
   color: #4a5568;
 }
 .current-rate {
-  min-width: 170px;
+  min-width: 0;
+  flex: 1 1 auto;
   text-align: center;
   display: inline-block;
 }
@@ -559,35 +550,34 @@ function formatCurrency(value, decimals = 1) {
 }
 
 .revenue-tile {
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
-  border: 1.5px solid #e2e8f0;
+  background: var(--fi-surface-strong);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
   overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 220px;
-  transition: box-shadow 0.25s, transform 0.25s;
-  will-change: transform, box-shadow;
+  transition: none;
   word-break: break-word;
 }
 .revenue-tile::before {
   content: '';
   display: block;
-  height: 6px;
+  height: 3px;
   width: 100%;
-  background: var(--tile-color, #4299E1);
+  background: var(--fi-bronze);
   position: absolute;
   top: 0;
   left: 0;
-  border-top-left-radius: 0.75rem;
-  border-top-right-radius: 0.75rem;
+  border-top-left-radius: var(--fi-radius);
+  border-top-right-radius: var(--fi-radius);
 }
 .revenue-tile:hover {
-  box-shadow: 0 10px 24px rgba(66,99,235,0.13), 0 4px 12px rgba(0,0,0,0.13);
-  transform: translateY(-4px) scale(1.025) translateZ(10px);
-  border-color: var(--tile-color, #4299E1);
+  box-shadow: none;
+  transform: none;
+  border-color: var(--fi-stone);
 }
 .tile-header {
   padding: 1rem 1.25rem 0.5rem 1.25rem;
@@ -623,9 +613,6 @@ function formatCurrency(value, decimals = 1) {
 }
 .percentage-input, .amount-input {
   width: 60px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-  border-radius: 0.25rem;
 }
 .input-group {
   max-width: 70px;
@@ -636,13 +623,24 @@ function formatCurrency(value, decimals = 1) {
 }
 
 @media (max-width: 600px) {
-  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
+  .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount {
     writing-mode: initial !important;
     text-orientation: initial !important;
     transform: none !important;
     display: block !important;
     white-space: normal !important;
     word-break: break-word !important;
+  }
+
+  .slider-labels {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    writing-mode: initial !important;
+    text-orientation: initial !important;
+    transform: none !important;
+    white-space: normal !important;
   }
 }
 
@@ -674,21 +672,14 @@ function formatCurrency(value, decimals = 1) {
 
 .tooltip-text {
   visibility: hidden;
-  width: 250px;
-  background-color: #2d3748;
-  color: #fff;
   text-align: left;
-  border-radius: 6px;
-  padding: 8px 12px;
   position: fixed;
   z-index: 1000;
   bottom: 20px;
   left: 20px;
   opacity: 0;
   transition: opacity 0.3s;
-  font-size: 0.85rem;
   pointer-events: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* ======================== */
@@ -705,17 +696,16 @@ function formatCurrency(value, decimals = 1) {
 
 /* Match spending card chrome */
 .revenue-tile {
-  background: #fbfcfd;
-  border: 1px solid #e6edf3;
-  border-radius: 10px;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  transition: none;
   min-height: auto;
   position: relative;
 }
 
-/* Thin accent bar using tile color */
 .revenue-tile::before {
   content: '';
   position: absolute;
@@ -723,14 +713,13 @@ function formatCurrency(value, decimals = 1) {
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--tile-color, #4098d7);
+  background: var(--fi-bronze);
 }
 
 .revenue-tile:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 8px 16px rgba(16, 24, 40, 0.08);
-  border-color: var(--tile-color, #4098d7);
+  transform: none;
+  box-shadow: none;
+  border-color: var(--fi-stone);
 }
 
 /* Header styling similar to spending headers */
@@ -785,9 +774,6 @@ function formatCurrency(value, decimals = 1) {
 
 .percentage-input, .amount-input {
   width: 56px;
-  padding: 0.25rem 0.4rem;
-  font-size: 0.75rem;
-  border-radius: 0.25rem;
 }
 
 .input-group { max-width: 64px; }
@@ -807,7 +793,7 @@ input.slider-input[type="range"] {
   height: 6px;
   -webkit-appearance: none;
   appearance: none;
-  background: linear-gradient(180deg, #e9eef4, #e5ebf1);
+  background: var(--fi-stone, #E5E0D7);
   border-radius: 6px;
   outline: none;
 }
@@ -815,34 +801,35 @@ input.slider-input[type="range"] {
 input.slider-input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  background: #4098d7;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 0 0 2px #fff inset;
+  width: 18px;
+  height: 18px;
+  background: var(--fi-ivory, #F5F2EB);
+  border: 2px solid var(--fi-midnight, #102331);
+  border-radius: 2px;
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: none;
 }
 
 input.slider-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.06);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  transform: none;
+  box-shadow: none;
 }
 
 input.slider-input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: #4098d7;
-  border: none;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+  width: 18px;
+  height: 18px;
+  background: var(--fi-ivory, #F5F2EB);
+  border: 2px solid var(--fi-midnight, #102331);
+  border-radius: 2px;
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: none;
 }
 
 input.slider-input[type="range"]::-moz-range-thumb:hover {
-  transform: scale(1.06);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  transform: none;
+  box-shadow: none;
 }
 
 @media (max-width: 600px) {

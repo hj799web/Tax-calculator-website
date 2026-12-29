@@ -186,7 +186,7 @@ const slotBinding = computed(() => ({
 <template>
   <div :class="classes">
     <div
-      class="tabs__list"
+      class="tabs__list fi-tabs"
       role="tablist"
       :aria-orientation="orientation"
     >
@@ -196,7 +196,7 @@ const slotBinding = computed(() => ({
         :key="tab.id"
         :ref="(el) => setTabRef(el, index)"
         type="button"
-        class="tabs__tab"
+        class="tabs__tab fi-tab"
         :class="{ 'is-active': tab.id === activeTab }"
         role="tab"
         :aria-selected="tab.id === activeTab"
@@ -223,60 +223,18 @@ const slotBinding = computed(() => ({
 
 .tabs__list {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(17, 24, 39, 0.08);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
-  overflow-x: auto;
-  scrollbar-width: thin;
-  backdrop-filter: blur(14px);
-}
-
-
-.tabs__list::-webkit-scrollbar {
-  height: 6px;
-}
-
-.tabs__list::-webkit-scrollbar-thumb {
-  background: rgba(17, 24, 39, 0.2);
-  border-radius: 9999px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: visible;
 }
 
 .tabs__tab {
   appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted, #4b5563);
-  padding: 0.6rem 1.25rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
-}
-
-.tabs__tab:hover {
-  color: var(--fg, #111827);
-  background: rgba(17, 24, 39, 0.06);
-}
-
-.tabs__tab:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.35);
-}
-
-.tabs__tab.is-active {
-  color: var(--fg, #111827);
-  background: rgba(34, 211, 238, 0.16);
-  border-color: rgba(34, 211, 238, 0.4);
-  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.18);
+  white-space: normal;
+  min-height: 44px;
 }
 
 .tabs__panels {
@@ -285,42 +243,9 @@ const slotBinding = computed(() => ({
   gap: 2rem;
 }
 
-.dark .tabs__list {
-  background: rgba(15, 23, 42, 0.88);
-  border-color: rgba(148, 163, 184, 0.26);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
-}
-
-.dark .tabs__tab {
-  color: rgba(226, 232, 240, 0.78);
-}
-
-.dark .tabs__tab:hover {
-  color: rgba(248, 250, 252, 0.92);
-  background: rgba(248, 250, 252, 0.08);
-}
-
-.dark .tabs__tab.is-active {
-  color: #f8fafc;
-  background: rgba(34, 211, 238, 0.28);
-  border-color: rgba(34, 211, 238, 0.5);
-  box-shadow: 0 12px 28px rgba(34, 211, 238, 0.35);
-}
-
-.tabs--primary .tabs__tab.is-active {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(16, 185, 129, 0.24));
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.25);
-}
-
-.tabs--primary .tabs__tab:hover {
-  background: rgba(34, 211, 238, 0.18);
-}
-
 @media (max-width: 768px) {
   .tabs__tab {
-    flex: 1 0 auto;
-    padding: 0.55rem 1rem;
+    flex: 1 1 calc(50% - 4px);
     font-size: 0.9rem;
   }
 }

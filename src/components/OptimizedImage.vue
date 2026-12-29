@@ -89,9 +89,7 @@ const webpSrc = computed(() => {
 
 const avifSrc = computed(() => {
   if (!props.src) return null
-  // Only use AVIF for very large images to avoid unnecessary requests
-  const isLargeImage = props.src.includes('calculator-bg') || props.src.includes('parliament')
-  return isLargeImage ? `${basePath.value}.avif` : null
+  return null
 })
 
 const jpegSrc = computed(() => {

@@ -1,7 +1,9 @@
 <template>
-  <div class="proj-lite">
+  <div class="proj-lite fi-panel">
     <div class="panel-header">
-      <h4>{{ t('projectionsPanel.title', 'Projections') }}</h4>
+      <h4 class="fi-editorial">
+        {{ t('projectionsPanel.title', 'Projections') }}
+      </h4>
     </div>
 
     <details
@@ -45,7 +47,7 @@
       <SpendingGrowthControls />
     </details>
     <!-- Interactive multi-series line chart -->
-    <div class="interactive-chart">
+    <div class="interactive-chart fi-chart">
       <div class="chart-box">
         <Line
           :data="lineData"
@@ -57,7 +59,7 @@
       <!-- Deficit chart (historical + projected) using Chart.js for clarity & tooltips -->
       <div
         ref="defChartEl"
-        class="chart"
+        class="chart fi-chart"
         :aria-label="t('projectionsPanel.charts.deficitChartAria', 'Historical and projected deficit line chart')"
       >
         <div class="chart-title">
@@ -73,7 +75,7 @@
 
       <!-- Debt/GDP chart (historical + projected) using Chart.js -->
       <div
-        class="chart"
+        class="chart fi-chart"
         :aria-label="t('projectionsPanel.charts.debtGdpChartAria', 'Historical and projected debt-to-GDP line chart')"
       >
         <div class="chart-title">
@@ -98,6 +100,13 @@ import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator'
 import { useMultiYearSettingsStore } from '@/domains/budget/store/multiYearSettings.js';
 import { makeBaseSnapshotFromStore } from '@/domains/budget/utils/projectionAdapters.js';
 import { useI18n } from '@/i18n';
+import {
+  FI_CHART_ACTUAL,
+  FI_CHART_PROJECTION,
+  FI_CHART_SIMULATION,
+  FI_CHART_GRID,
+  chartColor,
+} from '@/design-system/chartPalette.js';
 
 const { t } = useI18n();
 import { projectAll } from '@/domains/budget/utils/projections.js';
@@ -194,32 +203,36 @@ const lineData = computed(() => {
       {
         label: 'Revenue',
         data: rows.value.map(r => r.revenueTotal),
-        borderColor: '#10b981',
-        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+        borderColor: FI_CHART_SIMULATION,
+        backgroundColor: FI_CHART_SIMULATION,
+        borderDash: [2, 2],
         fill: false,
         tension: 0.1,
       },
       {
         label: 'Program Spending',
         data: rows.value.map(r => r.programSpending),
-        borderColor: '#3b82f6',
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        borderColor: chartColor(1),
+        backgroundColor: chartColor(1),
+        borderDash: [6, 4],
         fill: false,
         tension: 0.1,
       },
       {
         label: 'Interest',
         data: rows.value.map(r => r.interest),
-        borderColor: '#f59e0b',
-        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+        borderColor: FI_CHART_PROJECTION,
+        backgroundColor: FI_CHART_PROJECTION,
+        borderDash: [6, 4],
         fill: false,
         tension: 0.1,
       },
       {
         label: 'Deficit',
         data: rows.value.map(r => r.deficit),
-        borderColor: '#ef4444',
-        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+        borderColor: chartColor(5),
+        backgroundColor: chartColor(5),
+        borderDash: [6, 4],
         fill: false,
         tension: 0.1,
       },
@@ -260,7 +273,7 @@ const lineOptions = computed(() => ({
         text: 'Year',
       },
       grid: {
-        color: 'rgba(0,0,0,0.06)',
+        color: FI_CHART_GRID,
       },
     },
     y: {
@@ -269,7 +282,7 @@ const lineOptions = computed(() => ({
         text: 'Billions ($)',
       },
       grid: {
-        color: 'rgba(0,0,0,0.06)',
+        color: FI_CHART_GRID,
       },
       ticks: {
         callback: (value) => `$${value}B`,
@@ -301,9 +314,9 @@ const defChartData = computed(() => {
       {
         label: 'Historical',
         data: historicalData,
-        borderColor: '#6b7280',
-        backgroundColor: 'rgba(107, 114, 128, 0.1)',
-        borderDash: [5, 5],
+        borderColor: FI_CHART_ACTUAL,
+        backgroundColor: FI_CHART_ACTUAL,
+        borderDash: [],
         fill: false,
         tension: 0.1,
         pointRadius: 3,
@@ -312,14 +325,9 @@ const defChartData = computed(() => {
       {
         label: 'Projected',
         data: projectedData,
-        borderColor: (ctx) => {
-          const value = ctx.parsed?.y;
-          return value >= 0 ? '#10b981' : '#ef4444'; // Green for surplus, red for deficit
-        },
-        backgroundColor: (ctx) => {
-          const value = ctx.parsed?.y;
-          return value >= 0 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)';
-        },
+        borderColor: FI_CHART_PROJECTION,
+        backgroundColor: FI_CHART_PROJECTION,
+        borderDash: [6, 4],
         fill: false,
         tension: 0.1,
         pointRadius: 4,
@@ -390,7 +398,7 @@ const defChartOptions = computed(() => {
           text: 'Year',
         },
         grid: {
-          color: 'rgba(0,0,0,0.06)',
+          color: FI_CHART_GRID,
         },
         ticks: {
           maxTicksLimit: Math.max(4, Math.floor(width.value / 80)),
@@ -407,7 +415,7 @@ const defChartOptions = computed(() => {
           callback: (v) => `$${v}B`,
         },
         grid: {
-          color: 'rgba(0,0,0,0.06)',
+          color: FI_CHART_GRID,
         },
       },
     },
@@ -427,8 +435,9 @@ const debtGdpChartData = computed(() => {
       {
         label: 'Debt-to-GDP',
         data: rows.value.map(r => r.debtToGDP * 100),
-        borderColor: '#8b5cf6',
-        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+        borderColor: FI_CHART_PROJECTION,
+        backgroundColor: FI_CHART_PROJECTION,
+        borderDash: [6, 4],
         fill: false,
         tension: 0.1,
         pointRadius: 4,
@@ -476,7 +485,7 @@ const debtGdpChartOptions = computed(() => {
           text: 'Year',
         },
         grid: {
-          color: 'rgba(0,0,0,0.06)',
+          color: FI_CHART_GRID,
         },
         ticks: {
           maxTicksLimit: Math.max(4, Math.floor(width.value / 80)),
@@ -493,7 +502,7 @@ const debtGdpChartOptions = computed(() => {
           callback: (v) => `${v}%`,
         },
         grid: {
-          color: 'rgba(0,0,0,0.06)',
+          color: FI_CHART_GRID,
         },
       },
     },
@@ -536,9 +545,9 @@ function clampGlobal() {
 }
 
 .interactive-chart {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 16px;
 }
 
@@ -554,9 +563,9 @@ function clampGlobal() {
 }
 
 .chart {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 12px;
 }
 
@@ -574,13 +583,13 @@ function clampGlobal() {
 }
 
 .table-wrap {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   padding: 16px;
 }
 
-details.planning-controls { border: 1px solid #e5e7eb; border-radius: 8px; background: #fafbff; padding: 8px 10px; }
+details.planning-controls { border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); background: var(--fi-ivory); padding: 8px 10px; }
 details.planning-controls > summary { font-weight: 600; color: #374151; cursor: pointer; }
 .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 4px; }
 .controls-grid .row { display: flex; flex-direction: column; gap: 4px; }

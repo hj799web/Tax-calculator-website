@@ -403,7 +403,7 @@ function resolveLocale() {
   return messages[browser] ? browser : 'en'
 }
 
-const locale = ref(resolveLocale())
+export const locale = ref(resolveLocale())
 
 function setLocale(next) {
   if (messages[next]) {

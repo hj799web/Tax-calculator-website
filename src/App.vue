@@ -21,34 +21,41 @@
               {{ t('home.header.title') }}
             </h1>
             <div class="header-actions">
-              <nav class="main-navigation">
+              <nav class="main-navigation fi-nav">
                 <router-link
                   to="/welcome"
-                  class="nav-link"
+                  class="nav-link fi-nav-link"
                 >
                   {{ t('home.nav.home') }}
                 </router-link>
                 <router-link
                   to="/how-it-works"
-                  class="nav-link"
+                  class="nav-link fi-nav-link"
                 >
                   {{ t('home.nav.howItWorks') }}
                 </router-link>
                 <router-link
                   to="/simulator"
-                  class="nav-link simulator-link"
+                  class="nav-link fi-nav-link simulator-link"
                 >
                   {{ t('home.nav.simulator') }}
+                </router-link>
+                <router-link
+                  v-if="evidenceAvailable || electoralAvailable"
+                  :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+                  class="nav-link fi-nav-link"
+                >
+                  {{ t('home.nav.evidence') }}
                 </router-link>
                 <a
                   href="https://www.canada.ca/en/revenue-agency.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="nav-link"
+                  class="nav-link fi-nav-link"
                 >{{ t('home.nav.cra') }}</a>
               </nav>
               <div
-                class="language-switcher"
+                class="language-switcher fi-lang"
                 role="group"
                 :aria-label="t('home.language.switchLabel')"
               >
@@ -58,6 +65,7 @@
                   type="button"
                   class="language-button"
                   :class="{ active: currentLocale === lng.code }"
+                  :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
                   @click="setLocale(lng.code)"
                 >
                   {{ t(lng.labelKey) }}
@@ -81,7 +89,7 @@
                   :key="year.id"
                   type="button"
                   :aria-pressed="yearStore.selectedTaxYear === year.id"
-                  :class="['year-button', { active: yearStore.selectedTaxYear === year.id }]"
+                  :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
                   @click="yearStore.setSelectedTaxYear(year.id)"
                 >
                   {{ t('taxYear.incomeAndFiling', year) }}
@@ -146,7 +154,7 @@
                     {{ t('home.sections.categories.title') }}
                   </h2>
                   <button
-                    class="toggle-section-button"
+                    class="toggle-section-button fi-button fi-button--outline"
                     @click="toggleBudgetCategories"
                   >
                     {{ t(showBudgetCategories ? 'home.actions.hide' : 'home.actions.show') }}
@@ -158,7 +166,7 @@
                       {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
                     </p>
                     <ErrorBoundary component-name="BudgetCategoriesView">
-                      <BudgetCategoriesView />
+                      <BudgetCategoriesView :key="currentLocale" />
                     </ErrorBoundary>
                   </div>
                 </transition>
@@ -174,7 +182,7 @@
                     {{ t('home.sections.faqs.title') }}
                   </h2>
                   <button
-                    class="toggle-section-button"
+                    class="toggle-section-button fi-button fi-button--outline"
                     @click="toggleFAQs"
                   >
                     {{ t(showFAQs ? 'home.actions.hide' : 'home.actions.show') }}
@@ -203,7 +211,7 @@
                 <div class="resources-links">
                   <router-link
                     to="/how-it-works"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >
                     {{ t('home.sections.resources.links.howItWorks') }}
                   </router-link>
@@ -211,25 +219,25 @@
                     href="https://www.canada.ca/en/revenue-agency.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.cra') }}</a>
                   <a
                     href="https://www.canada.ca/en/department-finance.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.finance') }}</a>
                   <a
                     href="https://www.budget.canada.ca/2024/home-accueil-en.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.budget') }}</a>
                   <a
                     href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/index-eng.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="resource-link"
+                    class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.publicAccounts') }}</a>
                 </div>
               </section>
@@ -250,7 +258,7 @@
             <div class="social-links">
               <a
                 href="mailto:fiscal-insights@outlook.com"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="@/assets/email-icon.svg"
@@ -263,7 +271,7 @@
                 href="https://www.instagram.com/fiscal_insights1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="https://cdn-icons-png.flaticon.com/512/87/87390.png"
@@ -276,7 +284,7 @@
                 href="https://www.linkedin.com/company/fiscal-insights-canada/?viewAsMember=true"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-link"
+                class="social-link fi-link"
               >
                 <img
                   src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
@@ -303,7 +311,7 @@
           <p>
             {{ t('home.footer.bottom.contact') }} <a
               href="mailto:fiscal-insights@outlook.com"
-              class="text-blue-600 hover:text-blue-800"
+              class="fi-link"
             >fiscal-insights@outlook.com</a>
           </p>
           <p>&copy; {{ new Date().getFullYear() }} {{ t('home.footer.bottom.copy') }}</p>
@@ -315,7 +323,7 @@
         href="https://forms.gle/Yofdxnr1iLZ5fRJ8A"
         target="_blank"
         rel="noopener noreferrer"
-        class="beta-button"
+        class="beta-button fi-button"
       >
         <span>{{ t('home.beta.cta') }}</span>
       </a>
@@ -329,6 +337,9 @@ import { useYearStore } from '@/domains/calculator/store/year.js'
 import ErrorBoundary from '@/components/ErrorBoundary.vue'
 import Tabs from '@/components/Tabs.vue'
 import { useI18n } from '@/i18n'
+import { useRoute } from 'vue-router'
+import { isEvidenceExplorerAvailable, rememberResearchPreview } from '@/domains/evidence/access.js'
+import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 
 // Lazy load heavy components for better initial page load
 const CalculatorView = defineAsyncComponent({
@@ -389,6 +400,10 @@ export default {
   setup() {
     const yearStore = useYearStore()
     const { t, locale } = useI18n()
+    const route = useRoute()
+    const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
+    const electoralAvailable = useElectoralEvidenceAccess()
+    watch(() => route.query, query => rememberResearchPreview(query), { immediate: true })
     const locales = [
       { code: 'en', labelKey: 'home.language.english' },
       { code: 'fr', labelKey: 'home.language.french' }
@@ -474,7 +489,9 @@ export default {
       currentLocale,
       setLocale,
       yearSelectorNote,
+      electoralAvailable,
       t,
+      evidenceAvailable,
       toggleBudgetCategories,
       toggleFAQs
     }
@@ -537,14 +554,14 @@ export default {
 
 body {
   font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: var(--bg);
+  background: var(--fi-ivory);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 
 /* Improve crispness for all text elements */
@@ -579,20 +596,17 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   .resources-section,
   .year-selector-container,
   .simulator-card {
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    transform: none;
+    backface-visibility: visible;
   }
 }
 
-/* Mobile scaling */
+/* Keep the live layout at native size on small screens. */
 @media (max-width: 768px) {
   #app {
-    transform: scale(0.9);
-    transform-origin: top center;
-    width: 111.11%; /* Compensate for the 10% scale down (100/0.9) */
-    margin-left: -5.55%; /* Center the scaled content */
+    transform: none;
+    width: 100%;
+    margin-left: 0;
   }
 }
 
@@ -641,70 +655,10 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   margin: 15px 0 0;
 }
 
-.language-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px;
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
-}
-
-.language-button {
-  border: none;
-  background: transparent;
-  color: var(--fg);
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.language-button:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.language-button.active {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.35), rgba(59, 130, 246, 0.45));
-  color: #0f172a;
-  box-shadow: 0 10px 22px rgba(34, 211, 238, 0.35);
-}
-
-@media (prefers-color-scheme: dark) {
-  .language-switcher {
-    background: rgba(15, 23, 42, 0.65);
-  }
-
-  .language-button:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .language-button.active {
-    color: #0f172a;
-  }
-}
-
+.language-switcher,
+.language-button,
 .nav-link {
-  color: var(--fg);
-  text-decoration: none;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
-}
-.nav-link:hover {
-  background: var(--surface-muted);
-}
-.nav-link.simulator-link {
-  background: var(--accent);
-  color: #001018;
-  border-color: transparent;
-  box-shadow: var(--shadow-sm);
-}
-.nav-link.simulator-link:hover {
-  box-shadow: var(--shadow);
+  font-family: var(--fi-font-ui);
 }
 
 .welcome-link {
@@ -763,39 +717,14 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .salary-selector {
   display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.salary-selector::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
 }
 
 .salary-option {
-  padding: 10px 20px;
-  margin: 0 5px;
-  background-color: #ecf0f1;
-  border-radius: 30px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-}
-
-.salary-option:hover {
-  background-color: #27ae60;
-  color: #ffffff;
-  transform: translateY(-2px) rotateX(5deg);
-  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
-}
-
-.salary-option.active {
-  background-color: #27ae60;
-  color: #ffffff;
-  font-weight: 600;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+  margin: 0;
+  white-space: normal;
 }
 
 .input-field::placeholder {
@@ -822,21 +751,20 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .budget-categories-section,
 .resources-section,
 .year-selector-container {
-  background: var(--surface) !important;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  flex: 1;
-  min-width: 300px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--fi-surface) !important;
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
+  transition: none;
 }
 
 .calculator-container:hover,
 .result-box:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 15px 30px rgba(0, 0, 0, 0.25),
-    0 10px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
 .title {
@@ -865,26 +793,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .input-group:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .select-region,
 .input-field {
   width: 100%;
-  padding: 14px;
-  border: 1px solid #bdc3c7;
-  border-radius: 6px;
-  font-size: 16px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.select-region:focus,
-.input-field:focus {
-  border-color: #27ae60;
-  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
-  transform: translateY(-2px);
 }
 
 .input-label {
@@ -937,18 +852,6 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .export-button {
   margin-top: 20px;
-  padding: 10px 20px;
-  background-color: #27ae60;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s;
-}
-
-.export-button:hover {
-  background-color: #1e8449;
 }
 
 .tax-pie-chart-container {
@@ -956,12 +859,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   height: 400px;
   width: 100%;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .tax-pie-chart-container:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 /*.tax-pie-chart-container canvas {
@@ -1023,27 +926,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .sort-button {
-  background-color: #2980b9;
-  color: #ffffff;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background-color 0.3s;
   margin-bottom: 10px;
-}
-
-.sort-button:hover {
-  background-color: #1f6391;
-}
-
-.sort-button.asc {
-  background-color: #27ae60;
-}
-
-.sort-button.desc {
-  background-color: #c0392b;
 }
 
 .allocation-table {
@@ -1054,22 +937,22 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 .allocation-table th,
 .allocation-table td {
-  border: 1px solid #bdc3c7;
+  border: 1px solid var(--fi-stone);
   padding: 10px;
   text-align: left;
 }
 
 .allocation-table th {
-  background-color: #34495e;
-  color: #ffffff;
+  background-color: var(--fi-ivory);
+  color: var(--fi-muted-text);
 }
 
 .allocation-table tbody tr:nth-child(even) {
-  background-color: #f2f2f2;
+  background-color: var(--fi-ivory);
 }
 
 .allocation-table tbody tr:hover {
-  background-color: #e0e0e0;
+  background-color: var(--fi-stone);
 }
 
 .toggle-all-button {
@@ -1139,24 +1022,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .toggle-section-button {
-  background-color: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 8px 16px;
   font-size: 14px;
-  cursor: pointer;
-  transition: background-color 0.3s, transform 0.2s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.toggle-section-button:hover {
-  background-color: #219a52;
-  transform: translateY(-2px);
-}
-
-.toggle-section-button:active {
-  transform: translateY(0);
 }
 
 /* Animation for collapsible sections */
@@ -1173,12 +1039,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 
 /* Footer Styles */
 .site-footer {
-  background-color: #000000;
-  color: #ecf0f1;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
   padding: 40px 20px 20px;
   margin-top: 60px;
-  border-radius: 10px 10px 0 0;
-  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid var(--fi-stone);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .footer-content {
@@ -1197,7 +1064,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .footer-section h3 {
-  color: #27ae60;
+  color: var(--fi-midnight);
   margin-bottom: 20px;
   font-size: 20px;
   position: relative;
@@ -1212,11 +1079,11 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   bottom: 0;
   width: 50px;
   height: 2px;
-  background-color: #27ae60;
+  background-color: var(--fi-bronze);
 }
 
 .footer-section p {
-  color: #bdc3c7;
+  color: var(--fi-muted-text);
   line-height: 1.6;
   margin-bottom: 10px;
 }
@@ -1231,12 +1098,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .social-link {
   display: flex;
   align-items: center;
-  color: #bdc3c7;
+  color: var(--fi-midnight);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: none;
   padding: 10px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--fi-radius);
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
 }
 
 .social-icon {
@@ -1244,34 +1112,34 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
   height: 32px;
   margin-right: 15px;
   object-fit: contain;
-  transition: transform 0.3s ease;
-  border-radius: 6px;
+  transition: none;
+  border-radius: var(--fi-radius);
   padding: 3px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  filter: brightness(0) invert(1);
+  background-color: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  filter: none;
 }
 
 .social-link:hover .social-icon {
-  transform: scale(1.2);
-  background-color: rgba(255, 255, 255, 0.2);
+  transform: none;
+  background-color: var(--fi-stone);
 }
 
 .social-link:hover {
-  color: #27ae60;
-  transform: translateX(5px);
-  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--fi-midnight);
+  transform: none;
+  background-color: var(--fi-stone);
 }
 
 .footer-bottom {
   text-align: center;
   padding-top: 20px;
   margin-top: 20px;
-  border-top: 1px solid #1a1a1a;
+  border-top: 1px solid var(--fi-stone);
 }
 
 .footer-bottom p {
-  color: #95a5a6;
+  color: var(--fi-muted-text);
   font-size: 14px;
 }
 
@@ -1295,93 +1163,85 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 footer {
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  margin-top: 60px;
+  background: var(--fi-ivory);
+  padding: 24px 16px;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
+  margin-top: 40px;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-footer:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 footer p {
-  color: #7f8c8d;
+  color: var(--fi-muted-text);
   margin: 10px 0;
-  transition: transform 0.3s ease;
-}
-
-footer p:hover {
-  transform: translateX(5px);
-  color: #34495e;
 }
 
 .calculator-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .calculator-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .budget-categories-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .budget-categories-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-section {
-  background: #ffffff;
+  background: var(--fi-surface);
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
   margin: 40px 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
 }
 
 .faq-section:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .faq-item {
-  background: #f8f9fa;
+  background: var(--fi-ivory);
   padding: 20px;
-  border-radius: 10px;
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
   margin: 15px 0;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: none;
 }
 
 .faq-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .resources-section {
   margin: 40px auto;
   padding: 20px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19);
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
+  box-shadow: none;
   text-align: center;
 }
 
@@ -1396,41 +1256,23 @@ footer p:hover {
 .resource-link {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #ecf0f1;
-  color: #34495e;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
   text-decoration: none;
-  border-radius: 30px;
-  transition: all 0.3s ease;
-}
-
-.resource-link:hover {
-  background-color: #27ae60;
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
 }
 
 .beta-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: #ffffff;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 16px;
-  text-decoration: none;
-  box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
-  transition: all 0.3s ease;
-  z-index: 1000;
+  position: static;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: pulse 2s infinite;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 16px auto 24px;
 }
 
 .beta-subtext {
@@ -1438,122 +1280,6 @@ footer p:hover {
   opacity: 0.9;
   margin-top: 3px;
   font-weight: normal;
-}
-
-.beta-button:hover {
-  background: linear-gradient(135deg, #219a52, #27ae60);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(39, 174, 96, 0.5);
-  animation: none;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 6px 15px rgba(39, 174, 96, 0.5);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
-  }
-}
-
-.main-navigation {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin: 15px 0;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-}
-
-.nav-link {
-  color: #3498db;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  position: relative;
-  overflow: hidden;
-  min-width: 120px;
-  text-align: center;
-}
-
-.nav-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: 0.5s;
-}
-
-.nav-link:hover {
-  transform: translateY(-2px) translateZ(20px) rotateX(5deg);
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.nav-link:hover::before {
-  left: 100%;
-}
-
-.nav-link.router-link-active {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: white;
-  transform: translateY(-2px) translateZ(30px);
-  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
-  border: none;
-}
-
-.simulator-link {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
-}
-
-.simulator-link:hover {
-  background: linear-gradient(135deg, #2980b9, #2471a3);
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-/* Touch Device Optimizations */
-@media (hover: none) {
-  .nav-link:hover {
-    transform: none;
-  }
-  
-  .nav-link:active {
-    transform: translateY(-2px) translateZ(10px) rotateX(2deg);
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .nav-link,
-  .nav-link::before {
-    transition: none;
-    transform: none !important;
-  }
 }
 
 /* High Contrast Mode */
@@ -1564,20 +1290,6 @@ footer p:hover {
   
   .nav-link.router-link-active {
     border: 2px solid CanvasText;
-  }
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .main-navigation {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  
-  .nav-link {
-    padding: 8px 16px;
-    font-size: 0.9rem;
-    min-width: 100px;
   }
 }
 
@@ -1604,19 +1316,15 @@ footer p:hover {
   
   .main-navigation {
     flex-wrap: wrap;
-    gap: 1rem;
-    padding: 1rem;
-  }
-  
-  .nav-link {
-    font-size: 0.9rem;
-    padding: 0.75rem 1rem;
-    margin: 0.25rem;
   }
   
   .calculator-section, .faq-section, .budget-categories-section, .resources-section {
-    padding: 1.5rem;
-    margin: 1.5rem 0;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .main-container {
+    padding: 0 12px;
   }
   
   .section-title {
@@ -1677,8 +1385,6 @@ footer p:hover {
   .beta-button {
     padding: 0.75rem 1.25rem;
     font-size: 14px;
-    bottom: 1.5rem;
-    right: 1.5rem;
   }
   
   .beta-subtext {
@@ -1792,37 +1498,33 @@ button::before, .button::before {
 }
 
 .year-selector-section {
-  margin: 2rem 0;
-  perspective: 1000px;
+  margin: 1.25rem 0;
 }
 
 .year-selector-container {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  transform-style: preserve-3d;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .year-selector-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-midnight);
   margin-bottom: 1.5rem;
   text-align: center;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  transition: none;
 }
 
 .year-selector-title:hover {
-  transform: scale(1.02) translateZ(20px);
+  transform: none;
 }
 
 .year-selector {
@@ -1835,72 +1537,24 @@ button::before, .button::before {
 }
 
 .year-button {
-  padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
-  font-weight: 500;
-  color: #2c3e50;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
   min-width: 120px;
-  text-align: center;
-}
-
-.year-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: 0.5s;
-}
-
-.year-button:hover {
-  transform: translateY(-2px) translateZ(20px) rotateX(5deg);
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.year-button:hover::before {
-  left: 100%;
-}
-
-.year-button.active {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: white;
-  transform: translateY(-2px) translateZ(30px);
-  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
-  border: none;
 }
 
 .year-selector-note {
   text-align: center;
-  color: #4a5568;
+  color: var(--fi-muted-text);
   font-size: 0.9rem;
   margin-top: 1rem;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  transition: none;
 }
 
 .year-selector-note:hover {
-  background: rgba(255, 255, 255, 0.7);
-  transform: translateY(-1px);
+  background: var(--fi-ivory);
+  transform: none;
 }
 
 /* Touch Device Optimizations */
@@ -1910,7 +1564,7 @@ button::before, .button::before {
   }
   
   .year-button:active {
-    transform: translateY(-2px) translateZ(10px) rotateX(2deg);
+    transform: none;
   }
 }
 
@@ -1938,46 +1592,34 @@ button::before, .button::before {
 
 /* 1. Add new highlight classes */
 .main-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .subtitle--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
 .section-title--highlight {
-  color: #fff;
+  color: var(--fi-midnight);
   font-weight: 700;
-  text-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 0 #222;
+  text-shadow: none;
 }
 .section-description--highlight {
-  color: #f3f6fa;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.45), 0 1px 0 #222;
+  color: var(--fi-muted-text);
+  text-shadow: none;
 }
-
-/* Background is handled by public/index.html */
 
 .calculator-tabs {
   margin-top: 2.5rem;
 }
 
 .tax-highlight {
-  animation: taxHighlightPulse 1.6s ease forwards;
-  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35);
-  border-radius: 20px;
-}
-
-@keyframes taxHighlightPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
-  }
-  55% {
-    box-shadow: 0 0 0 18px rgba(34, 211, 238, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
-  }
+  animation: none;
+  box-shadow: none;
+  outline: 2px solid var(--fi-bronze);
+  outline-offset: 2px;
+  border-radius: var(--fi-radius);
 }
 
 /* Loading and Error States for Lazy Components */
@@ -1989,20 +1631,28 @@ button::before, .button::before {
   color: #3498db;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  animation: loadingPulse 1.5s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
 }
 
 .loading-view::before {
   content: "⏳";
   margin-right: 0.75rem;
   font-size: 1.5em;
-  animation: spin 2s linear infinite;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-view,
+  .loading-view::before {
+    animation: none;
+  }
 }
 
 .error-view {
@@ -2013,13 +1663,13 @@ button::before, .button::before {
   color: #e74c3c;
   font-weight: 600;
   font-size: 1.1rem;
-  background: rgba(255, 245, 245, 0.95);
-  border: 2px solid #e74c3c;
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
+  background: var(--fi-error-bg);
+  border: 1px solid var(--fi-error);
+  border-radius: var(--fi-radius);
+  backdrop-filter: none;
   margin: 2rem auto;
   max-width: 600px;
-  box-shadow: 0 4px 6px rgba(231, 76, 60, 0.2);
+  box-shadow: none;
 }
 
 .error-view::before {

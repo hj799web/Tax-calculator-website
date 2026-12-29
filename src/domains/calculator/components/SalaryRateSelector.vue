@@ -8,7 +8,7 @@
         <div
           v-for="option in localizedSalaryOptions"
           :key="option.value"
-          :class="['salary-option', { active: selectedSalaryRate === option.value }]"
+          :class="['salary-option', 'fi-button', { active: selectedSalaryRate === option.value, 'fi-button--outline': selectedSalaryRate !== option.value }]"
           role="button"
           tabindex="0"
           :aria-pressed="selectedSalaryRate === option.value"
@@ -56,128 +56,67 @@ const localizedSalaryOptions = computed(() =>
 
 <style scoped>
 .salary-selector-section {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  padding: 2rem;
-  margin: 2rem 0;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
-  perspective: 1000px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .section-title {
-  color: #2c3e50;
+  color: var(--fi-midnight);
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  transition: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .section-title:hover {
-  transform: scale(1.02) translateZ(20px);
+  transform: none;
 }
 
 .salary-selector-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 1.5rem;
-  perspective: 1000px;
+  margin-bottom: 0.75rem;
   position: relative;
 }
 
 .salary-selector {
   display: flex;
-  gap: 1rem;
-  padding: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(52, 152, 219, 0.5) transparent;
-  transform-style: preserve-3d;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  overflow: visible;
   max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-}
-
-.salary-selector::-webkit-scrollbar {
-  height: 6px;
-}
-
-.salary-selector::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-.salary-selector::-webkit-scrollbar-thumb {
-  background: rgba(52, 152, 219, 0.5);
-  border-radius: 3px;
-  transition: background 0.3s ease;
-}
-
-.salary-selector::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 152, 219, 0.7);
 }
 
 .salary-option {
-  padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
   cursor: pointer;
-  white-space: nowrap;
-  font-weight: 500;
-  color: #2c3e50;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-  min-width: 120px;
+  white-space: normal;
+  min-width: 0;
+  min-height: 44px;
+  flex: 1 1 7.5rem;
   text-align: center;
 }
 
-.salary-option::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: 0.5s;
-}
+@media (max-width: 390px) {
+  .salary-selector-section {
+    padding: 1rem;
+  }
 
-.salary-option:hover {
-  transform: translateY(-2px) translateZ(20px) rotateX(5deg);
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-}
-
-.salary-option:hover::before {
-  left: 100%;
-}
-
-.salary-option.active {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  color: white;
-  transform: translateY(-2px) translateZ(30px);
-  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
-  border: none;
+  .salary-option {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
 }
 
 @keyframes fadeIn {
@@ -192,20 +131,7 @@ const localizedSalaryOptions = computed(() =>
 }
 
 /* Touch Device Optimizations */
-@media (hover: none) {
-  .salary-option:hover {
-    transform: none;
-  }
-  
-  .salary-option:active {
-    transform: translateY(-2px) translateZ(10px) rotateX(2deg);
-  }
-}
-
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .salary-option,
-  .salary-option::before,
   .section-title {
     transition: none;
     transform: none !important;

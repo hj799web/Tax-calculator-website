@@ -6,7 +6,7 @@
     >
       <div
         v-if="modelValue"
-        class="social-share-modal" 
+        class="social-share-modal fi-dialog" 
         aria-modal="true"
         role="dialog" 
         tabindex="-1"
@@ -19,7 +19,7 @@
         
         <!-- Modal Container -->
         <div 
-          class="modal-container"
+          class="modal-container fi-dialog-panel"
           :style="{
             width: isMobile ? '90vw' : '80vw',
             maxWidth: '80rem',
@@ -37,12 +37,12 @@
             </p>
           </div>
           <!-- Header -->
-          <div class="sticky top-0 w-full bg-white dark:bg-gray-900 px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center z-10">
-            <h2 class="text-xl font-semibold">
+          <div class="modal-header fi-dialog-header">
+            <h2 class="modal-title">
               {{ t('socialShare.title', 'Share Your Budget') }}
             </h2>
             <button 
-              class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              class="close-button fi-button fi-button--icon fi-button--ghost"
               :aria-label="t('socialShare.closeModal', 'Close modal')"
               @click="$emit('update:modelValue', false)"
             >
@@ -139,9 +139,15 @@
                         </div>
                         
                         <!-- Compact Sentiment and Badge Preview -->
-                        <div class="compact-preview">
+                        <div
+                          v-if="FEATURES.SENTIMENT || FEATURES.BADGES"
+                          class="compact-preview"
+                        >
                           <!-- Top Positive/Negative Segments -->
-                          <div class="compact-segments">
+                          <div
+                            v-if="FEATURES.SENTIMENT"
+                            class="compact-segments"
+                          >
                             <div
                               v-if="mostPositiveSegments.length > 0"
                               class="compact-segment positive"
@@ -191,10 +197,10 @@
                         </div>
                       </div>
                       
-                      <!-- Detailed Budget Sentiment and Badge Card -->
+                      <!-- Detailed budget card -->
                       <div class="link-preview-detailed-card">
                         <h3 class="text-xl font-bold mb-3">
-                          Budget Impact Analysis
+                          {{ t('socialShare.previewTitle', 'Budget summary') }}
                         </h3>
                         <BudgetSentimentBadgeCard :budget-data="previewBudgetData" />
                       </div>
@@ -216,7 +222,7 @@
                 <!-- Social Share Buttons -->
                 <div class="flex flex-col gap-3 mb-6">
                   <button 
-                    class="social-button twitter-button"
+                    class="social-button twitter-button fi-button"
                     :class="{ 'shared': sharedPlatform === 'twitter' }"
                     @click="shareToSocialMedia('twitter')"
                   >
@@ -249,7 +255,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-facebook)] hover:bg-[var(--facebook-hover)]"
+                    class="fi-button"
                     :aria-label="t('socialShare.shareOnFacebook', 'Share on Facebook')"
                     :title="t('socialShare.shareOnFacebookTitle', 'Share your budget on Facebook')"
                     @click="shareToSocialMedia('facebook')"
@@ -272,7 +278,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-[var(--color-linkedin)] hover:bg-[var(--linkedin-hover)]"
+                    class="fi-button"
                     :aria-label="t('socialShare.shareOnLinkedIn', 'Share on LinkedIn')"
                     :title="t('socialShare.shareOnLinkedInTitle', 'Share your budget on LinkedIn')"
                     @click="shareToSocialMedia('linkedin')"
@@ -295,7 +301,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center gap-3 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 hover:from-purple-600 hover:via-pink-600 hover:to-orange-600"
+                    class="fi-button"
                     :aria-label="t('socialShare.shareOnInstagram', 'Share on Instagram')"
                     :title="t('socialShare.shareOnInstagramTitle', 'Share your budget on Instagram')"
                     @click="shareToSocialMedia('instagram')"
@@ -319,9 +325,9 @@
                 </div>
                 
                 <!-- Download & Copy Buttons -->
-                <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-emerald-600 hover:bg-emerald-700"
+                    class="fi-button"
                     :aria-label="t('socialShare.downloadBudgetImage', 'Download budget image')"
                     @click="downloadImage"
                   >
@@ -341,7 +347,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-blue-600 hover:bg-blue-700"
+                    class="fi-button fi-button--outline"
                     :aria-label="t('socialShare.copyLinkToShare', 'Copy link to share')"
                     @click="copyLink"
                   >
@@ -367,7 +373,7 @@
                   </button>
                   
                   <button 
-                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all hover:scale-105 bg-purple-600 hover:bg-purple-700"
+                    class="fi-button fi-button--outline"
                     :aria-label="t('socialShare.copyImageToClipboard', 'Copy image to clipboard')"
                     @click="copyImage"
                   >
@@ -919,7 +925,7 @@ const errorMessage = ref('');
   justify-content: center;
   align-items: center;
   z-index: 100;
-  backdrop-filter: blur(2px);
+  backdrop-filter: none;
 }
 
 .loading-spinner {
@@ -1020,8 +1026,8 @@ const errorMessage = ref('');
   display: flex;
   align-items: center;
   padding: 16px;
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  color: white;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
 }
 
 .link-preview-icon {
@@ -1053,10 +1059,12 @@ const errorMessage = ref('');
 .metric {
   flex: 1;
   min-width: 100px;
-  background-color: #f9fafb;
+  background-color: var(--fi-surface);
   padding: 12px;
-  border-radius: 8px;
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
   text-align: center;
+  box-shadow: none;
 }
 
 .metric-label {
@@ -1148,8 +1156,8 @@ const errorMessage = ref('');
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
+  background-color: rgba(16, 35, 49, 0.55);
+  backdrop-filter: none;
   z-index: var(--z-modal-backdrop);
 }
 
@@ -1160,10 +1168,6 @@ const errorMessage = ref('');
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: var(--z-modal-content);
-  background-color: white;
-  border-radius: 1rem;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   overflow: auto;
   display: flex;
   flex-direction: column;

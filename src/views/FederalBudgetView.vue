@@ -1,7 +1,7 @@
 <template>
   <!-- Federal Budget Breakdown Section -->
-  <section class="federal-budget-section">
-    <h2 class="section-title">
+  <section class="federal-budget-section fi-panel">
+    <h2 class="section-title fi-editorial">
       {{ translate('federalBudget.title', 'Federal Budget Allocation') }}
     </h2>
     <p
@@ -26,8 +26,8 @@
     
 
     <!-- Charts Section -->
-    <section class="charts-section">
-      <h2 class="section-title">
+    <section class="charts-section fi-chart">
+      <h2 class="section-title fi-editorial">
         {{ translate('federalBudget.chartsTitle', 'Budget Visualizations') }}
       </h2>
       <div
@@ -62,9 +62,9 @@
   </section>
 
   <!-- Combined Total Federal Tax Allocated Section -->
-  <section class="allocation-table-section total-federal-tax-allocated">
+  <section class="allocation-table-section total-federal-tax-allocated fi-panel">
     <div class="allocation-insulated">
-      <h2 class="section-title">
+      <h2 class="section-title fi-editorial">
         {{ translate('federalBudget.total.title', 'Total Federal Tax Allocated') }}
       </h2>
       <div class="allocation-total">
@@ -73,7 +73,7 @@
       </div>
       <!-- Normal-sized sort button -->
       <button
-        class="sort-button"
+        class="sort-button fi-button fi-button--outline"
         :aria-label="translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder })"
         :title="translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder })"
         :disabled="netFederalTaxPerPeriod <= 0"
@@ -81,25 +81,35 @@
       >
         {{ translate('federalBudget.sortButton', 'Sort by Amount ({order})', { 'order': nextSortOrder }) }}
       </button>
-      <table class="allocation-table">
-        <thead>
-          <tr>
-            <th>{{ translate('federalBudget.table.category', 'Category') }}</th>
-            <th>{{ translate('federalBudget.table.amount', 'Amount') }}</th>
-            <th>{{ translate('federalBudget.table.percentage', 'Percentage') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="category in tableSortedCategories"
-            :key="category.id"
-          >
-            <td>{{ category.name }}</td>
-            <td>{{ formatCurrency(category.allocatedAmount) }}</td>
-            <td>{{ category.percentage.toFixed(2) }}%</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="fi-table-wrap">
+        <table class="allocation-table fi-table">
+          <thead>
+            <tr>
+              <th>{{ translate('federalBudget.table.category', 'Category') }}</th>
+              <th class="fi-num">
+                {{ translate('federalBudget.table.amount', 'Amount') }}
+              </th>
+              <th class="fi-num">
+                {{ translate('federalBudget.table.percentage', 'Percentage') }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="category in tableSortedCategories"
+              :key="category.id"
+            >
+              <td>{{ category.name }}</td>
+              <td class="fi-num">
+                {{ formatCurrency(category.allocatedAmount) }}
+              </td>
+              <td class="fi-num">
+                {{ category.percentage.toFixed(2) }}%
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </template>
@@ -146,14 +156,14 @@ const tableSortedCategories = computed(() => {
 
 <style scoped>
 .federal-budget-section {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
   margin-bottom: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .section-title {
@@ -163,11 +173,9 @@ const tableSortedCategories = computed(() => {
   margin-bottom: 1.5rem;
   position: relative;
   padding-left: 1rem;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: none;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
 }
 
 .section-title::before {
@@ -178,8 +186,8 @@ const tableSortedCategories = computed(() => {
   transform: translateY(-50%);
   width: 4px;
   height: 70%;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  border-radius: 2px;
+  background: var(--fi-bronze);
+  border-radius: 0;
 }
 
 .allocation-description, .budget-explanation {
@@ -188,17 +196,17 @@ const tableSortedCategories = computed(() => {
   color: #4a5568;
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 12px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
 }
 
 .charts-section {
   margin-top: 2rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--fi-surface);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
 }
 
 .charts-wrapper {
@@ -213,27 +221,27 @@ const tableSortedCategories = computed(() => {
   padding: 2rem;
   color: #718096;
   font-style: italic;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 12px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
 }
 
 .allocation-table-section {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
   margin-top: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .allocation-insulated {
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
+  border: 1px solid var(--fi-stone);
 }
 
 .allocation-total {
@@ -242,29 +250,15 @@ const tableSortedCategories = computed(() => {
   align-items: center;
   padding: 1rem;
   margin: 1rem 0;
-  background: rgba(52, 152, 219, 0.1);
-  border-radius: 12px;
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
   font-size: clamp(1rem, 0.8vw + 0.95rem, 1.2rem);
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-midnight);
 }
 
 .sort-button {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
-}
-
-.sort-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
 }
 
 .allocation-table {
@@ -278,18 +272,24 @@ const tableSortedCategories = computed(() => {
 .allocation-table td {
   padding: 0.85rem 1rem;
   text-align: left;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  border-bottom: 1px solid var(--fi-stone);
+}
+
+.allocation-table th.fi-num,
+.allocation-table td.fi-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .allocation-table th {
-  background: rgba(52, 152, 219, 0.1);
+  background: var(--fi-ivory);
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-muted-text);
 }
 
 .allocation-table tr:hover {
-  background: rgba(52, 152, 219, 0.05);
-  }
+  background: var(--fi-stone);
+}
   
 .allocation-table tr:last-child td {
   border-bottom: none;
@@ -308,13 +308,12 @@ const tableSortedCategories = computed(() => {
 
 /* Mobile refinements */
 @media (max-width: 768px) {
-  .federal-budget-section, .allocation-table-section { padding: 1.25rem; border-radius: 14px; }
-  .allocation-insulated { padding: 1rem; }
+  .federal-budget-section, .allocation-table-section { padding: 0.75rem; border-radius: var(--fi-radius); }
+  .allocation-insulated { padding: 0.75rem; }
 }
 
 @media (max-width: 480px) {
   .charts-wrapper { grid-template-columns: 1fr; gap: 1rem; }
-  .sort-button { padding: 0.6rem 1rem; border-radius: 6px; }
-  .allocation-table th, .allocation-table td { padding: 0.75rem; }
+  .allocation-table th, .allocation-table td { padding: 0.6rem 0.5rem; }
 }
 </style>

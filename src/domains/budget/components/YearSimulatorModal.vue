@@ -292,8 +292,8 @@ function round4(n) { return Math.round((Number(n) + Number.EPSILON) * 10000) / 1
 .actions .spacer { flex: 1; }
 .name-input { min-width: 220px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
 
-.btn { padding: 8px 16px; border: 1px solid #3b82f6; border-radius: 8px; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); color: #374151; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(107,114,128,0.15); }
-.btn.primary { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; }
+.btn { padding: 8px 16px; min-height: 44px; border: 1px solid var(--fi-midnight, #102331); border-radius: 4px; background: var(--fi-ivory, #F5F2EB); color: var(--fi-midnight, #102331); font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: none; box-shadow: none; }
+.btn.primary { background: var(--fi-midnight, #102331); color: var(--fi-ivory, #F5F2EB); border-color: var(--fi-midnight, #102331); }
 
 @media (max-width: 900px) {
   .controls { grid-template-columns: 1fr; }

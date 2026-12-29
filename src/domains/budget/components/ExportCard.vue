@@ -1,7 +1,7 @@
 <template>
   <div style="padding: 0; background-color: white; color: #1a1a1a; width: 100%; max-width: 800px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif;">
     <!-- Header Section with Gradient Background -->
-    <div style="background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); color: white; padding: 30px 40px; margin-bottom: 30px; border-radius: 0 0 8px 8px;">
+    <div style="background: #102331; color: #F5F2EB; padding: 30px 40px; margin-bottom: 30px; border-radius: 0;">
       <div style="font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px;">
         {{ i18nText('simulator.exportCard.header.title', 'Federal Budget Summary') }}
       </div>
@@ -87,11 +87,20 @@
     </div>
 
     <!-- Sentiment Analysis Section (new page) -->
-    <div class="page-break-before" />
-    <h2 style="font-size: 20px; font-weight: 600; color: #1a365d; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;">
+    <div
+      v-if="FEATURES.SENTIMENT"
+      class="page-break-before"
+    />
+    <h2
+      v-if="FEATURES.SENTIMENT"
+      style="font-size: 20px; font-weight: 600; color: #1a365d; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;"
+    >
       {{ i18nText('simulator.exportCard.sentiment.title', 'Public Sentiment Analysis') }}
     </h2>
-    <div style="padding: 0 40px; margin-bottom: 30px;">
+    <div
+      v-if="FEATURES.SENTIMENT"
+      style="padding: 0 40px; margin-bottom: 30px;"
+    >
       <!-- Provinces & Territories -->
       <div style="margin-bottom: 30px;">
         <h3 style="font-size: 16px; font-weight: 600; color: #2d3748; margin-bottom: 16px;">

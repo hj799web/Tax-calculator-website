@@ -1,5 +1,5 @@
 <template>
-  <div class="budget2024-pie-chart">
+  <div class="budget2024-pie-chart fi-chart">
     <div
       v-if="canCalculate"
       class="chart-wrapper"
@@ -28,7 +28,7 @@
       v-else
       class="no-data"
     >
-      <p>No budget data available to display.</p>
+      <p>{{ t('federalBudget.noChartData') }}</p>
     </div>
   </div>
 </template>
@@ -39,7 +39,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
 import { Pie } from 'vue-chartjs'
 import { storeToRefs } from 'pinia'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
-import { generateColors } from '@/domains/calculator/utils/chartUtils.js'
+import { generateColors, formatCurrency, formatPercent } from '@/domains/calculator/utils/chartUtils.js'
 import { htmlLegendPlugin } from '@/domains/calculator/utils/htmlLegendPlugin.js'
 import { federalBudget2024Data } from '@/domains/calculator/constants/taxData.js'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
@@ -120,12 +120,8 @@ const chartOptions = computed(() => ({
           const val = ctx.parsed
           const ds = ctx.dataset.data
           const total = ds.reduce((a, b) => a + b, 0)
-          const perc = total ? ((val / total) * 100).toFixed(2) : '0.00'
-          const formattedVal = val.toLocaleString('en-CA', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })
-          return `${ctx.label}: $${formattedVal} (${perc}%)`
+          const perc = total ? ((val / total) * 100) : 0
+          return `${ctx.label}: ${formatCurrency(val)} (${formatPercent(perc)})`
         },
       },
     },
@@ -141,14 +137,14 @@ const chartOptions = computed(() => ({
   width: 100%;
   max-width: 412px;
   margin: 0 auto;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: none;
   position: relative;
   z-index: 1;
 }
 
 .budget2024-pie-chart:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .chart-wrapper {
@@ -158,16 +154,17 @@ const chartOptions = computed(() => ({
   width: 100%;
   margin: 0 auto;
   padding: 10px;
-  background: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--fi-surface-strong);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   position: relative;
 }
 
 .chart-wrapper:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .pie-chart-container {
@@ -197,16 +194,17 @@ const chartOptions = computed(() => ({
   text-align: left;
   margin: 5px auto;
   padding: 10px;
-  background: #f8f9fa;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  background: var(--fi-ivory);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  box-shadow: none;
+  transition: none;
   overflow-y: auto;
   max-height: 200px;
 }
 
 .legend-container:hover {
-  transform: scale(1.01);
+  transform: none;
 }
 
 .no-data {
@@ -236,6 +234,6 @@ const chartOptions = computed(() => ({
   }
   
   .pie-chart-container { height: clamp(200px, 70vw, 300px); }
-  .legend-container { font-size: clamp(9px, 0.5vw + 8px, 11px); }
+  .legend-container { font-size: 13px; }
 }
 </style> 
