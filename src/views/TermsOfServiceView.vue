@@ -1,7 +1,7 @@
 <template>
   <div class="terms-of-service">
     <div class="container mx-auto px-4 py-8 max-w-4xl">
-      <h1 class="text-3xl mb-8">
+      <h1 class="terms-title">
         {{ t('terms.title') }}
       </h1>
       
@@ -110,9 +110,22 @@ export default {
   color: var(--fi-midnight);
 }
 
+.terms-title {
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-bottom: 2rem;
+}
+
 .prose h2 {
-  color: #1a202c;
-  font-weight: 600;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 1rem;
 }

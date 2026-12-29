@@ -1611,7 +1611,7 @@ const handleLocaleChange = (event) => {
   margin-bottom: 0.5rem;
 }
 .card-title {
-  font-size: clamp(1rem, 1.25vw + 0.85rem, 1.35rem);
+  font-size: var(--fi-text-xl);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1844,10 +1844,10 @@ textarea:not(.fi-textarea):focus {
     margin-bottom: 1.2rem;
   }
   .main-title {
-    font-size: 1.3rem;
+    font-size: var(--fi-text-2xl);
   }
   .card-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-lg);
   }
   .sub-navigation {
     flex-direction: column;
@@ -1922,10 +1922,10 @@ textarea:not(.fi-textarea):focus {
     margin-bottom: 0.7rem;
   }
   .main-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-xl);
   }
   .card-title {
-    font-size: 1rem;
+    font-size: var(--fi-text-lg);
   }
 }
 
@@ -1982,7 +1982,7 @@ textarea:not(.fi-textarea):focus {
   box-shadow: none;
   color: #222;
   font-family: var(--fi-font-editorial);
-  font-size: clamp(1.2rem, 2.2vw + 0.8rem, 1.75rem);
+  font-size: var(--fi-text-3xl);
   font-weight: 400;
   text-align: center;
   margin-bottom: 1rem;
@@ -2227,7 +2227,7 @@ textarea:not(.fi-textarea):focus {
   }
   
   .main-title {
-    font-size: 1.8rem;
+    font-size: var(--fi-text-3xl);
     margin-bottom: 1.5rem;
   }
   
@@ -2262,7 +2262,7 @@ textarea:not(.fi-textarea):focus {
   }
   
   .main-title {
-    font-size: 1.5rem;
+    font-size: var(--fi-text-2xl);
     padding: 0 1rem;
     margin-bottom: 1.25rem;
   }

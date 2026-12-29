@@ -465,7 +465,7 @@
         </p>
         <router-link
           to="/"
-          class="back-link fi-link"
+          class="back-link fi-button"
         >
           {{ t('how.footer.back') }}
         </router-link>
@@ -525,9 +525,10 @@ export default {
 .main-title {
   color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
-  font-size: clamp(1.4rem, 2.2vw + 1rem, 2rem);
+  font-size: var(--fi-text-3xl);
   font-weight: 400;
   letter-spacing: -0.015em;
+  line-height: 1.25;
   margin-bottom: 10px;
   text-align: center;
   text-shadow: none;
@@ -542,8 +543,10 @@ export default {
 h2 {
   color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
-  font-size: clamp(1.1rem, 1.6vw + 0.9rem, 1.5rem);
+  font-size: var(--fi-text-2xl);
   font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   margin-top: 30px;
   margin-bottom: 15px;
   border-bottom: 1px solid var(--fi-stone);
@@ -553,7 +556,7 @@ h2 {
 h3 {
   color: var(--fi-midnight);
   font-family: var(--fi-font-ui);
-  font-size: clamp(1rem, 1.2vw + 0.85rem, 1.25rem);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
   line-height: 1.4;
   margin-top: 25px;
@@ -637,20 +640,8 @@ ul, ol {
 }
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
   margin-top: 20px;
-  padding: 10px 20px;
-  background: var(--fi-midnight);
-  color: var(--fi-ivory);
-  text-decoration: none;
-  border-radius: var(--fi-radius);
-  font-weight: 600;
-  box-shadow: none;
-}
-
-.back-link:hover,
-.back-link:focus-visible {
-  background: var(--fi-hover-midnight);
 }
 
 #faq h3 {
@@ -681,6 +672,8 @@ ul, ol {
   .how-it-works-container { padding: 16px; }
   .section { padding: 16px; margin-bottom: 24px; }
   .toc { padding: 14px; }
+  .main-title { font-size: var(--fi-text-2xl); }
+  h2 { font-size: var(--fi-text-xl); }
 }
 
 @media (max-width: 480px) {

@@ -2,6 +2,11 @@
  * Inter is the interface and body family. Libre Baskerville is reserved for
  * institutional headlines and editorial section headings.
  * Material Icons stays in place until icons are replaced with approved SVGs.
+ *
+ * Scale:
+ * - Page titles: Libre Baskerville 400 / --fi-text-3xl
+ * - Section headings: Libre Baskerville 400 / --fi-text-2xl
+ * - Dashboard and card titles: Inter 600 / --fi-text-xl or --fi-text-lg
  */
 
 html,
@@ -31,34 +36,63 @@ dialog,
 
 h1,
 .main-title,
-.title,
-.section-title,
-.fi-editorial {
+.title {
   font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
   font-weight: var(--fi-weight-regular);
   letter-spacing: var(--fi-tracking-tight);
   line-height: var(--fi-leading-tight);
 }
 
 h2,
+.section-title,
+.year-selector-title,
+.result-title,
+.faq-heading,
+.fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: var(--fi-weight-regular);
+  letter-spacing: var(--fi-tracking-tight);
+  line-height: var(--fi-leading-tight);
+}
+
 h3,
+h4,
 .card-title,
-.result-title {
+.feature-title,
+.faq-question {
   font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: var(--fi-weight-semibold);
   letter-spacing: var(--fi-tracking-normal);
   line-height: var(--fi-leading-snug);
 }
 
+.card-title {
+  font-size: var(--fi-text-xl);
+}
+
+h3.section-title,
+h3.year-selector-title,
 h2.section-title,
 h2.fi-editorial,
 h3.fi-editorial,
 .result-title.fi-editorial,
 .fi-editorial {
   font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
   font-weight: var(--fi-weight-regular);
   letter-spacing: var(--fi-tracking-tight);
   line-height: var(--fi-leading-tight);
+}
+
+h1,
+.main-title,
+.title,
+.title.fi-editorial,
+h1.fi-editorial {
+  font-size: var(--fi-text-3xl);
 }
 
 .material-icons,
@@ -96,4 +130,25 @@ input.amount-input,
 .metric-value {
   font-variant-numeric: var(--fi-nums);
   font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+@media (max-width: 768px) {
+  h1,
+  .main-title,
+  .title,
+  .title.fi-editorial,
+  h1.fi-editorial {
+    font-size: var(--fi-text-2xl);
+  }
+
+  h2,
+  .section-title,
+  .year-selector-title,
+  .result-title,
+  .faq-heading,
+  .fi-editorial,
+  h3.section-title,
+  h3.year-selector-title {
+    font-size: var(--fi-text-xl);
+  }
 }

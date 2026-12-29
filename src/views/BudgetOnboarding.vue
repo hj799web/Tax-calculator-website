@@ -638,7 +638,11 @@ onBeforeUnmount(() => {
 }
 
 .headline-group h1 {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   margin: 0 0 0.5rem;
 }
 

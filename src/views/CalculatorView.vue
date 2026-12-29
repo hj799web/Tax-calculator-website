@@ -65,13 +65,14 @@ const { t } = useI18n()
 }
 
 .title {
-  font-size: clamp(1.6rem, 2.5vw + 1rem, 2.5rem);
+  font-size: var(--fi-text-3xl);
   font-weight: 400;
-  color: #2c3e50;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--fi-midnight);
   margin-bottom: 1rem;
   text-align: center;
   background: none;
-  color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
 }
 
@@ -84,9 +85,12 @@ const { t } = useI18n()
 }
 
 .section-title {
-  font-size: clamp(1.1rem, 1.2vw + 0.9rem, 1.5rem);
-  font-weight: 600;
-  color: #2d3748;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--fi-midnight);
   margin: 2rem 0 1rem;
   position: relative;
   padding-left: 1rem;
@@ -124,6 +128,8 @@ const { t } = useI18n()
 @media (max-width: 768px) {
   .calculator-container { padding: 1.25rem; }
   .input-group { grid-template-columns: 1fr; gap: 1rem; }
+  .title { font-size: var(--fi-text-2xl); }
+  .section-title { font-size: var(--fi-text-xl); }
 }
 
 @media (max-width: 480px) {

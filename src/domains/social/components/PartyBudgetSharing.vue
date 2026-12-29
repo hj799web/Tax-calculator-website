@@ -240,9 +240,9 @@ function copyToClipboard(text) {
 }
 
 .apply-button.active {
-  background-color: #10b981;
-  color: white;
-  border-color: #059669;
+  background-color: var(--fi-midnight);
+  color: var(--fi-ivory);
+  border-color: var(--fi-midnight);
 }
 
 .share-button {

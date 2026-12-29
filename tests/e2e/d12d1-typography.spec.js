@@ -209,4 +209,123 @@ test.describe('D1.2D.1 institutional typography', () => {
     expect(how.heading.family).toMatch(/Libre Baskerville/i);
     expect(remote).toEqual([]);
   });
+
+  test('keeps primary actions midnight and standardizes heading roles', async ({ page }) => {
+    test.setTimeout(60000);
+    const isGreen = (color) => {
+      const match = String(color).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (!match) return false;
+      const red = Number(match[1]);
+      const green = Number(match[2]);
+      const blue = Number(match[3]);
+      return green > 120 && green > red + 30 && green > blue + 20;
+    };
+
+    const collectGreenControls = async () => page.evaluate(() => {
+      const isGreenColor = (color) => {
+        const match = String(color).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!match) return false;
+        const red = Number(match[1]);
+        const green = Number(match[2]);
+        const blue = Number(match[3]);
+        return green > 120 && green > red + 30 && green > blue + 20;
+      };
+      return [...document.querySelectorAll('button, a.fi-button, a.back-link, a.cta-button, [role="button"], .year-button, .salary-option')]
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          return isGreenColor(style.backgroundColor) || isGreenColor(style.borderTopColor);
+        })
+        .map((el) => ({
+          text: (el.textContent || '').trim().slice(0, 80),
+          background: getComputedStyle(el).backgroundColor,
+        }));
+    });
+
+    const headingSample = async (selector) => page.locator(selector).first().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        family: style.fontFamily,
+        weight: style.fontWeight,
+        size: style.fontSize,
+      };
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCalculator(page, 'en');
+    expect(await collectGreenControls()).toEqual([]);
+
+    const yearTitle = await headingSample('.year-selector-title');
+    const salaryTitle = await headingSample('.salary-selector-section .section-title');
+    const additionalTitle = await headingSample('.calculator-container .section-title');
+    const calculatorTitle = await headingSample('.calculator-container .title');
+    const resultTitle = await headingSample('.result-title');
+    expect(yearTitle.family).toMatch(/Libre Baskerville/i);
+    expect(salaryTitle.family).toMatch(/Libre Baskerville/i);
+    expect(additionalTitle.family).toMatch(/Libre Baskerville/i);
+    expect(calculatorTitle.family).toMatch(/Libre Baskerville/i);
+    expect(resultTitle.family).toMatch(/Libre Baskerville/i);
+    expect(yearTitle.weight).toBe('400');
+    expect(salaryTitle.weight).toBe('400');
+    expect(yearTitle.size).toBe(salaryTitle.size);
+    expect(yearTitle.size).toBe(additionalTitle.size);
+
+    await page.goto('/#/terms-of-service', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.terms-of-service h1')).toBeVisible();
+    const termsTitle = await headingSample('.terms-of-service h1');
+    const termsSection = await headingSample('.terms-of-service h2');
+    expect(termsTitle.family).toMatch(/Libre Baskerville/i);
+    expect(termsSection.family).toMatch(/Libre Baskerville/i);
+    expect(termsSection.weight).toBe('400');
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.welcome-page h1')).toBeVisible();
+    const welcomeTitle = await headingSample('.welcome-page h1');
+    const welcomeSection = await headingSample('.welcome-page h2');
+    const welcomeCard = await headingSample('.welcome-page .feature-title');
+    expect(welcomeTitle.family).toMatch(/Libre Baskerville/i);
+    expect(welcomeSection.family).toMatch(/Libre Baskerville/i);
+    expect(welcomeCard.family).toMatch(/Inter/i);
+    expect(welcomeSection.weight).toBe('400');
+    expect(welcomeSection.size).toBe(termsSection.size);
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.goto('/how-it-works.html', { waitUntil: 'domcontentloaded' });
+    const staticBack = page.locator('.back-link').first();
+    await expect(staticBack).toBeVisible();
+    const backBackground = await staticBack.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(isGreen(backBackground)).toBeFalsy();
+    expect(backBackground).toBe('rgb(16, 35, 49)');
+    const staticTitle = await headingSample('h1');
+    const staticSection = await headingSample('h2');
+    expect(staticTitle.family).toMatch(/Libre Baskerville/i);
+    expect(staticSection.family).toMatch(/Libre Baskerville/i);
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.goto('/#/how-it-works', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.how-it-works-container h1')).toBeVisible();
+    const howTitle = await headingSample('.how-it-works-container h1');
+    const howSection = await headingSample('.how-it-works-container h2');
+    expect(howTitle.family).toMatch(/Libre Baskerville/i);
+    expect(howSection.family).toMatch(/Libre Baskerville/i);
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
+    await skipTourIfPresent(page);
+    await expect(page.locator('.finance-minister-simulator .main-title')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Results', exact: true })).toBeVisible({ timeout: 20000 });
+    await page.getByRole('tab', { name: 'Results', exact: true }).click();
+    await expect(page.locator('.results-card .card-title')).toBeVisible({ timeout: 20000 });
+    const simulatorTitle = await headingSample('.finance-minister-simulator .main-title');
+    const simulatorSection = await headingSample('.results-card .card-title');
+    expect(simulatorTitle.family).toMatch(/Libre Baskerville/i);
+    expect(simulatorSection.family).toMatch(/Libre Baskerville/i);
+    expect(simulatorSection.weight).toBe('400');
+    await page.getByRole('tab', { name: 'Goals', exact: true }).click();
+    await expect(page.locator('.goal-tracker h3')).toBeVisible({ timeout: 20000 });
+    const goalsHeading = await headingSample('.goal-tracker h3');
+    expect(goalsHeading.family).toMatch(/Inter/i);
+    expect(goalsHeading.weight).toBe('600');
+    expect(await collectGreenControls()).toEqual([]);
+  });
 });
