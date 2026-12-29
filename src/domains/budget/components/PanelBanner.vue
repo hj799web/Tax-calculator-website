@@ -154,7 +154,7 @@ function onKeydown(e) {
   max-width: 100%;
 }
 .group-block { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 4px; }
-.group-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--fi-muted-text); }
+.group-label { font-size: 10px; letter-spacing: .02em; text-transform: none; color: var(--fi-muted-text); }
 
 .tab { position: relative; display: inline-flex; align-items: center; gap: 6px; }
 .tab .material-icons { font-size: 18px; opacity: .8; }

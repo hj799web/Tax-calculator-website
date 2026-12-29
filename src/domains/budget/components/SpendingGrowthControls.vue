@@ -150,7 +150,7 @@ details.spend-growth {
   box-shadow: none;
 }
 details.spend-growth > summary {
-  font-weight: 700;
+  font-weight: 600;
   color: #111827;
   cursor: pointer;
   list-style: none;

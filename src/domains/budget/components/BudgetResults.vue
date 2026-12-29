@@ -980,7 +980,7 @@ const throttledDownloadChart = throttle(downloadChart, 2000);
 
 .result-value {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #2d3748;
   text-align: right;
 }

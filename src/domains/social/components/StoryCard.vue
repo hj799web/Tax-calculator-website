@@ -251,7 +251,7 @@ export default {
   aspect-ratio: var(--story-aspect-width) / var(--story-aspect-height);
   background: linear-gradient(135deg, #4a6cf7 0%, #f450c2 100%);
   color: white;
-  font-family: 'Inter', 'Helvetica', sans-serif;
+  font-family: var(--fi-font-ui, Inter, system-ui, sans-serif);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -285,10 +285,10 @@ export default {
 
 .story-title {
   font-size: calc(var(--story-font-base) * 2);
-  font-weight: 800;
+  font-weight: 600;
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  text-transform: none;
+  letter-spacing: 0.02em;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -322,14 +322,14 @@ export default {
 
 .status-label {
   font-size: 36px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   margin-bottom: 10px;
 }
 
 .status-value {
   font-size: calc(var(--story-font-base) * 3.5);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -1px;
 }
 
@@ -354,21 +354,21 @@ export default {
 .metric-label {
   font-size: 24px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   margin-bottom: 10px;
   opacity: 0.9;
 }
 
 .metric-value {
   font-size: calc(var(--story-font-base) * 1.5);
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   margin-bottom: 5px;
 }
 
 .metric-amount {
   font-size: 36px;
-  font-weight: 800;
+  font-weight: 600;
   color: #FFD700;
 }
 
@@ -396,7 +396,7 @@ export default {
 
 .badge-name {
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -416,7 +416,7 @@ export default {
 
 .link-url {
   font-size: calc(var(--story-font-base) * 1.5);
-  font-weight: 700;
+  font-weight: 600;
   background: rgba(255, 255, 255, 0.2);
   padding: calc(var(--story-padding-standard) * 0.5) calc(var(--story-padding-standard));
   border-radius: 30px;
@@ -443,8 +443,8 @@ export default {
 .swipe-text {
   font-size: 24px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  text-transform: none;
+  letter-spacing: 0.04em;
 }
 
 @keyframes bounce {

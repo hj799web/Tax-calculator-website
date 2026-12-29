@@ -552,7 +552,10 @@ h2 {
 
 h3 {
   color: var(--fi-midnight);
+  font-family: var(--fi-font-ui);
   font-size: clamp(1rem, 1.2vw + 0.85rem, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
   margin-top: 25px;
 }
 

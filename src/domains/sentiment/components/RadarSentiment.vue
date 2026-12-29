@@ -1423,7 +1423,7 @@ input:checked + .toggle-slider:before {
   align-items: center;
   margin: 0 0.25em;
   font-size: 0.85em;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: middle;
 }
 .delta-up {

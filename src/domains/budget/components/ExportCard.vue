@@ -53,7 +53,7 @@
           <div style="font-size: 14px; color: #64748b; margin-bottom: 8px;">
             {{ i18nText('simulator.exportCard.financialSummary.cards.totalRevenue', 'Total Revenue') }}
           </div>
-          <div style="font-size: 24px; font-weight: 700; color: #1a365d;">
+          <div style="font-size: 24px; font-weight: 600; color: #1a365d;">
             {{ formatCurrency(totalRevenue) }}
           </div>
         </div>
@@ -63,7 +63,7 @@
           <div style="font-size: 14px; color: #64748b; margin-bottom: 8px;">
             {{ i18nText('simulator.exportCard.financialSummary.cards.totalSpending', 'Total Spending') }}
           </div>
-          <div style="font-size: 24px; font-weight: 700; color: #1a365d;">
+          <div style="font-size: 24px; font-weight: 600; color: #1a365d;">
             {{ formatCurrency(totalSpending) }}
           </div>
         </div>
@@ -76,7 +76,7 @@
           <div
             :style="{
               fontSize: '24px',
-              fontWeight: '700',
+              fontWeight: '600',
               color: surplus >= 0 ? '#059669' : '#dc2626'
             }"
           >

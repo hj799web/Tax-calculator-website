@@ -882,7 +882,7 @@ function hideTooltip() {
   background-color: #f8f9fa;
   border-bottom: 1px solid #e9ecef;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #2d3748;
   transition: color 0.3s ease;
   position: relative;
@@ -1441,7 +1441,7 @@ function hideTooltip() {
 
 .group-total {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #2d3748;
   /* Improve crispness */
   -webkit-font-smoothing: antialiased;

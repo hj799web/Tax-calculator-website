@@ -827,14 +827,14 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .total-tax {
   border-top: 1px solid #bdc3c7;
   padding-top: 10px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .net-income {
   border-top: 2px solid #27ae60;
   padding-top: 10px;
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 600;
   color: #27ae60;
 }
 

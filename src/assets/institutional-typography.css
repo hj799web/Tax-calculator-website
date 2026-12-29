@@ -75,6 +75,11 @@ h3.fi-editorial,
   line-height: 1;
 }
 
+strong,
+b {
+  font-weight: var(--fi-weight-semibold);
+}
+
 .fi-number,
 .fi-amount,
 .fi-metric__value,
