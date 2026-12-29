@@ -539,7 +539,7 @@ export default {
 
 /* Base styles */
 #app {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--fi-font-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--fg);
@@ -549,11 +549,8 @@ export default {
   z-index: 1;
 }
 
-/* Import fonts */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-
 body {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--fi-font-ui);
   background: var(--fi-ivory);
   margin: 0;
   padding: 0;
@@ -632,10 +629,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .main-title {
-  font-size: 34px;
+  font-family: var(--fi-font-editorial);
+  font-size: clamp(1.5rem, 1.6vw + 1.1rem, 2rem);
   color: var(--fg);
   margin-bottom: 8px;
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-align: center;
 }
 
@@ -685,14 +685,17 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .section-title {
-  color: #34495e;
-  font-size: 24px;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
+  font-size: clamp(1.2rem, 1.2vw + 0.9rem, 1.5rem);
   margin-top: 40px;
   margin-bottom: 20px;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  text-shadow: none;
+  transition: none;
 }
 
 .section-title:hover {
@@ -1593,7 +1596,7 @@ button::before, .button::before {
 /* 1. Add new highlight classes */
 .main-title--highlight {
   color: var(--fi-midnight);
-  font-weight: 700;
+  font-weight: 400;
   text-shadow: none;
 }
 .subtitle--highlight {
@@ -1602,7 +1605,7 @@ button::before, .button::before {
 }
 .section-title--highlight {
   color: var(--fi-midnight);
-  font-weight: 700;
+  font-weight: 400;
   text-shadow: none;
 }
 .section-description--highlight {

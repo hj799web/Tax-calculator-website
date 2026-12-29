@@ -355,6 +355,14 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
   text-shadow: none;
 }
 
+h1 {
+  font-family: var(--fi-font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 2.25rem);
+}
+
 
 .subtitle {
   font-size: 1.2rem;

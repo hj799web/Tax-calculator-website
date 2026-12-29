@@ -26,6 +26,7 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import { Pie } from 'vue-chartjs'
 import { storeToRefs } from 'pinia'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
@@ -37,6 +38,7 @@ import { useI18n } from '@/i18n'
 
 // Register Chart.js components
 ChartJS.register(ArcElement, Tooltip, Legend)
+applyFiChartTypography(ChartJS)
 
 // Create a ref for the legend container
 const legendRef = ref(null)
@@ -101,7 +103,9 @@ const chartOptions = computed(() => ({
       display: true,
       text: t('federalBudget.chartTitles.y2025', '2025–2026 Budget'),
       font: {
-        size: 14
+        size: 14,
+        family: 'Inter, system-ui, sans-serif',
+        weight: '600'
       }
     },
     tooltip: {

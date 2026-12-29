@@ -357,12 +357,13 @@ watch(dontShowAgain, (value) => {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .notification-title {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--fi-font-editorial);
+  font-size: 1.25rem;
+  font-weight: 400;
   color: var(--fi-midnight);
   letter-spacing: -0.03em;
   margin: 0;

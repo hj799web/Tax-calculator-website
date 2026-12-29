@@ -1,0 +1,94 @@
+/* D1.2D.1 — live institutional typography.
+ * Inter is the interface and body family. Libre Baskerville is reserved for
+ * institutional headlines and editorial section headings.
+ * Material Icons stays in place until icons are replaced with approved SVGs.
+ */
+
+html,
+body,
+#app {
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-md);
+  font-weight: var(--fi-weight-regular);
+  line-height: var(--fi-leading-body);
+  font-optical-sizing: auto;
+  letter-spacing: var(--fi-tracking-normal);
+}
+
+button,
+input,
+select,
+textarea,
+table,
+dialog,
+[role="dialog"],
+[role="tooltip"],
+.tooltip,
+.fi-dialog,
+.fi-tooltip {
+  font-family: var(--fi-font-ui);
+}
+
+h1,
+.main-title,
+.title,
+.section-title,
+.fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-weight: var(--fi-weight-regular);
+  letter-spacing: var(--fi-tracking-tight);
+  line-height: var(--fi-leading-tight);
+}
+
+h2,
+h3,
+.card-title,
+.result-title {
+  font-family: var(--fi-font-ui);
+  font-weight: var(--fi-weight-semibold);
+  letter-spacing: var(--fi-tracking-normal);
+  line-height: var(--fi-leading-snug);
+}
+
+h2.section-title,
+h2.fi-editorial,
+h3.fi-editorial,
+.result-title.fi-editorial,
+.fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-weight: var(--fi-weight-regular);
+  letter-spacing: var(--fi-tracking-tight);
+  line-height: var(--fi-leading-tight);
+}
+
+.material-icons,
+.material-icons-outlined,
+.material-icons-round,
+.material-icons-sharp,
+.material-icons-two-tone {
+  font-family: var(--fi-font-icon);
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant: normal;
+  line-height: 1;
+}
+
+.fi-number,
+.fi-amount,
+.fi-metric__value,
+.fi-table,
+.fi-table td,
+.fi-table th,
+.result-item,
+.result-item dd,
+[data-result],
+input.fi-input-numeric,
+input.percentage-input,
+input.amount-input,
+.kpi,
+.metric-value {
+  font-variant-numeric: var(--fi-nums);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
