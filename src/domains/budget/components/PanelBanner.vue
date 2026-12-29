@@ -150,6 +150,8 @@ function onKeydown(e) {
   border: 1px solid var(--fi-stone); border-radius: var(--fi-radius);
   padding: 10px;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
 }
 .group-block { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-right: 4px; }
 .group-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--fi-muted-text); }

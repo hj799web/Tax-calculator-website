@@ -25,6 +25,7 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import { Pie } from 'vue-chartjs'
 import { storeToRefs } from 'pinia'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
@@ -35,6 +36,7 @@ import { budgetCategories2022 } from '@/domains/calculator/constants/taxData.js'
 import { useI18n } from '@/i18n'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
+applyFiChartTypography(ChartJS)
 
 const legendRef = ref(null)
 
@@ -87,7 +89,7 @@ const chartOptions = computed(() => ({
     title: {
       display: true,
       text: t('federalBudget.chartTitles.y2022', "2022–2023 Canada's Federal Budget Allocation Chart"),
-      font: { size: 14 }
+      font: { size: 14, family: 'Inter, system-ui, sans-serif', weight: '600' }
     },
     tooltip: {
       enabled: true,

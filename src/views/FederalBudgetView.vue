@@ -168,7 +168,7 @@ const tableSortedCategories = computed(() => {
 
 .section-title {
   font-size: clamp(1.2rem, 2.2vw + 0.8rem, 2rem);
-  font-weight: 700;
+  font-weight: 400;
   color: #2c3e50;
   margin-bottom: 1.5rem;
   position: relative;

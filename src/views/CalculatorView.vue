@@ -66,7 +66,7 @@ const { t } = useI18n()
 
 .title {
   font-size: clamp(1.6rem, 2.5vw + 1rem, 2.5rem);
-  font-weight: 700;
+  font-weight: 400;
   color: #2c3e50;
   margin-bottom: 1rem;
   text-align: center;

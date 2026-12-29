@@ -136,8 +136,11 @@ function openPlan(item) {
 </script>
 
 <style scoped>
-.panel-host { display: grid; gap: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
-.panel-body { min-height: 320px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); box-shadow: none; }
+.panel-host { display: grid; gap: 12px; max-width: min(1100px, 100%); margin: 0 auto; width: 100%; min-width: 0; }
+.panel-body { min-height: 320px; min-width: 0; max-width: 100%; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); box-shadow: none; }
+@media (max-width: 600px) {
+  .panel-body { padding: 4px; }
+}
 </style>
 
 

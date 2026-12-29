@@ -194,8 +194,9 @@ export default {
 }
 
 .section-title {
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: var(--fi-font-editorial);
+  font-size: clamp(1.25rem, 1.4vw + 0.9rem, 1.75rem);
+  font-weight: 400;
   color: var(--fi-midnight);
   margin-bottom: 2rem;
   position: relative;

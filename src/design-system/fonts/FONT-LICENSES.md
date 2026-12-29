@@ -34,3 +34,4 @@ These files are vendored for local hosting. The application must not request Goo
 - Do not sell the font files by themselves.
 - Keep the OFL texts with the font files.
 - Do not rename the families in a way that violates the Reserved Font Name clause.
+- Static pages reuse the same licensed files from `public/fonts/`, with the OFL texts copied beside them.

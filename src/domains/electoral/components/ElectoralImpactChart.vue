@@ -73,11 +73,13 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import { formatSignedMillions } from '../format/electoralFormat.js'
 import { FI_CHART_ACTUAL, FI_CHART_PROJECTION } from '@/design-system/chartPalette.js'
 import { sharedScale } from '../fiscal/signConvention.js'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend)
+applyFiChartTypography(ChartJS)
 
 const props = defineProps({
   years: { type: Array, required: true },

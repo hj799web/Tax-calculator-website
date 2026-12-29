@@ -60,6 +60,8 @@ export const htmlLegendPlugin = {
       legendItem.style.marginBottom = '6px'
       legendItem.style.fontSize = '13px'
       legendItem.style.lineHeight = '1.4'
+      legendItem.style.fontFamily = 'Inter, system-ui, sans-serif'
+      legendItem.style.fontVariantNumeric = 'tabular-nums lining-nums'
       legendItem.lang = language === 'fr' ? 'fr-CA' : 'en-CA'
 
       const swatch = document.createElement('span')
