@@ -526,6 +526,8 @@ export default {
   color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
   font-size: clamp(1.4rem, 2.2vw + 1rem, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   margin-bottom: 10px;
   text-align: center;
   text-shadow: none;
@@ -541,6 +543,7 @@ h2 {
   color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
   font-size: clamp(1.1rem, 1.6vw + 0.9rem, 1.5rem);
+  font-weight: 400;
   margin-top: 30px;
   margin-bottom: 15px;
   border-bottom: 1px solid var(--fi-stone);
@@ -595,7 +598,7 @@ ul, ol {
   content: counter(item);
   background: var(--fi-midnight);
   color: var(--fi-ivory);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   border-radius: 50%;
   width: 24px;
@@ -638,7 +641,7 @@ ul, ol {
   color: var(--fi-ivory);
   text-decoration: none;
   border-radius: var(--fi-radius);
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: none;
 }
 

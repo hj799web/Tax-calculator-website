@@ -62,7 +62,7 @@ const { isMobile, open, close } = useMobileDock()
   overflow: visible;
 }
 .sheet-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--fi-stone); }
-.title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--fi-midnight); min-width: 0; }
+.title { display: inline-flex; align-items: center; gap: 6px; font-family: var(--fi-font-ui); font-weight: 600; color: var(--fi-midnight); min-width: 0; }
 .close { margin-left: auto; min-width: 44px; min-height: 44px; }
 .body { min-height: 0; overflow: auto; padding: 8px 12px calc(env(safe-area-inset-bottom) + 12px); }
 .panel { height: 100%; }

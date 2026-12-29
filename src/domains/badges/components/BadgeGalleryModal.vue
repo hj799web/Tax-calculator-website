@@ -178,9 +178,6 @@ function handleKeyDown(e) {
 </script>
 
 <style scoped>
-/* Import Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
 /* Modal Base Styles */
 .modal-backdrop {
   position: fixed;
@@ -206,7 +203,7 @@ function handleKeyDown(e) {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--fi-font-ui);
 }
 
 /* Modal Header */

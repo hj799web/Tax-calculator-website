@@ -260,6 +260,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useBudgetSimulatorStore } from '../store/budgetSimulator';
 import { Bar } from 'vue-chartjs';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
+import { applyFiChartTypography } from '@/assets/chartTypography.js';
 import SpendingPieChart from '@/domains/budget/components/SpendingPieChart.vue';
 import { debounce } from 'lodash-es';
 import { handleError } from '@/utils/errorHandler.js';
@@ -276,6 +277,7 @@ const i18nText = (key, fallback = '') => {
 };
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+applyFiChartTypography(ChartJS);
 
 const budgetStore = useBudgetSimulatorStore();
 
@@ -446,11 +448,12 @@ const revenueChartOptions = computed(() => {
             return displayMode.value === 'amount' ? formatBillions(value) : formatShare(value);
           },
           font: { 
-            size: isMobile.value ? 12 : 12,
+            size: isMobile.value ? 11 : 12,
             family: "'Inter', sans-serif"
           },
           maxRotation: 0,
-          padding: 10,
+          maxTicksLimit: isMobile.value ? 3 : undefined,
+          padding: isMobile.value ? 4 : 10,
           color: '#4A5568'
         },
         title: {
@@ -470,24 +473,25 @@ const revenueChartOptions = computed(() => {
         grid: { display: false },
         ticks: { 
           font: { 
-            size: isMobile.value ? 12 : 12,
+            size: isMobile.value ? 11 : 12,
             family: "'Inter', sans-serif"
           },
-          padding: 10,
+          padding: isMobile.value ? 4 : 10,
           color: '#4A5568',
           callback: function(value, index) {
             const label = this.getLabelForValue(index);
-            return label.length > 25 ? label.substring(0, 22) + '...' : label;
+            const limit = isMobile.value ? 16 : 25;
+            return label.length > limit ? label.substring(0, limit - 3) + '...' : label;
           }
         }
       }
     },
     layout: {
       padding: {
-        left: 10,
-        right: 10,
-        top: 10,
-        bottom: 10
+        left: isMobile.value ? 4 : 10,
+        right: isMobile.value ? 4 : 10,
+        top: isMobile.value ? 4 : 10,
+        bottom: isMobile.value ? 4 : 10
       }
     }
   };
@@ -521,6 +525,8 @@ onUnmounted(() => {
   transform: none;
   transition: none;
   contain: content;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .charts-panel:hover {
@@ -536,6 +542,8 @@ onUnmounted(() => {
   box-shadow: none;
   transform: none;
   transition: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .chart-section:hover {
@@ -547,6 +555,8 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   padding: 1rem;
   background-color: var(--fi-ivory);
   border-bottom: 1px solid #e9ecef;
@@ -650,6 +660,7 @@ onUnmounted(() => {
 .chart-wrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -788,6 +799,19 @@ onUnmounted(() => {
 }
 
 @media (max-width: 600px) {
+  .charts-panel {
+    padding: 0.5rem;
+  }
+
+  .chart-section {
+    padding: 0.35rem;
+  }
+
+  .section-header,
+  .chart-content {
+    padding: 0.35rem;
+  }
+
   .card-title, .card-content, .summary-card, .main-category-header, .other-category-header, .subcategory-header, .gov-ops-header, .tax-expenditure-header, .tile-title, .tile-amount, .slider-labels {
     writing-mode: initial !important;
     text-orientation: initial !important;

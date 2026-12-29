@@ -40,14 +40,18 @@ Shared colour, radius, type, and chart tokens live in `src/assets/institutional-
 - Editorial headings: Libre Baskerville
 - Interface and body: Inter
 - Financial figures: Inter with tabular lining numerals
+- Icon glyphs: Material Icons until approved SVG replacements land
+
+Central type tokens for families, sizes, weights, line heights, and spacing live in `src/assets/institutional-tokens.css`. Live pages apply them through `src/assets/institutional-typography.css`.
 
 Fonts are locally hosted SIL OFL WOFF2 files:
 
 - `src/design-system/fonts/libre-baskerville/`
 - `src/design-system/fonts/inter/`
+- Static-page copies: `public/fonts/`
 - Licence notes: `src/design-system/fonts/FONT-LICENSES.md`
 
-No remote font requests and no new font packages. Both families include the French characters required for bilingual labels.
+No remote text-font requests and no new font packages. Material Icons remains a remote icon font. Both text families include the French characters required for bilingual labels.
 
 Defined roles: editorial headlines, section headings, dashboard headings, body text, financial metrics, table headers, research descriptions, source captions, and footnotes.
 

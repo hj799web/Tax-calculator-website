@@ -112,10 +112,12 @@ const { t } = useI18n();
 import { projectAll } from '@/domains/budget/utils/projections.js';
 import { Line } from 'vue-chartjs'
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from 'chart.js'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import annotationPlugin from 'chartjs-plugin-annotation'
 import SpendingGrowthControls from '@/domains/budget/components/SpendingGrowthControls.vue';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler, annotationPlugin)
+applyFiChartTypography(ChartJS)
 
 const budget = useBudgetSimulatorStore();
 const settings = useMultiYearSettingsStore();
@@ -247,7 +249,7 @@ const lineOptions = computed(() => ({
     title: {
       display: true,
       text: 'Multi-Year Fiscal Projections',
-      font: { size: 16, weight: 'bold' },
+      font: { size: 16, weight: '600', family: 'Inter, system-ui, sans-serif' },
     },
     legend: {
       position: 'top',
@@ -353,7 +355,7 @@ const defChartOptions = computed(() => {
       title: {
         display: true,
         text: 'Deficit: Historical + Projections',
-        font: { size: 14, weight: 'bold' },
+        font: { size: 14, weight: '600', family: 'Inter, system-ui, sans-serif' },
       },
       legend: {
         position: 'top',
@@ -460,7 +462,7 @@ const debtGdpChartOptions = computed(() => {
       title: {
         display: true,
         text: 'Debt-to-GDP: Historical + Projections (%)',
-        font: { size: 14, weight: 'bold' },
+        font: { size: 14, weight: '600', family: 'Inter, system-ui, sans-serif' },
       },
       legend: {
         position: 'top',
