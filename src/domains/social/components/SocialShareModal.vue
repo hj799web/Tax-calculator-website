@@ -139,9 +139,15 @@
                         </div>
                         
                         <!-- Compact Sentiment and Badge Preview -->
-                        <div class="compact-preview">
+                        <div
+                          v-if="FEATURES.SENTIMENT || FEATURES.BADGES"
+                          class="compact-preview"
+                        >
                           <!-- Top Positive/Negative Segments -->
-                          <div class="compact-segments">
+                          <div
+                            v-if="FEATURES.SENTIMENT"
+                            class="compact-segments"
+                          >
                             <div
                               v-if="mostPositiveSegments.length > 0"
                               class="compact-segment positive"
@@ -191,10 +197,10 @@
                         </div>
                       </div>
                       
-                      <!-- Detailed Budget Sentiment and Badge Card -->
+                      <!-- Detailed budget card -->
                       <div class="link-preview-detailed-card">
                         <h3 class="text-xl font-bold mb-3">
-                          Budget Impact Analysis
+                          {{ t('socialShare.previewTitle', 'Budget summary') }}
                         </h3>
                         <BudgetSentimentBadgeCard :budget-data="previewBudgetData" />
                       </div>

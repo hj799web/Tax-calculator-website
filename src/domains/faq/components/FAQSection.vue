@@ -183,28 +183,26 @@ export default {
   
 <style scoped>
 .faq-section {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+  background: var(--fi-surface);
+  backdrop-filter: none;
+  border-radius: var(--fi-radius);
   padding: 2rem;
   margin: 2rem 0;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: fadeIn 0.6s ease-out forwards;
+  box-shadow: none;
+  border: 1px solid var(--fi-stone);
+  animation: none;
 }
 
 .section-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--fi-midnight);
   margin-bottom: 2rem;
   position: relative;
   padding-left: 1rem;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
 }
 
 .section-title::before {
@@ -215,44 +213,44 @@ export default {
   transform: translateY(-50%);
   width: 4px;
   height: 70%;
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: var(--fi-bronze);
   border-radius: 2px;
 }
 
 .faq-item {
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
+  background: var(--fi-ivory);
+  border-radius: var(--fi-radius);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  transition: all 0.3s ease;
-  animation: fadeIn 0.6s ease-out forwards;
+  border: 1px solid var(--fi-stone);
+  transition: none;
+  animation: none;
 }
 
 .faq-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.7);
+  transform: none;
+  box-shadow: none;
+  background: var(--fi-ivory);
 }
 
 .faq-question {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--fi-midnight);
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid rgba(52, 152, 219, 0.2);
+  border-bottom: 1px solid var(--fi-stone);
 }
 
 .faq-answer {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #4a5568;
+  color: var(--fi-midnight);
   padding: 0.5rem 0;
 }
 
 .faq-answer strong {
-  color: #2c3e50;
+  color: var(--fi-midnight);
   font-weight: 600;
 }
 
@@ -260,14 +258,11 @@ export default {
   margin: 0.5rem 0;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .faq-section,
+  .faq-item {
+    animation: none;
+    transition: none;
   }
 }
 </style>

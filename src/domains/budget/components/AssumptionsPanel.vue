@@ -164,7 +164,7 @@ label { font-size: .85rem; color: #6b7280; }
 input, select { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; }
 .row.preset { grid-template-columns: 1fr 1fr auto; align-items: end; gap: 10px; }
 
-details.planning-controls { grid-column: 1 / -1; border: 1px solid #e5e7eb; border-radius: 12px; background: linear-gradient(180deg, #fafbff 0%, #ffffff 60%); padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+details.planning-controls { grid-column: 1 / -1; border: 1px solid var(--fi-stone, #E5E0D7); border-radius: 4px; background: var(--fi-surface, #FFFcf7); padding: 10px 12px; box-shadow: none; }
 details.planning-controls > summary { font-weight: 700; color: #111827; cursor: pointer; }
 .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 6px; }
 .controls-grid input { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
@@ -174,47 +174,30 @@ details.planning-controls > summary { font-weight: 700; color: #111827; cursor: 
 
 .btn {
   padding: 8px 16px;
-  border: 1px solid #3b82f6;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-  color: #374151;
+  min-height: 44px;
+  border: 1px solid var(--fi-midnight, #102331);
+  border-radius: 4px;
+  background: var(--fi-ivory, #F5F2EB);
+  color: var(--fi-midnight, #102331);
   font-weight: 600;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.15);
+  transition: none;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s;
 }
 
 .btn:hover {
-  background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
-  box-shadow: 0 4px 16px rgba(107, 114, 128, 0.2);
-  transform: translateY(-1px);
-  border-color: #6b7280;
-}
-
-.btn:hover::before {
-  left: 100%;
+  background: var(--fi-stone, #E5E0D7);
+  box-shadow: none;
+  transform: none;
 }
 
 .btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 @media (max-width: 420px) { .assumptions-panel { grid-template-columns: 1fr; } .row.preset { grid-template-columns: 1fr 1fr; } }

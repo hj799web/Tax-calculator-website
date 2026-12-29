@@ -18,7 +18,7 @@
       v-else
       class="no-data"
     >
-      <p>No budget data available to display.</p>
+      <p>{{ t('federalBudget.noChartData') }}</p>
     </div>
   </div>
 </template>

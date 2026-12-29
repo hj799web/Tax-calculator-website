@@ -76,10 +76,10 @@
               <span class="legend-label">{{ i18nText('chartsPanel.legend.incomeTax', "Income Tax") }}</span>
               <span class="legend-value">
                 <template v-if="displayMode === 'amount'">
-                  ${{ (getIncomeTaxTotal() || 0).toFixed(1) }}B
+                  {{ formatBillions(getIncomeTaxTotal() || 0) }}
                 </template>
                 <template v-else>
-                  {{ ((getIncomeTaxTotal() || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                  {{ formatShare((getIncomeTaxTotal() || 0) / (getTotalRevenue() || 1) * 100) }}
                 </template>
               </span>
             </div>
@@ -102,10 +102,10 @@
                 >{{ getCategoryName(source.id, 'revenue') }}</span>
                 <span class="legend-value">
                   <template v-if="displayMode === 'amount'">
-                    ${{ (Number(source.adjustedAmount) || 0).toFixed(1) }}B
+                    {{ formatBillions(Number(source.adjustedAmount) || 0) }}
                   </template>
                   <template v-else>
-                    {{ ((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                    {{ formatShare((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100) }}
                   </template>
                 </span>
               </div>
@@ -123,10 +123,10 @@
               <span class="legend-label">{{ i18nText('chartsPanel.legend.consumptionTax', "Consumption Tax") }}</span>
               <span class="legend-value">
                 <template v-if="displayMode === 'amount'">
-                  ${{ (getConsumptionTaxTotal() || 0).toFixed(1) }}B
+                  {{ formatBillions(getConsumptionTaxTotal() || 0) }}
                 </template>
                 <template v-else>
-                  {{ ((getConsumptionTaxTotal() || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                  {{ formatShare((getConsumptionTaxTotal() || 0) / (getTotalRevenue() || 1) * 100) }}
                 </template>
               </span>
             </div>
@@ -149,10 +149,10 @@
                 >{{ getCategoryName(source.id, 'revenue') }}</span>
                 <span class="legend-value">
                   <template v-if="displayMode === 'amount'">
-                    ${{ (Number(source.adjustedAmount) || 0).toFixed(1) }}B
+                    {{ formatBillions(Number(source.adjustedAmount) || 0) }}
                   </template>
                   <template v-else>
-                    {{ ((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                    {{ formatShare((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100) }}
                   </template>
                 </span>
               </div>
@@ -170,10 +170,10 @@
               <span class="legend-label">{{ i18nText('chartsPanel.legend.otherRevenue', "Other Revenue Sources") }}</span>
               <span class="legend-value">
                 <template v-if="displayMode === 'amount'">
-                  ${{ (getOtherRevenueTotal() || 0).toFixed(1) }}B
+                  {{ formatBillions(getOtherRevenueTotal() || 0) }}
                 </template>
                 <template v-else>
-                  {{ ((getOtherRevenueTotal() || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                  {{ formatShare((getOtherRevenueTotal() || 0) / (getTotalRevenue() || 1) * 100) }}
                 </template>
               </span>
             </div>
@@ -196,10 +196,10 @@
                 >{{ getCategoryName(source.id, 'revenue') }}</span>
                 <span class="legend-value">
                   <template v-if="displayMode === 'amount'">
-                    ${{ (Number(source.adjustedAmount) || 0).toFixed(1) }}B
+                    {{ formatBillions(Number(source.adjustedAmount) || 0) }}
                   </template>
                   <template v-else>
-                    {{ ((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100).toFixed(1) }}%
+                    {{ formatShare((Number(source.adjustedAmount) || 0) / (getTotalRevenue() || 1) * 100) }}
                   </template>
                 </span>
               </div>
@@ -223,7 +223,7 @@
           @click="isSpendingExpanded = !isSpendingExpanded"
         >
           <span class="material-icons">{{ isSpendingExpanded ? 'expand_less' : 'expand_more' }}</span>
-          <span class="toggle-text">{{ isSpendingExpanded ? 'Collapse' : 'Expand' }}</span>
+          <span class="toggle-text">{{ isSpendingExpanded ? i18nText('chartsPanel.buttons.collapse', 'Collapse') : i18nText('chartsPanel.buttons.expand', 'Expand') }}</span>
         </button>
       </div>
       
@@ -268,6 +268,8 @@ import { chartColor } from '@/design-system/chartPalette.js';
 
 // i18n setup
 const { t } = useI18n();
+const formatBillions = (value) => `$${(Number(value) || 0).toFixed(1)}B`;
+const formatShare = (value) => `${(Number(value) || 0).toFixed(1)}%`;
 const i18nText = (key, fallback = '') => {
   const value = t(key);
   return value === key ? fallback : value;
@@ -421,12 +423,10 @@ const revenueChartOptions = computed(() => {
             if (!source) return '';
             const amt = Number(source.adjustedAmount) || 0;
             const total = getTotalRevenue();
-            const value = (Number(amt) || 0).toFixed(1);
-            const percentage = total ? ((amt / total) * 100).toFixed(1) : 0;
-            
+            const percentage = total ? ((amt / total) * 100) : 0;
             return displayMode.value === 'amount'
-              ? `$${value}B (${percentage}% of total)`
-              : `${percentage}% ($${value}B)`;
+              ? `${formatBillions(amt)} (${formatShare(percentage)})`
+              : `${formatShare(percentage)} (${formatBillions(amt)})`;
           }
         }
       }
@@ -443,10 +443,10 @@ const revenueChartOptions = computed(() => {
         },
         ticks: {
           callback: function(value) {
-            return displayMode.value === 'amount' ? `$${value}B` : `${value}%`;
+            return displayMode.value === 'amount' ? formatBillions(value) : formatShare(value);
           },
           font: { 
-            size: isMobile.value ? 10 : 11,
+            size: isMobile.value ? 12 : 12,
             family: "'Inter', sans-serif"
           },
           maxRotation: 0,
@@ -459,7 +459,7 @@ const revenueChartOptions = computed(() => {
             ? i18nText('simulator.chartsPanel.axis.amountLabel', i18nText('chartsPanel.axis.amountLabel', 'Billions of Dollars'))
             : i18nText('simulator.chartsPanel.axis.percentageLabel', i18nText('chartsPanel.axis.percentageLabel', 'Percentage of Total Revenue')),
           font: { 
-            size: isMobile.value ? 11 : 12,
+            size: 12,
             family: "'Inter', sans-serif"
           },
           padding: { top: 10, bottom: 10 },
@@ -470,7 +470,7 @@ const revenueChartOptions = computed(() => {
         grid: { display: false },
         ticks: { 
           font: { 
-            size: isMobile.value ? 10 : 11,
+            size: isMobile.value ? 12 : 12,
             family: "'Inter', sans-serif"
           },
           padding: 10,
@@ -703,9 +703,8 @@ onUnmounted(() => {
 .legend-label {
   font-size: 0.875rem;
   color: #4a5568;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
   min-width: 0;
   flex: 1;
 }

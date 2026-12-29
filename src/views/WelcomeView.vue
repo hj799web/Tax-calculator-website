@@ -292,7 +292,7 @@ const simulatorFeatures = computed(() => {
   line-height: 1.6;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 
 .header-actions {
@@ -566,10 +566,10 @@ footer {
 }
 
 .footer-link:hover {
-  background: #3498db;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  background: var(--fi-stone);
+  color: var(--fi-midnight);
+  transform: none;
+  box-shadow: none;
 }
 
 .copyright {

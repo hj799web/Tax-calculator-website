@@ -223,19 +223,9 @@ const slotBinding = computed(() => ({
 
 .tabs__list {
   display: flex;
-  align-items: center;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-
-.tabs__list::-webkit-scrollbar {
-  height: 6px;
-}
-
-.tabs__list::-webkit-scrollbar-thumb {
-  background: rgba(17, 24, 39, 0.2);
-  border-radius: 9999px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: visible;
 }
 
 .tabs__tab {
@@ -243,7 +233,8 @@ const slotBinding = computed(() => ({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
+  white-space: normal;
+  min-height: 44px;
 }
 
 .tabs__panels {
@@ -254,7 +245,7 @@ const slotBinding = computed(() => ({
 
 @media (max-width: 768px) {
   .tabs__tab {
-    flex: 1 0 auto;
+    flex: 1 1 calc(50% - 4px);
     font-size: 0.9rem;
   }
 }

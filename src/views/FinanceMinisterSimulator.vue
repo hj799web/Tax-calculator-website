@@ -319,6 +319,7 @@
           {{ t('simulator.nav.analysis') }}
         </a>
         <a
+          v-if="FEATURES.SENTIMENT"
           class="sub-nav-link"
           @click="scrollToSection('public-sentiment')"
         >
@@ -544,6 +545,7 @@
         
         <!-- Public Sentiment Section -->
         <section
+          v-if="FEATURES.SENTIMENT"
           id="public-sentiment"
           class="simulator-card sentiment-card"
         >
@@ -1676,7 +1678,7 @@ const handleLocaleChange = (event) => {
   border-radius: var(--fi-radius);
   border: 1px solid var(--fi-stone);
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
   padding: 1.5rem 1.25rem;
   margin-bottom: 1.5rem;
   transition: none;
@@ -1756,10 +1758,9 @@ input[type="range"], .slider {
   appearance: none;
   width: 100%;
   height: 6px;
-  background: linear-gradient(90deg, #27ae60 0%, #3498db 100%);
+  background: var(--fi-stone);
   border-radius: 6px;
   outline: none;
-  transition: background 0.2s;
   margin: 0.5rem 0;
 }
 input[type="range"]::-webkit-slider-thumb {
@@ -1768,37 +1769,34 @@ input[type="range"]::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-webkit-slider-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-moz-range-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]::-ms-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18);
+  background: var(--fi-midnight);
+  box-shadow: none;
   cursor: pointer;
-  transition: background 0.2s;
 }
 input[type="range"]:focus::-ms-thumb {
-  background: linear-gradient(135deg, #27ae60, #3498db);
+  background: var(--fi-bronze);
 }
 input[type="range"]:focus {
   outline: none;
@@ -1825,7 +1823,7 @@ textarea:not(.fi-textarea):focus {
 
 /* 6. Section Spacing & Animations */
 .simulator-card, .sentiment-card {
-  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: none;
 }
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(30px); }
@@ -2162,9 +2160,9 @@ textarea:not(.fi-textarea):focus {
   transition: all 0.3s ease;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .finance-minister-simulator {
-    padding: 1.5rem;
+    padding: 1rem;
   }
   /* Reserve space for MobileDockBar/BottomSheet so content isn't obscured */
   .finance-minister-simulator,
@@ -2437,25 +2435,25 @@ textarea:not(.fi-textarea):focus {
 }
 
 .section-control-btn {
-  background: linear-gradient(135deg, #27ae60, #3498db);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  padding: 8px 12px;
+  min-height: 44px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   gap: 4px;
-  box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+  box-shadow: none;
 }
 
 .section-control-btn:hover {
-  background: linear-gradient(135deg, #3498db, #27ae60);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+  background: var(--fi-stone);
+  transform: none;
+  box-shadow: none;
 }
 
 .section-control-btn .material-icons {
@@ -2572,7 +2570,16 @@ textarea:not(.fi-textarea):focus {
   background: var(--fi-surface);
   border-radius: 8px;
   /* Avoid backdrop-filter to preserve text AA */
-  animation: pulse 1.5s ease-in-out infinite;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulator-card,
+  .sentiment-card,
+  .loading-component {
+    animation: none;
+    transition: none;
+  }
 }
 
 .loading-component::before {

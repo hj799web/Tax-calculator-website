@@ -48,7 +48,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   } = storeToRefs(useConfigStore())
   
   const yearStore = useYearStore();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   
   const translate = (key, fallback = '', params) => {
     const value = t(key, params)
@@ -269,8 +269,12 @@ export const useCalculatorStore = defineStore('calculator', () => {
 
   // Helper function to get translated category name
   const getTranslatedCategoryName = (categoryId, year) => {
-    const categoryKey = `budgetCategories.y${year}.${getCategoryKeyById(categoryId)}.name`;
-    return translate(categoryKey, getCategoryNameById(categoryId));
+    const categoryKey = getCategoryKeyById(categoryId);
+    const namedKey = `budgetCategories.y${year}.${categoryKey}.name`;
+    const named = translate(namedKey, '');
+    if (named) return named;
+    const allocationKey = `federalBudget.categories.y${year}.${categoryKey}`;
+    return translate(allocationKey, getCategoryNameById(categoryId));
   };
 
   // Helper function to get category key by ID
@@ -290,6 +294,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
   const sortedBudgetCategories = computed(() => {
     const categories = (spendingSource.value.categories || []).map(cat => ({ ...cat }));
     const year = '2025'; // display mapping; fiscal is fixed
+    locale.value;
     
     categories.forEach(cat => {
       const share = spendingShares.value[cat.key] || 0;
