@@ -1593,18 +1593,25 @@ const handleLocaleChange = (event) => {
   }
 
 .finance-minister-simulator, .simulator-card, .sentiment-card {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--fi-font-ui);
   color: var(--fg);
 }
-.main-title, .card-title {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.2px;
+.main-title {
+  font-family: var(--fi-font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   color: var(--fg);
   margin-bottom: 0.5rem;
 }
 .card-title {
-  font-size: clamp(1rem, 1.25vw + 0.85rem, 1.35rem);
+  font-family: var(--fi-font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--fg);
+  margin-bottom: 0.5rem;
+}
+.card-title {
+  font-size: var(--fi-text-xl);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1837,10 +1844,10 @@ textarea:not(.fi-textarea):focus {
     margin-bottom: 1.2rem;
   }
   .main-title {
-    font-size: 1.3rem;
+    font-size: var(--fi-text-2xl);
   }
   .card-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-lg);
   }
   .sub-navigation {
     flex-direction: column;
@@ -1915,10 +1922,10 @@ textarea:not(.fi-textarea):focus {
     margin-bottom: 0.7rem;
   }
   .main-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-xl);
   }
   .card-title {
-    font-size: 1rem;
+    font-size: var(--fi-text-lg);
   }
 }
 
@@ -1974,8 +1981,9 @@ textarea:not(.fi-textarea):focus {
   padding: 0.7rem 2rem;
   box-shadow: none;
   color: #222;
-  font-size: clamp(1.2rem, 2.2vw + 0.8rem, 1.75rem);
-  font-weight: 700;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
+  font-weight: 400;
   text-align: center;
   margin-bottom: 1rem;
   margin-top: 0.5rem;
@@ -2058,8 +2066,8 @@ textarea:not(.fi-textarea):focus {
   padding: 1.25rem 1.5rem 1rem 1.5rem;
   background-color: #f8f9fa;
   border-bottom: 1px solid #e9ecef;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: #2d3748;
   transition: color 0.3s ease;
   position: relative;
@@ -2219,7 +2227,7 @@ textarea:not(.fi-textarea):focus {
   }
   
   .main-title {
-    font-size: 1.8rem;
+    font-size: var(--fi-text-3xl);
     margin-bottom: 1.5rem;
   }
   
@@ -2254,7 +2262,7 @@ textarea:not(.fi-textarea):focus {
   }
   
   .main-title {
-    font-size: 1.5rem;
+    font-size: var(--fi-text-2xl);
     padding: 0 1rem;
     margin-bottom: 1.25rem;
   }
@@ -2276,6 +2284,12 @@ textarea:not(.fi-textarea):focus {
     height: fit-content;
   }
   
+  @media (max-width: 360px) {
+    .main-container {
+      padding: 0.25rem;
+    }
+  }
+
   /* Maintain aspect ratios for charts and visual elements */
   .charts-card,
   .sentiment-card {
@@ -2527,7 +2541,7 @@ textarea:not(.fi-textarea):focus {
   padding: 0.4rem 1rem;
   box-shadow: none;
   color: #27ae60;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1rem;
 }
 

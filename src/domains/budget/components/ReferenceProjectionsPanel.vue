@@ -615,9 +615,9 @@ function cancelCarry() {
 <style scoped>
 .panel-container { display: grid; gap: 14px; }
 .kind-block { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); background: var(--fi-surface); overflow-x: auto; box-shadow: none; }
-h3, h4 { margin: 0; color: #111827; }
-h3 { font-size: 1rem; }
-h4 { font-size: 0.95rem; }
+h3, h4 { margin: 0; color: var(--fi-midnight); font-family: var(--fi-font-ui); font-weight: 600; }
+h3 { font-size: var(--fi-text-lg); }
+h4 { font-size: var(--fi-text-md); }
 .note { margin: 0; color: #4b5563; line-height: 1.5; }
 .reference-proj-table, .plan-proj-table, .statcan-gdp-table, .carry-preview-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .reference-proj-table th, .reference-proj-table td,

@@ -167,15 +167,22 @@ const tableSortedCategories = computed(() => {
 }
 
 .section-title {
-  font-size: clamp(1.2rem, 2.2vw + 0.8rem, 2rem);
-  font-weight: 700;
-  color: #2c3e50;
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
+  letter-spacing: var(--fi-tracking-tight);
+  line-height: var(--fi-leading-tight);
+  color: var(--fi-midnight);
   margin-bottom: 1.5rem;
   position: relative;
   padding-left: 1rem;
   background: none;
-  color: var(--fi-midnight);
   font-family: var(--fi-font-editorial);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: var(--fi-text-xl);
+  }
 }
 
 .section-title::before {

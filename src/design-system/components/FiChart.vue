@@ -30,6 +30,9 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Chart from 'chart.js/auto'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
+
+applyFiChartTypography(Chart)
 
 const props = defineProps({
   title: {

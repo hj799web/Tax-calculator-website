@@ -22,6 +22,9 @@ const AsyncChartsPanel = defineAsyncComponent({
 </script>
 
 <style scoped>
-.analysis { display: grid; gap: 12px; }
-.charts, .projections, .explorer { border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); }
+.analysis { display: grid; gap: 12px; min-width: 0; max-width: 100%; }
+.charts, .projections, .explorer { min-width: 0; max-width: 100%; border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 12px; background: var(--fi-surface); }
+@media (max-width: 600px) {
+  .charts, .projections, .explorer { padding: 4px; }
+}
 </style>

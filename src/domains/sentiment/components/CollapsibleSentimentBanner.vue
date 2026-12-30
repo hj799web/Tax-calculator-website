@@ -311,7 +311,7 @@ const selectionSummary = computed(() => {
 }
 .sentiment-banner .score {
   font-size: 1.25em;
-  font-weight: bold;
+  font-weight: 600;
   color: #3a7bd5;
   letter-spacing: 1px;
   margin-bottom: 0.1em;
@@ -396,10 +396,10 @@ const selectionSummary = computed(() => {
 .fiscal-warning-text {
   color: #ff0000;
   font-size: 1.1em;
-  font-weight: 800;
+  font-weight: 600;
   margin-right: 0.5em;
   display: block;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.1em;
   animation: warning-blink 1s infinite alternate;
   text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);

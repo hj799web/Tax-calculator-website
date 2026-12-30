@@ -165,7 +165,7 @@ input, select { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; borde
 .row.preset { grid-template-columns: 1fr 1fr auto; align-items: end; gap: 10px; }
 
 details.planning-controls { grid-column: 1 / -1; border: 1px solid var(--fi-stone, #E5E0D7); border-radius: 4px; background: var(--fi-surface, #FFFcf7); padding: 10px 12px; box-shadow: none; }
-details.planning-controls > summary { font-weight: 700; color: #111827; cursor: pointer; }
+details.planning-controls > summary { font-weight: 600; color: #111827; cursor: pointer; }
 .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 6px; }
 .controls-grid input { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
 .controls-grid input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); outline: none; }

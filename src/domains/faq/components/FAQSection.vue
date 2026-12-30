@@ -1,10 +1,9 @@
 <!-- FAQSection.vue -->
 <template>
-  <section class="faq-section">
-    <h2 class="section-title">
-      {{ translate('faq.title', 'Taxpayer FAQs') }}
-    </h2>
-      
+  <section
+    class="faq-section"
+    :aria-label="translate('faq.title', 'Taxpayer FAQs')"
+  >
     <div class="faq-item">
       <h3 class="faq-question">
         {{ translate('faq.q1', 'How does the tax breakdown work?') }}
@@ -194,8 +193,9 @@ export default {
 }
 
 .section-title {
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
   color: var(--fi-midnight);
   margin-bottom: 2rem;
   position: relative;
@@ -234,7 +234,8 @@ export default {
 }
 
 .faq-question {
-  font-size: 1.2rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
   color: var(--fi-midnight);
   margin-bottom: 1rem;

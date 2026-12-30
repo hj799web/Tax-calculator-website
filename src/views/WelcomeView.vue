@@ -131,7 +131,7 @@
       <!-- Finance Minister Budget Simulator Section -->
       <section class="simulator-section">
         <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-          <h2 style="font-size: 2rem; margin-bottom: 20px;">{{ t('welcome.simulator.title') }}</h2>
+          <h2>{{ t('welcome.simulator.title') }}</h2>
           <p style="font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9;">
             {{ t('welcome.simulator.description') }}
           </p>
@@ -150,7 +150,7 @@
                class="simulator-feature"
              >
               <span class="material-icons" style="font-size: 2rem; margin-bottom: 10px;">{{ feature.icon }}</span>
-              <h3 style="font-size: 1.2rem; margin-bottom: 10px;">{{ feature.title }}</h3>
+              <h3 class="feature-title" style="margin-bottom: 10px;">{{ feature.title }}</h3>
               <p style="opacity: 0.9;">{{ feature.description }}</p>
             </div>
           </div>
@@ -355,6 +355,24 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
   text-shadow: none;
 }
 
+h1 {
+  font-family: var(--fi-font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-size: var(--fi-text-3xl);
+}
+
+h2,
+.faq-heading,
+.about-section h2 {
+  font-family: var(--fi-font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-size: var(--fi-text-2xl);
+}
+
 
 .subtitle {
   font-size: 1.2rem;
@@ -422,9 +440,11 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .feature-title {
-  font-size: 1.3rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   margin-bottom: 15px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .feature-description {
@@ -458,8 +478,10 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 }
 
 .faq-question {
-  font-size: 1.2rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
   transform-style: preserve-3d;
   perspective: 1000px;
@@ -529,7 +551,10 @@ h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq
 
 .tax-info-card h3 {
   margin-bottom: 10px;
-  font-size: 1.1rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .tax-info-card p {
@@ -583,7 +608,7 @@ footer {
 
 @media (max-width: 768px) {
   h1 {
-    font-size: 1.8rem;
+    font-size: var(--fi-text-2xl);
   }
   
   .subtitle {
@@ -607,50 +632,53 @@ footer {
   
 }
 
-/* Mobile scaling for all components */
-.welcome-page {
-  font-size: 0.9rem;
-}
+@media (max-width: 768px) {
+  .welcome-page {
+    font-size: 0.9rem;
+  }
 
-.container {
-  padding: 25px 15px;
-  margin: 20px auto;
-}
+  .container {
+    padding: 25px 15px;
+    margin: 20px auto;
+  }
 
-.feature-card, .tax-info-card, .faq-item, .about-section {
-  padding: 20px;
-  margin-bottom: 15px;
-}
+  .feature-card, .tax-info-card, .faq-item, .about-section {
+    padding: 20px;
+    margin-bottom: 15px;
+  }
 
-.feature-title, .faq-question {
-  font-size: 1.1rem;
-}
+  .feature-title, .faq-question {
+    font-size: var(--fi-text-lg);
+  }
 
-.feature-description, .faq-answer, .tax-info-card p {
-  font-size: 0.85rem;
-}
+  .feature-description, .faq-answer, .tax-info-card p {
+    font-size: 0.85rem;
+  }
 
-.about-section h2, .faq-heading {
-  font-size: 1.4rem;
-}
+  h2,
+  .about-section h2,
+  .faq-heading {
+    font-size: var(--fi-text-xl);
+  }
 
-.feature-icon {
-  width: 40px;
-  height: 40px;
-  font-size: 1.4rem;
-}
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
 
-.logo img {
-  max-width: 140px;
-}
+  .logo img {
+    max-width: 140px;
+  }
 
-.footer-links {
-  flex-wrap: wrap;
-  gap: 10px;
-}
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
-.footer-link {
-  font-size: 0.85rem;
+  .footer-link {
+    font-size: 0.85rem;
+  }
 }
 
 .simulator-section {

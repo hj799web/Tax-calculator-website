@@ -638,7 +638,11 @@ onBeforeUnmount(() => {
 }
 
 .headline-group h1 {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   margin: 0 0 0.5rem;
 }
 
@@ -783,7 +787,7 @@ onBeforeUnmount(() => {
 
 .option-visual {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1d4ed8;
 }
 
@@ -817,9 +821,10 @@ onBeforeUnmount(() => {
 
 .preview-header h3 {
   margin: 0;
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
+  font-weight: 600;
+  color: var(--fi-midnight);
 }
 
 .preview-subtitle {
@@ -960,15 +965,15 @@ onBeforeUnmount(() => {
 
 .preview-name {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0f172a;
 }
 
 .preview-tag {
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.08);
@@ -1001,14 +1006,14 @@ onBeforeUnmount(() => {
 .metric-label {
   font-size: 0.7rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0.02em;
   color: rgba(15, 23, 42, 0.5);
 }
 
 .metric-value {
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0f172a;
 }
 
@@ -1179,11 +1184,11 @@ onBeforeUnmount(() => {
 
 .philosophy-title {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0f172a;
   margin: 0 0 0.75rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .philosophy-items {
@@ -1216,7 +1221,7 @@ onBeforeUnmount(() => {
 
 .philosophy-value {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1d4ed8;
 }
 

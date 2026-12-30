@@ -141,9 +141,9 @@ function formatSigned(value) {
 
 <style scoped>
 .panel-container { display: grid; gap: 12px; overflow-x: auto; }
-h3, h4 { margin: 0; color: #111827; }
-h3 { font-size: 1rem; }
-h4 { font-size: 0.95rem; }
+h3, h4 { margin: 0; color: var(--fi-midnight); font-family: var(--fi-font-ui); font-weight: 600; }
+h3 { font-size: var(--fi-text-lg); }
+h4 { font-size: var(--fi-text-md); }
 .note, .source { margin: 0; color: #4b5563; line-height: 1.5; }
 .source { font-size: 0.85rem; }
 .reference-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }

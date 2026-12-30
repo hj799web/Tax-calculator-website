@@ -1075,7 +1075,7 @@ const errorMessage = ref('');
 
 .metric-value {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   color: #111827;
 }
 

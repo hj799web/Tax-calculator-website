@@ -27,7 +27,7 @@ body {
 
 .fi-editorial {
   font-family: var(--fi-font-editorial);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--fi-midnight);
   background: none;
   background-image: none;
@@ -71,9 +71,9 @@ body {
 .fi-metric__label {
   color: var(--fi-muted-text);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-metric .neg,
@@ -135,9 +135,9 @@ body {
   color: var(--fi-muted-text);
   background: var(--fi-ivory);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-table td,
@@ -168,6 +168,8 @@ table.fi-table td.fi-num {
   box-shadow: none;
   backdrop-filter: none;
   transform: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fi-chart:hover {

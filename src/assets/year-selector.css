@@ -44,9 +44,9 @@
 }
 
 .year-button.active {
-  background-color: #4CAF50;
-  color: white;
-  border-color: #4CAF50;
+  background-color: #102331;
+  color: #F5F2EB;
+  border-color: #102331;
 }
 
 .year-selector-note {

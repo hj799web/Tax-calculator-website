@@ -30,8 +30,10 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
+import { applyFiChartTypography } from '@/assets/chartTypography.js';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+applyFiChartTypography(ChartJS);
 
 const props = defineProps({
   labels: { type: Array, required: true },
