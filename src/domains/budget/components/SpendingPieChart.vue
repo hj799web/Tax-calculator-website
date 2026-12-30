@@ -3,7 +3,7 @@
     class="spending-pie-chart fi-chart"
     :class="{ 'dark-mode': darkMode }"
   >
-    <h3 class="chart-title fi-editorial">
+    <h3 class="chart-title">
       {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
     </h3>
     <p class="chart-note">
@@ -286,9 +286,10 @@ onUnmounted(() => {
 }
 
 .chart-title {
-  font-size: 1.25rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
-  color: #2d3748;
+  color: var(--fi-midnight);
   margin-bottom: 0.35rem;
   text-align: center;
   width: 100%;
@@ -362,7 +363,7 @@ onUnmounted(() => {
   }
 
   .chart-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-lg);
   }
 
   .chart-canvas {

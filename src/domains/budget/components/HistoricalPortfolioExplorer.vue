@@ -1,6 +1,6 @@
 <template>
   <section class="portfolio-explorer fi-panel">
-    <h3 class="fi-editorial">
+    <h3>
       {{ i18nText('simulator.portfolioExplorer.title', 'Historical portfolio spending') }}
     </h3>
     <p>
@@ -108,8 +108,10 @@ function formatMillions(value) {
 }
 .portfolio-explorer h3 {
   margin: 0;
-  font-size: 1rem;
-  color: #2d3748;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
+  font-weight: 600;
+  color: var(--fi-midnight);
 }
 .portfolio-explorer p {
   margin: 0;

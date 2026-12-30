@@ -89,10 +89,15 @@ h3.fi-editorial,
 
 h1,
 .main-title,
-.title,
-.title.fi-editorial,
 h1.fi-editorial {
   font-size: var(--fi-text-3xl);
+}
+
+.calculator-container .title,
+.calculator-container .title.fi-editorial {
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: var(--fi-weight-regular);
 }
 
 .material-icons,
@@ -135,10 +140,13 @@ input.amount-input,
 @media (max-width: 768px) {
   h1,
   .main-title,
-  .title,
-  .title.fi-editorial,
   h1.fi-editorial {
     font-size: var(--fi-text-2xl);
+  }
+
+  .calculator-container .title,
+  .calculator-container .title.fi-editorial {
+    font-size: var(--fi-text-xl);
   }
 
   h2,

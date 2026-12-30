@@ -268,6 +268,33 @@ test.describe('D1.2D.1 institutional typography', () => {
     expect(salaryTitle.weight).toBe('400');
     expect(yearTitle.size).toBe(salaryTitle.size);
     expect(yearTitle.size).toBe(additionalTitle.size);
+    expect(calculatorTitle.size).toBe(yearTitle.size);
+    expect(calculatorTitle.weight).toBe('400');
+
+    await page.getByRole('tab', { name: 'Budget Breakdown', exact: true }).click();
+    await expect(page.locator('.federal-budget-section .section-title').first()).toBeVisible();
+    const breakdownTitle = await headingSample('.federal-budget-section .section-title');
+    expect(breakdownTitle.family).toMatch(/Libre Baskerville/i);
+    expect(breakdownTitle.weight).toBe('400');
+    expect(breakdownTitle.size).toBe(yearTitle.size);
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.getByRole('tab', { name: 'Categories', exact: true }).click();
+    const allocationLater = page.getByRole('button', { name: /Maybe later|Plus tard/i });
+    if (await allocationLater.isVisible().catch(() => false)) {
+      await allocationLater.click();
+    }
+    await expect(page.locator('.toggle-description-button').first()).toBeVisible();
+    const categoryButtons = await page.locator('.toggle-description-button, .toggle-all-button').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+    expect(categoryButtons.every((color) => !isGreen(color))).toBeTruthy();
+    expect(await collectGreenControls()).toEqual([]);
+
+    await page.getByRole('tab', { name: 'FAQs', exact: true }).click();
+    await expect(page.locator('.faq-question').first()).toBeVisible();
+    const faqQuestion = await headingSample('.faq-question');
+    expect(faqQuestion.family).toMatch(/Inter/i);
+    expect(faqQuestion.weight).toBe('600');
+    expect(await collectGreenControls()).toEqual([]);
 
     await page.goto('/#/terms-of-service', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.terms-of-service h1')).toBeVisible();
@@ -321,6 +348,19 @@ test.describe('D1.2D.1 institutional typography', () => {
     expect(simulatorTitle.family).toMatch(/Libre Baskerville/i);
     expect(simulatorSection.family).toMatch(/Libre Baskerville/i);
     expect(simulatorSection.weight).toBe('400');
+    expect(simulatorSection.size).toBe(yearTitle.size);
+    await openAnalysisPanel(page, 'en');
+    await expect(page.locator('.charts-panel .section-title').first()).toBeVisible({ timeout: 20000 });
+    const analysisTitle = await headingSample('.charts-panel .section-title');
+    expect(analysisTitle.family).toMatch(/Libre Baskerville/i);
+    expect(analysisTitle.weight).toBe('400');
+    expect(analysisTitle.size).toBe(yearTitle.size);
+    await page.getByRole('tab', { name: 'Presets', exact: true }).click();
+    await expect(page.locator('.educational-presets h3')).toBeVisible({ timeout: 20000 });
+    const presetsHeading = await headingSample('.educational-presets h3');
+    expect(presetsHeading.family).toMatch(/Inter/i);
+    expect(presetsHeading.weight).toBe('600');
+    expect(presetsHeading.size).toBe('18px');
     await page.getByRole('tab', { name: 'Goals', exact: true }).click();
     await expect(page.locator('.goal-tracker h3')).toBeVisible({ timeout: 20000 });
     const goalsHeading = await headingSample('.goal-tracker h3');

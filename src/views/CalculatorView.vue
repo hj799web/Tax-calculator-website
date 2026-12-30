@@ -65,7 +65,7 @@ const { t } = useI18n()
 }
 
 .title {
-  font-size: var(--fi-text-3xl);
+  font-size: var(--fi-text-2xl);
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -128,7 +128,7 @@ const { t } = useI18n()
 @media (max-width: 768px) {
   .calculator-container { padding: 1.25rem; }
   .input-group { grid-template-columns: 1fr; gap: 1rem; }
-  .title { font-size: var(--fi-text-2xl); }
+  .title { font-size: var(--fi-text-xl); }
   .section-title { font-size: var(--fi-text-xl); }
 }
 

@@ -1,8 +1,8 @@
 <template> 
-  <section class="budget-categories-section fi-panel">
-    <h2 class="section-title fi-editorial">
-      {{ translate('budgetCategories.title', 'Budget Categories') }}
-    </h2>
+  <section
+    class="budget-categories-section fi-panel"
+    :aria-label="translate('budgetCategories.title', 'Budget Categories')"
+  >
     <!-- Category Selection Dropdown -->
     <div class="category-select">
       <select
@@ -557,7 +557,9 @@ function toggleAll() {
 }
 .section-title {
   text-align: center;
-  font-size: clamp(1.1rem, 1.2vw + 0.9rem, 1.5rem);
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
   margin-bottom: 20px;
 }
 .category-select {
@@ -576,12 +578,12 @@ function toggleAll() {
 }
 .toggle-all-button {
   padding: 8px 16px;
-  background-color: #153bb8;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
+  border: 1px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
   cursor: pointer;
-  font-size: clamp(0.9rem, 0.5vw + 0.85rem, 1rem);
+  font-size: var(--fi-text-sm);
 }
 .budget-categories {
   display: flex;
@@ -596,12 +598,12 @@ function toggleAll() {
 .toggle-description-button {
   margin-top: 10px;
   padding: 6px 12px;
-  background-color: #076b25;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
+  background-color: var(--fi-ivory);
+  color: var(--fi-midnight);
+  border: 1px solid var(--fi-midnight);
+  border-radius: var(--fi-radius);
   cursor: pointer;
-  font-size: clamp(0.9rem, 0.5vw + 0.85rem, 1rem);
+  font-size: var(--fi-text-sm);
 }
 .category-description {
   margin-top: 15px;

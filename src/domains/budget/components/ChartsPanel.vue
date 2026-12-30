@@ -565,10 +565,19 @@ onUnmounted(() => {
 .section-title {
   display: flex;
   align-items: center;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
+  letter-spacing: var(--fi-tracking-tight);
+  line-height: var(--fi-leading-tight);
+  color: var(--fi-midnight);
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: var(--fi-text-xl);
+  }
 }
 
 .section-title .icon {

@@ -1,6 +1,6 @@
 <template>
   <div class="panel-container educational-presets fi-panel">
-    <h3 class="fi-editorial">
+    <h3>
       {{ t('simulator.educationalPresets.title', 'Educational scenarios') }}
     </h3>
     <p class="note">
@@ -415,9 +415,9 @@ function formatBalance(value) {
 
 <style scoped>
 .panel-container { display: grid; gap: 12px; padding: 12px; background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); }
-h3, h4 { margin: 0; color: #111827; }
-h3 { font-size: 1rem; }
-h4 { font-size: 0.95rem; }
+h3, h4 { margin: 0; color: var(--fi-midnight); font-family: var(--fi-font-ui); font-weight: 600; }
+h3 { font-size: var(--fi-text-lg); }
+h4 { font-size: var(--fi-text-md); }
 .note { margin: 0; color: #4b5563; line-height: 1.5; }
 .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
 .scenario-button, .actions button { cursor: pointer; }

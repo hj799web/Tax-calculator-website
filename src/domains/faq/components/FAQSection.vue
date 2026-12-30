@@ -1,10 +1,9 @@
 <!-- FAQSection.vue -->
 <template>
-  <section class="faq-section">
-    <h2 class="section-title fi-editorial">
-      {{ translate('faq.title', 'Taxpayer FAQs') }}
-    </h2>
-      
+  <section
+    class="faq-section"
+    :aria-label="translate('faq.title', 'Taxpayer FAQs')"
+  >
     <div class="faq-item">
       <h3 class="faq-question">
         {{ translate('faq.q1', 'How does the tax breakdown work?') }}

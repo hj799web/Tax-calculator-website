@@ -821,9 +821,10 @@ onBeforeUnmount(() => {
 
 .preview-header h3 {
   margin: 0;
-  font-size: 1.12rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
-  color: #0f172a;
+  color: var(--fi-midnight);
 }
 
 .preview-subtitle {
