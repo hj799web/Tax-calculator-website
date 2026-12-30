@@ -389,7 +389,7 @@ function formatValue(value) {
 .close-btn:hover { color: #1f2937; }
 
 .context { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; flex-wrap: wrap; }
-.badge { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; background: #e0f2fe; color: #1d4ed8; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+.badge { font-size: 0.75rem; text-transform: none; letter-spacing: 0.02em; background: #e0f2fe; color: #1d4ed8; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
 .context-values { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; color: #334155; }
 
 .form { display: grid; gap: 12px; }

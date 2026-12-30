@@ -117,8 +117,8 @@
   font-family: var(--fi-font-ui);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-design .fi-editorial {
@@ -457,8 +457,8 @@
   color: var(--fi-muted-text);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-design .fi-nav {
@@ -536,7 +536,7 @@
   color: var(--fi-midnight);
   font: inherit;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -637,9 +637,9 @@
 .fi-design .fi-metric__label {
   color: var(--fi-muted-text);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-design .fi-amount[data-sign="negative"] { color: var(--fi-midnight); }
@@ -651,8 +651,8 @@
   color: var(--fi-muted-text);
   font-size: 0.75em;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-design .fi-table-wrap {
@@ -682,9 +682,9 @@
 .fi-design .fi-table th {
   color: var(--fi-muted-text);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .fi-design .fi-table td.fi-num,

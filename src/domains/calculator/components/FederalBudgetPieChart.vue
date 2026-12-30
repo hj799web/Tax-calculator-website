@@ -26,6 +26,7 @@
   <script setup>
 import { computed, ref, onMounted } from 'vue'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import { Pie } from 'vue-chartjs'
 import { storeToRefs } from 'pinia'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
@@ -37,6 +38,7 @@ import { useI18n } from '@/i18n'
   
   // Register Chart.js components
   ChartJS.register(ArcElement, Tooltip, Legend)
+  applyFiChartTypography(ChartJS)
   
   // Create a ref for the legend container
   const legendRef = ref(null)
@@ -95,7 +97,7 @@ fetch('http://127.0.0.1:7242/ingest/1d73881a-9f48-4af5-97ad-c0b517162459',{metho
           : (yearStore.selectedTaxYear === '2024'
             ? t('federalBudget.shortTitles.y2024')
             : t('federalBudget.chartTitles.y2022', '2022–2023 Canada\'s Federal Budget Allocation Chart')),
-        font: { size: 14 }
+        font: { size: 14, family: 'Inter, system-ui, sans-serif', weight: '600' }
       },
       tooltip: {
         enabled: true,

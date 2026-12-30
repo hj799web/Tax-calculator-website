@@ -237,6 +237,9 @@ import { useI18n } from '@/i18n';
 const { t } = useI18n();
 import { computeSentimentScores, getSentimentLabel, getSentimentEmoji, getSentimentColor } from '@/domains/sentiment/utils/computeSentimentScores';
 import Chart from 'chart.js/auto';
+import { applyFiChartTypography } from '@/assets/chartTypography.js';
+
+applyFiChartTypography(Chart);
 import { entityImpactFactors } from '@/domains/sentiment/config/entityImpactFactors.js';
 import { handleError } from '@/utils/errorHandler.js';
 
@@ -1420,7 +1423,7 @@ input:checked + .toggle-slider:before {
   align-items: center;
   margin: 0 0.25em;
   font-size: 0.85em;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: middle;
 }
 .delta-up {

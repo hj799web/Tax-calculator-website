@@ -274,7 +274,7 @@ function round4(n) { return Math.round((Number(n) + Number.EPSILON) * 10000) / 1
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .metric { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; display: grid; gap: 4px; }
 .metric .label { font-size: 0.8rem; color: #6b7280; }
-.metric .value { font-weight: 700; color: #111827; }
+.metric .value { font-weight: 600; color: #111827; }
 .metric.pos .value { color: #047857; }
 .metric.neg .value { color: #b91c1c; }
 

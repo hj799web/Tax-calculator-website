@@ -3,7 +3,7 @@
     class="spending-pie-chart fi-chart"
     :class="{ 'dark-mode': darkMode }"
   >
-    <h3 class="chart-title fi-editorial">
+    <h3 class="chart-title">
       {{ i18nText('chartsPanel.sections.spendingBreakdown', 'Spending Breakdown') }}
     </h3>
     <p class="chart-note">
@@ -64,11 +64,13 @@ import {
   Legend,
   Title,
 } from 'chart.js';
+import { applyFiChartTypography } from '@/assets/chartTypography.js';
 import { useBudgetSimulatorStore } from '@/domains/budget/store/budgetSimulator';
 import { useI18n, getCategoryName } from '@/i18n';
 import { chartColor, FI_CHART_NEGATIVE } from '@/design-system/chartPalette.js';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend, Title);
+applyFiChartTypography(ChartJS);
 
 const props = defineProps({
   darkMode: {
@@ -223,7 +225,9 @@ const chartOptions = computed(() => {
       x: {
         ticks: {
           color: props.darkMode ? '#E2E8F0' : '#2D3748',
-          callback: (value) => formatSignedBillions(value)
+          callback: (value) => formatSignedBillions(value),
+          maxTicksLimit: viewportWidth.value > 768 ? undefined : 3,
+          font: { size: viewportWidth.value > 768 ? 12 : 11, family: 'Inter, system-ui, sans-serif', weight: '400' }
         },
         grid: {
           color: props.darkMode ? '#4A5568' : '#E2E8F0'
@@ -239,7 +243,7 @@ const chartOptions = computed(() => {
           display: viewportWidth.value > 768,
           color: props.darkMode ? '#E2E8F0' : '#2D3748',
           autoSkip: false,
-          font: { size: 11 }
+          font: { size: 11, family: 'Inter, system-ui, sans-serif', weight: '400' }
         },
         grid: {
           display: false
@@ -282,9 +286,10 @@ onUnmounted(() => {
 }
 
 .chart-title {
-  font-size: 1.25rem;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   font-weight: 600;
-  color: #2d3748;
+  color: var(--fi-midnight);
   margin-bottom: 0.35rem;
   text-align: center;
   width: 100%;
@@ -358,7 +363,7 @@ onUnmounted(() => {
   }
 
   .chart-title {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-lg);
   }
 
   .chart-canvas {

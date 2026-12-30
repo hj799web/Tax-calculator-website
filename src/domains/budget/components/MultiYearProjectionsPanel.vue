@@ -526,7 +526,7 @@ function onResetAll() {
 .growth-toolbar .spacer { flex: 1 1 auto; }
 
 details.spend-growth { grid-column: 1 / -1; background: var(--fi-surface, #FFFcf7); border: 1px solid var(--fi-stone, #E5E0D7); border-radius: 4px; padding: 8px 10px 12px; box-shadow: none; }
-details.spend-growth > summary { font-weight: 700; color: #111827; cursor: pointer; }
+details.spend-growth > summary { font-weight: 600; color: #111827; cursor: pointer; }
 
 .growth-head { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; align-items: center; padding: 4px 6px; color: #6b7280; font-size: .75rem; }
 .growth-head .inputs-head { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; justify-items: start; }

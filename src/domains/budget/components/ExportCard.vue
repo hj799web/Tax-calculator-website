@@ -1,8 +1,8 @@
 <template>
-  <div style="padding: 0; background-color: white; color: #1a1a1a; width: 100%; max-width: 800px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif;">
+  <div style="padding: 0; background-color: white; color: #1a1a1a; width: 100%; max-width: 800px; margin: 0 auto; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums;">
     <!-- Header Section with Gradient Background -->
     <div style="background: #102331; color: #F5F2EB; padding: 30px 40px; margin-bottom: 30px; border-radius: 0;">
-      <div style="font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px;">
+      <div style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 24px; font-weight: 400; margin-bottom: 8px; letter-spacing: -0.015em;">
         {{ i18nText('simulator.exportCard.header.title', 'Federal Budget Summary') }}
       </div>
       <div style="font-size: 14px; opacity: 0.9; font-weight: 300;">
@@ -12,7 +12,7 @@
 
     <!-- Budget Title and Badge -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; padding: 0 40px;">
-      <h1 style="font-size: 24px; font-weight: 700; color: #1a365d; margin: 0;">
+      <h1 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; font-weight: 400; color: #102331; margin: 0;">
         {{ budgetTitleText }}
       </h1>
       <div
@@ -53,7 +53,7 @@
           <div style="font-size: 14px; color: #64748b; margin-bottom: 8px;">
             {{ i18nText('simulator.exportCard.financialSummary.cards.totalRevenue', 'Total Revenue') }}
           </div>
-          <div style="font-size: 24px; font-weight: 700; color: #1a365d;">
+          <div style="font-size: 24px; font-weight: 600; color: #1a365d;">
             {{ formatCurrency(totalRevenue) }}
           </div>
         </div>
@@ -63,7 +63,7 @@
           <div style="font-size: 14px; color: #64748b; margin-bottom: 8px;">
             {{ i18nText('simulator.exportCard.financialSummary.cards.totalSpending', 'Total Spending') }}
           </div>
-          <div style="font-size: 24px; font-weight: 700; color: #1a365d;">
+          <div style="font-size: 24px; font-weight: 600; color: #1a365d;">
             {{ formatCurrency(totalSpending) }}
           </div>
         </div>
@@ -76,7 +76,7 @@
           <div
             :style="{
               fontSize: '24px',
-              fontWeight: '700',
+              fontWeight: '600',
               color: surplus >= 0 ? '#059669' : '#dc2626'
             }"
           >

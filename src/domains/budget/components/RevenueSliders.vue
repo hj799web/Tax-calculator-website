@@ -330,7 +330,7 @@ function formatCurrency(value, decimals = 1) {
 
 .slider-value {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #2d3748;
 }
 

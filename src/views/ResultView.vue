@@ -92,7 +92,10 @@ onBeforeUnmount(() => throttledExportToPDF.cancel())
 
 <style scoped>
 /* Typography and spacing improvements */
-.result-title { font-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.75rem); text-align: center; margin-bottom: 1rem; }
+.result-title { font-family: var(--fi-font-editorial); font-size: var(--fi-text-2xl); font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; text-align: center; margin-bottom: 1rem; }
+@media (max-width: 768px) {
+  .result-title { font-size: var(--fi-text-xl); }
+}
 .result-box { background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 1.25rem; box-shadow: none; }
 .result-item { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .result-item dd { margin: 0; text-align: right; }

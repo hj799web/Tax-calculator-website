@@ -35,11 +35,13 @@
 <script setup>
 import { computed } from 'vue'
 import { Chart, ArcElement, Tooltip } from 'chart.js'
+import { applyFiChartTypography } from '@/assets/chartTypography.js'
 import { Pie } from 'vue-chartjs'
 import { useI18n } from '@/i18n'
 import { taxSliceColor } from '@/design-system/chartPalette.js'
 
 Chart.register(ArcElement, Tooltip)
+applyFiChartTypography(Chart)
 
 const props = defineProps({
   rows: { type: Array, required: true },

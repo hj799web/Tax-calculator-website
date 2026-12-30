@@ -80,7 +80,7 @@
           <!-- Year Selector Section -->
           <section class="year-selector-section">
             <div class="year-selector-container">
-              <h3 class="year-selector-title">
+              <h3 class="year-selector-title section-title">
                 {{ t('home.year.title') }}
               </h3>
               <div class="year-selector">
@@ -539,7 +539,7 @@ export default {
 
 /* Base styles */
 #app {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--fi-font-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--fg);
@@ -549,11 +549,8 @@ export default {
   z-index: 1;
 }
 
-/* Import fonts */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-
 body {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--fi-font-ui);
   background: var(--fi-ivory);
   margin: 0;
   padding: 0;
@@ -632,10 +629,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .main-title {
-  font-size: 34px;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-3xl);
   color: var(--fg);
   margin-bottom: 8px;
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-align: center;
 }
 
@@ -664,7 +664,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .welcome-link {
   display: block;
   text-align: center;
-  color: #27ae60;
+  color: var(--fi-midnight);
   text-decoration: none;
   margin-bottom: 10px;
   font-size: 18px;
@@ -672,7 +672,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .welcome-link:hover {
-  color: #219a52;
+  color: var(--fi-hover-midnight);
   text-decoration: underline;
 }
 
@@ -685,14 +685,17 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 }
 
 .section-title {
-  color: #34495e;
-  font-size: 24px;
+  color: var(--fi-midnight);
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
   margin-top: 40px;
   margin-bottom: 20px;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  text-shadow: none;
+  transition: none;
 }
 
 .section-title:hover {
@@ -824,14 +827,14 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .total-tax {
   border-top: 1px solid #bdc3c7;
   padding-top: 10px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .net-income {
   border-top: 2px solid #27ae60;
   padding-top: 10px;
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 600;
   color: #27ae60;
 }
 
@@ -1066,10 +1069,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, label, input, button, select, textarea {
 .footer-section h3 {
   color: var(--fi-midnight);
   margin-bottom: 20px;
-  font-size: 20px;
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-lg);
   position: relative;
   padding-bottom: 10px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .footer-section h3:after {
@@ -1305,7 +1310,7 @@ footer p {
 /* Mobile responsiveness */
 @media (max-width: 768px) {
   .main-title {
-    font-size: 1.8rem;
+    font-size: var(--fi-text-2xl);
     margin-bottom: 1.5rem;
   }
   
@@ -1328,7 +1333,7 @@ footer p {
   }
   
   .section-title {
-    font-size: 1.4rem;
+    font-size: var(--fi-text-xl);
     margin-bottom: 1.25rem;
   }
   
@@ -1361,7 +1366,7 @@ footer p {
   }
   
   .footer-section h3 {
-    font-size: 1.1rem;
+    font-size: var(--fi-text-lg);
     margin-bottom: 1rem;
   }
   
@@ -1425,13 +1430,13 @@ button.secondary:hover, .button.secondary:hover {
 
 /* Success Button Style */
 button.success, .button.success {
-  background: #38a169;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--fi-midnight);
+  box-shadow: none;
 }
 
 button.success:hover, .button.success:hover {
-  background: #2f855a;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: var(--fi-hover-midnight);
+  box-shadow: none;
 }
 
 /* Danger Button Style */
@@ -1512,8 +1517,11 @@ button::before, .button::before {
 }
 
 .year-selector-title {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--fi-midnight);
   margin-bottom: 1.5rem;
   text-align: center;
@@ -1525,6 +1533,12 @@ button::before, .button::before {
 
 .year-selector-title:hover {
   transform: none;
+}
+
+@media (max-width: 768px) {
+  .year-selector-title {
+    font-size: var(--fi-text-xl);
+  }
 }
 
 .year-selector {
@@ -1593,7 +1607,7 @@ button::before, .button::before {
 /* 1. Add new highlight classes */
 .main-title--highlight {
   color: var(--fi-midnight);
-  font-weight: 700;
+  font-weight: 400;
   text-shadow: none;
 }
 .subtitle--highlight {
@@ -1602,7 +1616,7 @@ button::before, .button::before {
 }
 .section-title--highlight {
   color: var(--fi-midnight);
-  font-weight: 700;
+  font-weight: 400;
   text-shadow: none;
 }
 .section-description--highlight {

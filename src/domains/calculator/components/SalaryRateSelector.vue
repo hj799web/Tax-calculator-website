@@ -68,9 +68,12 @@ const localizedSalaryOptions = computed(() =>
 
 .section-title {
   color: var(--fi-midnight);
-  font-size: 1.5rem;
+  font-family: var(--fi-font-editorial);
+  font-size: var(--fi-text-2xl);
   margin-bottom: 1.5rem;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-align: center;
   text-shadow: none;
   transition: none;
@@ -127,6 +130,12 @@ const localizedSalaryOptions = computed(() =>
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: var(--fi-text-xl);
   }
 }
 
