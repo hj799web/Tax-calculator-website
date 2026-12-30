@@ -1,67 +1,53 @@
 <!-- eslint-disable -->
 <template>
-  <div class="welcome-page">
-    <div class="container">
-      <header>
-        <div class="logo">
-          <img :src="logoUrl" :alt="t('home.alt.logo')" />
-        </div>
-        <h1>{{ t('welcome.header.title') }}</h1>
-        <p class="subtitle">{{ t('welcome.header.subtitle') }}</p>
-        
-        <div class="nav-menu fi-nav">
-          <router-link to="/how-it-works" class="nav-link fi-nav-link">
-            <span class="material-icons">info</span> {{ t('welcome.nav.howItWorks') }}
-          </router-link>
-          <a 
-            href="https://www.canada.ca/en/revenue-agency.html" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="nav-link fi-nav-link"
+  <div class="welcome-page homepage">
+    <a
+      class="homepage-skip"
+      href="#homepage-main"
+    >{{ copy.skip }}</a>
+
+    <header class="homepage-header">
+      <div class="homepage-header__bar">
+        <router-link
+          to="/welcome"
+          class="homepage-brand"
+        >
+          <img
+            :src="logoUrl"
+            :alt="t('home.alt.logo')"
+            width="40"
+            height="40"
           >
-            <span class="material-icons">open_in_new</span> {{ t('welcome.nav.cra') }}
-          </a>
-        </div>
-        
-        <router-link to="/" class="cta-button fi-button">
-          <span class="material-icons">calculate</span> {{ t('welcome.header.cta') }}
+          <span>{{ copy.brand }}</span>
         </router-link>
-      </header>
-      
-      <!-- Navigation Banner - Identical to main app -->
-      <div class="header-actions">
-        <nav class="main-navigation fi-nav">
+
+        <nav
+          class="homepage-nav"
+          :aria-label="copy.nav.home"
+        >
+          <router-link
+            to="/welcome"
+            class="homepage-nav__link"
+          >{{ copy.nav.home }}</router-link>
           <router-link
             to="/"
-            class="nav-link fi-nav-link"
-          >{{ t('home.nav.home') }}</router-link>
-          <router-link
-            to="/how-it-works"
-            class="nav-link fi-nav-link"
-          >
-            {{ t('home.nav.howItWorks') }}
-          </router-link>
+            class="homepage-nav__link"
+          >{{ copy.nav.tax }}</router-link>
           <router-link
             to="/simulator"
-            class="nav-link fi-nav-link simulator-link"
-          >
-            {{ t('home.nav.simulator') }}
-          </router-link>
+            class="homepage-nav__link"
+          >{{ copy.nav.simulator }}</router-link>
           <router-link
-            v-if="evidenceAvailable || electoralAvailable"
-            :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
-            class="nav-link fi-nav-link"
-          >
-            {{ t('home.nav.evidence') }}
-          </router-link>
-          <a
-            href="https://www.canada.ca/en/revenue-agency.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-link fi-nav-link"
-          >{{ t('home.nav.cra') }}</a>
+            to="/how-it-works"
+            class="homepage-nav__link"
+          >{{ copy.nav.how }}</router-link>
         </nav>
-        <div class="language-switcher fi-lang" role="group" :aria-label="t('home.language.switchLabel')">
+
+        <div
+          class="language-switcher fi-lang homepage-lang"
+          role="group"
+          :aria-label="t('home.language.switchLabel')"
+        >
           <button
             v-for="lng in locales"
             :key="lng.code"
@@ -75,133 +61,298 @@
           </button>
         </div>
       </div>
-      
-      <section class="features">
-        <div class="feature-card">
-          <div class="feature-icon"><span class="material-icons">bar_chart</span></div>
-          <h3 class="feature-title">{{ t('welcome.features.accurate.title') }}</h3>
-          <p class="feature-description">{{ t('welcome.features.accurate.description') }}</p>
+    </header>
+
+    <main
+      id="homepage-main"
+      class="homepage-main"
+    >
+      <section
+        class="homepage-hero"
+        aria-labelledby="homepage-hero-title"
+      >
+        <div class="homepage-hero__copy">
+          <h1 id="homepage-hero-title">
+            {{ copy.hero.lead }}
+            <em class="homepage-accent">{{ copy.hero.accent }}</em>
+          </h1>
+          <p class="homepage-lead">{{ copy.hero.support }}</p>
+          <div class="homepage-actions">
+            <router-link
+              to="/"
+              class="homepage-button homepage-button--primary"
+            >{{ copy.hero.primary }}</router-link>
+            <router-link
+              to="/simulator"
+              class="homepage-button homepage-button--secondary"
+            >{{ copy.hero.secondary }}</router-link>
+          </div>
         </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon"><span class="material-icons">account_balance</span></div>
-          <h3 class="feature-title">{{ t('welcome.features.spending.title') }}</h3>
-          <p class="feature-description">{{ t('welcome.features.spending.description') }}</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon"><span class="material-icons">swap_horiz</span></div>
-          <h3 class="feature-title">{{ t('welcome.features.income.title') }}</h3>
-          <p class="feature-description">{{ t('welcome.features.income.description') }}</p>
+        <figure class="homepage-hero__figure">
+          <img
+            class="homepage-hero__photo"
+            :src="photoUrl"
+            :alt="copy.hero.photoAlt"
+            width="1280"
+            height="1024"
+          >
+          <figcaption>{{ copy.hero.photoCaption }}</figcaption>
+        </figure>
+      </section>
+
+      <section
+        class="homepage-section"
+        aria-labelledby="homepage-campaign-title"
+      >
+        <h2 id="homepage-campaign-title">{{ copy.campaign.title }}</h2>
+        <p class="homepage-lead">{{ copy.campaign.lead }}</p>
+        <ul class="homepage-campaign">
+          <li
+            v-for="profile in localizedProfiles"
+            :key="profile.id"
+          >
+            <button
+              type="button"
+              class="homepage-subject"
+              :aria-haspopup="'dialog'"
+              :aria-expanded="activeProfileId === profile.id ? 'true' : 'false'"
+              @click="openProfile(profile.id, $event)"
+            >
+              <FiIcon
+                :name="profile.icon"
+                size="lg"
+              />
+              <span class="feature-title">{{ profile.title }}</span>
+              <span class="homepage-subject__hint">{{ copy.campaign.open }}</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        class="homepage-section"
+        aria-labelledby="homepage-tools-title"
+      >
+        <h2 id="homepage-tools-title">{{ copy.tools.title }}</h2>
+        <p class="homepage-lead">{{ copy.tools.lead }}</p>
+        <div class="homepage-tools">
+          <article class="homepage-tool">
+            <p class="homepage-kicker">{{ copy.tools.taxPreviewLabel }}</p>
+            <h3 class="feature-title">{{ copy.tools.taxTitle }}</h3>
+            <p>{{ copy.tools.taxBody }}</p>
+            <p class="homepage-preview">{{ copy.tools.taxPreview }}</p>
+            <router-link
+              to="/"
+              class="homepage-text-link"
+            >{{ copy.tools.taxLink }}</router-link>
+          </article>
+          <article class="homepage-tool">
+            <p class="homepage-kicker">{{ copy.tools.simulatorPreviewLabel }}</p>
+            <h3 class="feature-title">{{ copy.tools.simulatorTitle }}</h3>
+            <p>{{ copy.tools.simulatorBody }}</p>
+            <p class="homepage-preview">{{ copy.tools.simulatorPreview }}</p>
+            <router-link
+              to="/simulator"
+              class="homepage-text-link"
+            >{{ copy.tools.simulatorLink }}</router-link>
+          </article>
         </div>
       </section>
 
-      <section class="about-section">
-        <h2>{{ t('welcome.about.title') }}</h2>
-        <p>{{ t('welcome.about.intro') }}</p>
-        
-        <div class="tax-info">
-          <div class="tax-info-card">
-            <h3>{{ t('welcome.about.federal.title') }}</h3>
-            <p v-for="bracket in federalBrackets" :key="bracket">• {{ bracket }}</p>
-          </div>
-          
-          <div class="tax-info-card">
-            <h3>{{ t('welcome.about.credits.title') }}</h3>
-            <p v-for="item in creditItems" :key="item">• {{ item }}</p>
-          </div>
-        </div>
-        
-        <p>{{ t('welcome.about.conclusion') }}</p>
+      <section
+        class="homepage-section"
+        aria-labelledby="homepage-mission-title"
+      >
+        <h2 id="homepage-mission-title">{{ copy.mission.title }}</h2>
+        <p>{{ copy.mission.body }}</p>
+        <p>{{ copy.mission.audience }}</p>
+        <h3 class="feature-title">{{ copy.mission.collabTitle }}</h3>
+        <p>{{ copy.mission.collabBody }}</p>
+        <p>
+          <a
+            class="homepage-text-link"
+            href="mailto:fiscal-insights@outlook.com?subject=Educational%20collaboration"
+          >{{ copy.mission.collabLink }}</a>
+        </p>
+        <p class="homepage-note">{{ copy.mission.independence }}</p>
       </section>
-      
-      <section class="faq">
-        <h2 class="faq-heading">{{ t('welcome.faq.title') }}</h2>
-        
-        <div 
-          v-for="faqItem in faqItems" 
-          :key="faqItem.question"
-          class="faq-item"
-        >
-          <h3 class="faq-question">{{ faqItem.question }}</h3>
-          <p class="faq-answer">{{ faqItem.answer }}</p>
-        </div>
+
+      <section
+        class="homepage-section"
+        aria-labelledby="homepage-method-title"
+      >
+        <h2 id="homepage-method-title">{{ copy.method.title }}</h2>
+        <p class="homepage-lead">{{ copy.method.lead }}</p>
+        <dl class="homepage-method">
+          <div>
+            <dt>{{ copy.method.officialTitle }}</dt>
+            <dd>{{ copy.method.officialBody }}</dd>
+          </div>
+          <div>
+            <dt>{{ copy.method.estimateTitle }}</dt>
+            <dd>{{ copy.method.estimateBody }}</dd>
+          </div>
+          <div>
+            <dt>{{ copy.method.simulationTitle }}</dt>
+            <dd>{{ copy.method.simulationBody }}</dd>
+          </div>
+        </dl>
       </section>
-      
-      <!-- Finance Minister Budget Simulator Section -->
-      <section class="simulator-section">
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-          <h2>{{ t('welcome.simulator.title') }}</h2>
-          <p style="font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9;">
-            {{ t('welcome.simulator.description') }}
-          </p>
-          <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-            <router-link 
-              to="/simulator" 
-              class="cta-button fi-button"
+    </main>
+
+    <footer class="homepage-footer">
+      <div class="homepage-footer__inner">
+        <div>
+          <p class="homepage-footer__brand">{{ copy.brand }}</p>
+          <p>{{ copy.footer.tagline }}</p>
+        </div>
+        <nav :aria-label="copy.footer.tools">
+          <p class="homepage-footer__label">{{ copy.footer.tools }}</p>
+          <router-link to="/">{{ copy.footer.tax }}</router-link>
+          <router-link to="/simulator">{{ copy.footer.simulator }}</router-link>
+          <router-link to="/how-it-works">{{ copy.footer.how }}</router-link>
+        </nav>
+        <nav :aria-label="copy.footer.contact">
+          <a href="mailto:fiscal-insights@outlook.com">{{ copy.footer.contact }}</a>
+          <router-link to="/terms-of-service">{{ copy.footer.terms }}</router-link>
+        </nav>
+        <p class="homepage-footer__copy">{{ copy.footer.copyright }}</p>
+      </div>
+    </footer>
+
+    <div
+      v-if="activeProfile"
+      class="homepage-panel-backdrop"
+      @click.self="closeProfile"
+    >
+      <div
+        ref="panelRef"
+        class="homepage-panel"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="panelTitleId"
+        tabindex="-1"
+        @keydown="onPanelKeydown"
+      >
+        <div class="homepage-panel__header">
+          <h2
+            :id="panelTitleId"
+            class="homepage-panel__title"
+          >{{ activeProfile.title }}</h2>
+          <button
+            type="button"
+            class="homepage-panel__close"
+            @click="closeProfile"
+          >
+            {{ copy.panel.close }}
+          </button>
+        </div>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.everyday }}</h3>
+          <p>{{ activeProfile.everyday }}</p>
+        </section>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.service }}</h3>
+          <p>{{ activeProfile.service }}</p>
+        </section>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.institutions }}</h3>
+          <p>{{ activeProfile.institutions }}</p>
+        </section>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.jurisdiction }}</h3>
+          <p>{{ activeProfile.jurisdiction }}</p>
+        </section>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.funding }}</h3>
+          <p>{{ activeProfile.funding }}</p>
+        </section>
+        <section>
+          <h3 class="feature-title">{{ copy.panel.sources }}</h3>
+          <ul>
+            <li
+              v-for="source in activeProfile.sources"
+              :key="source.href"
             >
-              <span class="material-icons">balance</span> {{ t('welcome.simulator.cta') }}
-            </router-link>
-          </div>
-          <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-             <div 
-               v-for="feature in simulatorFeatures" 
-               :key="feature.title"
-               class="simulator-feature"
-             >
-              <span class="material-icons" style="font-size: 2rem; margin-bottom: 10px;">{{ feature.icon }}</span>
-              <h3 class="feature-title" style="margin-bottom: 10px;">{{ feature.title }}</h3>
-              <p style="opacity: 0.9;">{{ feature.description }}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <router-link to="/" class="cta-button fi-button">
-        <span class="material-icons">arrow_forward</span> {{ t('welcome.footer.cta') }}
-      </router-link>
-      
-      <footer>
-        <div class="footer-links">
-          <router-link to="/how-it-works" class="footer-link fi-link">
-            <span class="material-icons">info</span> {{ t('welcome.footer.links.howItWorks') }}
-          </router-link>
-          <a href="mailto:fiscal-insights@outlook.com" class="footer-link fi-link">
-            <span class="material-icons">email</span> {{ t('welcome.footer.links.contact') }}
-          </a>
-          <a 
-            href="https://forms.gle/Yofdxnr1iLZ5fRJ8A" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="footer-link fi-link"
-          >
-            <span class="material-icons">feedback</span> {{ t('welcome.footer.links.feedback') }}
-          </a>
-          <a 
-            href="https://www.canada.ca/en/revenue-agency.html" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="footer-link fi-link"
-          >
-            <span class="material-icons">open_in_new</span> {{ t('welcome.footer.links.cra') }}
-          </a>
-        </div>
-        <p class="copyright">{{ t('welcome.footer.copyright') }}</p>
-      </footer>
+              <a
+                :href="source.href"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ source.label }}</a>
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, watchEffect } from 'vue'
-import { useRoute } from 'vue-router'
-import { isEvidenceExplorerAvailable } from '@/domains/evidence/access.js'
+import { computed, nextTick, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import { useI18n } from '@/i18n'
-import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
+import FiIcon from '@/design-system/components/FiIcon.vue'
+import { homepageCopy } from '@/domains/homepage/data/homepageCopy.js'
+import { EDUCATIONAL_PROFILES, educationalProfile } from '@/domains/homepage/data/educationalProfiles.js'
+import '@/assets/institutional-homepage.css'
 
-const { t, locale } = useI18n()
-const electoralAvailable = useElectoralEvidenceAccess()
+const { t, locale, setLocale: applyLocale } = useI18n()
+const locales = [
+  { code: 'en', labelKey: 'home.language.english' },
+  { code: 'fr', labelKey: 'home.language.french' },
+]
+
+const currentLocale = computed(() => locale.value)
+const copy = computed(() => homepageCopy(locale.value))
+const localizedProfiles = computed(() => EDUCATIONAL_PROFILES.map((profile) => educationalProfile(profile.id, locale.value)))
+const logoUrl = computed(() => new URL('@/assets/fiscal-insights-logo.webp', import.meta.url).href)
+const photoUrl = computed(() => new URL('@/assets/homepage/union-station-facade.jpg', import.meta.url).href)
+
+const activeProfileId = ref('')
+const panelRef = ref(null)
+const lastTrigger = ref(null)
+const panelTitleId = 'homepage-profile-title'
+const activeProfile = computed(() => (activeProfileId.value ? educationalProfile(activeProfileId.value, locale.value) : null))
+
 let restoreMetadata
+
+const setLocale = (code) => {
+  applyLocale(code)
+}
+
+const openProfile = async (id, event) => {
+  lastTrigger.value = event.currentTarget
+  activeProfileId.value = id
+  await nextTick()
+  panelRef.value?.focus()
+}
+
+const closeProfile = async () => {
+  activeProfileId.value = ''
+  await nextTick()
+  lastTrigger.value?.focus()
+}
+
+const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+const onPanelKeydown = (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    closeProfile()
+    return
+  }
+  if (event.key !== 'Tab' || !panelRef.value) return
+  const nodes = [...panelRef.value.querySelectorAll(focusableSelector)]
+  if (!nodes.length) return
+  const first = nodes[0]
+  const last = nodes[nodes.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
 
 onMounted(() => {
   const originalTitle = document.title
@@ -217,9 +368,9 @@ onMounted(() => {
     return node ? [{ node, key, initial: node.content }] : []
   })
   const stop = watchEffect(() => {
-    document.title = t('welcome.meta.title')
+    document.title = copy.value.meta.title
     document.documentElement.lang = `${locale.value}-CA`
-    for (const { node, key } of meta) node.content = t(`welcome.meta.${key}`)
+    for (const { node, key } of meta) node.content = copy.value.meta[key]
   })
   restoreMetadata = () => {
     stop()
@@ -228,550 +379,6 @@ onMounted(() => {
     for (const { node, initial } of meta) node.content = initial
   }
 })
+
 onUnmounted(() => restoreMetadata?.())
-
-const locales = [
-  { code: 'en', labelKey: 'home.language.english' },
-  { code: 'fr', labelKey: 'home.language.french' }
-]
-
-const currentLocale = computed(() => locale.value)
-const route = useRoute()
-const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
-
-const setLocale = (code) => {
-  if (locale.value === code) {
-    return
-  }
-  locale.value = code
-  if (typeof window !== 'undefined') {
-    window.localStorage.setItem('locale', code)
-  }
-}
-
-const logoUrl = computed(() => {
-  return new URL('@/assets/fiscal-insights-logo.webp', import.meta.url).href
-})
-
-// Access arrays directly from the translation object
-import en from '@/i18n/en.json'
-import fr from '@/i18n/fr.json'
-
-const federalBrackets = computed(() => {
-  const current = locale.value === 'fr' ? fr : en
-  return current.welcome?.about?.federal?.brackets || []
-})
-
-const creditItems = computed(() => {
-  const current = locale.value === 'fr' ? fr : en
-  return current.welcome?.about?.credits?.items || []
-})
-
-const faqItems = computed(() => {
-  const current = locale.value === 'fr' ? fr : en
-  return current.welcome?.faq?.items || []
-})
-
-const simulatorFeatures = computed(() => {
-  const current = locale.value === 'fr' ? fr : en
-  return current.welcome?.simulator?.features || []
-})
 </script>
-
-<style scoped>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.welcome-page {
-  font-family: var(--fi-font-ui);
-  background: var(--fi-ivory);
-  color: var(--fi-midnight);
-  line-height: 1.6;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: visible;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin: 20px 0;
-}
-
-.main-navigation,
-.nav-menu {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  position: relative;
-  z-index: 2;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 50px;
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 40px;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  animation: none;
-}
-
-.logo {
-  margin-bottom: 20px;
-}
-
-.logo img {
-  max-width: 180px;
-  height: auto;
-  transition: all 0.3s ease;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  will-change: transform;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
-}
-
-.logo img:hover {
-  transform: translateZ(20px) scale(1.05);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
-}
-
-h1, h2, h3, h4, h5, h6, p, .subtitle, .feature-title, .feature-description, .faq-question, .faq-answer, .tax-info-card h3, .tax-info-card p, .footer-link, .copyright {
-  color: var(--fi-midnight) !important;
-  text-shadow: none;
-}
-
-h1 {
-  font-family: var(--fi-font-editorial);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  font-size: var(--fi-text-3xl);
-}
-
-h2,
-.faq-heading,
-.about-section h2 {
-  font-family: var(--fi-font-editorial);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  font-size: var(--fi-text-2xl);
-}
-
-
-.subtitle {
-  font-size: 1.2rem;
-  max-width: 800px;
-  margin: 0 auto 30px;
-  line-height: 1.8;
-}
-
-.cta-button {
-  margin-top: 20px;
-  text-decoration: none;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  margin: 60px 0;
-}
-
-.feature-card {
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 30px;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  transition: none;
-  transform: none;
-  animation: none;
-}
-
-.feature-card:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.feature-icon {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  color: #3498db;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(52, 152, 219, 0.1);
-  margin-left: auto;
-  margin-right: auto;
-  transform: translateZ(30px);
-  transition: all 0.3s ease;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
-}
-
-.feature-card:hover .feature-icon {
-  transform: translateZ(50px) scale(1.1);
-  background: rgba(52, 152, 219, 0.2);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
-}
-
-.feature-icon .material-icons {
-  font-size: 2.5rem;
-  color: #3498db;
-}
-
-.feature-title {
-  font-family: var(--fi-font-ui);
-  font-size: var(--fi-text-lg);
-  margin-bottom: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.feature-description {
-  line-height: 1.8;
-}
-
-.faq {
-  margin: 60px 0;
-}
-
-.faq-heading {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.faq-item {
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 25px;
-  margin-bottom: 20px;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  transition: none;
-  animation: none;
-}
-
-.faq-item:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.faq-question {
-  font-family: var(--fi-font-ui);
-  font-size: var(--fi-text-lg);
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  transform: translateZ(0);
-  transition: transform 0.3s ease;
-  will-change: transform;
-}
-
-.faq-question:hover {
-  transform: translateZ(10px) rotateX(2deg);
-}
-
-.faq-answer {
-  line-height: 1.8;
-}
-
-.about-section {
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 40px;
-  margin: 60px 0;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  transform: none;
-  transition: none;
-  animation: none;
-}
-
-.about-section:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.about-section h2 {
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.about-section p {
-  margin-bottom: 15px;
-}
-
-.tax-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  margin: 40px 0;
-}
-
-.tax-info-card {
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 25px;
-  border-left: 4px solid var(--fi-bronze);
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  transition: none;
-  animation: none;
-}
-
-.tax-info-card:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.tax-info-card h3 {
-  margin-bottom: 10px;
-  font-family: var(--fi-font-ui);
-  font-size: var(--fi-text-lg);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.tax-info-card p {
-  font-size: 0.95rem;
-}
-
-footer {
-  background: var(--fi-surface);
-  backdrop-filter: none;
-  border-radius: var(--fi-radius);
-  padding: 40px;
-  margin-top: 60px;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  animation: none;
-}
-
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.footer-link {
-  color: var(--fi-midnight);
-  text-decoration: none;
-  padding: 8px 15px;
-  border-radius: var(--fi-radius);
-  transition: none;
-  background: var(--fi-ivory);
-  backdrop-filter: none;
-  border: 1px solid var(--fi-stone);
-}
-
-.footer-link:hover {
-  background: var(--fi-stone);
-  color: var(--fi-midnight);
-  transform: none;
-  box-shadow: none;
-}
-
-.copyright {
-  font-size: 0.9rem;
-}
-
-.nav-menu {
-  margin: 20px 0;
-}
-
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: var(--fi-text-2xl);
-  }
-  
-  .subtitle {
-    font-size: 0.9rem;
-  }
-  
-  .features, .testimonial-cards, .tax-info {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-menu {
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  
-  .header-actions {
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-}
-
-@media (max-width: 768px) {
-  .welcome-page {
-    font-size: 0.9rem;
-  }
-
-  .container {
-    padding: 25px 15px;
-    margin: 20px auto;
-  }
-
-  .feature-card, .tax-info-card, .faq-item, .about-section {
-    padding: 20px;
-    margin-bottom: 15px;
-  }
-
-  .feature-title, .faq-question {
-    font-size: var(--fi-text-lg);
-  }
-
-  .feature-description, .faq-answer, .tax-info-card p {
-    font-size: 0.85rem;
-  }
-
-  h2,
-  .about-section h2,
-  .faq-heading {
-    font-size: var(--fi-text-xl);
-  }
-
-  .feature-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.4rem;
-  }
-
-  .logo img {
-    max-width: 140px;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .footer-link {
-    font-size: 0.85rem;
-  }
-}
-
-.simulator-section {
-  background: var(--fi-surface);
-  padding: 40px;
-  border-radius: var(--fi-radius);
-  margin: 60px 0;
-  color: var(--fi-midnight);
-  transform: none;
-  transition: none;
-  box-shadow: none;
-  border: 1px solid var(--fi-stone);
-  position: relative;
-  overflow: hidden;
-  animation: none;
-}
-
-.simulator-section > * {
-  position: relative;
-  z-index: 2;
-}
-
-.simulator-section:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.simulator-section .feature-card,
-.simulator-feature {
-  background: var(--fi-ivory);
-  backdrop-filter: none;
-  border: 1px solid var(--fi-stone);
-  border-radius: var(--fi-radius);
-  padding: 25px;
-  transition: none;
-}
-
-.simulator-section .feature-card:hover,
-.simulator-feature:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.simulator-section .feature-card i {
-  transform: translateZ(20px);
-  transition: transform 0.3s ease;
-}
-
-.simulator-section .feature-card:hover i {
-  transform: translateZ(40px) scale(1.1);
-}
-
-/* Add smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Add modern scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3498db;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2980b9;
-}
-
-/* Add loading animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.feature-card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.feature-card:nth-child(3) {
-  animation-delay: 0.4s;
-}
-</style>

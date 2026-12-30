@@ -1,0 +1,80 @@
+const { test, expect } = require('@playwright/test');
+
+const VIEWPORTS = [
+  { width: 320, height: 720 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+];
+
+async function expectNoOverflow(page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  expect(overflow).toBeFalsy();
+}
+
+test.describe('D2 institutional homepage', () => {
+  test('keeps the calculator on the root route and sends welcome.html to the homepage', async ({ page }) => {
+    await page.goto('/#/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.calculator-container, #employmentIncome').first()).toBeVisible();
+
+    await page.goto('/welcome.html', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/#\/welcome/);
+    await expect(page.getByRole('heading', { level: 1, name: /Invisible Infrastructure of Everyday Life/i })).toBeVisible();
+  });
+
+  test('opens an accessible bilingual educational panel and keeps language after reload', async ({ page }) => {
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('link', { name: 'Historical Evidence Explorer' })).toHaveCount(0);
+    await expect(page.getByText('Public Sentiment')).toHaveCount(0);
+    await expect(page.getByText('Earn Badges')).toHaveCount(0);
+    await expect(page.locator('.site-footer')).toHaveCount(0);
+    await expect(page.locator('.beta-button')).toHaveCount(0);
+
+    const food = page.getByRole('button', { name: /Food safety/i });
+    await food.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('dialog', { name: 'Food safety' });
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('Canadian Food Inspection Agency');
+    await expect(panel).toContainText('service-specific spending figure is omitted');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(food).toBeFocused();
+
+    await page.getByRole('button', { name: 'French', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('vie quotidienne');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('vie quotidienne');
+    await page.getByRole('button', { name: /Salubrité des aliments/i }).click();
+    await expect(page.getByRole('dialog', { name: 'Salubrité des aliments' })).toContainText('Agence canadienne d’inspection des aliments');
+  });
+
+  test('links the available tools from the homepage', async ({ page }) => {
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('link', { name: 'Explore your taxes' }).click();
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('link', { name: 'Build a federal budget' }).click();
+    await expect(page).toHaveURL(/#\/simulator/);
+  });
+
+  for (const viewport of VIEWPORTS) {
+    for (const language of ['en', 'fr']) {
+      test(`renders ${language} at ${viewport.width}px without overflow`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.addInitScript((code) => {
+          window.localStorage.setItem('locale', code);
+        }, language);
+        await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('.welcome-page')).toBeVisible();
+        await expect(page.locator('.homepage-hero__photo')).toBeVisible();
+        const loaded = await page.locator('.homepage-hero__photo').evaluate((img) => img.complete && img.naturalWidth > 0);
+        expect(loaded).toBeTruthy();
+        await expectNoOverflow(page);
+      });
+    }
+  }
+});

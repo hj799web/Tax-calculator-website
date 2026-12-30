@@ -196,12 +196,13 @@ test.describe('D1.2D.1 institutional typography', () => {
   test('static welcome and how-it-works pages use the local text fonts', async ({ page }) => {
     const remote = await collectRemoteTextFonts(page);
     await page.goto('/welcome.html', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.welcome-page h1')).toBeVisible();
     const welcome = await renderedFonts(page);
     expect(welcome.poppinsLoaded).toBeFalsy();
     expect(welcome.interLoaded).toBeTruthy();
     expect(welcome.body.family).toMatch(/Inter/i);
     expect(welcome.heading.family).toMatch(/Libre Baskerville/i);
-    expect(welcome.icon.family).toMatch(/Material Icons/i);
+    await expect(page.locator('.homepage-subject .fi-icon').first()).toBeVisible();
 
     await page.goto('/how-it-works.html', { waitUntil: 'domcontentloaded' });
     const how = await renderedFonts(page);

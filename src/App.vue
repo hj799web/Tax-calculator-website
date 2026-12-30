@@ -246,8 +246,11 @@
         </div>
       </main>
 
-      <!-- Footer - Now visible on all pages -->
-      <footer class="site-footer">
+      <!-- Footer stays on calculator and supporting pages. The institutional homepage supplies its own footer. -->
+      <footer
+        v-if="$route.path !== '/welcome'"
+        class="site-footer"
+      >
         <div class="footer-content">
           <div class="footer-section">
             <h3>{{ t('home.footer.about.title') }}</h3>
@@ -318,8 +321,9 @@
         </div>
       </footer>
 
-      <!-- Beta Testing Button - Visible on all pages -->
+      <!-- Beta Testing Button stays off the institutional homepage. -->
       <a
+        v-if="$route.path !== '/welcome'"
         href="https://forms.gle/Yofdxnr1iLZ5fRJ8A"
         target="_blank"
         rel="noopener noreferrer"
