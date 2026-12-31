@@ -115,6 +115,7 @@ async function openCalculator(page, language) {
   await income.blur();
   await expect(page.locator('[data-result="takeHome"]')).toBeVisible();
   const later = page.getByRole('button', { name: /Maybe later|Plus tard/i });
+  await later.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
   if (await later.isVisible().catch(() => false)) {
     await later.click();
   }
@@ -273,6 +274,11 @@ test.describe('D1.2D.1 institutional typography', () => {
     expect(calculatorTitle.weight).toBe('400');
 
     await page.getByRole('tab', { name: 'Budget Breakdown', exact: true }).click();
+    const breakdownLater = page.getByRole('button', { name: /Maybe later|Plus tard/i });
+    await breakdownLater.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
+    if (await breakdownLater.isVisible().catch(() => false)) {
+      await breakdownLater.click();
+    }
     await expect(page.locator('.federal-budget-section .section-title').first()).toBeVisible();
     const breakdownTitle = await headingSample('.federal-budget-section .section-title');
     expect(breakdownTitle.family).toMatch(/Libre Baskerville/i);

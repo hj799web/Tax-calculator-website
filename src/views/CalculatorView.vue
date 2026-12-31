@@ -1,6 +1,5 @@
 /* eslint-disable */
 <template>
-  <!-- Calculator Container -->
   <div class="calculator-container fi-panel">
     <h2 class="title fi-editorial">
       {{ t('calculator.title') }}
@@ -8,9 +7,8 @@
     <p class="description">
       {{ t('calculator.description') }}
     </p>
-    
-    <!-- Budget Simulator Button -->
-    <div class="simulator-button-container text-center mb-6">
+
+    <div class="simulator-button-container">
       <router-link
         to="/simulator"
         class="simulator-button fi-button"
@@ -20,41 +18,141 @@
       </router-link>
     </div>
 
-    <!-- Inputs -->
-    <div class="input-group">
-      <RegionSelector />
+    <div class="calculator-primary-income">
       <IncomeInput />
     </div>
 
-    <!-- Additional Income Sources -->
-    <h3 class="section-title">
-      {{ t('calculator.sections.additionalIncome') }}
-    </h3>
-    <AdditionalIncomeInputs />
+    <details
+      ref="additionalSection"
+      class="calculator-disclosure"
+      :open="additionalOpen"
+      @toggle="additionalOpen = $event.target.open"
+    >
+      <summary>
+        <h3 class="section-title">
+          {{ t('calculator.sections.additionalIncome') }}
+        </h3>
+      </summary>
+      <AdditionalIncomeInputs />
+    </details>
 
-    <!-- Deductions and Credits -->
-    <h3 class="section-title">
-      {{ t('calculator.sections.deductions') }}
-    </h3>
-    <DeductionsAndCreditsInputs />
+    <details
+      ref="deductionsSection"
+      class="calculator-disclosure"
+      :open="deductionsOpen"
+      @toggle="deductionsOpen = $event.target.open"
+    >
+      <summary>
+        <h3 class="section-title">
+          {{ t('calculator.sections.deductions') }}
+        </h3>
+      </summary>
+      <DeductionsAndCreditsInputs />
+    </details>
   </div>
 </template>
 
 <script setup>
-// Import new components
-import RegionSelector from '@/domains/calculator/components/RegionSelector.vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import IncomeInput from '@/domains/calculator/components/IncomeInput.vue'
 import AdditionalIncomeInputs from '@/domains/calculator/components/AdditionalIncomeInputs.vue'
 import DeductionsAndCreditsInputs from '@/domains/calculator/components/DeductionsAndCreditsInputs.vue'
+import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
 import { useI18n } from '@/i18n'
+
 const { t } = useI18n()
+const calculatorStore = useCalculatorStore()
+const monetaryDrafts = calculatorStore.monetaryDrafts
+const {
+  selfEmploymentIncome,
+  capitalGainsBeforeJune25,
+  capitalGainsAfterJune25,
+  eligibleDividends,
+  ineligibleDividends,
+  otherIncome,
+  rrspDeduction,
+  medicalExpenses,
+  quebecSpouseNetIncome,
+  maritalStatus,
+  quebecHadSpouse,
+  numberOfDependents,
+  numberOfChildrenUnder18,
+  numberOfDependentsWithDisabilities,
+} = storeToRefs(calculatorStore)
+
+const additionalSection = ref(null)
+const deductionsSection = ref(null)
+const additionalOpen = ref(false)
+const deductionsOpen = ref(false)
+
+const additionalFields = [
+  ['selfEmploymentIncome', selfEmploymentIncome],
+  ['capitalGainsBeforeJune25', capitalGainsBeforeJune25],
+  ['capitalGainsAfterJune25', capitalGainsAfterJune25],
+  ['eligibleDividends', eligibleDividends],
+  ['ineligibleDividends', ineligibleDividends],
+  ['otherIncome', otherIncome],
+]
+
+const deductionMoneyFields = [
+  ['rrspDeduction', rrspDeduction],
+  ['medicalExpenses', medicalExpenses],
+  ['quebecSpouseNetIncome', quebecSpouseNetIncome],
+]
+
+function moneyActive(field, value) {
+  const draft = monetaryDrafts[field]
+  if (draft?.error) return true
+  return value !== undefined && value !== 0
+}
+
+function countActive(value) {
+  return value !== undefined && value !== 0 && value !== ''
+}
+
+const additionalActive = computed(() =>
+  additionalFields.some(([field, value]) => moneyActive(field, value.value))
+)
+
+const deductionsActive = computed(() =>
+  deductionMoneyFields.some(([field, value]) => moneyActive(field, value.value))
+  || Boolean(maritalStatus.value)
+  || quebecHadSpouse.value !== undefined
+  || countActive(numberOfDependents.value)
+  || countActive(numberOfChildrenUnder18.value)
+  || countActive(numberOfDependentsWithDisabilities.value)
+)
+
+async function revealIfNeeded() {
+  await nextTick()
+  if (additionalActive.value || additionalSection.value?.querySelector('.input-error, .input-error-field')) {
+    additionalOpen.value = true
+  }
+  if (deductionsActive.value || deductionsSection.value?.querySelector('.input-error, .input-error-field')) {
+    deductionsOpen.value = true
+  }
+}
+
+watch(
+  [
+    additionalActive,
+    deductionsActive,
+    monetaryDrafts,
+    numberOfDependents,
+    numberOfChildrenUnder18,
+    numberOfDependentsWithDisabilities,
+  ],
+  revealIfNeeded,
+  { immediate: true, deep: true }
+)
 </script>
 
 <style scoped>
 .calculator-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem;
   background: var(--fi-surface);
   backdrop-filter: none;
   border-radius: var(--fi-radius);
@@ -70,18 +168,18 @@ const { t } = useI18n()
   letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--fi-midnight);
-  margin-bottom: 1rem;
-  text-align: center;
+  margin-bottom: 0.5rem;
+  text-align: left;
   background: none;
   font-family: var(--fi-font-editorial);
 }
 
 .description {
-  font-size: clamp(1rem, 0.6vw + 0.9rem, 1.125rem);
+  font-size: 1rem;
   color: #4a5568;
-  margin-bottom: 2rem;
-  text-align: center;
-  line-height: 1.8;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  line-height: 1.5;
 }
 
 .section-title {
@@ -91,60 +189,22 @@ const { t } = useI18n()
   letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--fi-midnight);
-  margin: 2rem 0 1rem;
+  margin: 0;
   position: relative;
-  padding-left: 1rem;
-}
-
-.section-title::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 70%;
-  background: var(--fi-bronze);
-  border-radius: 0;
+  padding-left: 0;
 }
 
 .simulator-button-container {
-  margin: 2rem 0;
+  margin: 0.75rem 0;
 }
 
 .simulator-button {
   text-decoration: none;
 }
 
-.input-group {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-/* Mobile refinements */
 @media (max-width: 768px) {
-  .calculator-container { padding: 1.25rem; }
-  .input-group { grid-template-columns: 1fr; gap: 1rem; }
+  .calculator-container { padding: 1rem; }
   .title { font-size: var(--fi-text-xl); }
   .section-title { font-size: var(--fi-text-xl); }
-}
-
-@media (max-width: 480px) {
-  .calculator-container { padding: 1rem; border-radius: var(--fi-radius); }
-  .input-group { gap: 0.85rem; }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 </style>

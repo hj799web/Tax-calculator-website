@@ -4,6 +4,12 @@
     <h2 class="section-title fi-editorial">
       {{ translate('federalBudget.title', 'Federal Budget Allocation') }}
     </h2>
+    <p class="calculator-note">
+      {{ translate('federalBudget.illustrative', 'These spending shares are illustrative estimates. They do not trace an individual tax payment to a specific government program.') }}
+    </p>
+    <p class="calculator-note">
+      {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
+    </p>
     <p
       v-if="yearStore.budgetYear === '2023-2024'"
       class="allocation-description"

@@ -1,0 +1,358 @@
+/* D3 tax calculator workspace. Uses the approved institutional tokens. */
+
+.calculator-page {
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
+  scroll-padding-top: 88px;
+}
+
+.calculator-page .year-button,
+.calculator-page .salary-option,
+.calculator-page input,
+.calculator-page select,
+.calculator-page summary,
+.calculator-page .calculator-nav__link,
+.calculator-page .result-box,
+.calculator-page .calculator-container,
+.calculator-page .income-section,
+.calculator-page .federal-budget-section {
+  scroll-margin-top: 88px;
+}
+
+.calculator-skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  text-decoration: none;
+}
+
+.calculator-skip:focus {
+  top: 12px;
+}
+
+.calculator-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fi-ivory);
+  border-bottom: 1px solid var(--fi-stone);
+}
+
+.calculator-header__bar,
+.calculator-page .main-container {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.calculator-header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 64px;
+  padding-block: 10px;
+}
+
+.calculator-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fi-midnight);
+  text-decoration: none;
+  font-family: var(--fi-font-editorial);
+  font-size: 1.15rem;
+}
+
+.calculator-brand img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.calculator-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.calculator-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px;
+  color: var(--fi-midnight);
+  text-decoration: none;
+  font-size: var(--fi-text-sm);
+}
+
+.calculator-nav__link:hover,
+.calculator-nav__link.router-link-active {
+  text-decoration: underline;
+}
+
+.calculator-page .main-container {
+  max-width: none;
+  margin: 0 auto;
+  padding: 20px 0 40px;
+}
+
+.calculator-page .main-title {
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.calculator-page .subtitle {
+  margin: 0 0 16px;
+  max-width: 68ch;
+  text-align: left;
+}
+
+.calculator-config {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+}
+
+.calculator-config__title {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.calculator-config .year-selector-section,
+.calculator-config .salary-selector-section {
+  margin: 0;
+}
+
+.calculator-config .year-selector-container,
+.calculator-config .salary-selector-section {
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+}
+
+.calculator-page .calculator-section,
+.calculator-page .income-section,
+.calculator-page .budget-categories-section,
+.calculator-page .faq-section,
+.calculator-page .resources-section {
+  padding: 16px;
+  margin: 12px 0 0;
+}
+
+.calculator-config .year-selector-title,
+.calculator-config .salary-selector-section .section-title {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.calculator-config .year-selector,
+.calculator-config .salary-selector,
+.calculator-config .salary-selector-wrapper {
+  justify-content: flex-start;
+}
+
+.calculator-config .year-button {
+  flex: 1 1 11.5rem;
+  min-width: 0;
+}
+
+.calculator-config .select-region {
+  width: 100%;
+}
+
+.calculator-config .year-selector-note {
+  margin-top: 8px;
+  text-align: left;
+}
+
+.calculator-config__region {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.calculator-config__region label {
+  font-weight: 600;
+  font-size: var(--fi-text-sm);
+}
+
+.calculator-page .calculator-tabs {
+  margin-top: 0;
+}
+
+.calculator-page .calculator-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.calculator-page .calculator-container,
+.calculator-page .result-box {
+  flex: none;
+  padding: 16px;
+}
+
+.calculator-page .calculator-container .title,
+.calculator-page .result-title {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.calculator-page .calculator-container .description {
+  margin-bottom: 12px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.calculator-page .calculator-container .section-title {
+  margin: 0;
+  padding-left: 0;
+  text-align: left;
+}
+
+.calculator-page .calculator-container .section-title::before {
+  display: none;
+}
+
+.calculator-page .simulator-button-container {
+  margin: 12px 0;
+  text-align: left;
+}
+
+.calculator-primary-income {
+  margin: 12px 0 8px;
+}
+
+.calculator-primary-income .input-label {
+  font-size: 1rem;
+}
+
+.calculator-primary-income .input-field {
+  min-height: 48px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.calculator-disclosure {
+  margin-top: 12px;
+  border-top: 1px solid var(--fi-stone);
+  padding-top: 8px;
+}
+
+.calculator-disclosure > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.calculator-disclosure .input-group {
+  margin: 12px 0 0;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+}
+
+.calculator-page .result-item {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.calculator-page .result-item dd {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.calculator-page .pie-chart-container,
+.calculator-page .pie-chart-inner-container,
+.calculator-page .pie-chart-container canvas {
+  max-width: 100%;
+}
+
+.calculator-page .result-item.net-income {
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-top: 0;
+  border-bottom: 1px solid var(--fi-stone);
+  color: var(--fi-midnight);
+}
+
+.calculator-page .placeholder-text {
+  margin-top: 12px;
+  text-align: left;
+}
+
+.calculator-page .result-item.net-income dt {
+  color: var(--fi-muted-text);
+}
+
+.calculator-page .result-item.net-income dd {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+}
+
+.calculator-page .result-breakdown-link {
+  display: inline-flex;
+  margin: 8px 0 12px;
+}
+
+.calculator-note {
+  margin: 0 0 12px;
+  max-width: 68ch;
+  color: var(--fi-muted-text);
+}
+
+.calculator-page .input-group {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .calculator-page .calculator-wrapper {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+
+  .calculator-config {
+    grid-template-columns: 1.7fr 0.9fr 1.4fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .calculator-header {
+    position: static;
+  }
+
+  .calculator-page {
+    scroll-padding-top: 16px;
+  }
+
+  .calculator-page .year-button,
+  .calculator-page .salary-option,
+  .calculator-page input,
+  .calculator-page select,
+  .calculator-page summary,
+  .calculator-page .calculator-nav__link,
+  .calculator-page .result-box,
+  .calculator-page .calculator-container,
+  .calculator-page .income-section,
+  .calculator-page .federal-budget-section {
+    scroll-margin-top: 200px;
+  }
+
+  .calculator-page .result-item.net-income {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

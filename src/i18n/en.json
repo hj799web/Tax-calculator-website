@@ -132,7 +132,11 @@
     },
     "header": {
       "title": "Canada Tax Calculator",
-      "subtitle": "Get an accurate breakdown of your taxes and see where your money goes with our free calculator."
+      "subtitle": "Estimate federal and provincial tax, then review illustrative public-spending shares. Income years and fiscal years are shown separately."
+    },
+    "config": {
+      "title": "Income year, jurisdiction, and salary frequency",
+      "jurisdiction": "Province or territory"
     },
     "year": {
       "title": "Select Income Year",
@@ -150,10 +154,13 @@
     "sections": {
       "breakdown": {
         "title": "Understanding Your Tax Breakdown",
-        "description": "See how your tax dollars are allocated across different government spending categories. This visualization helps you understand exactly where your money goes and how it contributes to various public services."
+        "description": "See how estimated federal tax can be illustrated across published government spending categories.",
+        "illustrative": "These spending allocations are illustrative estimates. They are not a trace of individual tax payments to specific government programs.",
+        "backToCalculator": "Return to tax results"
       },
       "categories": {
         "title": "Budget Categories",
+        "illustrative": "Category amounts are illustrative estimates based on published fiscal-year spending. They do not trace an individual tax payment to a specific government program.",
         "description": {
           "2023": "These budget categories are for the 2022-2023 fiscal year. Data is sourced from the Public Accounts of Canada offering a view of how federal funds are allocated across key sectors such as healthcare, defense, infrastructure, and more.",
           "2024": "These budget categories are for the 2023-2024 fiscal year. The allocations reflect the proposed spending outlined in the 2023-2024 federal budget.",
@@ -1993,6 +2000,7 @@
       "y2025": "Budget 2025 · Fiscal year 2025–26"
     },
     "title": "Federal Budget Allocation",
+    "illustrative": "These spending shares are illustrative estimates. They do not trace an individual tax payment to a specific government program.",
     "descriptions": {
       "budget2024": "This chart summarizes the 2023–2024 comprehensive federal budget allocation.",
       "estimates2025": "This illustrative allocation uses Budget 2025 spending priorities for the 2025–26 federal fiscal year (about $586 billion in the dataset). The fiscal year is separate from the income year used to estimate your tax.",
@@ -2060,6 +2068,7 @@
     }
   },
   "budgetCategories": {
+    "illustrative": "These category amounts are illustrative estimates based on published fiscal-year spending. They do not trace an individual tax payment to a specific government program.",
     "title": "Budget Categories",
     "select": {
       "all": "All Categories"
@@ -2370,6 +2379,8 @@
       "quebec": "Québec prescription drug coverage and health or drug premium exemptions cannot be determined from these inputs; applicable amounts may be missing.",
       "quebecMedicalOmitted": "Québec medical expense credit omitted: spouse status or the applicable spouse’s net income is missing."
     },
+    "viewSpending": "View illustrative public spending",
+    "illustrativeSpending": "Spending allocations are illustrative estimates, not a trace of this tax payment to specific government programs.",
     "exportPdf": "Export as PDF",
     "exportPdfAria": "Export income tax and contributions as PDF",
     "placeholder": "Select your province or territory and enter valid amounts to see your estimate.",

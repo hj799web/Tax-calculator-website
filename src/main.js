@@ -9,6 +9,7 @@ import '@/assets/institutional-controls.css'
 import '@/assets/institutional-chrome.css'
 import '@/assets/institutional-displays.css'
 import '@/assets/institutional-typography.css'
+import '@/assets/institutional-calculator.css'
 
 const pinia = createPinia()
 const app = createApp(App)

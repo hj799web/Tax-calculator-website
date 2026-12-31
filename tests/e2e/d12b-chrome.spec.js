@@ -15,25 +15,23 @@ test.describe('D1.2B navigation, dialogs, tooltips, and interactive chrome', () 
   test('standardizes live navigation, language, and calculator tabs without wrapping the page', async ({ page }) => {
     await page.goto('/#/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.fi-design')).toHaveCount(0);
-    await expect(page.locator('nav.main-navigation')).toHaveClass(/fi-nav/);
-    await expect(page.locator('.nav-link').first()).toHaveClass(/fi-nav-link/);
+    await expect(page.locator('.calculator-header nav.calculator-nav')).toBeVisible();
+    await expect(page.locator('.calculator-nav__link').first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'English' })).not.toHaveClass(/fi-button/);
     await expect(page.locator('.language-switcher')).toHaveClass(/fi-lang/);
     await expect(page.locator('.tabs__list')).toHaveClass(/fi-tabs/);
 
-    const nav = page.locator('.nav-link.simulator-link');
+    const nav = page.locator('.calculator-nav__link').filter({ hasText: 'Budget Simulator' });
     const navStyles = await nav.evaluate((el) => {
       const computed = getComputedStyle(el);
       return {
-        background: computed.backgroundColor,
+        color: computed.color,
         image: computed.backgroundImage,
-        radius: computed.borderRadius,
         transform: computed.transform,
       };
     });
-    expect(navStyles.background).toBe('rgb(16, 35, 49)');
+    expect(navStyles.color).toBe('rgb(16, 35, 49)');
     expect(navStyles.image).toBe('none');
-    expect(navStyles.radius).toBe('4px');
     expect(navStyles.transform === 'none' || navStyles.transform === 'matrix(1, 0, 0, 1, 0, 0)').toBeTruthy();
 
     const selectedYear = page.locator('.year-button.active');

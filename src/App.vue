@@ -1,110 +1,149 @@
 /* eslint-disable */
 <template>
   <ErrorBoundary component-name="App">
-    <div id="app">
+    <div
+      id="app"
+      :class="{ 'calculator-page': $route.name === 'home' }"
+    >
       <!-- Router View - This is where route components will be rendered -->
       <router-view v-if="$route.name !== 'home'" />
 
       <!-- Calculator content is shared by the explicit legacy route and its new alias. -->
-      <main v-if="$route.name === 'home'">
-        <div class="main-container">
-          <!-- Header Section -->
-          <header>
-            <div class="logo-container">
+      <main
+        v-if="$route.name === 'home'"
+        id="calculator-main"
+        ref="calculatorMain"
+        tabindex="-1"
+      >
+        <a
+          class="calculator-skip"
+          href="#calculator-workspace"
+          @click="skipToCalculator"
+        >
+          {{ copy.skip }}
+        </a>
+        <header class="calculator-header">
+          <div class="calculator-header__bar">
+            <router-link
+              to="/welcome"
+              class="calculator-brand"
+            >
               <img
                 :src="logoUrl"
                 :alt="t('home.alt.logo')"
-                class="site-logo"
+                width="40"
+                height="40"
               >
-            </div>
-            <h1 class="main-title main-title--highlight">
-              {{ t('home.header.title') }}
-            </h1>
-            <div class="header-actions">
-              <nav class="main-navigation fi-nav">
-                <router-link
-                  to="/welcome"
-                  class="nav-link fi-nav-link"
-                >
-                  {{ t('home.nav.home') }}
-                </router-link>
-                <router-link
-                  to="/how-it-works"
-                  class="nav-link fi-nav-link"
-                >
-                  {{ t('home.nav.howItWorks') }}
-                </router-link>
-                <router-link
-                  to="/simulator"
-                  class="nav-link fi-nav-link simulator-link"
-                >
-                  {{ t('home.nav.simulator') }}
-                </router-link>
-                <router-link
-                  v-if="evidenceAvailable || electoralAvailable"
-                  :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
-                  class="nav-link fi-nav-link"
-                >
-                  {{ t('home.nav.evidence') }}
-                </router-link>
-                <a
-                  href="https://www.canada.ca/en/revenue-agency.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="nav-link fi-nav-link"
-                >{{ t('home.nav.cra') }}</a>
-              </nav>
-              <div
-                class="language-switcher fi-lang"
-                role="group"
-                :aria-label="t('home.language.switchLabel')"
+              <span>{{ copy.brand }}</span>
+            </router-link>
+            <nav
+              class="calculator-nav"
+              :aria-label="copy.nav.home"
+            >
+              <router-link
+                to="/welcome"
+                class="calculator-nav__link"
               >
-                <button
-                  v-for="lng in locales"
-                  :key="lng.code"
-                  type="button"
-                  class="language-button"
-                  :class="{ active: currentLocale === lng.code }"
-                  :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
-                  @click="setLocale(lng.code)"
-                >
-                  {{ t(lng.labelKey) }}
-                </button>
-              </div>
+                {{ copy.nav.home }}
+              </router-link>
+              <router-link
+                to="/calculator"
+                class="calculator-nav__link"
+              >
+                {{ copy.nav.tax }}
+              </router-link>
+              <router-link
+                to="/simulator"
+                class="calculator-nav__link"
+              >
+                {{ copy.nav.simulator }}
+              </router-link>
+              <router-link
+                to="/how-it-works"
+                class="calculator-nav__link"
+              >
+                {{ copy.nav.how }}
+              </router-link>
+              <router-link
+                v-if="evidenceAvailable || electoralAvailable"
+                :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
+                class="calculator-nav__link"
+              >
+                {{ t('home.nav.evidence') }}
+              </router-link>
+            </nav>
+            <div
+              class="language-switcher fi-lang"
+              role="group"
+              :aria-label="t('home.language.switchLabel')"
+            >
+              <button
+                v-for="lng in locales"
+                :key="lng.code"
+                type="button"
+                class="language-button"
+                :class="{ active: currentLocale === lng.code }"
+                :aria-pressed="currentLocale === lng.code ? 'true' : 'false'"
+                @click="setLocale(lng.code)"
+              >
+                {{ t(lng.labelKey) }}
+              </button>
             </div>
-            <p class="subtitle subtitle--highlight">
-              {{ t('home.header.subtitle') }}
-            </p>
-          </header>
+          </div>
+        </header>
 
-          <!-- Year Selector Section -->
-          <section class="year-selector-section">
-            <div class="year-selector-container">
-              <h3 class="year-selector-title section-title">
-                {{ t('home.year.title') }}
-              </h3>
-              <div class="year-selector">
-                <button
-                  v-for="year in yearStore.taxYears"
-                  :key="year.id"
-                  type="button"
-                  :aria-pressed="yearStore.selectedTaxYear === year.id"
-                  :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
-                  @click="yearStore.setSelectedTaxYear(year.id)"
-                >
-                  {{ t('taxYear.incomeAndFiling', year) }}
-                </button>
+        <div class="main-container">
+          <h1 class="main-title main-title--highlight">
+            {{ t('home.header.title') }}
+          </h1>
+          <p class="subtitle subtitle--highlight">
+            {{ t('home.header.subtitle') }}
+          </p>
+
+          <section
+            class="calculator-config"
+            aria-labelledby="calculator-config-title"
+          >
+            <h2
+              id="calculator-config-title"
+              class="calculator-config__title fi-editorial"
+            >
+              {{ t('home.config.title') }}
+            </h2>
+            <section class="year-selector-section">
+              <div class="year-selector-container">
+                <h3 class="year-selector-title section-title">
+                  {{ t('home.year.title') }}
+                </h3>
+                <div class="year-selector">
+                  <button
+                    v-for="year in yearStore.taxYears"
+                    :key="year.id"
+                    type="button"
+                    :aria-pressed="yearStore.selectedTaxYear === year.id"
+                    :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
+                    @click="yearStore.setSelectedTaxYear(year.id)"
+                  >
+                    {{ t('taxYear.incomeAndFiling', year) }}
+                  </button>
+                </div>
+                <p class="year-selector-note">
+                  {{ yearSelectorNote }}
+                </p>
               </div>
-              <p class="year-selector-note">
-                {{ yearSelectorNote }}
-              </p>
+            </section>
+            <div class="calculator-config__region">
+              <label for="calculator-region">
+                {{ t('home.config.jurisdiction') }}
+              </label>
+              <ErrorBoundary component-name="RegionSelector">
+                <RegionSelector />
+              </ErrorBoundary>
             </div>
+            <ErrorBoundary component-name="SalaryRateSelector">
+              <SalaryRateSelector />
+            </ErrorBoundary>
           </section>
-
-          <!-- Salary Rate Selector Section -->
-          <ErrorBoundary component-name="SalaryRateSelector">
-            <SalaryRateSelector />
-          </ErrorBoundary>
 
           <Tabs
             v-model="activeTab"
@@ -118,7 +157,10 @@
                 v-bind="getPanelProps('calculator')"
                 class="calculator-section budget-simulator"
               >
-                <div class="calculator-wrapper">
+                <div
+                  id="calculator-workspace"
+                  class="calculator-wrapper"
+                >
                   <ErrorBoundary component-name="CalculatorView">
                     <CalculatorView />
                   </ErrorBoundary>
@@ -139,6 +181,19 @@
                 <p class="section-description section-description--highlight">
                   {{ t('home.sections.breakdown.description') }}
                 </p>
+                <p class="calculator-note">
+                  {{ t('home.sections.breakdown.illustrative') }}
+                </p>
+                <p class="calculator-note">
+                  {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
+                </p>
+                <button
+                  type="button"
+                  class="fi-button fi-button--outline result-breakdown-link"
+                  @click="activeTab = 'calculator'"
+                >
+                  {{ t('home.sections.breakdown.backToCalculator') }}
+                </button>
                 <ErrorBoundary component-name="FederalBudgetView">
                   <FederalBudgetView />
                 </ErrorBoundary>
@@ -164,6 +219,9 @@
                   <div v-if="showBudgetCategories">
                     <p class="section-description">
                       {{ t('taxYear.budgetFiscalYear', { fiscalYear: yearStore.budgetYear }) }}
+                    </p>
+                    <p class="calculator-note">
+                      {{ t('home.sections.categories.illustrative') }}
                     </p>
                     <ErrorBoundary component-name="BudgetCategoriesView">
                       <BudgetCategoriesView :key="currentLocale" />
@@ -344,6 +402,7 @@ import { useI18n } from '@/i18n'
 import { useRoute } from 'vue-router'
 import { isEvidenceExplorerAvailable, rememberResearchPreview } from '@/domains/evidence/access.js'
 import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
+import { homepageCopy } from '@/domains/homepage/data/homepageCopy.js'
 
 // Lazy load heavy components for better initial page load
 const CalculatorView = defineAsyncComponent({
@@ -388,6 +447,7 @@ const FAQSection = defineAsyncComponent({
 
 // Keep lightweight components as regular imports
 import SalaryRateSelector from '@/domains/calculator/components/SalaryRateSelector.vue'
+import RegionSelector from '@/domains/calculator/components/RegionSelector.vue'
 
 export default {
   name: 'App',
@@ -399,6 +459,7 @@ export default {
     BudgetCategoriesView,
     FAQSection,
     SalaryRateSelector,
+    RegionSelector,
     ErrorBoundary
   },
   setup() {
@@ -413,6 +474,15 @@ export default {
       { code: 'fr', labelKey: 'home.language.french' }
     ]
     const currentLocale = computed(() => locale.value)
+    const copy = computed(() => homepageCopy(locale.value))
+    const calculatorMain = ref(null)
+    const skipToCalculator = (event) => {
+      event.preventDefault()
+      const main = calculatorMain.value
+      if (!main) return
+      main.focus()
+      main.scrollIntoView({ block: 'start' })
+    }
     const setLocale = (code) => {
       if (locale.value === code) {
         return
@@ -491,6 +561,9 @@ export default {
       logoUrl,
       locales,
       currentLocale,
+      copy,
+      calculatorMain,
+      skipToCalculator,
       setLocale,
       yearSelectorNote,
       electoralAvailable,

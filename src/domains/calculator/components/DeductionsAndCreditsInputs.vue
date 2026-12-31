@@ -274,7 +274,7 @@ const setNumberOfDependentsWithDisabilities = ($event) => {
 <style scoped>
 .input-group {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 2rem;
   margin-bottom: 2rem;
   animation: fadeIn 0.6s ease-out forwards;
