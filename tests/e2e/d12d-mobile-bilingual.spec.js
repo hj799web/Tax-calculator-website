@@ -55,7 +55,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Public Sentiment')).toHaveCount(0);
     await expect(page.getByText('Earn Badges')).toHaveCount(0);
-    await expect(page.getByText('Track fiscal totals')).toBeVisible();
+    await expect(page.getByText('Explore federal spending, revenue and fiscal trade-offs through interactive simulations.')).toBeVisible();
   });
 
   test('shows a translated mobile dock and keeps simulator actuals unchanged', async ({ page }) => {
