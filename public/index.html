@@ -4,6 +4,13 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <!-- Select the institutional landing page before the hash router starts.
+         Preserve explicit hash routes and legacy query-based calculator entries. -->
+    <script>
+      if (!window.location.hash && !window.location.search) {
+        window.history.replaceState(window.history.state, '', window.location.pathname + '#/welcome');
+      }
+    </script>
     <!-- Favicon links -->
     <link rel="icon" href="<%= BASE_URL %>img/fiscal-insights-logo.webp">
     <link rel="apple-touch-icon" href="<%= BASE_URL %>img/fiscal-insights-logo.webp">
@@ -14,7 +21,7 @@
     <!-- PWA Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Tax Calculator">
+    <meta name="apple-mobile-web-app-title" content="Fiscal Insights">
     <meta name="msapplication-TileColor" content="#3498db">
     
     <!-- Apple Touch Icons for various sizes -->
@@ -25,31 +32,31 @@
     <meta name="msapplication-TileImage" content="<%= BASE_URL %>img/fiscal-insights-logo.webp">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1045908201379212"
      crossorigin="anonymous"></script>
-    <title>Canada Tax Calculator 2023–2026 | See Where Your Taxes Go</title>
-    <meta name="description" content="Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized.">
+    <title>Fiscal Insights | Public finance and civic education</title>
+    <meta name="description" content="Explore Canadian public finance with an income tax calculator, a federal budget simulator and bilingual educational resources.">
     <meta name="keywords" content="Canada tax calculator, income tax 2023–2026, 2026 income, 2027 tax filing, Canadian government spending">
     <!-- Mobile optimization -->
     <meta name="theme-color" content="#102331">
     <!-- Open Graph tags for social sharing -->
-    <meta property="og:title" content="Canada Tax Calculator 2023–2026 | See Where Your Taxes Go">
-    <meta property="og:description" content="Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized.">
+    <meta property="og:title" content="Fiscal Insights | Public finance and civic education">
+    <meta property="og:description" content="Explore Canadian public finance with an income tax calculator, a federal budget simulator and bilingual educational resources.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hj799web.github.io/Tax-calculator-website/">
     <meta property="og:image" content="https://hj799web.github.io/Tax-calculator-website/img/fiscal-insights-logo.webp">
     <meta property="og:image:alt" content="Fiscal Insights Logo">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Canadian Tax Calculator">
+    <meta property="og:site_name" content="Fiscal Insights">
     <meta property="og:locale" content="en_CA">
     
     <!-- Twitter Card data -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Canada Tax Calculator 2023–2026 | See Where Your Taxes Go">
-    <meta name="twitter:description" content="Estimate Canadian income tax for 2023–2026. The 2026 estimate uses published annual rules and may change as return details are finalized.">
+    <meta name="twitter:title" content="Fiscal Insights | Public finance and civic education">
+    <meta name="twitter:description" content="Explore Canadian public finance with an income tax calculator, a federal budget simulator and bilingual educational resources.">
     <meta name="twitter:image" content="https://hj799web.github.io/Tax-calculator-website/img/fiscal-insights-logo.webp">
     <meta name="twitter:image:alt" content="Fiscal Insights Logo">
     <!-- Canonical URL to prevent duplicate content issues -->
-    <link rel="canonical" href="https://hj799web.github.io/Tax-calculator-website/">
+    <link rel="canonical" href="https://fiscal-insights.ca/">
     <!-- Clicky Analytics -->
     <script async data-id="101487719" src="//static.getclicky.com/js"></script>
     
