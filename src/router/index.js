@@ -8,6 +8,7 @@ import { isElectoralEvidenceEnabled } from '@/domains/electoral/access.js'
 const routes = [
   {
     path: '/',
+    alias: '/calculator',
     name: 'home',
     component: createSafeImport(() => import('../App.vue'), 'app')
   },

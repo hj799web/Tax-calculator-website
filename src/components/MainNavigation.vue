@@ -1,10 +1,10 @@
 /* eslint-disable */
 <template>
   <nav class="main-navigation fi-nav">
-    <a
-      href="welcome.html"
+    <router-link
+      to="/welcome"
       class="nav-link fi-nav-link"
-    >{{ t('home.nav.home') }}</a>
+    >{{ t('home.nav.home') }}</router-link>
     <router-link 
       to="/how-it-works" 
       class="nav-link fi-nav-link"
@@ -12,7 +12,7 @@
       {{ t('home.nav.howItWorks') }}
     </router-link>
     <router-link 
-      to="/" 
+      to="/calculator" 
       class="nav-link fi-nav-link"
     >
       {{ t('home.header.title') }}

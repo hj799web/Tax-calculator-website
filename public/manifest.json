@@ -1,14 +1,14 @@
 {
-  "name": "Canadian Tax Calculator & Budget Simulator",
-  "short_name": "Tax Calculator",
-  "description": "Advanced Canadian tax calculator with budget simulation and financial insights",
+  "name": "Fiscal Insights",
+  "short_name": "Fiscal Insights",
+  "description": "Public finance, civic education, tax estimates and federal budget simulations",
   "version": "1.0.0",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#3498db",
-  "background_color": "#ffffff",
+  "theme_color": "#102331",
+  "background_color": "#F5F2EB",
   "lang": "en-CA",
   "dir": "ltr",
   "categories": [
@@ -88,7 +88,7 @@
       "name": "Quick Tax Calculation",
       "short_name": "Tax Calc",
       "description": "Calculate your taxes quickly",
-      "url": "/?utm_source=homescreen&utm_medium=shortcut&utm_campaign=quick_calc",
+      "url": "./?utm_source=homescreen&utm_medium=shortcut&utm_campaign=quick_calc#/calculator",
       "icons": [
         {
           "src": "/img/icons/shortcut-tax.png",
@@ -100,7 +100,7 @@
       "name": "Budget Simulator",
       "short_name": "Budget",
       "description": "Simulate government budgets",
-      "url": "/simulator?utm_source=homescreen&utm_medium=shortcut&utm_campaign=budget_sim",
+      "url": "./?utm_source=homescreen&utm_medium=shortcut&utm_campaign=budget_sim#/simulator",
       "icons": [
         {
           "src": "/img/icons/shortcut-budget.png",
@@ -112,7 +112,7 @@
       "name": "How It Works",
       "short_name": "Help",
       "description": "Learn how the calculator works",
-      "url": "/how-it-works?utm_source=homescreen&utm_medium=shortcut&utm_campaign=help",
+      "url": "./?utm_source=homescreen&utm_medium=shortcut&utm_campaign=help#/how-it-works",
       "icons": [
         {
           "src": "/img/icons/shortcut-help.png",

@@ -34,7 +34,7 @@
             {{ copy.nav.home }}
           </router-link>
           <router-link
-            to="/"
+            to="/calculator"
             class="homepage-nav__link"
           >
             {{ copy.nav.tax }}
@@ -93,7 +93,7 @@
           </p>
           <div class="homepage-actions">
             <router-link
-              to="/"
+              to="/calculator"
               class="homepage-button homepage-button--primary"
             >
               {{ copy.hero.primary }}
@@ -190,7 +190,7 @@
               {{ copy.tools.taxPreview }}
             </p>
             <router-link
-              to="/"
+              to="/calculator"
               class="homepage-text-link"
             >
               {{ copy.tools.taxLink }}
@@ -290,7 +290,7 @@
           <p class="homepage-footer__label">
             {{ copy.footer.tools }}
           </p>
-          <router-link to="/">
+          <router-link to="/calculator">
             {{ copy.footer.tax }}
           </router-link>
           <router-link to="/simulator">

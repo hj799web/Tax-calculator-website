@@ -3,10 +3,10 @@
   <ErrorBoundary component-name="App">
     <div id="app">
       <!-- Router View - This is where route components will be rendered -->
-      <router-view v-if="$route.path !== '/'" />
+      <router-view v-if="$route.name !== 'home'" />
 
-      <!-- Main Content (only shown on home route) -->
-      <main v-if="$route.path === '/'">
+      <!-- Calculator content is shared by the explicit legacy route and its new alias. -->
+      <main v-if="$route.name === 'home'">
         <div class="main-container">
           <!-- Header Section -->
           <header>

@@ -14,7 +14,7 @@ async function expectNoOverflow(page) {
 }
 
 test.describe('D2 institutional homepage', () => {
-  test('keeps the calculator on the root route and sends welcome.html to the homepage', async ({ page }) => {
+  test('preserves the explicit legacy calculator route and sends welcome.html to the homepage', async ({ page }) => {
     await page.goto('/#/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.calculator-container, #employmentIncome').first()).toBeVisible();
 
@@ -79,12 +79,45 @@ test.describe('D2 institutional homepage', () => {
   test('links the available tools from the homepage', async ({ page }) => {
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
     await page.getByRole('link', { name: 'Explore your taxes' }).click();
-    await expect(page).toHaveURL(/#\/$/);
+    await expect(page).toHaveURL(/#\/calculator$/);
     await expect(page.locator('#employmentIncome')).toBeVisible();
 
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
     await page.getByRole('link', { name: 'Build a federal budget' }).click();
     await expect(page).toHaveURL(/#\/simulator/);
+  });
+
+  test('opens the institutional homepage from the bare website address', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/#\/welcome$/);
+    await expect(page.getByRole('heading', { level: 1, name: /Invisible Infrastructure of Everyday Life/i })).toBeVisible();
+    await expect(page.locator('#employmentIncome')).toHaveCount(0);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.homepage-hero__photo')).toBeVisible();
+  });
+
+  test('preserves calculator query links and browser navigation', async ({ page }) => {
+    await page.goto('/#/?legacy=1', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+    await expect(page).toHaveURL(/#\/\?legacy=1$/);
+
+    await page.goto('/?utm_source=homescreen&utm_campaign=quick_calc', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+    expect(new URL(page.url()).searchParams.get('utm_campaign')).toBe('quick_calc');
+
+    await page.goto('/#/calculator?legacy=1', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/#\/calculator\?legacy=1$/);
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('link', { name: 'Explore your taxes' }).click();
+    await expect(page.locator('#employmentIncome')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('.homepage-hero__photo')).toBeVisible();
+    await page.goForward();
+    await expect(page.locator('#employmentIncome')).toBeVisible();
   });
 
   for (const viewport of VIEWPORTS) {

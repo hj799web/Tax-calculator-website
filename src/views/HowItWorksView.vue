@@ -464,7 +464,7 @@
           >fiscal-insights@outlook.com</a>
         </p>
         <router-link
-          to="/"
+          to="/calculator"
           class="back-link fi-button"
         >
           {{ t('how.footer.back') }}
