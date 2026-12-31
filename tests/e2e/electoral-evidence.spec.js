@@ -254,8 +254,10 @@ test('keyboard navigation reaches archive controls and pagination', async ({ pag
 
 test('explorer does not change calculator or simulator storage', async ({ page }) => {
   await page.goto('/#/simulator', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1, name: /Budget Simulator/ })).toBeVisible();
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-  if (await tour.count()) {
+  await tour.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+  if (await tour.isVisible().catch(() => false)) {
     await tour.getByRole('button', { name: 'Skip for now' }).click();
   }
   const before = await page.evaluate(() => JSON.stringify({ ...localStorage }));
