@@ -1,10 +1,12 @@
-<!-- eslint-disable -->
 <template>
   <div class="welcome-page homepage">
     <a
       class="homepage-skip"
       href="#homepage-main"
-    >{{ copy.skip }}</a>
+      @click="skipToMain"
+    >
+      {{ copy.skip }}
+    </a>
 
     <header class="homepage-header">
       <div class="homepage-header__bar">
@@ -28,19 +30,27 @@
           <router-link
             to="/welcome"
             class="homepage-nav__link"
-          >{{ copy.nav.home }}</router-link>
+          >
+            {{ copy.nav.home }}
+          </router-link>
           <router-link
             to="/"
             class="homepage-nav__link"
-          >{{ copy.nav.tax }}</router-link>
+          >
+            {{ copy.nav.tax }}
+          </router-link>
           <router-link
             to="/simulator"
             class="homepage-nav__link"
-          >{{ copy.nav.simulator }}</router-link>
+          >
+            {{ copy.nav.simulator }}
+          </router-link>
           <router-link
             to="/how-it-works"
             class="homepage-nav__link"
-          >{{ copy.nav.how }}</router-link>
+          >
+            {{ copy.nav.how }}
+          </router-link>
         </nav>
 
         <div
@@ -65,7 +75,9 @@
 
     <main
       id="homepage-main"
+      ref="mainRef"
       class="homepage-main"
+      tabindex="-1"
     >
       <section
         class="homepage-hero"
@@ -76,16 +88,22 @@
             {{ copy.hero.lead }}
             <em class="homepage-accent">{{ copy.hero.accent }}</em>
           </h1>
-          <p class="homepage-lead">{{ copy.hero.support }}</p>
+          <p class="homepage-lead">
+            {{ copy.hero.support }}
+          </p>
           <div class="homepage-actions">
             <router-link
               to="/"
               class="homepage-button homepage-button--primary"
-            >{{ copy.hero.primary }}</router-link>
+            >
+              {{ copy.hero.primary }}
+            </router-link>
             <router-link
               to="/simulator"
               class="homepage-button homepage-button--secondary"
-            >{{ copy.hero.secondary }}</router-link>
+            >
+              {{ copy.hero.secondary }}
+            </router-link>
           </div>
         </div>
         <figure class="homepage-hero__figure">
@@ -96,7 +114,21 @@
             width="1280"
             height="1024"
           >
-          <figcaption>{{ copy.hero.photoCaption }}</figcaption>
+          <figcaption>
+            {{ copy.hero.photoPlace }}.
+            {{ copy.hero.photoBy }}
+            <a
+              :href="copy.hero.photographerHref"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ copy.hero.photographer }}</a>,
+            <a
+              :href="copy.hero.licenceHref"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ copy.hero.licence }}</a>.
+            {{ copy.hero.photoChange }}
+          </figcaption>
         </figure>
       </section>
 
@@ -104,8 +136,12 @@
         class="homepage-section"
         aria-labelledby="homepage-campaign-title"
       >
-        <h2 id="homepage-campaign-title">{{ copy.campaign.title }}</h2>
-        <p class="homepage-lead">{{ copy.campaign.lead }}</p>
+        <h2 id="homepage-campaign-title">
+          {{ copy.campaign.title }}
+        </h2>
+        <p class="homepage-lead">
+          {{ copy.campaign.lead }}
+        </p>
         <ul class="homepage-campaign">
           <li
             v-for="profile in localizedProfiles"
@@ -133,28 +169,52 @@
         class="homepage-section"
         aria-labelledby="homepage-tools-title"
       >
-        <h2 id="homepage-tools-title">{{ copy.tools.title }}</h2>
-        <p class="homepage-lead">{{ copy.tools.lead }}</p>
+        <h2 id="homepage-tools-title">
+          {{ copy.tools.title }}
+        </h2>
+        <p class="homepage-lead">
+          {{ copy.tools.lead }}
+        </p>
         <div class="homepage-tools">
           <article class="homepage-tool">
-            <p class="homepage-kicker">{{ copy.tools.taxPreviewLabel }}</p>
-            <h3 class="feature-title">{{ copy.tools.taxTitle }}</h3>
-            <p>{{ copy.tools.taxBody }}</p>
-            <p class="homepage-preview">{{ copy.tools.taxPreview }}</p>
+            <p class="homepage-kicker">
+              {{ copy.tools.taxPreviewLabel }}
+            </p>
+            <h3 class="feature-title">
+              {{ copy.tools.taxTitle }}
+            </h3>
+            <p>
+              {{ copy.tools.taxBody }}
+            </p>
+            <p class="homepage-preview">
+              {{ copy.tools.taxPreview }}
+            </p>
             <router-link
               to="/"
               class="homepage-text-link"
-            >{{ copy.tools.taxLink }}</router-link>
+            >
+              {{ copy.tools.taxLink }}
+            </router-link>
           </article>
           <article class="homepage-tool">
-            <p class="homepage-kicker">{{ copy.tools.simulatorPreviewLabel }}</p>
-            <h3 class="feature-title">{{ copy.tools.simulatorTitle }}</h3>
-            <p>{{ copy.tools.simulatorBody }}</p>
-            <p class="homepage-preview">{{ copy.tools.simulatorPreview }}</p>
+            <p class="homepage-kicker">
+              {{ copy.tools.simulatorPreviewLabel }}
+            </p>
+            <h3 class="feature-title">
+              {{ copy.tools.simulatorTitle }}
+            </h3>
+            <p>
+              {{ copy.tools.simulatorBody }}
+            </p>
+            <p class="homepage-preview">
+              {{ copy.tools.simulatorPreview }}
+            </p>
             <router-link
               to="/simulator"
               class="homepage-text-link"
-            >{{ copy.tools.simulatorLink }}</router-link>
+            >
+              {{ copy.tools.simulatorLink }}
+            </router-link>
           </article>
         </div>
       </section>
@@ -163,26 +223,42 @@
         class="homepage-section"
         aria-labelledby="homepage-mission-title"
       >
-        <h2 id="homepage-mission-title">{{ copy.mission.title }}</h2>
-        <p>{{ copy.mission.body }}</p>
-        <p>{{ copy.mission.audience }}</p>
-        <h3 class="feature-title">{{ copy.mission.collabTitle }}</h3>
-        <p>{{ copy.mission.collabBody }}</p>
+        <h2 id="homepage-mission-title">
+          {{ copy.mission.title }}
+        </h2>
+        <p>
+          {{ copy.mission.body }}
+        </p>
+        <p>
+          {{ copy.mission.audience }}
+        </p>
+        <h3 class="feature-title">
+          {{ copy.mission.collabTitle }}
+        </h3>
+        <p>
+          {{ copy.mission.collabBody }}
+        </p>
         <p>
           <a
             class="homepage-text-link"
             href="mailto:fiscal-insights@outlook.com?subject=Educational%20collaboration"
           >{{ copy.mission.collabLink }}</a>
         </p>
-        <p class="homepage-note">{{ copy.mission.independence }}</p>
+        <p class="homepage-note">
+          {{ copy.mission.independence }}
+        </p>
       </section>
 
       <section
         class="homepage-section"
         aria-labelledby="homepage-method-title"
       >
-        <h2 id="homepage-method-title">{{ copy.method.title }}</h2>
-        <p class="homepage-lead">{{ copy.method.lead }}</p>
+        <h2 id="homepage-method-title">
+          {{ copy.method.title }}
+        </h2>
+        <p class="homepage-lead">
+          {{ copy.method.lead }}
+        </p>
         <dl class="homepage-method">
           <div>
             <dt>{{ copy.method.officialTitle }}</dt>
@@ -203,20 +279,36 @@
     <footer class="homepage-footer">
       <div class="homepage-footer__inner">
         <div>
-          <p class="homepage-footer__brand">{{ copy.brand }}</p>
-          <p>{{ copy.footer.tagline }}</p>
+          <p class="homepage-footer__brand">
+            {{ copy.brand }}
+          </p>
+          <p>
+            {{ copy.footer.tagline }}
+          </p>
         </div>
         <nav :aria-label="copy.footer.tools">
-          <p class="homepage-footer__label">{{ copy.footer.tools }}</p>
-          <router-link to="/">{{ copy.footer.tax }}</router-link>
-          <router-link to="/simulator">{{ copy.footer.simulator }}</router-link>
-          <router-link to="/how-it-works">{{ copy.footer.how }}</router-link>
+          <p class="homepage-footer__label">
+            {{ copy.footer.tools }}
+          </p>
+          <router-link to="/">
+            {{ copy.footer.tax }}
+          </router-link>
+          <router-link to="/simulator">
+            {{ copy.footer.simulator }}
+          </router-link>
+          <router-link to="/how-it-works">
+            {{ copy.footer.how }}
+          </router-link>
         </nav>
         <nav :aria-label="copy.footer.contact">
           <a href="mailto:fiscal-insights@outlook.com">{{ copy.footer.contact }}</a>
-          <router-link to="/terms-of-service">{{ copy.footer.terms }}</router-link>
+          <router-link to="/terms-of-service">
+            {{ copy.footer.terms }}
+          </router-link>
         </nav>
-        <p class="homepage-footer__copy">{{ copy.footer.copyright }}</p>
+        <p class="homepage-footer__copy">
+          {{ copy.footer.copyright }}
+        </p>
       </div>
     </footer>
 
@@ -238,7 +330,9 @@
           <h2
             :id="panelTitleId"
             class="homepage-panel__title"
-          >{{ activeProfile.title }}</h2>
+          >
+            {{ activeProfile.title }}
+          </h2>
           <button
             type="button"
             class="homepage-panel__close"
@@ -248,27 +342,49 @@
           </button>
         </div>
         <section>
-          <h3 class="feature-title">{{ copy.panel.everyday }}</h3>
-          <p>{{ activeProfile.everyday }}</p>
+          <h3 class="feature-title">
+            {{ copy.panel.everyday }}
+          </h3>
+          <p>
+            {{ activeProfile.everyday }}
+          </p>
         </section>
         <section>
-          <h3 class="feature-title">{{ copy.panel.service }}</h3>
-          <p>{{ activeProfile.service }}</p>
+          <h3 class="feature-title">
+            {{ copy.panel.service }}
+          </h3>
+          <p>
+            {{ activeProfile.service }}
+          </p>
         </section>
         <section>
-          <h3 class="feature-title">{{ copy.panel.institutions }}</h3>
-          <p>{{ activeProfile.institutions }}</p>
+          <h3 class="feature-title">
+            {{ copy.panel.institutions }}
+          </h3>
+          <p>
+            {{ activeProfile.institutions }}
+          </p>
         </section>
         <section>
-          <h3 class="feature-title">{{ copy.panel.jurisdiction }}</h3>
-          <p>{{ activeProfile.jurisdiction }}</p>
+          <h3 class="feature-title">
+            {{ copy.panel.jurisdiction }}
+          </h3>
+          <p>
+            {{ activeProfile.jurisdiction }}
+          </p>
         </section>
         <section>
-          <h3 class="feature-title">{{ copy.panel.funding }}</h3>
-          <p>{{ activeProfile.funding }}</p>
+          <h3 class="feature-title">
+            {{ copy.panel.funding }}
+          </h3>
+          <p>
+            {{ activeProfile.funding }}
+          </p>
         </section>
         <section>
-          <h3 class="feature-title">{{ copy.panel.sources }}</h3>
+          <h3 class="feature-title">
+            {{ copy.panel.sources }}
+          </h3>
           <ul>
             <li
               v-for="source in activeProfile.sources"
@@ -309,6 +425,7 @@ const photoUrl = computed(() => new URL('@/assets/homepage/union-station-facade.
 
 const activeProfileId = ref('')
 const panelRef = ref(null)
+const mainRef = ref(null)
 const lastTrigger = ref(null)
 const panelTitleId = 'homepage-profile-title'
 const activeProfile = computed(() => (activeProfileId.value ? educationalProfile(activeProfileId.value, locale.value) : null))
@@ -317,6 +434,14 @@ let restoreMetadata
 
 const setLocale = (code) => {
   applyLocale(code)
+}
+
+const skipToMain = (event) => {
+  event.preventDefault()
+  const main = mainRef.value
+  if (!main) return
+  main.focus()
+  main.scrollIntoView({ block: 'start' })
 }
 
 const openProfile = async (id, event) => {
@@ -334,6 +459,11 @@ const closeProfile = async () => {
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+const panelFocusableNodes = () => {
+  if (!panelRef.value) return []
+  return [...panelRef.value.querySelectorAll(focusableSelector)]
+}
+
 const onPanelKeydown = (event) => {
   if (event.key === 'Escape') {
     event.preventDefault()
@@ -341,20 +471,34 @@ const onPanelKeydown = (event) => {
     return
   }
   if (event.key !== 'Tab' || !panelRef.value) return
-  const nodes = [...panelRef.value.querySelectorAll(focusableSelector)]
-  if (!nodes.length) return
+  const nodes = panelFocusableNodes()
+  if (!nodes.length) {
+    event.preventDefault()
+    panelRef.value.focus()
+    return
+  }
   const first = nodes[0]
   const last = nodes[nodes.length - 1]
-  if (event.shiftKey && document.activeElement === first) {
+  const active = document.activeElement
+  const onPanel = active === panelRef.value
+  if (event.shiftKey && (onPanel || active === first)) {
     event.preventDefault()
     last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
+  } else if (!event.shiftKey && (onPanel || active === last)) {
     event.preventDefault()
     first.focus()
   }
 }
 
+const onDocumentFocusIn = (event) => {
+  if (!activeProfileId.value || !panelRef.value) return
+  if (panelRef.value.contains(event.target)) return
+  const nodes = panelFocusableNodes()
+  ;(nodes[0] || panelRef.value).focus()
+}
+
 onMounted(() => {
+  document.addEventListener('focusin', onDocumentFocusIn)
   const originalTitle = document.title
   const originalLanguage = document.documentElement.lang
   const meta = [
@@ -374,6 +518,7 @@ onMounted(() => {
   })
   restoreMetadata = () => {
     stop()
+    document.removeEventListener('focusin', onDocumentFocusIn)
     document.title = originalTitle
     document.documentElement.lang = originalLanguage
     for (const { node, initial } of meta) node.content = initial

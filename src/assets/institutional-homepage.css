@@ -21,6 +21,15 @@
   top: 12px;
 }
 
+.homepage-main:focus {
+  outline: none;
+}
+
+.homepage-main:focus-visible {
+  outline: 2px solid var(--fi-midnight);
+  outline-offset: 4px;
+}
+
 .homepage-header {
   position: sticky;
   top: 0;
@@ -180,6 +189,11 @@
   margin-top: 8px;
   color: var(--fi-muted-text);
   font-size: var(--fi-text-sm);
+}
+
+.homepage-hero__figure figcaption a {
+  color: var(--fi-midnight);
+  text-decoration: underline;
 }
 
 .homepage-section {

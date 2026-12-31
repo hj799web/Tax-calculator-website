@@ -2,8 +2,8 @@
  * verified service-specific allocation is presented. None is presented here. */
 
 const fundingLimit = {
-  en: 'These services are paid for through broader departmental, intergovernmental, and sometimes municipal arrangements. Fiscal Insights does not assign an entire departmental budget to this one public service. A service-specific spending figure is omitted because a verified allocation for this profile is not presented.',
-  fr: 'Ces services sont financés par des arrangements ministériels, intergouvernementaux et parfois municipaux plus larges. Fiscal Insights n’attribue pas l’ensemble du budget d’un ministère à ce seul service public. Un chiffre de dépenses propre à ce service est omis, car aucune allocation vérifiée n’est présentée dans ce profil.',
+  en: 'These services are paid for through broader departmental, intergovernmental, and sometimes municipal arrangements. A spending figure for this one service is not shown, because a verified allocation is not available.',
+  fr: 'Ces services sont financés par des arrangements ministériels, intergouvernementaux et parfois municipaux plus larges. Un chiffre de dépenses propre à ce service n’est pas indiqué, car aucune allocation vérifiée n’est disponible.',
 }
 
 export const EDUCATIONAL_PROFILES = [

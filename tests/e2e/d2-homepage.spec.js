@@ -37,7 +37,12 @@ test.describe('D2 institutional homepage', () => {
     const panel = page.getByRole('dialog', { name: 'Food safety' });
     await expect(panel).toBeVisible();
     await expect(panel).toContainText('Canadian Food Inspection Agency');
-    await expect(panel).toContainText('service-specific spending figure is omitted');
+    await expect(panel).toContainText('A spending figure for this one service is not shown');
+    await expect(panel).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect.poll(async () => page.evaluate(() => Boolean(document.activeElement?.closest('.homepage-panel')))).toBeTruthy();
+    await page.keyboard.press('Tab');
+    await expect.poll(async () => page.evaluate(() => Boolean(document.activeElement?.closest('.homepage-panel')))).toBeTruthy();
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
     await expect(food).toBeFocused();
@@ -48,6 +53,27 @@ test.describe('D2 institutional homepage', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('vie quotidienne');
     await page.getByRole('button', { name: /Salubrité des aliments/i }).click();
     await expect(page.getByRole('dialog', { name: 'Salubrité des aliments' })).toContainText('Agence canadienne d’inspection des aliments');
+  });
+
+  test('moves skip-link focus to main content without leaving the welcome route', async ({ page }) => {
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    await page.locator('.homepage-skip').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/welcome/);
+    await expect(page.locator('#homepage-main')).toBeFocused();
+    await expect(page.getByRole('heading', { level: 1, name: /Invisible Infrastructure of Everyday Life/i })).toBeVisible();
+  });
+
+  test('shows clickable photograph attribution and licence links in both languages', async ({ page }) => {
+    await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
+    const caption = page.locator('.homepage-hero__figure figcaption');
+    await expect(caption.getByRole('link', { name: 'Matt MacGillivray' })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Front_facade_of_Union_Station_in_Toronto_Canada.jpg');
+    await expect(caption.getByRole('link', { name: 'CC BY 2.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/');
+
+    await page.getByRole('button', { name: 'French', exact: true }).click();
+    await expect(caption).toContainText('Photographie de');
+    await expect(caption.getByRole('link', { name: 'Matt MacGillivray' })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Front_facade_of_Union_Station_in_Toronto_Canada.jpg');
+    await expect(caption.getByRole('link', { name: 'CC BY 2.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/deed.fr');
   });
 
   test('links the available tools from the homepage', async ({ page }) => {

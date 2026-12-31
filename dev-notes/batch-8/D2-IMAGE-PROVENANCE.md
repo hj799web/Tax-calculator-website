@@ -22,9 +22,9 @@
 
 ## Credit line shown on the homepage
 
-English: Union Station, Toronto. Photograph by Matt MacGillivray, CC BY 2.0. Resized for web delivery.
+English: Union Station, Toronto. Photograph by [Matt MacGillivray](https://commons.wikimedia.org/wiki/File:Front_facade_of_Union_Station_in_Toronto_Canada.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Resized for this page.
 
-French: Gare Union, Toronto. Photographie de Matt MacGillivray, CC BY 2.0. Redimensionnée pour le web.
+French: Gare Union, Toronto. Photographie de [Matt MacGillivray](https://commons.wikimedia.org/wiki/File:Front_facade_of_Union_Station_in_Toronto_Canada.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr). Redimensionnée pour cette page.
 
 ## Images not used
 
