@@ -106,7 +106,11 @@
     },
     "header": {
       "title": "Calculateur d’impôt du Canada",
-      "subtitle": "Obtenez un portrait précis de vos impôts et découvrez où vont vos dollars grâce à notre calculateur gratuit."
+      "subtitle": "Estimez l’impôt fédéral et provincial, puis consultez des parts illustratives des dépenses publiques. L’année d’imposition et l’exercice financier sont indiqués séparément."
+    },
+    "config": {
+      "title": "Année d’imposition, juridiction et fréquence du salaire",
+      "jurisdiction": "Province ou territoire"
     },
     "year": {
       "title": "Choisissez l’année d’imposition",
@@ -124,10 +128,13 @@
     "sections": {
       "breakdown": {
         "title": "Comprendre la répartition de vos impôts",
-        "description": "Voyez comment vos dollars d’impôt sont répartis entre les différents postes de dépenses du gouvernement. Cette visualisation explique exactement où va votre argent et comment il finance les services publics."
+        "description": "Voyez comment l’impôt fédéral estimé peut être illustré selon les catégories de dépenses publiques publiées.",
+        "illustrative": "Ces répartitions des dépenses sont des estimations illustratives. Elles ne retracent pas le paiement d’impôt d’une personne vers un programme gouvernemental précis.",
+        "backToCalculator": "Revenir aux résultats fiscaux"
       },
       "categories": {
         "title": "Catégories budgétaires",
+        "illustrative": "Les montants des catégories sont des estimations illustratives fondées sur les dépenses de l’exercice publié. Ils ne retracent pas le paiement d’impôt d’une personne vers un programme gouvernemental précis.",
         "description": {
           "2023": "Ces catégories budgétaires correspondent à l’exercice 2022-2023. Les données des Comptes publics du Canada illustrent l’allocation des fonds fédéraux pour la santé, la défense, l’infrastructure et plus encore.",
           "2024": "Ces catégories budgétaires correspondent à l’exercice 2023-2024. Les allocations reflètent les dépenses proposées dans le budget fédéral 2023-2024.",
@@ -293,6 +300,10 @@
   "calculator": {
     "title": "Estimez vos impôts",
     "description": "Calculez vos impôts fédéraux et provinciaux pour estimer votre revenu net.",
+    "simulator": {
+      "cta": "Essayer le simulateur budgétaire",
+      "aria": "Ouvrir le simulateur budgétaire"
+    },
     "sections": {
       "additionalIncome": "Sources de revenus supplémentaires",
       "deductions": "Déductions et crédits"
@@ -1046,6 +1057,7 @@
       "y2025": "Budget de 2025 · Exercice 2025–26"
     },
     "title": "Répartition du budget fédéral",
+    "illustrative": "Ces parts de dépenses sont des estimations illustratives. Elles ne retracent pas le paiement d’impôt d’une personne vers un programme gouvernemental précis.",
     "descriptions": {
       "budget2024": "Ce graphique résume la répartition complète du budget fédéral 2023–2024.",
       "estimates2025": "Cette répartition indicative repose sur les priorités de dépenses du budget de 2025 pour l’exercice fédéral 2025–26 (environ 586 milliards de dollars dans les données). L’exercice est distinct de l’année d’imposition utilisée pour estimer votre impôt.",
@@ -1113,6 +1125,7 @@
     }
   },
   "budgetCategories": {
+    "illustrative": "Les montants des catégories sont des estimations illustratives fondées sur les dépenses de l’exercice publié. Ils ne retracent pas le paiement d’impôt d’une personne vers un programme gouvernemental précis.",
     "title": "Catégories budgétaires",
     "select": {
       "all": "Toutes les catégories"
@@ -1423,6 +1436,8 @@
       "quebec": "Ces données ne permettent pas de déterminer la couverture d’assurance médicaments au Québec ni les exemptions liées aux cotisations de santé ou d’assurance médicaments; certains montants peuvent manquer.",
       "quebecMedicalOmitted": "Crédit québécois pour frais médicaux non calculé : il manque le statut conjugal ou, s’il y a lieu, le revenu net du conjoint ou de la conjointe."
     },
+    "viewSpending": "Voir les dépenses publiques illustratives",
+    "illustrativeSpending": "Les répartitions des dépenses sont des estimations illustratives, et non un suivi de ce paiement d’impôt vers des programmes gouvernementaux précis.",
     "exportPdf": "Exporter en PDF",
     "exportPdfAria": "Exporter l’impôt sur le revenu et les cotisations en PDF",
     "placeholder": "Sélectionnez votre province ou territoire et saisissez des montants valides pour obtenir une estimation.",

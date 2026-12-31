@@ -3,6 +3,9 @@
     class="budget-categories-section fi-panel"
     :aria-label="translate('budgetCategories.title', 'Budget Categories')"
   >
+    <p class="calculator-note">
+      {{ translate('budgetCategories.illustrative', 'These category amounts are illustrative estimates based on published fiscal-year spending. They do not trace an individual tax payment to a specific government program.') }}
+    </p>
     <!-- Category Selection Dropdown -->
     <div class="category-select">
       <select

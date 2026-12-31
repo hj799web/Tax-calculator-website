@@ -10,6 +10,7 @@ const BEFORE_ONTARIO_80000 = {
 
 async function dismissTaxPopup(page) {
   const later = page.getByRole('button', { name: /Maybe later|Plus tard/i });
+  await later.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
   if (await later.isVisible().catch(() => false)) {
     await later.click();
   }
@@ -45,6 +46,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     await expect(page.locator('[data-result="takeHome"] dd')).toContainText(BEFORE_ONTARIO_80000.takeHome);
     await expect(page.locator('[data-result="federalTax"] dd')).toContainText(BEFORE_ONTARIO_80000.federalTax);
     await page.getByRole('button', { name: 'French' }).click();
+    await dismissTaxPopup(page);
     await page.getByRole('tab', { name: /Budget|Répartition|Breakdown/i }).click();
     await dismissTaxPopup(page);
     await expect(page.locator('.allocation-table')).toContainText('Santé');
