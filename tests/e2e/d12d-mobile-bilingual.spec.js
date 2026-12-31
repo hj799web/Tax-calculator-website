@@ -66,7 +66,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
     await tour.getByRole('button', { name: 'Skip for now' }).click();
     await expect(tour).toBeHidden();
-    await expect(page.locator('.overview .kpi strong').nth(0)).toContainText(current.revenue);
+    await expect(page.locator('.overview .kpi').filter({ hasText: /Total Revenue|Recettes totales/ }).locator('strong')).toContainText(current.revenue);
     await expect(page.locator('.dockbar')).toBeVisible();
     await expect(page.locator('.dockbar')).toContainText('Changes');
     await page.locator('#simulator-language-switch').selectOption('fr');

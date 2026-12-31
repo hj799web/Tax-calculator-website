@@ -1,0 +1,564 @@
+/* D4 budget simulator workspace. Uses the approved institutional tokens. */
+
+.finance-minister-simulator {
+  background: var(--fi-ivory);
+  color: var(--fi-midnight);
+  scroll-padding-top: 88px;
+  scroll-padding-bottom: 96px;
+}
+
+.simulator-skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 30;
+  padding: 8px 12px;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  text-decoration: none;
+}
+
+.simulator-skip:focus {
+  top: 12px;
+}
+
+.simulator-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: var(--fi-ivory);
+  border-bottom: 1px solid var(--fi-stone);
+}
+
+.simulator-header-bar__inner,
+.finance-minister-simulator .main-container {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.simulator-header-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 64px;
+  padding-block: 10px;
+}
+
+.simulator-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fi-midnight);
+  text-decoration: none;
+  font-family: var(--fi-font-editorial);
+  font-size: 1.15rem;
+}
+
+.simulator-brand img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.finance-minister-simulator .logo-container {
+  display: none;
+}
+
+.finance-minister-simulator .main-container {
+  max-width: none;
+  padding: 20px 0 40px;
+}
+
+.finance-minister-simulator .simulator-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.finance-minister-simulator .main-title {
+  margin: 0;
+  text-align: left;
+}
+
+.finance-minister-simulator .description {
+  max-width: 72ch;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.finance-minister-simulator .main-navigation.fi-nav {
+  justify-content: flex-start;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.finance-minister-simulator .main-navigation .nav-link {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 44px;
+  padding: 8px;
+  color: var(--fi-midnight);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-decoration: none;
+  font-size: var(--fi-text-sm);
+}
+
+.finance-minister-simulator .main-navigation .nav-link:hover,
+.finance-minister-simulator .main-navigation .nav-link.router-link-active,
+.finance-minister-simulator .main-navigation .simulator-link {
+  background: transparent;
+  color: var(--fi-midnight);
+  text-decoration: underline;
+}
+
+.scenario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.scenario-toolbar .fi-button {
+  min-height: 44px;
+}
+
+.finance-minister-simulator .budget-changes-banner {
+  margin-bottom: 12px;
+}
+
+.finance-minister-simulator .budget-changes-banner.no-changes .banner-content {
+  height: auto;
+  max-height: none;
+}
+
+.finance-minister-simulator .budget-changes-banner .no-changes-content {
+  min-height: 0;
+  padding: 12px;
+}
+
+.finance-minister-simulator .budget-changes-banner .no-changes-icon {
+  margin-bottom: 4px;
+}
+
+.finance-minister-simulator .budget-changes-banner .no-changes-icon i {
+  font-size: 24px;
+}
+
+.finance-minister-simulator .budget-changes-banner .budget-totals {
+  padding: 10px 12px;
+}
+
+.finance-minister-simulator .budget-changes-banner .totals-header {
+  margin-bottom: 8px;
+}
+
+.finance-minister-simulator .budget-changes-banner .totals-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.finance-minister-simulator .budget-changes-banner .total-item {
+  min-width: 0;
+}
+
+.finance-minister-simulator .panel-host {
+  max-width: none;
+}
+
+.finance-minister-simulator .panel-host .panel-banner.fi-tabs {
+  position: static;
+  top: auto;
+}
+
+.overview-balance {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--fi-stone);
+}
+
+.overview-balance .label {
+  color: var(--fi-muted-text);
+  font-size: var(--fi-text-sm);
+}
+
+.overview-balance strong {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--fi-midnight);
+}
+
+.overview-compare {
+  display: grid;
+  gap: 12px;
+}
+
+.overview-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.overview-compare th,
+.overview-compare td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--fi-stone);
+  text-align: left;
+  vertical-align: top;
+}
+
+.overview-compare td:not(:first-child),
+.overview-compare th:not(:first-child) {
+  text-align: right;
+}
+
+.overview-note,
+.analysis-note {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--fi-muted-text);
+}
+
+.finance-minister-simulator .revenue-sliders .overflow-y-auto,
+.finance-minister-simulator .spending-card .overflow-y-auto {
+  max-height: none;
+  overflow: visible;
+}
+
+.finance-minister-simulator .spending-card,
+.finance-minister-simulator .simulator-card.spending-card {
+  min-height: 0;
+}
+
+.finance-minister-simulator .revenue-tile,
+.finance-minister-simulator .main-category-item,
+.finance-minister-simulator .group-header {
+  min-width: 0;
+}
+
+.finance-minister-simulator .tile-amount,
+.finance-minister-simulator .total-amount,
+.finance-minister-simulator .base-amount,
+.finance-minister-simulator .group-total {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.finance-minister-simulator .revenue-sliders .slider-container,
+.finance-minister-simulator .revenue-sliders .input-controls,
+.finance-minister-simulator .input-controls {
+  min-width: 0;
+}
+
+.finance-minister-simulator .revenue-sliders .slider-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: stretch;
+  width: 100%;
+  gap: 8px;
+}
+
+.finance-minister-simulator .revenue-sliders .slider-labels,
+.finance-minister-simulator .revenue-sliders .slider-input,
+.finance-minister-simulator .revenue-sliders input.fi-slider,
+.finance-minister-simulator .revenue-sliders .input-controls {
+  grid-column: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
+.finance-minister-simulator .revenue-sliders .slider-input,
+.finance-minister-simulator .revenue-sliders input.fi-slider {
+  min-width: 8rem;
+  min-height: 44px;
+}
+
+.finance-minister-simulator .revenue-sliders .input-controls,
+.finance-minister-simulator .input-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+}
+
+.finance-minister-simulator .revenue-sliders .input-group,
+.finance-minister-simulator .input-group {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  width: auto;
+  max-width: none;
+  min-width: 6.5rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  flex: 1 1 6.5rem;
+}
+
+.finance-minister-simulator .revenue-sliders .input-suffix,
+.finance-minister-simulator .input-suffix {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.finance-minister-simulator .revenue-sliders .input-group > input.percentage-input,
+.finance-minister-simulator .revenue-sliders .input-group > input.amount-input,
+.finance-minister-simulator .input-group > input.fi-input.percentage-input,
+.finance-minister-simulator .input-group > input.fi-input.amount-input {
+  flex: 1 1 100%;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 8px 1.35rem 8px 8px;
+}
+
+.finance-minister-simulator .main-category-controls,
+.finance-minister-simulator .other-category-controls,
+.finance-minister-simulator .subcategory-controls,
+.finance-minister-simulator .gov-ops-controls,
+.finance-minister-simulator .tax-expenditure-controls {
+  flex-wrap: wrap;
+}
+
+.finance-minister-simulator .main-category-percentage-input,
+.finance-minister-simulator .other-category-percentage-input,
+.finance-minister-simulator .subcategory-percentage-input,
+.finance-minister-simulator .gov-ops-percentage-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.finance-minister-simulator .group-header .toggle-button,
+.finance-minister-simulator .group-header button,
+.finance-minister-simulator .collapse-toggle {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.finance-minister-simulator .charts-panel,
+.finance-minister-simulator .analysis .charts,
+.finance-minister-simulator .analysis .explorer {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.finance-minister-simulator .charts-panel canvas,
+.finance-minister-simulator .spending-pie-chart,
+.finance-minister-simulator .revenue-chart {
+  max-width: 100%;
+}
+
+.dockbar {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.dockbar .fiscal-balance,
+.dockbar .pill {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
+
+.dockbar .fiscal-balance {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--fi-surface);
+  border: 1px solid var(--fi-stone);
+  border-radius: var(--fi-radius);
+  color: var(--fi-midnight);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.overview,
+.overview-balance,
+.finance-minister-simulator .panel-banner,
+.finance-minister-simulator .panel-body {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 104px;
+}
+
+@media (max-width: 1024px) {
+  #app:has(.dockbar) {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 88px);
+  }
+
+  .finance-minister-simulator .main-title {
+    font-size: clamp(1.35rem, 1.1rem + 1.4vw, 1.85rem);
+  }
+
+  .finance-minister-simulator .description {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .simulator-header-bar {
+    position: static;
+  }
+
+  .simulator-header-bar__inner {
+    align-items: stretch;
+    min-height: 0;
+    padding-block: 6px;
+  }
+
+  .simulator-brand,
+  .finance-minister-simulator .main-navigation,
+  .finance-minister-simulator .header-controls {
+    width: 100%;
+  }
+
+  .overview-compare table,
+  .overview-compare thead,
+  .overview-compare tbody,
+  .overview-compare tr,
+  .overview-compare th,
+  .overview-compare td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .overview-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .overview-compare tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--fi-stone);
+  }
+
+  .overview-compare td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--fi-muted-text);
+    font-size: var(--fi-text-xs);
+  }
+
+  .finance-minister-simulator {
+    scroll-padding-top: 16px;
+  }
+
+  .overview-compare {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .finance-minister-simulator,
+  .finance-minister-simulator.panel-collapsed {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 108px);
+  }
+
+  .finance-minister-simulator .panel-body,
+  .finance-minister-simulator .results-card {
+    padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 720px) {
+  .finance-minister-simulator .budget-changes-banner .totals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .finance-minister-simulator .revenue-sliders .slider-container,
+  .finance-minister-simulator .revenue-sliders .input-controls,
+  .finance-minister-simulator .input-controls {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .finance-minister-simulator .revenue-sliders .input-controls,
+  .finance-minister-simulator .input-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .finance-minister-simulator .revenue-sliders .input-group,
+  .finance-minister-simulator .input-group,
+  .finance-minister-simulator .revenue-sliders .input-group > input.percentage-input,
+  .finance-minister-simulator .revenue-sliders .input-group > input.amount-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 720px) {
+  .simulator-header-bar__inner {
+    gap: 8px 12px;
+    min-height: 0;
+    padding-block: 8px;
+  }
+
+  .finance-minister-simulator .main-container {
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+
+  .finance-minister-simulator .main-title {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+
+  .finance-minister-simulator .description {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+  }
+
+  .finance-minister-simulator .main-navigation.fi-nav {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .simulator-header-bar__inner,
+  .finance-minister-simulator .main-container {
+    width: min(1120px, calc(100% - 16px));
+  }
+
+  .dockbar {
+    left: 4px;
+    right: 4px;
+  }
+
+  .finance-minister-simulator .main-navigation .nav-link {
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 0.8125rem;
+  }
+}

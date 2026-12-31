@@ -46,7 +46,7 @@ const planningStore = useMultiYearSettingsStore();
 
 const pinned = ['revenue','spending'];
 const isCompact = ref(false);
-function handleResize() { try { isCompact.value = window.innerWidth < 900; } catch (_) { isCompact.value = false; } }
+function handleResize() { try { isCompact.value = false; } catch (_) { isCompact.value = false; } }
 onMounted(() => { handleResize(); window.addEventListener('resize', handleResize); });
 onUnmounted(() => { window.removeEventListener('resize', handleResize); });
 
@@ -114,7 +114,13 @@ function resolveInitialPanel() {
 
 watch(panel, (p) => {
   if (!router || !route) return;
+  if (route.query.panel === p) return;
   router.replace({ query: { ...route.query, panel: p } }).catch(() => {});
+});
+
+watch(() => route?.query?.panel, (qp) => {
+  if (!qp || qp === panel.value) return;
+  if (panelDefs.value.some(d => d.key === qp)) panel.value = qp;
 });
 
 const currentComp = computed(() => (panelDefs.value.find(d => d.key === panel.value) || panelDefs.value[0]).comp);

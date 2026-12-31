@@ -3,6 +3,12 @@
     v-if="isMobile"
     class="dockbar"
   >
+    <p
+      class="fiscal-balance"
+      aria-live="polite"
+    >
+      {{ balanceLabel }} {{ balanceAmount }}
+    </p>
     <button
       class="pill fi-button fi-button--outline"
       type="button"
@@ -31,6 +37,12 @@ const { t } = useI18n()
 const { isMobile, openChanges } = useMobileDock()
 const budget = useBudgetSimulatorStore()
 const count = computed(() => budget.changeHistory?.length || 0)
+const balanceLabel = computed(() => (
+  Number(budget.surplus) >= 0
+    ? t('mobileDock.surplus', 'Surplus')
+    : t('mobileDock.deficit', 'Deficit')
+))
+const balanceAmount = computed(() => `$${Math.abs(Number(budget.surplus) || 0).toFixed(1)}B`)
 </script>
 
 <style scoped>
@@ -41,7 +53,7 @@ const count = computed(() => budget.changeHistory?.length || 0)
   z-index: 2000;
 }
 .pill {
-  min-width: min(180px, 100%);
+  min-width: 0;
   min-height: 44px;
   max-width: 100%;
 }
