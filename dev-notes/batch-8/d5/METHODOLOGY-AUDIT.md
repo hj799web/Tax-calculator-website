@@ -1,0 +1,46 @@
+# D5A — Methodology audit and public page draft
+
+Reviewed against development commit 684418404816c2e1042ffb8eaf760cf65b9bcdf2 on 2026-12-31. Review covers the existing HowItWorksView, its English copy, static guide and relevant model documentation. French copy requires a complete implementation audit.
+
+## Findings and acceptance criteria
+
+| Priority | Existing issue | Required treatment |
+|---|---|---|
+| High | how.sections.simulator.taxCalc and FAQ 12 describe simplified effective rates and per-point yields | Revenue sliders multiply reported reference receipts, not statutory rates. Remove obsolete credit toggles and claims. |
+| High | FAQ 7 implies a simulated historical debt/GDP ratio | Published reference ratios remain available; simulated historical ratio unavailable. Keep revised calendar-year GDP series separate. |
+| High | FAQ 9 describes saving as PDF only | Explain local saves, export and share links; preserve replacement consent; verify exact persistence behavior before publication. |
+| High | Various accuracy and tax-allocation claims | Distinguish annual estimates, official fiscal records, and scenarios. No individual tax-payment tracing. |
+| Medium | Historical Quebec example dominates general guidance | Keep year-specific examples only when checked; label 2026 income estimates provisional until final return forms reviewed. |
+| Medium | Duplicate Vue/static guides | One maintained content source, with compatible static entry and preserved useful section anchors; verify existing browser checks. |
+| Medium | No visible validation scope or revision history | Publish supported years, coverage, limitations, source vintages, and dated change notes. Do not imply external certification. |
+
+## Proposed public copy — English
+
+### Data & Methodology
+Fiscal Insights uses published Canadian tax rules and federal fiscal records to help people explore public finance. Its estimates and simulations are educational. The platform is independent of government.
+
+**Personal income tax.** Select an income year (2023–2026), province or territory and salary frequency. The calculator annualizes employment income and uses supported annual income, deduction and credit rules. It estimates annual federal and regional income tax and mandatory contributions; it does not calculate actual payroll withholding or prepare a tax return. The 2026 calculation uses published annual rules; final return worksheets require review. The modeled individual is a full-year resident with regular employment in the home jurisdiction. The model does not cover every personal circumstance, family benefit, refundable credit, multiple-employer reconciliation or optional contribution. Enter eligible RRSP deductions rather than assuming that the annual maximum equals personal contribution room.
+
+**Federal budget simulation.** Select a historical fiscal year from 2021–22 through 2025–26. Published consolidated federal accrual accounts form the reference. A fiscal year ends March 31 and is different from an income year. Adjustable revenue and spending controls scale existing reference amounts; a revenue adjustment to 110% represents 10% more receipts, not a ten-percentage-point increase in the statutory tax rate. Budgetary balance equals revenue less total expenses. Public debt charges and net actuarial amounts are included in total expenses. Some lines are fixed or unavailable for adjustment. Portfolio amounts are classified to avoid counting the same transfer or expense twice.
+
+**Debt and projections.** Federal debt here means the accumulated deficit, not gross liabilities or interest-bearing debt. The illustrative historical closing debt uses the published closing accumulated deficit, adjusted for the change in the signed balance. Published historical debt-to-GDP ratios are shown separately; an exact simulated historical ratio is unavailable. Budget 2026 Annex 1 provides the published reference outlook through 2030–31. User changes form an illustrative plan rather than a new government forecast; published baseline values stay intact. The model does not automatically estimate behavior, growth, inflation, distributional effects or the cost of implementing specific laws. Optional incremental-interest sensitivity is simplified, excludes same-year feedback and maturity structure, and is not a refinancing forecast.
+
+**Where your taxes go.** The allocation charts illustrate spending shares using federal fiscal records. They do not trace a person's particular tax payment or represent all levels of government.
+
+**Sources and verification.** The source register identifies the publication, table and vintage. Automated regression and reference tests check calculations and software behavior; selected published figures have also been checked directly. These checks are not comprehensive independent assurance of every figure. Historical and electoral research datasets remain unpublished pending review. Missing values should be identified as unavailable; reported zero is distinct. Figures may be rounded for display; a displayed balanced result can mean the balance rounds to zero.
+
+### Données et méthodologie
+Fiscal Insights s’appuie sur les règles fiscales canadiennes publiées et les comptes publics fédéraux pour faciliter la compréhension des finances publiques. Ses estimations et simulations sont éducatives. La plateforme est indépendante des gouvernements.
+
+**Impôt sur le revenu des particuliers.** Choisissez une année de revenus (2023 à 2026), une province ou un territoire et une fréquence de rémunération. Le calculateur annualise le revenu d’emploi et applique les règles prises en charge concernant les revenus, déductions et crédits. Il estime l’impôt annuel fédéral et régional ainsi que les cotisations obligatoires; il ne calcule pas les retenues réelles sur la paie et ne prépare pas de déclaration. Le calcul de 2026 utilise les règles annuelles publiées; les formulaires définitifs restent à examiner. Le modèle suppose une résidence pendant toute l’année et un emploi régulier dans le territoire de résidence. Il ne couvre pas toutes les situations personnelles, prestations familiales, crédits remboursables, régularisations entre employeurs ou cotisations facultatives. Saisissez les déductions admissibles au titre des REER, sans assimiler le plafond annuel aux droits personnels.
+
+**Simulation budgétaire fédérale.** Choisissez un exercice historique de 2021-2022 à 2025-2026. Les comptes fédéraux consolidés publiés selon la comptabilité d’exercice constituent la référence. L’exercice se termine le 31 mars et diffère de l’année de revenus. Les commandes modifient les montants de référence; des recettes à 110 % correspondent à une hausse de 10 % des recettes, et non de dix points du taux légal d’imposition. Le solde budgétaire correspond aux recettes moins les charges totales. Les frais de la dette publique et les montants actuariels nets sont compris dans les charges totales. Certains postes sont fixes ou non modifiables. Les dépenses par portefeuille sont classées de manière à éviter le double comptage.
+
+**Dette et projections.** La dette fédérale désigne ici le déficit accumulé, et non le passif brut ni la dette portant intérêt. Le déficit accumulé de clôture simulé repose sur le montant publié, ajusté selon la variation du solde signé. Les ratios historiques dette/PIB publiés sont présentés séparément; le ratio historique simulé exact est indisponible. L’annexe 1 du budget de 2026 fournit la trajectoire de référence publiée jusqu’en 2030-2031. Les modifications forment un plan illustratif et ne constituent pas une nouvelle prévision gouvernementale. Les valeurs de référence demeurent inchangées. Le modèle n’estime pas automatiquement les comportements, la croissance, l’inflation, les effets distributifs ou le coût de l’application de lois précises. L’analyse facultative de sensibilité aux intérêts supplémentaires est simplifiée; elle exclut les rétroactions dans l’année et la structure des échéances.
+
+**Utilisation des impôts.** Les graphiques illustrent les parts des dépenses à partir des comptes fédéraux. Ils ne retracent pas un paiement d’impôt individuel et ne représentent pas tous les ordres de gouvernement.
+
+**Sources et vérification.** Le registre indique les publications, tableaux et versions. Les tests de référence et de régression vérifient les calculs et le fonctionnement du logiciel; certains chiffres ont aussi été comparés directement aux sources. Ces vérifications ne constituent pas une assurance indépendante exhaustive. Les données historiques et électorales de recherche demeurent non publiées en attendant leur examen. Une valeur indisponible se distingue d’un zéro déclaré. Les montants peuvent être arrondis à l’affichage; un solde affiché comme équilibré peut être un solde qui s’arrondit à zéro.
+
+## Implementation gate
+Keep /#/how-it-works and static guide compatibility. Use existing design tokens, table of contents, accessible section navigation and EN/FR content. Link to original sources in the register; label verification scope. Do not change calculations, store, data, feature flags, dependency versions or existing URLs. Keep draft until all regression and independent CI checks pass. 

@@ -287,7 +287,7 @@
                     class="resource-link fi-link"
                   >{{ t('home.sections.resources.links.finance') }}</a>
                   <a
-                    href="https://www.budget.canada.ca/2024/home-accueil-en.html"
+                    :href="currentLocale === 'fr' ? 'https://www.budget.canada.ca/2026/home-accueil-fr.html' : 'https://www.budget.canada.ca/2026/home-accueil-en.html'"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="resource-link fi-link"

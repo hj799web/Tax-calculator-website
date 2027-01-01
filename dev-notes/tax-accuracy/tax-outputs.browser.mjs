@@ -127,8 +127,19 @@ try {
     origin: new URL(appUrl).origin,
     permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
   })
-  await send('Page.navigate', { url: appUrl })
+  const calculatorUrl = new URL(appUrl)
+  if (!calculatorUrl.hash) calculatorUrl.hash = '#/calculator'
+  const openCalculatorSections = async () => {
+    await evaluate(`(() => {
+      document.querySelector('.tax-breakdown-notification .close-button')?.click()
+      document.querySelectorAll('.calculator-disclosure').forEach((section) => {
+        if (!section.open) section.querySelector('summary')?.click()
+      })
+    })()`)
+  }
+  await send('Page.navigate', { url: calculatorUrl.href })
   await eventually(() => text('.year-button'), 'load real calculator route')
+  await openCalculatorSections()
   await send('Page.bringToFront')
   await pick('.language-button', 1)
   assert.equal(await evaluate('document.querySelectorAll(".year-button").length'), 4)
@@ -137,11 +148,13 @@ try {
   await input('.select-region', 'Ontario', 'change')
   await input('#employmentIncome', '0')
   await waitFor('[data-result="grossCash"] dd')
+  await openCalculatorSections()
   assert.equal(await amount('grossCash'), 0)
   assert.match(await amountText('totalDeductions'), /0\.00%/)
   assert.equal(await evaluate('!!document.querySelector(".result-box .pie-chart-inner-container canvas")'), false)
 
   await input('#employmentIncome', '80000')
+  await openCalculatorSections()
   assert.equal(await amount('takeHome'), 60047.94)
   await paste('#employmentIncome', '$80,000.00')
   await type('#rrspDeduction', '5000')
@@ -205,6 +218,7 @@ try {
       return false
     }
   }, 'reload and restore the 2026 income year')
+  await openCalculatorSections()
   await pick('.language-button', 2)
   await input('.select-region', 'Quebec', 'change')
   await paste('#employmentIncome', '80\u00a0000,00\u202f$')
@@ -268,13 +282,12 @@ try {
   assert.ok(quebec.includes((await amountText('takeHome')).split(' (')[0].replace(/\u202f/g, '\u00a0')))
 
   await send('Page.navigate', { url: new URL('#/welcome', appUrl).href })
-  await waitFor('.welcome-page .faq-answer')
-  assert.match(await evaluate('document.title'), /Calculateur.*2023–2026/)
-  assert.match(await evaluate('document.querySelector(\'meta[name="description"]\').content'), /2023 à 2026/)
-  assert.match(await text('.welcome-page .faq'), /2026.*2027/s)
+  await waitFor('.welcome-page h1')
+  assert.match(await text('.welcome-page h1'), /Invisible Infrastructure|infrastructure invisible/)
   await pick('.welcome-page .language-button', 1)
-  assert.match(await evaluate('document.title'), /Canada Tax Calculator 2023–2026/)
-  assert.match(await text('.welcome-page .faq'), /2026 income is generally reported in 2027/)
+  assert.match(await text('.welcome-page h1'), /Invisible Infrastructure/)
+  await pick('.welcome-page .language-button', 2)
+  assert.match(await text('.welcome-page h1'), /infrastructure invisible/)
 
   const howPages = []
   for (const [language, button] of [['en', 1], ['fr', 2]]) {
@@ -288,12 +301,13 @@ try {
     howPages.push({ language, body, title, answers })
   }
   for (const { language, body, title, answers } of howPages) {
-    assert.equal(title, language === 'en' ? 'How It Works' : 'Comment ça fonctionne')
+    assert.equal(title, language === 'en' ? 'Data & Methodology' : 'Données et méthodologie')
     const rawKeys = body.match(/\b(?:how|home)\.[a-z]\w*(?:\.[\w-]+)+/gi) ?? []
     assert.deepEqual(rawKeys, [], `${language}: unresolved How It Works keys`)
     assert.equal(answers.filter(Boolean).length, 12, `${language}: all 12 FAQ answers`)
     assert.match(answers[1], language === 'en' ? /remembers.*income year/ : /mémorise.*année d’imposition/)
-    assert.match(answers[11], language === 'en' ? /simplified effective rates/ : /taux effectifs simplifiés/)
+    assert.match(answers[11], language === 'en' ? /110%.*statutory tax rate/ : /110 %.*taux légal/)
+    assert.doesNotMatch(body, /simplified effective rates|taux effectifs simplifiés|revenue per point|par point de pourcentage/)
   }
 
   await send('Page.navigate', { url: new URL('how-it-works.html', appUrl).href })

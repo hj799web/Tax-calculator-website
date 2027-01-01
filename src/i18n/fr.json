@@ -152,7 +152,7 @@
           "howItWorks": "Comment ça fonctionne",
           "cra": "Agence du revenu du Canada",
           "finance": "Ministère des Finances du Canada",
-          "budget": "Budget 2024",
+          "budget": "Budget 2026",
           "publicAccounts": "Comptes publics du Canada"
         }
       }
@@ -208,7 +208,7 @@
       },
       "spending": {
         "title": "Visualisation des dépenses gouvernementales",
-        "description": "Voyez exactement comment vos dollars d'impôt sont alloués entre les différentes catégories de dépenses gouvernementales comme la santé, l'éducation et la défense."
+        "description": "Voyez les parts illustratives des dépenses fédérales. Les graphiques ne retracent pas un paiement d’impôt individuel."
       },
       "income": {
         "title": "Multiples types de revenus",
@@ -219,7 +219,7 @@
       "title": "Comprendre l’impôt sur le revenu au Canada",
       "intro": "Le système fiscal canadien est basé sur une structure d'impôt progressive, où les niveaux de revenus plus élevés sont imposés à des taux plus élevés. Les gouvernements fédéral et provinciaux/territoriaux perçoivent des impôts sur le revenu des particuliers.",
       "federal": {
-        "title": "Tranches d’imposition fédérales (exemple de 2023)",
+        "title": "Tranches d’imposition fédérales (exemple historique de 2023)",
         "brackets": [
           "15 % sur les premiers 53 359 $ de revenu imposable",
           "20,5 % sur le revenu imposable de plus de 53 359 $ jusqu'à 106 717 $",
@@ -237,7 +237,7 @@
           "Dons de charité : Crédits d'impôt pour les dons aux organismes de bienfaisance enregistrés"
         ]
       },
-      "conclusion": "Notre calculateur vous aide à comprendre comment ces taux et crédits s'appliquent à votre situation spécifique, vous donnant une image claire de vos obligations fiscales et de la façon dont vos dollars d'impôt contribuent aux services gouvernementaux."
+      "conclusion": "Le calculateur estime comment les taux et crédits pris en charge s’appliquent à l’année de revenus choisie. Les graphiques de dépenses illustrent des parts fédérales et ne retracent pas un paiement d’impôt individuel."
     },
     "faq": {
       "title": "Questions fréquemment posées",
@@ -248,7 +248,7 @@
         },
         {
           "question": "Comment le gouvernement canadien dépense-t-il mes impôts ?",
-          "answer": "Vos dollars d'impôt financent un large éventail de services et programmes gouvernementaux. Les principales catégories de dépenses incluent les transferts de santé aux provinces, les programmes sociaux comme la Sécurité de la vieillesse et l'Allocation canadienne pour enfants, la défense nationale, les projets d'infrastructure et le service de la dette. Notre calculateur fournit une répartition visuelle de la façon dont votre contribution fiscale spécifique est distribuée à travers ces catégories, vous aidant à comprendre exactement où va votre argent."
+          "answer": "Les dépenses fédérales comprennent les transferts aux provinces, le soutien aux aînés et aux familles, la défense, les infrastructures et les frais de la dette publique. Les graphiques illustrent les parts des dépenses fédérales. Ils ne retracent pas un paiement d’impôt individuel."
         },
         {
           "question": "Mes données sont-elles sécurisées lors de l'utilisation du calculateur ?",
@@ -449,7 +449,7 @@
     }
   },
   "how": {
-    "title": "Comment ça fonctionne",
+    "title": "Données et méthodologie",
     "toc": {
       "title": "Table des matières",
       "items": {
@@ -464,7 +464,7 @@
         "faq": "FAQ"
       }
     },
-    "intro": "Le Calculateur d’impôt du Canada est un outil convivial qui vous aide à comprendre vos obligations fiscales et la destination de vos dollars d’impôt. Cette page explique sa méthodologie, ses fonctionnalités et ses avantages.",
+    "intro": "Fiscal Insights s’appuie sur les règles fiscales canadiennes publiées et les comptes publics fédéraux pour faciliter la compréhension des finances publiques. Ses estimations et simulations sont éducatives. La plateforme est indépendante des gouvernements.",
     "sections": {
       "calculatorMethodology": {
         "title": "Méthodologie du calculateur",
@@ -552,7 +552,7 @@
           "body": "Les résidents admissibles du Québec bénéficient d’un abattement de 16,5 % de leur impôt fédéral de base. Ils produisent une déclaration de revenus distincte au Québec."
         },
         "brackets": {
-          "title": "Paliers d'impôt du Québec (2024)",
+          "title": "Paliers d’impôt du Québec (exemple historique de 2024)",
           "items": {
             "bracket1": "14 % sur le revenu imposable jusqu’à 51 780 $",
             "bracket2": "19 % sur la portion au-delà de 51 780 $ jusqu’à 103 545 $",
@@ -561,7 +561,7 @@
           }
         },
         "qpp": {
-          "title": "Régime de rentes du Québec (RRQ), exemple de 2024",
+          "title": "Régime de rentes du Québec (RRQ), exemple historique de 2024",
           "body": "Le Québec utilise son propre régime de retraite au lieu du RPC fédéral :",
           "items": {
             "rate": "Taux salarié du premier volet : 6,4 % (5,95 % pour le RPC)",
@@ -571,7 +571,7 @@
           }
         },
         "ei": {
-          "title": "Assurance-emploi du Québec (AE), exemple de 2024",
+          "title": "Assurance-emploi du Québec (AE), exemple historique de 2024",
           "body": "Le Québec a un taux d'AE plus bas que les autres provinces :",
           "items": {
             "rate": "Taux : 1,32 % (1,66 % hors Québec)",
@@ -580,7 +580,7 @@
           }
         },
         "qpip": {
-          "title": "Régime québécois d’assurance parentale (RQAP), exemple de 2024",
+          "title": "Régime québécois d’assurance parentale (RQAP), exemple historique de 2024",
           "body": "Le Québec a son propre système d'assurance parentale :",
           "items": {
             "rate": "Taux : 0,494 %",
@@ -639,7 +639,7 @@
       },
       "spendingViz": {
         "title": "Visualisation des dépenses gouvernementales",
-        "body": "Visualisez comment chaque dollar d’impôt est utilisé par le gouvernement fédéral.",
+        "body": "Les graphiques illustrent les parts des dépenses fédérales. Ils ne retracent pas un paiement d’impôt individuel.",
         "federal": {
           "title": "Répartition du budget fédéral",
           "body": "Les dépenses fédérales incluent :",
@@ -736,7 +736,7 @@
         "items": {
           "rates": "Taux et paliers : Agence du revenu du Canada et gouvernements provinciaux",
           "publicAccounts": "Affectations : Comptes publics du Canada",
-          "budget2024": "Budget 2024 : documents officiels du gouvernement du Canada"
+          "budget2024": "Budget 2026 : documents officiels du gouvernement du Canada"
         },
         "note": "Le calculateur est conçu à des fins éducatives. Consultez un professionnel pour des conseils personnalisés."
       },
@@ -795,28 +795,28 @@
         },
         "taxCalc": {
           "title": "Comprendre les calculs d’impôt",
-          "body": "Le simulateur utilise des taux effectifs simplifiés pour illustrer l’impact global, plutôt que des déclarations individuelles."
+          "body": "Les commandes de recettes mettent à l’échelle les montants de référence publiés. Un réglage à 110 % signifie 10 % de recettes de plus, et non une hausse du taux légal d’imposition."
         },
         "personal": {
           "title": "Impôt des particuliers",
           "items": {
-            "method": "Taux effectif moyen utilisé",
-            "baseRate": "Taux de base 21 % (2024)",
-            "baseAmount": "Variation de 10 G$ par point de pourcentage",
-            "totalRevenue": "Recettes totales d’environ 210 G$",
+            "method": "Les recettes sont mises à l’échelle à partir du montant de référence officiel",
+            "baseRate": "Recettes de référence de l’exercice choisi",
+            "baseAmount": "Un réglage à 110 % signifie 10 % de recettes de plus",
+            "totalRevenue": "Les recettes de référence dépendent de l’exercice choisi",
             "range": "Plage de 0 % à 50 %",
-            "credits": "Crédits et reports ajustables"
+            "credits": "Les crédits d’impôt des particuliers ne sont pas des commandes du simulateur"
           }
         },
         "corporate": {
           "title": "Impôt des sociétés",
           "items": {
-            "method": "Structure simplifiée avec taux effectifs",
-            "baseRate": "Taux de base 15 % (2024)",
-            "baseAmount": "Variation de 5,33 G$ par point de pourcentage",
-            "totalRevenue": "Recettes totales d’environ 80 G$",
+            "method": "Les recettes sont mises à l’échelle à partir du montant de référence officiel",
+            "baseRate": "Recettes de référence de l’exercice choisi",
+            "baseAmount": "Un réglage à 110 % signifie 10 % de recettes de plus",
+            "totalRevenue": "Les recettes de référence dépendent de l’exercice choisi",
             "range": "Plage de 0 % à 40 %",
-            "expenditures": "Dépenses fiscales ajustables"
+            "expenditures": "Les dépenses fiscales des sociétés ne sont pas des commandes du simulateur"
           }
         },
         "taxExpenditures": {
@@ -826,7 +826,7 @@
             "items": {
               "baseAmount": "Montant brut d’environ 120 G$",
               "netAmount": "Montant net d’environ 102 G$",
-              "impact": "Ajustements possibles sur les recettes des particuliers"
+              "impact": "Illustration historique seulement; ces montants ne sont pas des commandes actuelles"
             }
           },
           "corporate": {
@@ -834,11 +834,11 @@
             "items": {
               "baseAmount": "Montant brut d’environ 25 G$",
               "netAmount": "Montant net d’environ 23,75 G$",
-              "impact": "Ajustements possibles sur les recettes des sociétés"
+              "impact": "Illustration historique seulement; ces montants ne sont pas des commandes actuelles"
             }
           }
         },
-        "summary": "Une approche simplifiée pour comprendre rapidement l’impact fiscal global."
+        "summary": "Les commandes de recettes mettent à l’échelle les montants de référence publiés. Elles ne recalculent pas les déclarations individuelles."
       },
       "faq": {
         "title": "FAQ",
@@ -855,21 +855,21 @@
         "q6": "Tous les crédits d’impôt sont-ils inclus ?",
         "a6": "Les principaux crédits sont inclus, mais pas toutes les situations possibles.",
         "q7": "Comment fonctionne le simulateur budgétaire ?",
-        "a7": "Il montre l’effet de vos choix sur le déficit, l’excédent et la dette/PIB.",
+        "a7": "Il part des montants fédéraux réels publiés pour l’exercice choisi. Les commandes ajustables mettent ces montants de référence à l’échelle. Les ratios historiques dette/PIB publiés demeurent disponibles; le ratio historique simulé exact est indisponible.",
         "q8": "Qu’est-ce que la fonction d’équilibrage automatique ?",
         "a8": "Elle ajuste les paramètres de recettes disponibles pour tenter d’atteindre la cible budgétaire choisie. Les limites des curseurs peuvent empêcher d’atteindre cette cible.",
         "q9": "Puis-je sauvegarder mes simulations ?",
-        "a9": "Oui, exportez vos plans budgétaires en PDF.",
+        "a9": "Le simulateur enregistre le plan en cours dans ce navigateur pendant que vous travaillez, sauf si une sauvegarde antérieure conservée attend un consentement de remplacement. Vous pouvez aussi exporter un rapport et créer un lien de partage.",
         "q10": "Quelle est la précision des projections budgétaires ?",
         "a10": "Les modèles sont simplifiés et n’incluent pas toutes les interactions économiques.",
         "q11": "Que montrent les info-bulles ?",
         "a11": "Elles offrent un contexte détaillé pour chaque catégorie.",
         "q12": "Comment les taux et recettes sont-ils calculés dans le simulateur ?",
-        "a12": "Le simulateur utilise des taux effectifs simplifiés. Les effets sont globaux plutôt que par contribuable."
+        "a12": "Les curseurs de recettes multiplient les recettes de référence déclarées. Un réglage à 110 % signifie 10 % de recettes de plus que le montant de référence de l’exercice choisi, et non un changement du taux légal d’imposition."
       }
     },
     "footer": {
-      "updated": "Documentation mise à jour : mai 2025",
+      "updated": "Méthodologie révisée le 31 décembre 2026.",
       "contact": "Questions ou commentaires :",
       "back": "Retour au calculateur"
     }
@@ -907,11 +907,11 @@
       },
       "revenueExplainer": {
         "title": "Fonctionnement des recettes",
-        "body": "Nous utilisons des taux effectifs simplifiés. Cette section explique les hypothèses."
+        "body": "Chaque poste de recettes ajustable part des recettes réelles officielles de l’exercice choisi. Une modification met ce montant de référence à l’échelle. Il ne s’agit pas d’un changement du taux légal d’imposition."
       },
       "revenueControls": {
         "title": "Curseurs",
-        "body": "Modifiez les taux et voyez instantanément l’impact sur les recettes. Chaque groupe peut être développé."
+        "body": "Modifiez un poste de recettes et voyez immédiatement l’effet sur les recettes et le solde budgétaire. Chaque groupe peut être développé."
       },
       "spending": {
         "title": "Dépenses",
@@ -923,19 +923,19 @@
       },
       "results": {
         "title": "Résultats",
-        "body": "Consultez le surplus/déficit, la dette/PIB et exportez vos données."
+        "body": "Consultez le solde budgétaire, les chiffres de dette publiés et les options d’exportation. Le ratio dette/PIB historique simulé exact est indisponible."
       },
       "projectionsOverview": {
         "title": "Projections",
-        "body": "Planifiez sur plusieurs années. Ajustez les hypothèses et examinez le tableau."
+        "body": "Examinez la trajectoire publiée et un plan illustratif. Les valeurs de référence publiées demeurent inchangées."
       },
       "export": {
         "title": "Exportation",
-        "body": "Enregistrez votre budget en PDF ou partagez-le."
+        "body": "Le plan en cours est enregistré dans ce navigateur. Vous pouvez aussi exporter un rapport ou créer un lien de partage."
       },
       "spendingTaxExp": {
         "title": "Dépenses fiscales",
-        "body": "Ces crédits et déductions réduisent les recettes. Ajustez-les avec prudence."
+        "body": "Les commandes de dépenses fiscales restent indisponibles dans le modèle budgétaire actuel."
       },
       "spendingReset": {
         "title": "Réinitialiser les contrôles",
@@ -1005,25 +1005,25 @@
   },
   "taxPopup": {
     "close": "Fermer la notification",
-    "tagWithAmount": "{amount} $ d’impôt fédéral en mouvement",
-    "tagFallback": "Explorez les onglets pour suivre votre impôt",
+    "tagWithAmount": "Estimation de {amount} $ d’impôt fédéral",
+    "tagFallback": "Explorez l’illustration des dépenses",
     "title": {
-      "mobileWithAmount": "Suivez {amount} $ d’impôt fédéral",
-      "desktopWithAmount": "Voyez comment {amount} $ est réparti au niveau fédéral",
-      "mobile": "Votre impôt fédéral vient de remodeler le budget",
-      "desktop": "Votre impôt fédéral vient de remodeler le budget fédéral"
+      "mobileWithAmount": "Voyez une illustration de {amount} $ d’impôt fédéral",
+      "desktopWithAmount": "Voyez le lien entre {amount} $ et les parts des dépenses fédérales",
+      "mobile": "Consultez l’illustration des dépenses fédérales",
+      "desktop": "Consultez l’illustration des dépenses fédérales"
     },
     "description": {
       "mobileBase": "Ouvrez les onglets au-dessus du calculateur pour voir la réaction de chaque section.",
-      "desktopBase": "Ouvrez les onglets Répartition, Catégories et Ressources pour voir comment vos dollars traversent les programmes fédéraux.",
-      "mobileWithAmount": "Répartition, Catégories, FAQ et Ressources reflètent désormais la répartition de {amount} $.",
-      "desktopWithAmount": "{amount} $ d’impôt fédéral se déploient partout au pays. Parcourez Répartition, Catégories, FAQ et Ressources pour toute l’histoire."
+      "desktopBase": "Ouvrez les onglets Répartition, Catégories et Ressources pour consulter les parts illustratives des dépenses fédérales. Ces graphiques ne retracent pas un paiement d’impôt individuel.",
+      "mobileWithAmount": "Répartition, Catégories, FAQ et Ressources présentent maintenant une illustration fondée sur {amount} $ d’impôt fédéral estimé.",
+      "desktopWithAmount": "{amount} $ d’impôt fédéral estimé peuvent être comparés aux parts illustratives des dépenses fédérales. Ces graphiques ne retracent pas ce paiement."
     },
     "tabs": {
       "aria": "Onglets du calculateur",
       "breakdown": {
         "label": "Répartition budgétaire",
-        "teaser": "Suivez chaque dollar fédéral débloqué par votre impôt."
+        "teaser": "Voyez les parts illustratives des dépenses fédérales."
       },
       "categories": {
         "label": "Catégories",
@@ -1464,15 +1464,15 @@
     "q2": "Ce calculateur est-il précis ?",
     "a2": "Le calculateur applique les règles de l’année d’imposition choisie et tient compte des déductions et crédits courants, mais votre impôt réel peut différer. L’estimation pour 2026 repose sur les règles annuelles publiées; certains détails de la déclaration ne sont pas encore définitifs.",
     "q3": "Quelles sources sont utilisées pour les calculs d'impôt ?",
-    "a3": "Nous utilisons des données officielles de l'Agence du revenu du Canada (ARC) et du ministère des Finances du Canada. Nos tranches et taux d'imposition sont mis à jour pour refléter l'année d'imposition {year}, et notre répartition des dépenses gouvernementales est basée sur les plus récents rapports budgétaires fédéraux. Nous révisons et mettons à jour régulièrement notre calculateur pour assurer la précision au fur et à mesure que de nouvelles informations deviennent disponibles.",
+    "a3": "Le calculateur applique les règles publiées de l’Agence du revenu du Canada, de Revenu Québec et de Finances Canada pour l’année de revenus {year}. L’illustration des dépenses utilise des comptes fédéraux d’un exercice distinct. Elle ne retrace pas un paiement d’impôt individuel. Consultez la page Données et méthodologie pour les années prises en charge, les hypothèses et la portée des vérifications.",
     "q4": "Combien d'impôt je paie au Canada ?",
-    "a4": "Le montant d'impôt que vous payez au Canada dépend de votre niveau de revenu, de votre province de résidence et des déductions admissibles. Le Canada utilise un système d'imposition progressif où les niveaux de revenu plus élevés sont imposés à des taux plus élevés. Notre calculateur vous aide à estimer les impôts fédéraux et provinciaux basés sur votre situation spécifique, vous donnant une image claire de votre obligation fiscale totale pour {year}.",
+    "a4": "L’impôt sur le revenu au Canada dépend du revenu, de la province ou du territoire de résidence, et des déductions et crédits admissibles. Le Canada utilise un système d’imposition progressif. Le calculateur estime l’impôt fédéral et provincial ou territorial ainsi que les cotisations obligatoires pour {year}. Il ne prépare pas de déclaration et ne calcule pas l’impôt réel à payer.",
     "q5_2024": "Quel était l'aperçu général du budget fédéral canadien 2024 ?",
-    "a5_2024": "Au cours de l'exercice 2024, le gouvernement fédéral canadien a projeté des revenus totaux d'environ 498 milliards de dollars et des dépenses totales d'environ 538 milliards de dollars, résultant en un déficit projeté de 40 milliards de dollars.",
+    "a5_2024": "Ces chiffres sont une illustration historique du budget 2023-2024. Ils ne constituent pas la référence du simulateur. Consultez la page Données et méthodologie et les Tableaux de référence financiers pour les montants historiques pris en charge.",
     "q5_2022": "Quel était l'aperçu général du budget fédéral canadien 2022-2023 ?",
-    "a5_2022": "Au cours de l'exercice 2022-2023, le gouvernement fédéral canadien a rapporté des revenus totaux d'environ 482,8 milliards de dollars et des dépenses totales d'environ 574,9 milliards de dollars, résultant en un déficit de 92,1 milliards de dollars. Cela représentait une amélioration significative par rapport au déficit de 113,8 milliards de dollars de l'année précédente, reflétant la reprise économique continue du Canada.",
+    "a5_2022": "Ces chiffres sont une illustration historique des Comptes publics 2022-2023. Ils ne constituent pas la référence du simulateur. Consultez la page Données et méthodologie et les Tableaux de référence financiers pour les montants historiques pris en charge.",
     "q6_2024": "D'où venait l'argent ?",
-    "a6_2024": "Les revenus fédéraux provenaient principalement de plusieurs sources :",
+    "a6_2024": "Cette illustration historique des recettes est distincte de la référence du simulateur. Consultez les Tableaux de référence financiers et la page Données et méthodologie pour les montants historiques pris en charge.",
     "a6_2024_personal": "Impôts sur le revenu des particuliers :",
     "a6_2024_personal_amount": "Approximativement 230 milliards de dollars.",
     "a6_2024_corporate": "Impôts sur le revenu des sociétés :",
@@ -1482,14 +1482,15 @@
     "a6_2024_other": "Autres sources :",
     "a6_2024_other_amount": "Incluant les primes d'assurance-emploi, les réserves de change étrangères, la tarification de la pollution, et les revenus d'autres programmes et sociétés d'État, représentant environ 17 % des revenus budgétaires totaux.",
     "q7_2024": "Où est allé l'argent ?",
-    "a7_2024": "Les dépenses fédérales ont été allouées à divers secteurs :",
+    "a7_2024": "Cette illustration historique des dépenses est distincte de la référence du simulateur. Les graphiques ne retracent pas un paiement d’impôt individuel.",
     "a7_2024_transfers": "Transferts aux personnes :",
     "a7_2024_transfers_amount": "Incluant le soutien aux personnes âgées, aux familles avec enfants et aux travailleurs, représentant approximativement 25 % des dépenses budgétaires totales.",
     "a7_2024_operating": "Dépenses de fonctionnement :",
     "a7_2024_operating_amount": "Couvrant les dépenses des ministères, agences et sociétés d'État, représentant environ 23 % des dépenses budgétaires totales.",
     "a7_2024_health": "Transferts en santé :",
     "a7_2024_health_amount": "Représentant environ 10 % des dépenses budgétaires totales.",
-    "q8": "Quels sont les points saillants du budget 2024 ?",
+    "q8": "Où puis-je lire le budget fédéral actuel et la méthodologie ?",
+    "a8": "Consultez les publications officielles du budget de 2026 et la page Données et méthodologie pour les années prises en charge, les hypothèses et la portée des vérifications. Les illustrations budgétaires historiques de ce site sont distinctes de la référence du simulateur.",
     "a8_economic": "Croissance économique :",
     "a8_economic_text": "Le Canada a évité la récession en 2023 avec une croissance du PIB de 1,1 % et devrait atteindre 3,5 % au premier trimestre 2024, parallèlement à plus de 1,1 million de nouveaux emplois et des gains salariaux notables pour les travailleurs à faible revenu.",
     "a8_housing": "Initiatives de logement :",
@@ -1501,7 +1502,7 @@
     "a8_safety": "Sécurité publique et responsabilité fiscale :",
     "a8_safety_text": "Des mesures renforcées de cybersécurité et de sécurité publique sont soutenues par des réformes fiscales comme les services numériques et les impôts sur les gains en capital, parallèlement à des émissions d'obligations stratégiques.",
     "q9": "Comment le gouvernement canadien dépense-t-il mes impôts ?",
-    "a9": "Vos dollars d'impôt financent un large éventail de services et programmes gouvernementaux. Les principales catégories de dépenses incluent les transferts de santé aux provinces, les programmes sociaux comme la Sécurité de la vieillesse et l'Allocation canadienne pour enfants, la défense nationale, les projets d'infrastructure et le service de la dette. Notre calculateur fournit une répartition visuelle de la façon dont votre contribution fiscale spécifique est distribuée à travers ces catégories, vous aidant à comprendre exactement où va votre argent.",
+    "a9": "Les dépenses fédérales comprennent les transferts aux provinces, le soutien aux aînés et aux familles, la défense, les infrastructures et les frais de la dette publique. Les graphiques illustrent les parts des dépenses fédérales. Ils ne retracent pas un paiement d’impôt individuel et n’indiquent pas exactement où ce paiement est allé.",
     "q10": "Comment ces budgets affectent-ils ma communauté ?",
     "a10": "Les budgets fédéraux impactent les communautés locales en finançant des améliorations dans l'infrastructure, la santé, le logement et les services publics. Les investissements dans la création d'emplois, le développement économique local et les projets d'infrastructure régionale bénéficient directement à votre communauté en améliorant la qualité des services locaux et la stabilité économique globale.",
     "q11": "Comment puis-je rester informé des dépenses fédérales et des politiques fiscales ?",
@@ -1682,9 +1683,9 @@
         "summaryTitle": "À propos de ces curseurs",
         "summaryBody": "Chaque poste ajustable commence à 100 % du montant réel officiel de l'exercice choisi. Une variation relative met à l'échelle ce montant perçu. Il ne s'agit pas d'un changement de taux d'imposition prévu par la loi, et l'exercice maintient les autres postes fiscaux inchangés.",
         "summaryItems": {
-          "personal": "Impôt sur le revenu des particuliers: taux de base de 21% (2024) avec 10 milliards de dollars de revenus par point de pourcentage",
-          "corporate": "Impôt sur le revenu des sociétés: taux de base de 15% (2024) avec 5,33 milliards de dollars de revenus par point de pourcentage",
-          "credits": "Les crédits d'impôt et les dépenses peuvent être ajustés séparément pour voir leur impact sur les revenus"
+          "personal": "Les recettes d’impôt des particuliers sont mises à l’échelle à partir du montant réel officiel de l’exercice choisi.",
+          "corporate": "Les recettes d’impôt des sociétés sont mises à l’échelle à partir du montant réel officiel de l’exercice choisi.",
+          "credits": "Ces commandes modifient les recettes de référence. Elles ne recalculent pas les taux légaux ni les déclarations individuelles."
         },
         "summaryFooter": "Les produits de la tarification de la pollution et les autres revenus demeurent au montant historique réel, y compris les montants signés. Les chiffres sont des montants fédéraux consolidés selon la comptabilité d'exercice des Comptes publics.",
         "sourceLink": "Tableaux de référence financiers de Finances Canada, novembre 2026",
@@ -2992,13 +2993,13 @@
     },
     "revenue": {
       "summaryTitle": "À propos de ces curseurs",
-      "summaryBody": "Le simulateur budgétaire utilise une approche simplifiée des calculs fiscaux pour vous aider à comprendre l'impact financier des changements d'impôt. Au lieu de paliers détaillés, il utilise des taux effectifs moyens :",
+      "summaryBody": "Chaque poste ajustable commence à 100 % du montant réel officiel de l'exercice choisi. Une variation relative met à l'échelle ce montant perçu. Il ne s'agit pas d'un changement de taux d'imposition prévu par la loi, et l'exercice maintient les autres postes fiscaux inchangés.",
       "summaryItems": {
-        "personal": "Impôt sur le revenu des particuliers : taux de base de 21 % (2024) procurant 10 G$ de recettes par point de pourcentage",
-        "corporate": "Impôt sur le revenu des sociétés : taux de base de 15 % (2024) procurant 5,33 G$ de recettes par point de pourcentage",
-        "credits": "Les crédits et dépenses fiscaux peuvent être ajustés séparément pour voir leur impact sur les recettes"
+        "personal": "Les recettes d’impôt des particuliers sont mises à l’échelle à partir du montant réel officiel de l’exercice choisi.",
+        "corporate": "Les recettes d’impôt des sociétés sont mises à l’échelle à partir du montant réel officiel de l’exercice choisi.",
+        "credits": "Ces commandes modifient les recettes de référence. Elles ne recalculent pas les taux légaux ni les déclarations individuelles."
       },
-      "summaryFooter": "Cette approche se concentre sur l'impact global sur les recettes plutôt que sur des scénarios individuels de contribuables.",
+      "summaryFooter": "Les produits de la tarification de la pollution et les autres revenus demeurent au montant historique réel, y compris les montants signés. Les chiffres sont des montants fédéraux consolidés selon la comptabilité d'exercice des Comptes publics.",
       "groupTitle": {
         "incomeTaxes": "Impôts sur le revenu",
         "consumptionTaxes": "Taxes à la consommation",
