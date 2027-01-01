@@ -160,6 +160,7 @@
                 <div
                   id="calculator-workspace"
                   class="calculator-wrapper"
+                  tabindex="-1"
                 >
                   <ErrorBoundary component-name="CalculatorView">
                     <CalculatorView />
@@ -478,10 +479,12 @@ export default {
     const calculatorMain = ref(null)
     const skipToCalculator = (event) => {
       event.preventDefault()
-      const main = calculatorMain.value
-      if (!main) return
-      main.focus()
-      main.scrollIntoView({ block: 'start' })
+      const workspace = document.getElementById('calculator-workspace')
+      const visibleWorkspace = workspace && workspace.getClientRects().length > 0
+      const target = visibleWorkspace ? workspace : calculatorMain.value
+      if (!target) return
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
     }
     const setLocale = (code) => {
       if (locale.value === code) {

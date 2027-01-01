@@ -306,7 +306,9 @@
     },
     "sections": {
       "additionalIncome": "Sources de revenus supplémentaires",
-      "deductions": "Déductions et crédits"
+      "deductions": "Déductions et crédits",
+      "show": "Afficher",
+      "hide": "Masquer"
     },
     "regionSelector": {
       "aria": "Sélectionnez une province ou un territoire",
@@ -1551,11 +1553,12 @@
     "more": "Plus",
     "less": "Moins",
     "groups": {
-      "core": "Principal",
-      "adjust": "Ajuster",
-      "insights": "Analyses",
-      "planning": "Planification",
-      "share": "Partage"
+      "pinned": "Épinglé",
+      "core": "Aperçu",
+      "adjust": "Recettes, dépenses et scénarios",
+      "insights": "Analyse",
+      "planning": "Projections",
+      "share": "Exportation"
     },
     "panels": {
       "overview": "Aperçu",
@@ -1645,6 +1648,18 @@
     }
   },
   "simulator": {
+    "skip": "Aller au contenu du simulateur",
+    "scenarioToolbar": {
+      "label": "Actions du scénario",
+      "reset": "Réinitialiser le scénario",
+      "save": "Enregistrer le scénario",
+      "share": "Partager le scénario",
+      "autoBalance": "Équilibrer le scénario",
+      "goals": "Ouvrir les objectifs"
+    },
+    "analysis": {
+      "note": "Les graphiques comparent le budget simulé aux montants réels officiels de l’exercice sélectionné. Les observations historiques, les projections publiées et les simulations hypothétiques restent identifiées séparément. Les montants signés et les valeurs manquantes conservent leurs définitions existantes."
+    },
     "evidenceLink": "Consulter les finances fédérales historiques",
     "title": "Simulateur du ministre des finances",
     "controls": {
@@ -2360,8 +2375,25 @@
         "totalRevenue": "Revenus totaux",
         "totalSpending": "Dépenses totales",
         "surplusDeficit": "Surplus / déficit",
-        "debtToGdp": "Dette au PIB"
-      }
+        "debtToGdp": "Dette au PIB",
+        "closingDebt": "Déficit accumulé de clôture",
+        "budgetaryBalance": "Solde budgétaire",
+        "simulatedSurplus": "Excédent simulé",
+        "simulatedDeficit": "Déficit simulé",
+        "balanced": "Équilibré",
+        "publicDebtCharges": "Frais de la dette publique"
+      },
+      "compareTitle": "Référence officielle et budget simulé",
+      "columns": {
+        "measure": "Mesure",
+        "reference": "Référence officielle",
+        "simulated": "Budget simulé",
+        "change": "Écart"
+      },
+      "simulatedNote": "Budget simulé pour l’exercice sélectionné. Les montants reprennent les totaux existants du simulateur.",
+      "referenceNote": "La référence officielle est le montant réel publié pour l’exercice sélectionné. Le budget simulé part de ces montants. Aucun ratio dette/PIB simulé n’est publié, donc cette comparaison reste indisponible.",
+      "roundedBalance": "Un solde est dit équilibré s’il s’arrondit à zéro à la précision affichée (milliards de dollars canadiens, une décimale). Les frais de la dette publique sont compris dans les dépenses totales.",
+      "tradeoffNote": "Modifier une ligne de recettes ou de dépenses change le solde budgétaire, sauf si une autre ligne varie du même montant. Ces chiffres décrivent l’arithmétique des montants réels sélectionnés. Ils ne constituent ni une prévision ni une recommandation de politique."
     },
     "exportCard": {
       "financialSummary": {
@@ -2780,8 +2812,21 @@
       "debtServicing": "Service de la dette",
       "surplusDeficit": "Excédent / Déficit",
       "debtToGdp": "Ratio dette/PIB",
-      "closingDebt": "Déficit accumulé de clôture"
-    }
+      "closingDebt": "Déficit accumulé de clôture",
+      "budgetaryBalance": "Solde budgétaire",
+      "simulatedSurplus": "Excédent simulé",
+      "simulatedDeficit": "Déficit simulé"
+    },
+    "compareTitle": "Référence officielle et budget simulé",
+    "columns": {
+      "measure": "Mesure",
+      "reference": "Référence officielle",
+      "simulated": "Budget simulé",
+      "change": "Écart"
+    },
+    "simulatedNote": "Budget simulé pour l’exercice sélectionné. Les montants reprennent les totaux existants du simulateur.",
+    "referenceNote": "La référence officielle est le montant réel publié pour l’exercice sélectionné. Le budget simulé part de ces montants. Aucun ratio dette/PIB simulé n’est publié, donc cette comparaison reste indisponible.",
+    "tradeoffNote": "Modifier une ligne de recettes ou de dépenses change le solde budgétaire, sauf si une autre ligne varie du même montant. Ces chiffres décrivent l’arithmétique des montants réels sélectionnés. Ils ne constituent ni une prévision ni une recommandation de politique."
   },
   "budgetChangesBanner": {
     "title": "Modifications budgétaires",
@@ -3134,7 +3179,9 @@
   },
   "mobileDock": {
     "label": "Changements",
-    "openAria": "Ouvrir les changements budgétaires, {count} enregistrés"
+    "openAria": "Ouvrir les changements budgétaires, {count} enregistrés",
+    "surplus": "Excédent",
+    "deficit": "Déficit"
   },
   "electoral": {
     "title": "Explorateur de données électorales",

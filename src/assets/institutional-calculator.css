@@ -253,7 +253,52 @@
   cursor: pointer;
   min-height: 44px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  list-style: none;
+}
+
+.calculator-disclosure > summary .section-title {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.calculator-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.calculator-disclosure__state {
+  margin-left: auto;
+  color: var(--fi-muted-text);
+  font-size: var(--fi-text-sm);
+  font-weight: 600;
+}
+
+.calculator-disclosure > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid var(--fi-midnight);
+  border-bottom: 2px solid var(--fi-midnight);
+  transform: rotate(45deg);
+  margin-top: -0.25rem;
+}
+
+.calculator-disclosure[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.2rem;
+}
+
+.calculator-wrapper:focus {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 4px;
+}
+
+#calculator-workspace {
+  scroll-margin-top: 96px;
 }
 
 .calculator-disclosure .input-group {

@@ -1,5 +1,8 @@
 <template>
   <div class="analysis">
+    <p class="analysis-note">
+      {{ t('simulator.analysis.note', 'Charts compare the simulated budget with the selected year’s official actuals. Historical observations, published projections, and hypothetical simulations stay labelled separately. Signed amounts and missing values keep their existing definitions.') }}
+    </p>
     <section class="charts">
       <AsyncChartsPanel />
     </section>
@@ -12,7 +15,10 @@
 
 <script setup>
 import { defineAsyncComponent } from 'vue';
+import { useI18n } from '@/i18n';
 import HistoricalPortfolioExplorer from '@/domains/budget/components/HistoricalPortfolioExplorer.vue';
+
+const { t } = useI18n();
 
 const AsyncChartsPanel = defineAsyncComponent({
   loader: () => import('@/domains/budget/components/BudgetChartsPanel.vue'),

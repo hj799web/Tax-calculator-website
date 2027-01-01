@@ -32,6 +32,9 @@
         <h3 class="section-title">
           {{ t('calculator.sections.additionalIncome') }}
         </h3>
+        <span class="calculator-disclosure__state">
+          {{ additionalOpen ? t('calculator.sections.hide') : t('calculator.sections.show') }}
+        </span>
       </summary>
       <AdditionalIncomeInputs />
     </details>
@@ -46,6 +49,9 @@
         <h3 class="section-title">
           {{ t('calculator.sections.deductions') }}
         </h3>
+        <span class="calculator-disclosure__state">
+          {{ deductionsOpen ? t('calculator.sections.hide') : t('calculator.sections.show') }}
+        </span>
       </summary>
       <DeductionsAndCreditsInputs />
     </details>

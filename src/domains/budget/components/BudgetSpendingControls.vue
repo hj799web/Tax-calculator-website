@@ -1,7 +1,7 @@
 ﻿<template>
   <section
     class="simulator-card spending-card fi-panel w-full"
-    style="min-height: 1440px; display: flex; flex-direction: column;"
+    style="min-height: 0; display: flex; flex-direction: column;"
     @focusout="debouncedUpdateCategory.flush()"
   >
     <!-- Add loading indicator -->
@@ -855,7 +855,7 @@ function hideTooltip() {
   transition: none;
   display: flex;
   flex-direction: column;
-  min-height: 1440px;
+  min-height: 0;
   /* Improve crispness */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;

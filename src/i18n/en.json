@@ -4,11 +4,12 @@
     "more": "More",
     "less": "Less",
     "groups": {
-      "core": "Core",
-      "adjust": "Adjust",
-      "insights": "Insights",
-      "planning": "Planning",
-      "share": "Share"
+      "pinned": "Pinned",
+      "core": "Overview",
+      "adjust": "Revenue, expenditure and scenarios",
+      "insights": "Analysis",
+      "planning": "Projections",
+      "share": "Export"
     },
     "panels": {
       "overview": "Overview",
@@ -332,7 +333,9 @@
     },
     "sections": {
       "additionalIncome": "Additional Income Sources",
-      "deductions": "Deductions and Credits"
+      "deductions": "Deductions and Credits",
+      "show": "Show",
+      "hide": "Hide"
     },
     "regionSelector": {
       "aria": "Select province or territory",
@@ -473,7 +476,19 @@
     }
   },
   "simulator": {
+    "skip": "Skip to simulator content",
     "evidenceLink": "View historical federal finances",
+    "scenarioToolbar": {
+      "label": "Scenario actions",
+      "reset": "Reset scenario",
+      "save": "Save scenario",
+      "share": "Share scenario",
+      "autoBalance": "Auto-balance scenario",
+      "goals": "Open goals"
+    },
+    "analysis": {
+      "note": "Charts compare the simulated budget with the selected year’s official actuals. Historical observations, published projections, and hypothetical simulations stay labelled separately. Signed amounts and missing values keep their existing definitions."
+    },
     "header": {
       "title": "Budget Simulator: Be the Finance Minister",
       "achievements": "Your Achievements",
@@ -1114,8 +1129,24 @@
         "debtServicing": "Debt Servicing",
         "surplusDeficit": "Surplus / Deficit",
         "debtToGdp": "Debt-to-GDP",
-        "closingDebt": "Closing accumulated deficit"
-      }
+        "closingDebt": "Closing accumulated deficit",
+        "budgetaryBalance": "Budgetary balance",
+        "simulatedSurplus": "Simulated surplus",
+        "simulatedDeficit": "Simulated deficit",
+        "balanced": "Balanced",
+        "publicDebtCharges": "Public debt charges"
+      },
+      "compareTitle": "Official reference and simulated budget",
+      "columns": {
+        "measure": "Measure",
+        "reference": "Official reference",
+        "simulated": "Simulated budget",
+        "change": "Change"
+      },
+      "simulatedNote": "Simulated budget for the selected fiscal year. Amounts use the existing simulator totals.",
+      "referenceNote": "The official reference is the published actual for the selected year. The simulated budget starts from those actuals. A simulated debt-to-GDP ratio is not published, so that comparison stays unavailable.",
+      "roundedBalance": "Balanced means the balance rounds to zero at the displayed precision (CAD billions, one decimal). Public debt charges are included in total spending.",
+      "tradeoffNote": "Raising one revenue or spending line changes the budgetary balance unless another line moves by the same amount. These figures describe the arithmetic of the selected actuals. They are not a forecast or a policy recommendation."
     },
     "exportCard": {
       "header": {
@@ -2463,7 +2494,9 @@
   },
   "mobileDock": {
     "label": "Changes",
-    "openAria": "Open budget changes, {count} recorded"
+    "openAria": "Open budget changes, {count} recorded",
+    "surplus": "Surplus",
+    "deficit": "Deficit"
   },
   "electoral": {
     "title": "Electoral Evidence Explorer",

@@ -4,6 +4,63 @@
     class="finance-minister-simulator"
     :class="{ 'panel-collapsed': FEATURES.BADGES && !badgePanelExpanded }"
   >
+    <a
+      class="simulator-skip"
+      href="#simulator-main"
+      @click="skipToSimulator"
+    >
+      {{ t('simulator.skip', 'Skip to simulator content') }}
+    </a>
+    <header class="simulator-header-bar">
+      <div class="simulator-header-bar__inner">
+        <router-link
+          to="/welcome"
+          class="simulator-brand"
+        >
+          <img
+            :src="logoUrl"
+            :alt="t('home.alt.logo')"
+            width="40"
+            height="40"
+          >
+          <span>Fiscal Insights</span>
+        </router-link>
+        <MainNavigation />
+        <div class="header-controls">
+          <button
+            v-if="showEditPriorities"
+            type="button"
+            class="edit-priorities-btn"
+            @click="handleEditPriorities"
+          >
+            {{ t('quiz.actions.edit') }}
+          </button>
+          <div class="language-switch">
+            <label
+              class="language-label"
+              for="simulator-language-switch"
+            >
+              {{ t('home.language.label') }}
+            </label>
+            <select
+              id="simulator-language-switch"
+              class="language-select fi-select"
+              :value="locale"
+              :aria-label="t('home.language.switchLabel')"
+              @change="handleLocaleChange"
+            >
+              <option
+                v-for="option in locales"
+                :key="option.code"
+                :value="option.code"
+              >
+                {{ t(option.labelKey) }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
     <OnboardingTour v-if="showOnboardingTour" />
     <transition name="quiz-toast">
       <div
@@ -135,54 +192,16 @@
       @close="showBadgeGallery = false" 
     />
 
-    <div class="main-container">
-      <div class="logo-container">
-        <img
-          :src="logoUrl"
-          :alt="t('home.alt.logo')"
-          class="site-logo"
-        >
-      </div>
-      <div class="flex justify-between items-center mb-0 simulator-header">
+    <div
+      id="simulator-main"
+      class="main-container"
+      tabindex="-1"
+    >
+      <div class="simulator-header">
         <h1 class="main-title">
           {{ t('simulator.header.title') }}
         </h1>
-        <div class="header-controls">
-          <button
-            v-if="showEditPriorities"
-            type="button"
-            class="edit-priorities-btn"
-            @click="handleEditPriorities"
-          >
-            {{ t('quiz.actions.edit') }}
-          </button>
-          <div class="language-switch">
-            <label
-              class="language-label"
-              for="simulator-language-switch"
-            >
-              {{ t('home.language.label') }}
-            </label>
-            <select
-              id="simulator-language-switch"
-              class="language-select fi-select"
-              :value="locale"
-              :aria-label="t('home.language.switchLabel')"
-              @change="handleLocaleChange"
-            >
-              <option
-                v-for="option in locales"
-                :key="option.code"
-                :value="option.code"
-              >
-                {{ t(option.labelKey) }}
-              </option>
-            </select>
-          </div>
-        </div>
       </div>
-
-      <MainNavigation />
 
       <p
         v-if="evidenceAvailable"
@@ -206,11 +225,48 @@
         @year-selected="selectYear" 
       />
 
-      <!-- Budget changes stay in document flow so they do not cover panel controls. -->
-      <BudgetChangesBanner
-        v-if="!isMobile"
-        :max-recent-changes="10"
-      />
+      <div
+        class="scenario-toolbar"
+        role="toolbar"
+        :aria-label="t('simulator.scenarioToolbar.label', 'Scenario actions')"
+      >
+        <button
+          type="button"
+          class="fi-button fi-button--outline"
+          @click="resetBudget"
+        >
+          {{ t('simulator.scenarioToolbar.reset', 'Reset scenario') }}
+        </button>
+        <button
+          type="button"
+          class="fi-button fi-button--outline"
+          @click="saveBudget"
+        >
+          {{ t('simulator.scenarioToolbar.save', 'Save scenario') }}
+        </button>
+        <button
+          type="button"
+          class="fi-button fi-button--outline"
+          @click="openSocialShareModal"
+        >
+          {{ t('simulator.scenarioToolbar.share', 'Share scenario') }}
+        </button>
+        <button
+          type="button"
+          class="fi-button fi-button--outline"
+          :aria-pressed="budgetStore.simpleAutoBalanceActive ? 'true' : 'false'"
+          @click="toggleSimpleAutoBalance(!budgetStore.simpleAutoBalanceActive)"
+        >
+          {{ t('simulator.scenarioToolbar.autoBalance', 'Auto-balance scenario') }}
+        </button>
+        <button
+          type="button"
+          class="fi-button fi-button--outline"
+          @click="openGoalsPanel"
+        >
+          {{ t('simulator.scenarioToolbar.goals', 'Open goals') }}
+        </button>
+      </div>
 
       <p
         v-if="resetConsentStale"
@@ -277,6 +333,12 @@
           @toggle-simple-auto-balance="toggleSimpleAutoBalance"
         />
       </div>
+
+      <!-- Budget changes stay in document flow so they do not cover panel controls. -->
+      <BudgetChangesBanner
+        v-if="!isMobile"
+        :max-recent-changes="10"
+      />
 
       <!-- Sub Navigation Bar -->
       <nav
@@ -1502,6 +1564,18 @@ const collapseAllSections = () => {
 const { t, locale, locales, setLocale } = useI18n()
 const handleLocaleChange = (event) => {
   setLocale(event.target.value)
+}
+
+function skipToSimulator(event) {
+  event.preventDefault()
+  const main = document.getElementById('simulator-main')
+  if (!main) return
+  main.focus()
+  main.scrollIntoView({ block: 'start' })
+}
+
+function openGoalsPanel() {
+  router.replace({ query: { ...router.currentRoute.value.query, panel: 'goals' } }).catch(() => {})
 }
 
 </script>
