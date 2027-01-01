@@ -1132,7 +1132,9 @@
         "closingDebt": "Closing accumulated deficit",
         "budgetaryBalance": "Budgetary balance",
         "simulatedSurplus": "Simulated surplus",
-        "simulatedDeficit": "Simulated deficit"
+        "simulatedDeficit": "Simulated deficit",
+        "balanced": "Balanced",
+        "publicDebtCharges": "Public debt charges"
       },
       "compareTitle": "Official reference and simulated budget",
       "columns": {
@@ -1143,6 +1145,7 @@
       },
       "simulatedNote": "Simulated budget for the selected fiscal year. Amounts use the existing simulator totals.",
       "referenceNote": "The official reference is the published actual for the selected year. The simulated budget starts from those actuals. A simulated debt-to-GDP ratio is not published, so that comparison stays unavailable.",
+      "roundedBalance": "Balanced means the balance rounds to zero at the displayed precision (CAD billions, one decimal). Public debt charges are included in total spending.",
       "tradeoffNote": "Raising one revenue or spending line changes the budgetary balance unless another line moves by the same amount. These figures describe the arithmetic of the selected actuals. They are not a forecast or a policy recommendation."
     },
     "exportCard": {

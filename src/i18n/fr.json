@@ -2379,7 +2379,9 @@
         "closingDebt": "Déficit accumulé de clôture",
         "budgetaryBalance": "Solde budgétaire",
         "simulatedSurplus": "Excédent simulé",
-        "simulatedDeficit": "Déficit simulé"
+        "simulatedDeficit": "Déficit simulé",
+        "balanced": "Équilibré",
+        "publicDebtCharges": "Frais de la dette publique"
       },
       "compareTitle": "Référence officielle et budget simulé",
       "columns": {
@@ -2390,6 +2392,7 @@
       },
       "simulatedNote": "Budget simulé pour l’exercice sélectionné. Les montants reprennent les totaux existants du simulateur.",
       "referenceNote": "La référence officielle est le montant réel publié pour l’exercice sélectionné. Le budget simulé part de ces montants. Aucun ratio dette/PIB simulé n’est publié, donc cette comparaison reste indisponible.",
+      "roundedBalance": "Un solde est dit équilibré s’il s’arrondit à zéro à la précision affichée (milliards de dollars canadiens, une décimale). Les frais de la dette publique sont compris dans les dépenses totales.",
       "tradeoffNote": "Modifier une ligne de recettes ou de dépenses change le solde budgétaire, sauf si une autre ligne varie du même montant. Ces chiffres décrivent l’arithmétique des montants réels sélectionnés. Ils ne constituent ni une prévision ni une recommandation de politique."
     },
     "exportCard": {
