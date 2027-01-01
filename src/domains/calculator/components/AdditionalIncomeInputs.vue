@@ -36,9 +36,9 @@ const fields = [
 <style scoped>
 .input-group {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
 }
 .input-note {
   grid-column: 1 / -1;

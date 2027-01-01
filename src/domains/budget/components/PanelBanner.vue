@@ -78,6 +78,7 @@ const emit = defineEmits(['update:modelValue']);
 const order = ['pinned','core','adjust','insights','planning','share'];
 
 const titles = computed(() => ({ 
+  pinned: i18nText('panelBanner.groups.pinned', 'Pinned'),
   core: i18nText('panelBanner.groups.core', 'Core'), 
   adjust: i18nText('panelBanner.groups.adjust', 'Adjust'), 
   insights: i18nText('panelBanner.groups.insights', 'Insights'), 
@@ -100,7 +101,7 @@ const baseGroups = computed(() => {
     map.get(g).push(p);
   }
   const keys = Array.from(map.keys()).sort((a,b) => order.indexOf(a) - order.indexOf(b));
-  return keys.map(k => ({ key: k, title: k === 'pinned' ? 'Pinned' : (titles.value[k] || k), items: map.get(k) }));
+  return keys.map(k => ({ key: k, title: titles.value[k] || k, items: map.get(k) }));
 });
 
 // Mobile collapse state

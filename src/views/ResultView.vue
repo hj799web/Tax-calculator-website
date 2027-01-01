@@ -15,7 +15,7 @@
       </p>
       <dl>
         <div
-          v-for="row in rows"
+          v-for="row in displayRows"
           :key="row.key"
           class="result-item"
           :class="{
@@ -30,6 +30,17 @@
           </dd>
         </div>
       </dl>
+
+      <button
+        type="button"
+        class="result-breakdown-link fi-button fi-button--outline"
+        @click="openSpendingIllustration"
+      >
+        {{ t('result.viewSpending') }}
+      </button>
+      <p class="calculator-note">
+        {{ t('result.illustrativeSpending') }}
+      </p>
 
       <div class="result-notes">
         <p
@@ -66,16 +77,16 @@
       {{ t('result.pdf.error') }}
     </div>
   </div>
-  <!-- End of result-box -->
 </template>
 
 <script setup>
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useCalculator } from '@/domains/calculator/composables/calculator.js'
 import { usePdfGenerator } from '@/domains/calculator/composables/pdfGenerator.js'
 import { useTaxResults } from '@/domains/calculator/composables/taxResults.js'
 import TaxPieChart from '@/domains/calculator/components/TaxPieChart.vue'
+import { useTaxBreakdownPopup } from '@/utils/taxBreakdownPopup.js'
 import throttle from 'lodash.throttle'
-import { onBeforeUnmount, ref } from 'vue'
 import { useI18n } from '@/i18n'
 
 const { t } = useI18n()
@@ -83,7 +94,16 @@ const { canCalculate, hasInvalidAmounts } = useCalculator()
 const results = useTaxResults()
 const { rows, incomeAndFiling, period, notes } = results
 const { exportToPDF } = usePdfGenerator(results)
+const popupUtils = useTaxBreakdownPopup()
 const exportFailed = ref(false)
+const displayRows = computed(() => {
+  const takeHome = rows.value.find((row) => row.key === 'takeHome')
+  const rest = rows.value.filter((row) => row.key !== 'takeHome')
+  return takeHome ? [takeHome, ...rest] : rows.value
+})
+const openSpendingIllustration = () => {
+  popupUtils.navigateToTaxBreakdown('breakdown')
+}
 const throttledExportToPDF = throttle(async () => {
   exportFailed.value = !(await exportToPDF())
 }, 2000, { trailing: false })
@@ -91,12 +111,11 @@ onBeforeUnmount(() => throttledExportToPDF.cancel())
 </script>
 
 <style scoped>
-/* Typography and spacing improvements */
-.result-title { font-family: var(--fi-font-editorial); font-size: var(--fi-text-2xl); font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; text-align: center; margin-bottom: 1rem; }
+.result-title { font-family: var(--fi-font-editorial); font-size: var(--fi-text-2xl); font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; text-align: left; margin-bottom: 0.5rem; }
 @media (max-width: 768px) {
   .result-title { font-size: var(--fi-text-xl); }
 }
-.result-box { background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 1.25rem; box-shadow: none; }
+.result-box { background: var(--fi-surface); border: 1px solid var(--fi-stone); border-radius: var(--fi-radius); padding: 1rem; box-shadow: none; }
 .result-item { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .result-item dd { margin: 0; text-align: right; }
 .result-context, .result-notes { color: #475569; font-size: 0.9rem; }

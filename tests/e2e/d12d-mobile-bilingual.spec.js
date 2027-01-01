@@ -10,6 +10,7 @@ const BEFORE_ONTARIO_80000 = {
 
 async function dismissTaxPopup(page) {
   const later = page.getByRole('button', { name: /Maybe later|Plus tard/i });
+  await later.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
   if (await later.isVisible().catch(() => false)) {
     await later.click();
   }
@@ -45,6 +46,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     await expect(page.locator('[data-result="takeHome"] dd')).toContainText(BEFORE_ONTARIO_80000.takeHome);
     await expect(page.locator('[data-result="federalTax"] dd')).toContainText(BEFORE_ONTARIO_80000.federalTax);
     await page.getByRole('button', { name: 'French' }).click();
+    await dismissTaxPopup(page);
     await page.getByRole('tab', { name: /Budget|Répartition|Breakdown/i }).click();
     await dismissTaxPopup(page);
     await expect(page.locator('.allocation-table')).toContainText('Santé');
@@ -64,7 +66,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
     await tour.getByRole('button', { name: 'Skip for now' }).click();
     await expect(tour).toBeHidden();
-    await expect(page.locator('.overview .kpi strong').nth(0)).toContainText(current.revenue);
+    await expect(page.locator('.overview .kpi').filter({ hasText: /Total Revenue|Recettes totales/ }).locator('strong')).toContainText(current.revenue);
     await expect(page.locator('.dockbar')).toBeVisible();
     await expect(page.locator('.dockbar')).toContainText('Changes');
     await page.locator('#simulator-language-switch').selectOption('fr');

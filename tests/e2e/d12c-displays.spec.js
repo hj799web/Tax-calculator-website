@@ -79,8 +79,9 @@ test.describe('D1.2C financial displays, panels, tables, and charts', () => {
 
     await openPanel(page, 'Overview');
     await expect(page.locator('.overview .kpi').first()).toHaveClass(/fi-metric/);
-    await expect(page.locator('.overview .kpi strong').nth(0)).toContainText('$526.4B');
-    await expect(page.locator('.overview .kpi strong').nth(1)).toContainText('$565.7B');
+    await expect(page.locator('.overview .kpi').filter({ hasText: 'Total Revenue' }).locator('strong')).toContainText('$526.4B');
+    await expect(page.locator('.overview .kpi').filter({ hasText: 'Total Spending' }).locator('strong')).toContainText('$565.7B');
+    await expect(page.locator('.overview-balance strong')).toContainText('$39.3B');
 
     await openPanel(page, 'Results');
     await expect(page.locator('.results-card')).toHaveClass(/fi-panel/);

@@ -1,6 +1,7 @@
 /* eslint-disable */
 <template>
   <select
+    id="calculator-region"
     v-model="selectedRegion"
     class="select-region fi-select"
     :aria-label="t('calculator.regionSelector.aria')"
