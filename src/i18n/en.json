@@ -179,7 +179,7 @@
           "howItWorks": "How It Works",
           "cra": "Canada Revenue Agency",
           "finance": "Department of Finance Canada",
-          "budget": "Budget 2024",
+          "budget": "Budget 2026",
           "publicAccounts": "Public Accounts of Canada"
         }
       }
@@ -235,7 +235,7 @@
       },
       "spending": {
         "title": "Government Spending Visualization",
-        "description": "See exactly how your tax dollars are allocated across different government spending categories like healthcare, education, and defense."
+        "description": "See illustrative federal spending shares. The charts do not trace an individual tax payment."
       },
       "income": {
         "title": "Multiple Income Types",
@@ -246,7 +246,7 @@
       "title": "Understanding Canadian Income Tax",
       "intro": "The Canadian tax system is based on a progressive tax structure, where higher income levels are taxed at higher rates. Both the federal government and provincial/territorial governments collect income taxes from individuals.",
       "federal": {
-        "title": "Federal Tax Brackets (2023 Example)",
+        "title": "Federal Tax Brackets (historical 2023 example)",
         "brackets": [
           "15% on the first $53,359 of taxable income",
           "20.5% on taxable income over $53,359 up to $106,717",
@@ -264,7 +264,7 @@
           "Charitable Donations: Tax credits for donations to registered charities"
         ]
       },
-      "conclusion": "Our calculator helps you understand how these rates and credits apply to your specific situation, giving you a clear picture of your tax obligations and how your tax dollars contribute to government services."
+      "conclusion": "The calculator estimates how supported rates and credits apply to the selected income year. Spending charts illustrate federal shares and do not trace an individual tax payment."
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -275,7 +275,7 @@
         },
         {
           "question": "How does the Canadian government spend my taxes?",
-          "answer": "Your tax dollars fund a wide range of government services and programs. Major spending categories include healthcare transfers to provinces, social programs like Old Age Security and the Canada Child Benefit, national defense, infrastructure projects, and debt servicing. Our calculator provides a visual breakdown of how your specific tax contribution is distributed across these categories, helping you understand exactly where your money goes."
+          "answer": "Federal spending includes transfers to provinces, support for seniors and families, defence, infrastructure and public debt charges. The spending charts illustrate federal spending shares. They do not trace a person’s particular tax payment."
         },
         {
           "question": "Is my data secure when using the calculator?",
@@ -810,9 +810,9 @@
         "summaryTitle": "About these sliders",
         "summaryBody": "Each adjustable line starts at 100% of the selected year’s official actual revenue. A relative change scales that collected amount. It is not a statutory tax-rate change, and the exercise holds other fiscal items unchanged.",
         "summaryItems": {
-          "personal": "Personal Income Tax: Base rate of 21% (2024) with $10 billion in revenue per percentage point",
-          "corporate": "Corporate Income Tax: Base rate of 15% (2024) with $5.33 billion in revenue per percentage point",
-          "credits": "Tax credits and expenditures can be adjusted separately to see their impact on revenue"
+          "personal": "Personal income tax receipts scale from the selected year’s official actual amount.",
+          "corporate": "Corporate income tax receipts scale from the selected year’s official actual amount.",
+          "credits": "These controls change reference receipts. They do not recalculate statutory tax rates or individual returns."
         },
         "summaryFooter": "Pollution pricing proceeds and other revenues stay at the historical actual, including signed amounts. Figures are consolidated federal actuals on the Public Accounts accrual basis.",
         "sourceLink": "Finance Canada Fiscal Reference Tables, November 2026",
@@ -1602,25 +1602,25 @@
   },
   "taxPopup": {
     "close": "Close notification",
-    "tagWithAmount": "{amount} federal tax in motion",
-    "tagFallback": "Explore the tabs to follow your tax",
+    "tagWithAmount": "{amount} federal tax estimate",
+    "tagFallback": "Explore the spending illustration",
     "title": {
-      "mobileWithAmount": "Follow {amount} in federal tax",
-      "desktopWithAmount": "See where {amount} is allocated federally",
-      "mobile": "Your federal tax just reshaped the budget",
-      "desktop": "Your federal tax just reshaped the federal budget"
+      "mobileWithAmount": "See an illustration of {amount} in federal tax",
+      "desktopWithAmount": "See how {amount} relates to federal spending shares",
+      "mobile": "Review the federal spending illustration",
+      "desktop": "Review the federal spending illustration"
     },
     "description": {
       "mobileBase": "Open the tabs above the calculator to see how each section responds to your inputs.",
-      "desktopBase": "Open the tabs above the calculator - Budget Breakdown, Categories, and Resources - to watch your dollars ripple through federal programs.",
-      "mobileWithAmount": "Budget Breakdown, Categories, FAQs, and Resources now reflect how {amount} in federal tax is allocated.",
-      "desktopWithAmount": "{amount} in federal tax now fans out across Canada. Explore Budget Breakdown, Categories, FAQs, and Resources for the full story."
+      "desktopBase": "Open Budget Breakdown, Categories, and Resources to review illustrative federal spending shares. These charts do not trace an individual tax payment.",
+      "mobileWithAmount": "Budget Breakdown, Categories, FAQs, and Resources now show an illustration based on {amount} in estimated federal tax.",
+      "desktopWithAmount": "{amount} in estimated federal tax can be compared with illustrative federal spending shares. These charts do not trace that payment."
     },
     "tabs": {
       "aria": "Calculator tabs",
       "breakdown": {
         "label": "Budget Breakdown",
-        "teaser": "Follow every federal dollar your tax unlocks."
+        "teaser": "See illustrative federal spending shares."
       },
       "categories": {
         "label": "Categories",
@@ -1645,7 +1645,7 @@
     }
   },
   "how": {
-    "title": "How It Works",
+    "title": "Data & Methodology",
     "toc": {
       "title": "Table of Contents",
       "items": {
@@ -1660,7 +1660,7 @@
         "faq": "FAQ"
       }
     },
-    "intro": "The Canada Tax Calculator is a comprehensive, user-friendly tool designed to help Canadians understand their tax obligations and see how their tax dollars contribute to government spending. This documentation explains the calculator's methodology, features, and benefits.",
+    "intro": "Fiscal Insights uses published Canadian tax rules and federal fiscal records to help people explore public finance. Its estimates and simulations are educational. The platform is independent of government.",
     "sections": {
       "calculatorMethodology": {
         "title": "Calculator Methodology",
@@ -1743,7 +1743,7 @@
           "body": "Eligible Québec residents receive an abatement equal to 16.5% of basic federal tax. They file a separate Québec income tax return."
         },
         "brackets": {
-          "title": "Quebec Tax Brackets (2024)",
+          "title": "Quebec Tax Brackets (historical 2024 example)",
           "items": {
             "bracket1": "14% on taxable income up to $51,780",
             "bracket2": "19% on the portion above $51,780 up to $103,545",
@@ -1752,7 +1752,7 @@
           }
         },
         "qpp": {
-          "title": "Quebec Pension Plan (QPP), 2024 example",
+          "title": "Quebec Pension Plan (QPP), historical 2024 example",
           "body": "Quebec uses its own pension plan instead of the federal CPP:",
           "items": {
             "rate": "First-tier employee rate: 6.4% (5.95% for CPP)",
@@ -1762,7 +1762,7 @@
           }
         },
         "ei": {
-          "title": "Quebec Employment Insurance (EI), 2024 example",
+          "title": "Quebec Employment Insurance (EI), historical 2024 example",
           "body": "Quebec has a lower EI rate than other provinces:",
           "items": {
             "rate": "Rate: 1.32% (1.66% outside Québec)",
@@ -1771,7 +1771,7 @@
           }
         },
         "qpip": {
-          "title": "Quebec Parental Insurance Plan (QPIP), 2024 example",
+          "title": "Quebec Parental Insurance Plan (QPIP), historical 2024 example",
           "body": "Quebec has its own parental insurance system:",
           "items": {
             "rate": "Rate: 0.494%",
@@ -1845,7 +1845,7 @@
           "title": "Tips for Effective Use"
         },
         "taxCalc": {
-          "body": "The simulator uses a simplified set of effective rates to illustrate fiscal impact. It focuses on total revenue effects rather than per-taxpayer calculations.",
+          "body": "Adjustable revenue and spending controls scale existing reference amounts. A revenue adjustment to 110% represents 10% more receipts, not a ten-percentage-point increase in the statutory tax rate.",
           "title": "Understanding Tax Calculations"
         }
       },
@@ -1864,17 +1864,17 @@
         "q6": "Does the calculator account for all possible tax credits?",
         "a6": "No. It applies supported credits such as basic personal amounts, dividend credits, and eligible medical expenses. It does not estimate child or dependant credits, family benefits, or refundable medical supplements.",
         "q7": "How does the Budget Simulator work?",
-        "a7": "It shows how changes to spending and revenue assumptions affect the projected deficit, surplus, and debt-to-GDP ratio.",
+        "a7": "It starts from published federal actuals for the selected fiscal year. Adjustable controls scale those reference amounts. Published historical debt-to-GDP ratios remain available; an exact simulated historical ratio is unavailable.",
         "q8": "What is the auto-balance feature?",
         "a8": "It adjusts available revenue settings to try to reach the selected budget target. It may fall short if the sliders reach their limits.",
         "q9": "Can I save my budget simulations?",
-        "a9": "You can export a PDF report of your budget simulation.",
+        "a9": "The simulator stores the current plan in this browser as you work, unless a preserved earlier save is waiting for replacement consent. You can also export a report and create a share link.",
         "q10": "How accurate are the budget impact calculations?",
         "a10": "They are estimates from a simplified model that does not capture every economic interaction.",
         "q11": "What do the tooltips show?",
         "a11": "They explain the simulator controls and give context about the categories they affect.",
         "q12": "How are tax rates and revenue calculated in the Budget Simulator?",
-        "a12": "The simulator uses simplified effective rates rather than detailed brackets. PIT uses a base effective rate with revenue per point; CIT uses a base rate with revenue per point. Credits/adjustments can be toggled to see impact. The goal is to show overall revenue effects, not individual filing results."
+        "a12": "Revenue sliders multiply reported reference receipts. A setting of 110% means 10% more receipts than the selected year’s reference amount, not a change in the statutory tax rate."
       }
     }
   },
@@ -1910,11 +1910,11 @@
         "title": "Revenue"
       },
       "revenueExplainer": {
-        "body": "We use simplified effective rates. This section explains assumptions.",
+        "body": "Each adjustable revenue line starts from the selected year’s official actual receipts. A change scales that reference amount. It is not a statutory tax-rate change.",
         "title": "How revenue works"
       },
       "revenueControls": {
-        "body": "Adjust rates and see immediate revenue impact. Each group can be expanded.",
+        "body": "Adjust a revenue line and see the immediate effect on receipts and the budgetary balance. Each group can be expanded.",
         "title": "Sliders"
       },
       "spending": {
@@ -1926,20 +1926,20 @@
         "title": "Main categories"
       },
       "results": {
-        "body": "See surplus/deficit, debt-to-GDP, and export.",
+        "body": "See the budgetary balance, published debt figures, and export options. An exact simulated historical debt-to-GDP ratio is unavailable.",
         "title": "Results"
       },
       "projectionsOverview": {
-        "body": "Plan across years. Adjust assumptions and growth; review the table.",
+        "body": "Review the published outlook and an illustrative plan. Published baseline values stay intact.",
         "title": "Projections"
       },
       "export": {
-        "body": "Save your budget to PDF and share.",
+        "body": "The current plan is stored in this browser. You can also export a report or create a share link.",
         "title": "Export"
       },
       "spendingTaxExp": {
         "title": "Tax expenditures",
-        "body": "These reduce revenue via credits/deductions. Tweak cautiously."
+        "body": "Tax-expenditure controls stay unavailable on the current fiscal model."
       },
       "spendingReset": {
         "title": "Reset controls",
@@ -2436,15 +2436,15 @@
     "q2": "Is this calculator accurate?",
     "a2": "The calculator uses the rules for the selected income year and covers standard deductions and credits, but your actual tax may differ. The 2026 estimate uses published annual rules; some return details are not yet final.",
     "q3": "What sources are used for tax calculations?",
-    "a3": "We use official data from the Canada Revenue Agency (CRA) and Department of Finance Canada. Our tax brackets and rates are updated to reflect the {year} tax year, and our government spending breakdown is based on the most recent federal budget reports. We regularly review and update our calculator to ensure accuracy as new information becomes available.",
+    "a3": "The calculator uses published Canada Revenue Agency, Revenu Québec and Finance Canada rules for the selected {year} income year. The spending illustration uses separate federal fiscal-year records. It does not trace an individual tax payment. See the Data & Methodology page for supported years, assumptions and verification scope.",
     "q4": "How much tax do I pay in Canada?",
-    "a4": "The amount of tax you pay in Canada depends on your income level, province of residence, and eligible deductions. Canada uses a progressive tax system where higher income levels are taxed at higher rates. Our calculator helps you estimate both federal and provincial taxes based on your specific situation, giving you a clear picture of your total tax obligation for {year}.",
+    "a4": "Income tax in Canada depends on income, province or territory of residence, and eligible deductions and credits. Canada uses a progressive tax system. The calculator estimates federal and provincial or territorial income tax and mandatory contributions for {year}. It does not prepare a tax return or calculate actual tax payable.",
     "q5_2024": "What was the overall picture of the 2024 Canadian Federal Budget?",
-    "a5_2024": "In the 2024 fiscal year, the Canadian federal government projected total revenues of approximately $498 billion and total expenditures of about $538 billion, resulting in a projected deficit of $40 billion.",
+    "a5_2024": "These figures are a historical 2023–24 budget illustration. They are not the simulator baseline. See the Data & Methodology page and the Fiscal Reference Tables for the supported historical actuals.",
     "q5_2022": "What was the overall picture of the 2022–2023 Canadian Federal Budget?",
-    "a5_2022": "During the 2022–2023 fiscal year, the Canadian federal government reported total revenues of approximately $482.8 billion and total expenditures of about $574.9 billion, resulting in a deficit of $92.1 billion. This represented a significant improvement from the previous year's deficit of $113.8 billion, reflecting Canada's ongoing economic recovery.",
+    "a5_2022": "These figures are a historical 2022–23 Public Accounts illustration. They are not the simulator baseline. See the Data & Methodology page and the Fiscal Reference Tables for the supported historical actuals.",
     "q6_2024": "Where did the money come from?",
-    "a6_2024": "The federal revenue primarily came from several sources:",
+    "a6_2024": "This historical revenue illustration is separate from the simulator baseline. Use the Fiscal Reference Tables and the Data & Methodology page for the supported historical actuals.",
     "a6_2024_personal": "Personal Income Taxes:",
     "a6_2024_personal_amount": "Approximately $230 billion.",
     "a6_2024_corporate": "Corporate Income Taxes:",
@@ -2454,14 +2454,15 @@
     "a6_2024_other": "Other Sources:",
     "a6_2024_other_amount": "Including Employment Insurance premiums, foreign exchange reserves, pollution pricing, and revenues from other programs and Crown corporations, comprising about 17% of total budgetary revenues.",
     "q7_2024": "Where did the money go?",
-    "a7_2024": "The federal expenditures were allocated across various sectors:",
+    "a7_2024": "This historical spending illustration is separate from the simulator baseline. The charts do not trace an individual tax payment.",
     "a7_2024_transfers": "Transfers to Persons:",
     "a7_2024_transfers_amount": "Including support for the elderly, families with children, and workers, accounting for approximately 25% of total budgetary expenses.",
     "a7_2024_operating": "Operating Expenses:",
     "a7_2024_operating_amount": "Covering expenditures of departments, agencies, and Crown corporations, representing about 23% of total budgetary expenses.",
     "a7_2024_health": "Health Transfers:",
     "a7_2024_health_amount": "Constituting around 10% of total budgetary expenses.",
-    "q8": "What are the key highlights of Budget 2024?",
+    "q8": "Where can I read the current federal budget and methodology?",
+    "a8": "Use the official Budget 2026 publications and the Data & Methodology page for supported years, assumptions and verification scope. Historical budget illustrations on this site are separate from the simulator baseline.",
     "a8_economic": "Economic Growth:",
     "a8_economic_text": "Canada avoided recession in 2023 with 1.1% GDP growth and is projected to hit 3.5% in Q1 2024, alongside over 1.1 million new jobs and notable wage gains for lower‑income earners.",
     "a8_housing": "Housing Initiatives:",
@@ -2473,7 +2474,7 @@
     "a8_safety": "Public Safety & Fiscal Responsibility:",
     "a8_safety_text": "Enhanced cybersecurity and public safety measures are supported by fiscal reforms like digital services and capital gains taxes, alongside strategic bond issuances.",
     "q9": "How does the Canadian government spend my taxes?",
-    "a9": "Your tax dollars fund a wide range of government services and programs. Major spending categories include healthcare transfers to provinces, social programs like Old Age Security and the Canada Child Benefit, national defense, infrastructure projects, and debt servicing. Our calculator provides a visual breakdown of how your specific tax contribution is distributed across these categories, helping you understand exactly where your money goes.",
+    "a9": "Federal spending includes transfers to provinces, support for seniors and families, defence, infrastructure and public debt charges. The charts illustrate federal spending shares. They do not trace a person’s particular tax payment or show exactly where that payment went.",
     "q10": "How do these budgets affect my community?",
     "a10": "Federal budgets impact local communities by funding improvements in infrastructure, healthcare, housing, and public services. Investments in job creation, local economic development, and regional infrastructure projects directly benefit your community by improving the quality of local services and overall economic stability.",
     "q11": "How can I stay informed about federal spending and fiscal policies?",

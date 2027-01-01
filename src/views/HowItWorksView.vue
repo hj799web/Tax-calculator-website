@@ -1,12 +1,18 @@
 <template>
-  <div class="how-it-works-container">
+  <div class="how-it-works-container fi-methodology">
+    <a
+      class="skip-link"
+      href="#/how-it-works"
+      @click.prevent="goToSection('methodology-main')"
+    >{{ page.skip }}</a>
     <div class="content-wrapper">
-      <!-- Main title -->
+      <p class="eyebrow">
+        Fiscal Insights
+      </p>
       <h1 class="main-title">
-        {{ t('how.title') }}
+        {{ page.title }}
       </h1>
 
-      <!-- Main Navigation -->
       <MainNavigation />
       <div
         class="language-switcher fi-lang"
@@ -25,439 +31,272 @@
           {{ t(lng.labelKey) }}
         </button>
       </div>
-      
-      <div class="toc animate-in">
-        <h2>{{ t('how.toc.title') }}</h2>
+
+      <nav
+        class="toc"
+        :aria-label="page.navLabel"
+      >
+        <h2>{{ page.tocTitle }}</h2>
         <ol>
-          <li>
+          <li
+            v-for="item in page.toc"
+            :key="item.id"
+          >
             <a
-              href="#calculator-methodology"
-              @click.prevent="scrollToSection('calculator-methodology')"
-            >{{ t('how.toc.items.calculatorMethodology') }}</a>
-          </li>
-          <li>
-            <a
-              href="#tax-calculation-process"
-              @click.prevent="scrollToSection('tax-calculation-process')"
-            >{{ t('how.toc.items.taxCalculationProcess') }}</a>
-          </li>
-          <li>
-            <a
-              href="#income-types-and-deductions"
-              @click.prevent="scrollToSection('income-types-and-deductions')"
-            >{{ t('how.toc.items.incomeTypesAndDeductions') }}</a>
-          </li>
-          <li>
-            <a
-              href="#government-spending-visualization"
-              @click.prevent="scrollToSection('government-spending-visualization')"
-            >{{ t('how.toc.items.governmentSpendingVisualization') }}</a>
-          </li>
-          <li>
-            <a
-              href="#benefits-of-using-the-calculator"
-              @click.prevent="scrollToSection('benefits-of-using-the-calculator')"
-            >{{ t('how.toc.items.benefits') }}</a>
-          </li>
-          <li>
-            <a
-              href="#technical-implementation"
-              @click.prevent="scrollToSection('technical-implementation')"
-            >{{ t('how.toc.items.technicalImplementation') }}</a>
-          </li>
-          <li>
-            <a
-              href="#data-sources-and-accuracy"
-              @click.prevent="scrollToSection('data-sources-and-accuracy')"
-            >{{ t('how.toc.items.dataSourcesAndAccuracy') }}</a>
-          </li>
-          <li>
-            <a
-              href="#budget-simulator"
-              @click.prevent="scrollToSection('budget-simulator')"
-            >{{ t('how.toc.items.budgetSimulator') }}</a>
-          </li>
-          <li>
-            <a
-              href="#faq"
-              @click.prevent="scrollToSection('faq')"
-            >{{ t('how.toc.items.faq') }}</a>
+              href="#/how-it-works"
+              @click.prevent="goToSection(item.id)"
+            >{{ item.label }}</a>
           </li>
         </ol>
-      </div>
-      
-      <div class="section animate-in">
-        <p>{{ t('how.intro') }}</p>
-      </div>
-      
-      <div
-        id="calculator-methodology"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.calculatorMethodology.title') }}</h2>
-        
-        <h3>{{ t('how.sections.calculatorMethodology.taxRates.title') }}</h3>
-        <p>{{ t('how.sections.calculatorMethodology.taxRates.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.calculatorMethodology.taxRates.items.federal') }}</li>
-          <li>{{ t('how.sections.calculatorMethodology.taxRates.items.provincial') }}</li>
-          <li>{{ t('how.sections.calculatorMethodology.taxRates.items.cppqpp') }}</li>
-          <li>{{ t('how.sections.calculatorMethodology.taxRates.items.ei') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.calculatorMethodology.bpa.title') }}</h3>
-        <p>{{ t('how.sections.calculatorMethodology.bpa.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.calculatorMethodology.bpa.items.federal') }}</li>
-          <li>{{ t('how.sections.calculatorMethodology.bpa.items.provincial') }}</li>
-          <li>{{ t('how.sections.calculatorMethodology.bpa.items.marital') }}</li>
-        </ul>
-      </div>
-      
-      <div
-        id="tax-calculation-process"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.taxProcess.title') }}</h2>
-        <p>{{ t('how.sections.taxProcess.body') }}</p>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.collect.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.collect.items.employment') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.collect.items.self') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.collect.items.gains') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.collect.items.dividends') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.collect.items.other') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.apply.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.apply.items.rrsp') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.apply.items.bpa') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.apply.items.dependents') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.apply.items.childCredits') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.apply.items.dividendCredits') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.federal.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.federal.items.determineTaxable') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.federal.items.applyRates') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.federal.items.subtractCredits') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.provincial.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.provincial.items.applyRates') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.provincial.items.subtractCredits') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.payroll.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.payroll.items.cppqpp') }}</li>
-          <li>{{ t('how.sections.taxProcess.steps.payroll.items.ei') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.taxProcess.steps.net.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.taxProcess.steps.net.items.subtractTotal') }}</li>
-        </ul>
-      </div>
-      
-      <div
-        id="income-types-and-deductions"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.income.title') }}</h2>
-        <p>{{ t('how.sections.income.body') }}</p>
-        
-        <h3>{{ t('how.sections.income.employment.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.income.employment.items.taxed') }}</li>
-          <li>{{ t('how.sections.income.employment.items.cppEi') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.income.self.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.income.self.items.taxed') }}</li>
-          <li>{{ t('how.sections.income.self.items.bothCpp') }}</li>
-          <li>{{ t('how.sections.income.self.items.noEi') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.income.gains.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.income.gains.items.halfTaxable') }}</li>
-          <li>{{ t('how.sections.income.gains.items.dateTreatment') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.income.dividends.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.income.dividends.items.eligible') }}</li>
-          <li>{{ t('how.sections.income.dividends.items.ineligible') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.income.rrsp.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.income.rrsp.items.reduces') }}</li>
-        </ul>
-      </div>
-      
-      <div
-        id="government-spending-visualization"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.spendingViz.title') }}</h2>
-        <p>{{ t('how.sections.spendingViz.body') }}</p>
-        
-        <h3>{{ t('how.sections.spendingViz.federal.title') }}</h3>
-        <p>{{ t('how.sections.spendingViz.federal.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.spendingViz.federal.items.health') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.seniors') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.families') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.indigenous') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.ei') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.defense') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.debtService') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.publicDebt') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.operations') }}</li>
-          <li>{{ t('how.sections.spendingViz.federal.items.other') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.spendingViz.visualization.title') }}</h3>
-        <p>{{ t('how.sections.spendingViz.visualization.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.spendingViz.visualization.items.y2023') }}</li>
-          <li>{{ t('how.sections.spendingViz.visualization.items.y2024') }}</li>
-          <li>{{ t('how.sections.spendingViz.visualization.items.y2026') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.spendingViz.personal.title') }}</h3>
-        <p>{{ t('how.sections.spendingViz.personal.body') }}</p>
-      </div>
-      
-      <div
-        id="benefits-of-using-the-calculator"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.benefits.title') }}</h2>
-        
-        <h3>{{ t('how.sections.benefits.accuracy.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.benefits.accuracy.items.upToDate') }}</li>
-          <li>{{ t('how.sections.benefits.accuracy.items.incomeTypes') }}</li>
-          <li>{{ t('how.sections.benefits.accuracy.items.credits') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.benefits.planning.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.benefits.planning.items.rate') }}</li>
-          <li>{{ t('how.sections.benefits.planning.items.periods') }}</li>
-          <li>{{ t('how.sections.benefits.planning.items.rrsp') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.benefits.transparency.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.benefits.transparency.items.allocation') }}</li>
-          <li>{{ t('how.sections.benefits.transparency.items.priorities') }}</li>
-          <li>{{ t('how.sections.benefits.transparency.items.connection') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.benefits.education.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.benefits.education.items.literacy') }}</li>
-          <li>{{ t('how.sections.benefits.education.items.demystify') }}</li>
-          <li>{{ t('how.sections.benefits.education.items.decisions') }}</li>
-        </ul>
-        
-        <h3>{{ t('how.sections.benefits.accessibility.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.benefits.accessibility.items.free') }}</li>
-          <li>{{ t('how.sections.benefits.accessibility.items.noReg') }}</li>
-          <li>{{ t('how.sections.benefits.accessibility.items.mobile') }}</li>
-          <li>{{ t('how.sections.benefits.accessibility.items.export') }}</li>
-        </ul>
-      </div>
-      
-      <div
-        id="technical-implementation"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.tech.title') }}</h2>
-        <p>{{ t('how.sections.tech.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.tech.items.frontend') }}</li>
-          <li>{{ t('how.sections.tech.items.state') }}</li>
-          <li>{{ t('how.sections.tech.items.viz') }}</li>
-          <li>{{ t('how.sections.tech.items.styling') }}</li>
-          <li>{{ t('how.sections.tech.items.validation') }}</li>
-          <li>{{ t('how.sections.tech.items.export') }}</li>
-          <li>{{ t('how.sections.tech.items.realtime') }}</li>
-          <li>{{ t('how.sections.tech.items.controls') }}</li>
-          <li>{{ t('how.sections.tech.items.tooltips') }}</li>
-          <li>{{ t('how.sections.tech.items.autobalance') }}</li>
-        </ul>
-      </div>
-      
-      <div
-        id="data-sources-and-accuracy"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.data.title') }}</h2>
-        <p>{{ t('how.sections.data.body') }}</p>
-        <ul>
-          <li>{{ t('how.sections.data.items.rates') }}</li>
-          <li>{{ t('how.sections.data.items.publicAccounts') }}</li>
-          <li>{{ t('how.sections.data.items.budget2024') }}</li>
-        </ul>
-        <p>{{ t('how.sections.data.note') }}</p>
-      </div>
-      
-      <div
-        id="budget-simulator"
-        class="section animate-in"
-      >
-        <h2>{{ t('how.sections.simulator.title') }}</h2>
-        <p>{{ t('how.sections.simulator.body') }}</p>
+      </nav>
 
-        <h3>{{ t('how.sections.simulator.features.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.simulator.features.items.controls') }}</li>
-          <li>{{ t('how.sections.simulator.features.items.realtime') }}</li>
-          <li>{{ t('how.sections.simulator.features.items.viz') }}</li>
-          <li>{{ t('how.sections.simulator.features.items.autobalance') }}</li>
-          <li>{{ t('how.sections.simulator.features.items.tooltips') }}</li>
-        </ul>
+      <div
+        id="methodology-main"
+        class="section"
+        tabindex="-1"
+      >
+        <p>{{ page.intro }}</p>
+      </div>
 
-        <h3>{{ t('how.sections.simulator.mainCats.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.simulator.mainCats.items.social') }}</li>
-          <li>{{ t('how.sections.simulator.mainCats.items.economic') }}</li>
-          <li>{{ t('how.sections.simulator.mainCats.items.security') }}</li>
-          <li>{{ t('how.sections.simulator.mainCats.items.environment') }}</li>
-          <li>{{ t('how.sections.simulator.mainCats.items.international') }}</li>
-        </ul>
+      <section
+        v-for="alias in page.aliases"
+        :id="alias.id"
+        :key="alias.id"
+        class="anchor-alias"
+        aria-hidden="true"
+      />
 
-        <h3>{{ t('how.sections.simulator.howTo.title') }}</h3>
+      <section
+        :id="page.sections.years.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.years.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.years.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.tax.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.tax.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.tax.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.process.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.process.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.process.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
         <ol>
-          <li>{{ t('how.sections.simulator.howTo.items.adjust') }}</li>
-          <li>{{ t('how.sections.simulator.howTo.items.monitor') }}</li>
-          <li>{{ t('how.sections.simulator.howTo.items.autobalance') }}</li>
-          <li>{{ t('how.sections.simulator.howTo.items.details') }}</li>
-          <li>{{ t('how.sections.simulator.howTo.items.export') }}</li>
+          <li
+            v-for="step in page.sections.process.steps"
+            :key="step"
+          >
+            {{ step }}
+          </li>
         </ol>
+        <p>{{ page.sections.process.after }}</p>
+      </section>
 
-        <h3>{{ t('how.sections.simulator.results.title') }}</h3>
+      <section
+        :id="page.sections.income.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.income.title }}</h2>
         <ul>
-          <li>{{ t('how.sections.simulator.results.items.totalRevenue') }}</li>
-          <li>{{ t('how.sections.simulator.results.items.totalSpending') }}</li>
-          <li>{{ t('how.sections.simulator.results.items.surplusDeficit') }}</li>
-          <li>{{ t('how.sections.simulator.results.items.debtToGdp') }}</li>
-          <li>{{ t('how.sections.simulator.results.items.categoryImpacts') }}</li>
-        </ul>
-
-        <h3>{{ t('how.sections.simulator.tips.title') }}</h3>
-        <ul>
-          <li>{{ t('how.sections.simulator.tips.items.startSmall') }}</li>
-          <li>{{ t('how.sections.simulator.tips.items.autoBalance') }}</li>
-          <li>{{ t('how.sections.simulator.tips.items.watchDeficit') }}</li>
-          <li>{{ t('how.sections.simulator.tips.items.interconnected') }}</li>
-          <li>{{ t('how.sections.simulator.tips.items.reviewTooltips') }}</li>
-        </ul>
-
-        <h3>{{ t('how.sections.simulator.taxCalc.title') }}</h3>
-        <p>{{ t('how.sections.simulator.taxCalc.body') }}</p>
-        
-        <h4>{{ t('how.sections.simulator.personal.title') }}</h4>
-        <ul>
-          <li>{{ t('how.sections.simulator.personal.items.method') }}</li>
-          <li>{{ t('how.sections.simulator.personal.items.baseRate') }}</li>
-          <li>{{ t('how.sections.simulator.personal.items.baseAmount') }}</li>
-          <li>{{ t('how.sections.simulator.personal.items.totalRevenue') }}</li>
-          <li>{{ t('how.sections.simulator.personal.items.range') }}</li>
-          <li>{{ t('how.sections.simulator.personal.items.credits') }}</li>
-        </ul>
-
-        <h4>{{ t('how.sections.simulator.corporate.title') }}</h4>
-        <ul>
-          <li>{{ t('how.sections.simulator.corporate.items.method') }}</li>
-          <li>{{ t('how.sections.simulator.corporate.items.baseRate') }}</li>
-          <li>{{ t('how.sections.simulator.corporate.items.baseAmount') }}</li>
-          <li>{{ t('how.sections.simulator.corporate.items.totalRevenue') }}</li>
-          <li>{{ t('how.sections.simulator.corporate.items.range') }}</li>
-          <li>{{ t('how.sections.simulator.corporate.items.expenditures') }}</li>
-        </ul>
-
-        <h4>{{ t('how.sections.simulator.taxExpenditures.title') }}</h4>
-        <ul>
-          <li>
-            <strong>{{ t('how.sections.simulator.taxExpenditures.personal.title') }}</strong>
-            <ul>
-              <li>{{ t('how.sections.simulator.taxExpenditures.personal.items.baseAmount') }}</li>
-              <li>{{ t('how.sections.simulator.taxExpenditures.personal.items.netAmount') }}</li>
-              <li>{{ t('how.sections.simulator.taxExpenditures.personal.items.impact') }}</li>
-            </ul>
-          </li>
-          <li>
-            <strong>{{ t('how.sections.simulator.taxExpenditures.corporate.title') }}</strong>
-            <ul>
-              <li>{{ t('how.sections.simulator.taxExpenditures.corporate.items.baseAmount') }}</li>
-              <li>{{ t('how.sections.simulator.taxExpenditures.corporate.items.netAmount') }}</li>
-              <li>{{ t('how.sections.simulator.taxExpenditures.corporate.items.impact') }}</li>
-            </ul>
+          <li
+            v-for="item in page.sections.income.items"
+            :key="item"
+          >
+            {{ item }}
           </li>
         </ul>
+      </section>
 
-        <p>{{ t('how.sections.simulator.summary') }}</p>
-      </div>
-      
-      <div
+      <section
+        :id="page.sections.quebec.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.quebec.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.quebec.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+        <p
+          v-for="link in page.sections.quebec.links"
+          :key="link.href"
+        >
+          <a
+            class="fi-link"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ link.text }}</a>
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.simulator.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.simulator.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.simulator.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.debt.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.debt.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.debt.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.spending.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.spending.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.spending.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+      </section>
+
+      <section
+        :id="page.sections.limitations.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.limitations.title }}</h2>
+        <ul>
+          <li
+            v-for="item in page.sections.limitations.items"
+            :key="item"
+          >
+            {{ item }}
+          </li>
+        </ul>
+      </section>
+
+      <section
+        :id="page.sections.sources.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.sources.title }}</h2>
+        <p
+          v-for="paragraph in page.sections.sources.paragraphs"
+          :key="paragraph"
+        >
+          {{ paragraph }}
+        </p>
+        <h3>{{ page.sections.sources.scopeTitle }}</h3>
+        <ul>
+          <li
+            v-for="item in page.sections.sources.scope"
+            :key="item"
+          >
+            {{ item }}
+          </li>
+        </ul>
+        <div class="source-register">
+          <article
+            v-for="source in page.sources[currentLocale === 'fr' ? 'fr' : 'en']"
+            :key="source.id"
+            class="source-card"
+          >
+            <h3>{{ source.label }}</h3>
+            <p>{{ source.detail }}</p>
+            <ul>
+              <li
+                v-for="link in source.links"
+                :key="link.href"
+              >
+                <a
+                  class="fi-link"
+                  :href="link.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ link.text }}</a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section
+        :id="page.sections.revisions.id"
+        class="section"
+        tabindex="-1"
+      >
+        <h2>{{ page.sections.revisions.title }}</h2>
+        <ul>
+          <li
+            v-for="item in page.sections.revisions.items"
+            :key="item"
+          >
+            {{ item }}
+          </li>
+        </ul>
+      </section>
+
+      <section
         id="faq"
-        class="section animate-in"
+        class="section"
+        tabindex="-1"
       >
-        <h2>{{ t('how.sections.faq.title') }}</h2>
-        
-        <h3>{{ t('how.sections.faq.q1') }}</h3>
-        <p>{{ t('how.sections.faq.a1') }}</p>
-        
-        <h3>{{ t('how.sections.faq.q2') }}</h3>
-        <p>{{ t('how.sections.faq.a2') }}</p>
-        
-        <h3>{{ t('how.sections.faq.q3') }}</h3>
-        <p>{{ t('how.sections.faq.a3') }}</p>
-        
-        <h3>{{ t('how.sections.faq.q4') }}</h3>
-        <p>{{ t('how.sections.faq.a4') }}</p>
-        
-        <h3>{{ t('how.sections.faq.q5') }}</h3>
-        <p>{{ t('how.sections.faq.a5') }}</p>
-        
-        <h3>{{ t('how.sections.faq.q6') }}</h3>
-        <p>{{ t('how.sections.faq.a6') }}</p>
+        <h2>{{ page.faqTitle }}</h2>
+        <template
+          v-for="item in page.faq"
+          :key="item.q"
+        >
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a }}</p>
+        </template>
+      </section>
 
-        <h3>{{ t('how.sections.faq.q7') }}</h3>
-        <p>{{ t('how.sections.faq.a7') }}</p>
-
-        <h3>{{ t('how.sections.faq.q8') }}</h3>
-        <p>{{ t('how.sections.faq.a8') }}</p>
-
-        <h3>{{ t('how.sections.faq.q9') }}</h3>
-        <p>{{ t('how.sections.faq.a9') }}</p>
-
-        <h3>{{ t('how.sections.faq.q10') }}</h3>
-        <p>{{ t('how.sections.faq.a10') }}</p>
-
-        <h3>{{ t('how.sections.faq.q11') }}</h3>
-        <p>{{ t('how.sections.faq.a11') }}</p>
-
-        <h3>{{ t('how.sections.faq.q12') }}</h3>
-        <p>{{ t('how.sections.faq.a12') }}</p>
-      </div>
-      
       <div class="footer">
-        <p>{{ t('how.footer.updated') }}</p>
+        <p>{{ page.updated }}</p>
         <p>
-          {{ t('how.footer.contact') }}
+          {{ page.contact }}
           <a
             class="fi-link"
             href="mailto:fiscal-insights@outlook.com"
@@ -467,7 +306,7 @@
           to="/calculator"
           class="back-link fi-button"
         >
-          {{ t('how.footer.back') }}
+          {{ page.back }}
         </router-link>
       </div>
     </div>
@@ -475,51 +314,84 @@
 </template>
 
 <script>
-/* eslint-disable */
-import initAllAnimations from '../assets/howItWorksAnimations.js';
 import MainNavigation from '@/components/MainNavigation.vue';
-import { useI18n } from '@/i18n'
+import { getMethodologyPage } from '@/content/methodologyPage.mjs';
+import { useI18n } from '@/i18n';
+import { computed, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
 export default {
   name: 'HowItWorksView',
   components: {
-    MainNavigation
-  },
-  metaInfo: {
-    title: 'How It Works | Canada Tax Calculator Methodology and Features',
-    meta: [
-      { 
-        name: 'description', 
-        content: 'Learn how the Canada Tax Calculator works, its methodology, and benefits. Understand tax calculations, income types, and government spending visualization.' 
-      }
-    ]
-  },
-  mounted() {
-    initAllAnimations();
+    MainNavigation,
   },
   setup() {
-    const { t, locale, setLocale, locales } = useI18n()
-    const currentLocale = locale
-    return { t, currentLocale, setLocale, locales }
-  },
-  methods: {
-    scrollToSection(sectionId) {
+    const { t, locale, setLocale, locales } = useI18n();
+    const route = useRoute();
+    const currentLocale = locale;
+    const page = computed(() => getMethodologyPage(locale.value));
+
+    const syncDocument = () => {
+      if (typeof document === 'undefined') return;
+      document.title = page.value.documentTitle;
+      document.documentElement.lang = page.value.htmlLang;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', page.value.description);
+    };
+
+    watch(page, syncDocument, { immediate: true });
+
+    const goToSection = (sectionId) => {
       const section = document.getElementById(sectionId);
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-}
+      if (!section) return;
+      const alias = page.value.aliases.find((item) => item.id === sectionId);
+      const target = alias ? document.getElementById(alias.target) : section;
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof target.focus === 'function') target.focus({ preventScroll: true });
+    };
+
+    onMounted(() => {
+      const sectionId = typeof route.query.section === 'string' ? route.query.section : '';
+      if (sectionId) goToSection(sectionId);
+    });
+
+    return { t, currentLocale, setLocale, locales, page, goToSection };
+  },
+};
 </script>
 
 <style scoped>
 .how-it-works-container {
-  max-width: 1000px;
+  max-width: 72rem;
   margin: 0 auto;
-  padding: 20px;
+  padding: clamp(16px, 4vw, 40px);
   line-height: 1.6;
   color: var(--fi-midnight);
   background: var(--fi-ivory);
-  background-image: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  padding: 0.5rem 0.75rem;
+  z-index: 2;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--fi-bronze-text);
+  font-family: var(--fi-font-ui);
+  font-size: var(--fi-text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .main-title {
@@ -530,13 +402,11 @@ export default {
   letter-spacing: -0.015em;
   line-height: 1.25;
   margin-bottom: 10px;
-  text-align: center;
-  text-shadow: none;
 }
 
 .language-switcher {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin: 0 0 1.25rem;
 }
 
@@ -547,7 +417,7 @@ h2 {
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  margin-top: 30px;
+  margin-top: 0;
   margin-bottom: 15px;
   border-bottom: 1px solid var(--fi-stone);
   padding-bottom: 5px;
@@ -562,81 +432,92 @@ h3 {
   margin-top: 25px;
 }
 
-p, li {
+p,
+li {
   margin-bottom: 15px;
   color: var(--fi-midnight);
+  max-width: 68ch;
 }
 
-ul, ol {
+ul,
+ol {
   padding-left: 25px;
   margin-bottom: 20px;
 }
 
 .toc {
   background: var(--fi-surface);
-  background-image: none;
   padding: 20px;
   border: 1px solid var(--fi-stone);
   border-radius: var(--fi-radius);
   margin-top: 20px;
   margin-bottom: 30px;
-  box-shadow: none;
-}
-
-.toc h2 {
-  margin-top: 0;
 }
 
 .toc ol {
   margin-bottom: 0;
-  counter-reset: item;
-  list-style-type: none;
 }
 
-.toc ol li {
-  counter-increment: item;
-  margin-bottom: 10px;
-  position: relative;
-  padding-left: 30px;
-}
-
-.toc ol li::before {
-  content: counter(item);
-  background: var(--fi-midnight);
-  color: var(--fi-ivory);
-  font-weight: 600;
-  font-size: 14px;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  left: 0;
-}
-
-.toc a {
+.toc a,
+.fi-link,
+.footer a {
   color: var(--fi-midnight);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
+.toc a:focus,
+.fi-link:focus,
+.footer a:focus,
+.back-link:focus {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 2px;
+}
+
 .section {
   margin-bottom: 40px;
   background: var(--fi-surface);
-  background-image: none;
   padding: 25px;
   border: 1px solid var(--fi-stone);
   border-radius: var(--fi-radius);
-  box-shadow: none;
+}
+
+.section:focus {
+  outline: 2px solid var(--fi-focus);
+  outline-offset: 2px;
+}
+
+.anchor-alias {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.source-register {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.source-card {
+  border-top: 1px solid var(--fi-stone);
+  padding-top: 1rem;
+}
+
+.source-card h3 {
+  margin-top: 0;
+}
+
+.source-card p,
+.source-card li {
+  max-width: none;
 }
 
 .footer {
   margin-top: 60px;
   padding: 30px 0;
   border-top: 1px solid var(--fi-stone);
-  text-align: center;
 }
 
 .back-link {
@@ -644,41 +525,26 @@ ul, ol {
   margin-top: 20px;
 }
 
-#faq h3 {
-  cursor: pointer;
-  position: relative;
-}
-
-#faq h3.active {
-  background: var(--fi-ivory);
-}
-
-#faq p {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease, opacity 0.3s ease;
-  opacity: 0;
-  margin-left: 20px;
-  border-left: 3px solid var(--fi-bronze);
-  padding-left: 15px;
-}
-
-.footer a {
-  color: var(--fi-midnight);
-  text-decoration: underline;
-}
-
 @media (max-width: 768px) {
-  .how-it-works-container { padding: 16px; }
-  .section { padding: 16px; margin-bottom: 24px; }
-  .toc { padding: 14px; }
-  .main-title { font-size: var(--fi-text-2xl); }
-  h2 { font-size: var(--fi-text-xl); }
-}
+  .how-it-works-container {
+    padding: 16px;
+  }
 
-@media (max-width: 480px) {
-  .how-it-works-container { padding: 12px; }
-  .section { padding: 14px; margin-bottom: 20px; }
-  .toc { padding: 12px; }
+  .section,
+  .toc {
+    padding: 16px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .main-title {
+    font-size: var(--fi-text-2xl);
+  }
+
+  h2 {
+    font-size: var(--fi-text-xl);
+  }
 }
 </style>

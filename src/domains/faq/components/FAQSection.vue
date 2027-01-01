@@ -27,7 +27,7 @@
         {{ translate('faq.q3', 'What sources are used for tax calculations?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a3', 'We use official data from the Canada Revenue Agency (CRA) and Department of Finance Canada. Our tax brackets and rates are updated to reflect the {year} tax year, and our government spending breakdown is based on the most recent federal budget reports. We regularly review and update our calculator to ensure accuracy as new information becomes available.', { year: selectedYear }) }}
+        {{ translate('faq.a3', 'The calculator uses published Canada Revenue Agency, Revenu Québec and Finance Canada rules for the selected {year} income year. The spending illustration uses separate federal fiscal-year records. It does not trace an individual tax payment. See the Data & Methodology page for supported years, assumptions and verification scope.', { year: selectedYear }) }}
       </p>
     </div>
       
@@ -36,7 +36,7 @@
         {{ translate('faq.q4', 'How much tax do I pay in Canada?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a4', 'The amount of tax you pay in Canada depends on your income level, province of residence, and eligible deductions. Canada uses a progressive tax system where higher income levels are taxed at higher rates. Our calculator helps you estimate both federal and provincial taxes based on your specific situation, giving you a clear picture of your total tax obligation for {year}.', { year: selectedYear }) }}
+        {{ translate('faq.a4', 'Income tax in Canada depends on income, province or territory of residence, and eligible deductions and credits. Canada uses a progressive tax system. The calculator estimates federal and provincial or territorial income tax and mandatory contributions for {year}. It does not prepare a tax return or calculate actual tax payable.', { year: selectedYear }) }}
       </p>
     </div>
       
@@ -49,7 +49,7 @@
         {{ translate('faq.q5_2024', 'What was the overall picture of the 2024 Canadian Federal Budget?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a5_2024', 'In the 2024 fiscal year, the Canadian federal government projected total revenues of approximately $498 billion and total expenditures of about $538 billion, resulting in a projected deficit of $40 billion.') }}
+        {{ translate('faq.a5_2024', 'These figures are a historical 2023–24 budget illustration. They are not the simulator baseline. See the Data & Methodology page and the Fiscal Reference Tables for the supported historical actuals.') }}
         <br><br>
       </p>
     </div>
@@ -62,7 +62,7 @@
         {{ translate('faq.q5_2022', 'What was the overall picture of the 2022–2023 Canadian Federal Budget?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a5_2022', 'During the 2022–2023 fiscal year, the Canadian federal government reported total revenues of approximately $482.8 billion and total expenditures of about $574.9 billion, resulting in a deficit of $92.1 billion. This represented a significant improvement from the previous year\'s deficit of $113.8 billion, reflecting Canada\'s ongoing economic recovery.') }}
+        {{ translate('faq.a5_2022', 'These figures are a historical 2022–23 Public Accounts illustration. They are not the simulator baseline. See the Data & Methodology page and the Fiscal Reference Tables for the supported historical actuals.') }}
       </p>
     </div>
       
@@ -75,15 +75,7 @@
         {{ translate('faq.q6_2024', 'Where did the money come from?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a6_2024', 'The federal revenue primarily came from several sources:') }}
-        <br><br>
-        <strong>{{ translate('faq.a6_2024_personal', 'Personal Income Taxes:') }}</strong> {{ translate('faq.a6_2024_personal_amount', 'Approximately $230 billion.') }}
-        <br><br>
-        <strong>{{ translate('faq.a6_2024_corporate', 'Corporate Income Taxes:') }}</strong> {{ translate('faq.a6_2024_corporate_amount', 'Around $70 billion.') }}
-        <br><br>
-        <strong>{{ translate('faq.a6_2024_gst', 'Goods and Services Tax (GST):') }}</strong> {{ translate('faq.a6_2024_gst_amount', 'About $50 billion collected on most goods and services.') }}
-        <br><br>
-        <strong>{{ translate('faq.a6_2024_other', 'Other Sources:') }}</strong> {{ translate('faq.a6_2024_other_amount', 'Including Employment Insurance premiums, foreign exchange reserves, pollution pricing, and revenues from other programs and Crown corporations, comprising about 17% of total budgetary revenues.') }}
+        {{ translate('faq.a6_2024', 'This historical revenue illustration is separate from the simulator baseline. Use the Fiscal Reference Tables and the Data & Methodology page for the supported historical actuals.') }}
       </p>
     </div>
       
@@ -96,26 +88,16 @@
         {{ translate('faq.q7_2024', 'Where did the money go?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a7_2024', 'The federal expenditures were allocated across various sectors:') }}
-        <br><br>
-        <strong>{{ translate('faq.a7_2024_transfers', 'Transfers to Persons:') }}</strong> {{ translate('faq.a7_2024_transfers_amount', 'Including support for the elderly, families with children, and workers, accounting for approximately 25% of total budgetary expenses.') }}
-        <br><br>
-        <strong>{{ translate('faq.a7_2024_operating', 'Operating Expenses:') }}</strong> {{ translate('faq.a7_2024_operating_amount', 'Covering expenditures of departments, agencies, and Crown corporations, representing about 23% of total budgetary expenses.') }}
-        <br><br>
-        <strong>{{ translate('faq.a7_2024_health', 'Health Transfers:') }}</strong> {{ translate('faq.a7_2024_health_amount', 'Constituting around 10% of total budgetary expenses.') }}
+        {{ translate('faq.a7_2024', 'This historical spending illustration is separate from the simulator baseline. The charts do not trace an individual tax payment.') }}
       </p>
     </div>
       
     <div class="faq-item">
       <h3 class="faq-question">
-        {{ translate('faq.q8', 'What are the key highlights of Budget 2024?') }}
+        {{ translate('faq.q8', 'Where can I read the current federal budget and methodology?') }}
       </h3>
       <p class="faq-answer">
-        <strong>{{ translate('faq.a8_economic', 'Economic Growth:') }}</strong> {{ translate('faq.a8_economic_text', 'Canada avoided recession in 2023 with 1.1% GDP growth and is projected to hit 3.5% in Q1 2024, alongside over 1.1 million new jobs and notable wage gains for lower‑income earners.') }}<br><br>
-        <strong>{{ translate('faq.a8_housing', 'Housing Initiatives:') }}</strong> {{ translate('faq.a8_housing_text', 'Ambitious plans to build 3.87 million homes by 2031 through federal policies, unlocking public lands, and significant investments in affordable housing and rental support.') }}<br><br>
-        <strong>{{ translate('faq.a8_fiscal', 'Fiscal Strength & Investment:') }}</strong> {{ translate('faq.a8_fiscal_text', 'With low net debt and AAA ratings, the government is investing billions in clean energy (including a $93 billion net‑zero transition), innovation (AI, research programs), and core public services.') }}<br><br>
-        <strong>{{ translate('faq.a8_social', 'Social & Indigenous Support:') }}</strong> {{ translate('faq.a8_social_text', 'Major funding is dedicated to healthcare, social programs, and targeted Indigenous investments to improve housing, infrastructure, and cultural initiatives.') }}<br><br>
-        <strong>{{ translate('faq.a8_safety', 'Public Safety & Fiscal Responsibility:') }}</strong> {{ translate('faq.a8_safety_text', 'Enhanced cybersecurity and public safety measures are supported by fiscal reforms like digital services and capital gains taxes, alongside strategic bond issuances.') }}
+        {{ translate('faq.a8', 'Use the official Budget 2026 publications and the Data & Methodology page for supported years, assumptions and verification scope. Historical budget illustrations on this site are separate from the simulator baseline.') }}
       </p>
     </div>
       
@@ -124,7 +106,7 @@
         {{ translate('faq.q9', 'How does the Canadian government spend my taxes?') }}
       </h3>
       <p class="faq-answer">
-        {{ translate('faq.a9', 'Your tax dollars fund a wide range of government services and programs. Major spending categories include healthcare transfers to provinces, social programs like Old Age Security and the Canada Child Benefit, national defense, infrastructure projects, and debt servicing. Our calculator provides a visual breakdown of how your specific tax contribution is distributed across these categories, helping you understand exactly where your money goes.') }}
+        {{ translate('faq.a9', 'Federal spending includes transfers to provinces, support for seniors and families, defence, infrastructure and public debt charges. The charts illustrate federal spending shares. They do not trace a person’s particular tax payment.') }}
       </p>
     </div>
       

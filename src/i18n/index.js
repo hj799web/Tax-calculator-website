@@ -23,7 +23,7 @@ const overrides =
     },
     'how': {
       'footer': {
-        'updated': 'This documentation was last updated: May 2025',
+        'updated': 'Methodology revised 31 December 2026.',
         'contact': 'For questions or feedback, please contact:',
         'back': 'Back to Calculator'
       },
@@ -99,7 +99,7 @@ const overrides =
           }
         },
         'spendingViz': {
-          'body': 'See how federal spending allocates every tax dollar.',
+          'body': 'The charts illustrate federal spending shares. They do not trace an individual tax payment.',
           'federal': {
             'body': 'Federal spending includes:',
             'items': {
@@ -184,7 +184,7 @@ const overrides =
           'items': {
             'rates': 'Tax rates and brackets: CRA and provincial agencies',
             'publicAccounts': 'Budget allocation: Public Accounts of Canada',
-            'budget2024': 'Budget 2024 documentation'
+            'budget2024': 'Budget 2026 documentation'
           },
           'note': 'Educational only; consult a professional for advice.'
         },
@@ -222,7 +222,7 @@ const overrides =
               'totalRevenue': 'Total revenue: sum of all sources',
               'totalSpending': 'Total spending: combined outlays',
               'surplusDeficit': 'Surplus or deficit indicator',
-              'debtToGdp': 'Debt-to-GDP ratio signal',
+              'debtToGdp': 'Published debt-to-GDP ratios; simulated historical ratio unavailable',
               'categoryImpacts': 'Category impacts: change per program'
             }
           },
@@ -237,28 +237,28 @@ const overrides =
           },
           'taxCalc': {
             'title': 'Understanding tax calculations',
-            'body': 'Simplified effective rates show overall revenue change rather than exact filings.'
+            'body': 'Revenue controls scale official reference receipts. They do not change statutory tax rates.'
           },
           'personal': {
             'title': 'Personal income tax',
             'items': {
-              'method': 'Average effective rates replace brackets',
-              'baseRate': 'Base rate 21% (2024)',
-              'baseAmount': 'Revenue change: $10B per point',
-              'totalRevenue': 'Total revenue: $210B',
+              'method': 'Receipts scale from the official reference amount',
+              'baseRate': 'Reference receipts for the selected fiscal year',
+              'baseAmount': 'A 110% setting means 10% more receipts',
+              'totalRevenue': 'Reference receipts depend on the selected fiscal year',
               'range': 'Slider range 0% to 50%',
-              'credits': 'Credits and deferrals adjustable'
+              'credits': 'Personal tax credits are not simulator controls'
             }
           },
           'corporate': {
             'title': 'Corporate income tax',
             'items': {
-              'method': 'Simplified rate structure',
-              'baseRate': 'Base rate 15% (2024)',
-              'baseAmount': 'Revenue change: $5.33B per point',
-              'totalRevenue': 'Total revenue: $80B',
+              'method': 'Receipts scale from the official reference amount',
+              'baseRate': 'Reference receipts for the selected fiscal year',
+              'baseAmount': 'A 110% setting means 10% more receipts',
+              'totalRevenue': 'Reference receipts depend on the selected fiscal year',
               'range': 'Slider range 0% to 40%',
-              'expenditures': 'Corporate tax expenditures adjustable'
+              'expenditures': 'Corporate tax expenditures are not simulator controls'
             }
           },
           'taxExpenditures': {
@@ -268,7 +268,7 @@ const overrides =
               'items': {
                 'baseAmount': 'Base amount $120B gross',
                 'netAmount': 'Net amount $102B after interactions',
-                'impact': 'Adjust to impact personal income tax revenue'
+                'impact': 'Historical illustration only; these amounts are not current controls'
               }
             },
             'corporate': {
@@ -276,11 +276,11 @@ const overrides =
               'items': {
                 'baseAmount': 'Base amount $25B gross',
                 'netAmount': 'Net amount $23.75B after interactions',
-                'impact': 'Adjust to impact corporate income tax revenue'
+                'impact': 'Historical illustration only; these amounts are not current controls'
               }
             }
           },
-          'summary': 'A simplified model that emphasises overall fiscal impact rather than individual filings.'
+          'summary': 'Revenue controls scale published reference amounts. They do not recalculate individual returns.'
         }
       }
     },

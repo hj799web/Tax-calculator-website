@@ -3,22 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How It Works | Canada Tax Calculator Methodology and Features</title>
-    <meta name="description" content="Learn how Fiscal Insights estimates Canadian personal income tax and contributions for 2023–2026, what the estimate covers, and what it leaves out.">
-    <!-- Favicon links -->
+    <title>Data &amp; Methodology | Fiscal Insights</title>
+    <meta name="description" content="How Fiscal Insights uses published Canadian tax rules and federal fiscal records, including supported years, assumptions, limitations and verification scope.">
     <link rel="icon" href="./img/fiscal-insights-logo.webp">
     <link rel="apple-touch-icon" href="./img/fiscal-insights-logo.webp">
-    <!-- Open Graph tags for social sharing -->
-    <meta property="og:title" content="How It Works | Canada Tax Calculator Methodology and Features">
-    <meta property="og:description" content="Learn how Fiscal Insights estimates Canadian personal income tax and contributions for 2023–2026, what the estimate covers, and what it leaves out.">
+    <meta property="og:title" content="Data &amp; Methodology | Fiscal Insights">
+    <meta property="og:description" content="How Fiscal Insights uses published Canadian tax rules and federal fiscal records, including supported years, assumptions, limitations and verification scope.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hj799web.github.io/Tax-calculator-website/how-it-works.html">
     <meta property="og:image" content="https://hj799web.github.io/Tax-calculator-website/img/fiscal-insights-logo.webp">
     <meta property="og:image:alt" content="Fiscal Insights Logo">
-    <!-- Twitter Card data -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="How It Works | Canada Tax Calculator Methodology and Features">
-    <meta name="twitter:description" content="Learn how Fiscal Insights estimates Canadian personal income tax and contributions for 2023–2026, what the estimate covers, and what it leaves out.">
+    <meta name="twitter:title" content="Data &amp; Methodology | Fiscal Insights">
+    <meta name="twitter:description" content="How Fiscal Insights uses published Canadian tax rules and federal fiscal records, including supported years, assumptions, limitations and verification scope.">
     <meta name="twitter:image" content="https://hj799web.github.io/Tax-calculator-website/img/fiscal-insights-logo.webp">
     <link rel="preload" href="./fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./fonts/institutional-fonts.css">
@@ -34,31 +31,21 @@
             padding: 20px;
             background-color: #F5F2EB;
         }
-        
-        h1 {
+        h1, h2 {
             color: #102331;
             font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
-            font-size: 2.125rem;
             font-weight: 400;
             letter-spacing: -0.015em;
             line-height: 1.25;
-            margin-bottom: 20px;
-            text-align: center;
         }
-        
+        h1 { font-size: 2.125rem; margin-bottom: 20px; }
         h2 {
-            color: #102331;
-            font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
             font-size: 1.75rem;
-            font-weight: 400;
-            letter-spacing: -0.015em;
-            line-height: 1.25;
             margin-top: 30px;
             margin-bottom: 15px;
             border-bottom: 1px solid #E5E0D7;
             padding-bottom: 5px;
         }
-        
         h3 {
             color: #102331;
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -67,58 +54,23 @@
             line-height: 1.4;
             margin-top: 25px;
         }
-
-        strong, b {
-            font-weight: 600;
-        }
-        
-        p, li {
-            margin-bottom: 15px;
-        }
-        
-        ul, ol {
-            padding-left: 25px;
-            margin-bottom: 20px;
-        }
-        
-        .toc {
+        p, li { margin-bottom: 15px; }
+        ul, ol { padding-left: 25px; margin-bottom: 20px; }
+        .toc, .section, .source-card {
             background-color: #FFFCF7;
-            padding: 20px;
             border: 1px solid #E5E0D7;
             border-radius: 4px;
-            margin-bottom: 30px;
         }
-        
-        .toc h2 {
-            margin-top: 0;
-        }
-        
-        .toc ol {
-            margin-bottom: 0;
-        }
-        
-        .toc a {
-            color: #2980b9;
-            text-decoration: none;
-        }
-        
-        .toc a:hover {
-            text-decoration: underline;
-        }
-        
-        .section {
-            margin-bottom: 40px;
-        }
-        
+        .toc, .section { padding: 20px; margin-bottom: 30px; }
+        .toc h2, .section h2 { margin-top: 0; }
+        a { color: #102331; }
+        a:focus, .back-link:focus { outline: 2px solid #102331; outline-offset: 2px; }
+        .source-card { padding: 16px; margin: 16px 0; }
         .footer {
             margin-top: 50px;
             padding-top: 20px;
-            border-top: 1px solid #ddd;
-            text-align: center;
-            font-size: 14px;
-            color: #7f8c8d;
+            border-top: 1px solid #E5E0D7;
         }
-        
         .back-link {
             display: inline-block;
             margin-top: 20px;
@@ -129,156 +81,234 @@
             border-radius: 4px;
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             font-weight: 600;
-            transition: background-color 0.3s;
         }
-        
-        .back-link:hover {
-            background-color: #1B3546;
-        }
-        
+        .back-link:hover { background-color: #1B3546; }
         @media (max-width: 768px) {
-            body {
-                padding: 15px;
-            }
-            
-            h1 {
-                font-size: 1.75rem;
-            }
-            
-            h2 {
-                font-size: 1.375rem;
-            }
-            
-            h3 {
-                font-size: 1.125rem;
-            }
+            body { padding: 15px; }
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.375rem; }
         }
     </style>
 </head>
 <body>
+    <a href="#methodology-main">Skip to methodology</a>
     <header>
         <a href="./#/calculator" class="back-link">← Back to Calculator</a>
-        <h1>How It Works</h1>
+        <h1>Data &amp; Methodology</h1>
     </header>
-    
-    <div class="toc">
+
+    <nav class="toc" aria-label="On this page">
         <h2>Table of Contents</h2>
         <ol>
-            <li><a href="#calculator-methodology">Calculator Methodology</a></li>
-            <li><a href="#tax-calculation-process">Tax Calculation Process</a></li>
-            <li><a href="#quebec-specific-features">Québec-Specific Tax Features</a></li>
-            <li><a href="#income-types-and-deductions">Income Types and Deductions</a></li>
-            <li><a href="#government-spending-visualization">Government Spending Visualization</a></li>
-            <li><a href="#benefits-of-using-the-calculator">Benefits of Using the Calculator</a></li>
-            <li><a href="#technical-implementation">Technical Implementation</a></li>
-            <li><a href="#data-sources-and-accuracy">Data Sources and Accuracy</a></li>
+            <li><a href="#supported-years">Supported years</a></li>
+            <li><a href="#calculator-methodology">Personal income tax</a></li>
+            <li><a href="#tax-calculation-process">Tax calculation process</a></li>
+            <li><a href="#income-types-and-deductions">Income types and deductions</a></li>
+            <li><a href="#quebec-specific-features">Québec-specific tax features</a></li>
+            <li><a href="#budget-simulator">Federal budget simulation</a></li>
+            <li><a href="#debt-and-projections">Debt and projections</a></li>
+            <li><a href="#government-spending-visualization">Where your taxes go</a></li>
+            <li><a href="#limitations">Assumptions and limitations</a></li>
+            <li><a href="#data-sources-and-accuracy">Sources and verification</a></li>
+            <li><a href="#revision-history">Revision history</a></li>
             <li><a href="#faq">FAQ</a></li>
         </ol>
+    </nav>
+
+    <div id="methodology-main" class="section">
+        <p>Fiscal Insights uses published Canadian tax rules and federal fiscal records to help people explore public finance. Its estimates and simulations are educational. The platform is independent of government.</p>
     </div>
-    
-    <div class="section">
-        <p>Fiscal Insights estimates Canadian personal income tax and mandatory contributions for income years 2023–2026. It covers all ten provinces and three territories. Use it for planning and comparison, not for preparing a return or calculating payroll withholding.</p>
-    </div>
-    
-    <div id="calculator-methodology" class="section">
-        <h2>Calculator Methodology</h2>
-        <p>Select the year you earned the income and where you lived for the full year. The filing year is generally the following year: 2026 income is generally reported in 2027. The 2026 estimate uses published annual rules; some return details are not yet final.</p>
-        <p>The calculator uses the federal and regional brackets and contribution limits for the selected year. Each marginal rate applies only to the taxable income in its bracket. Basic personal amounts enter the calculation as non-refundable credits; some vary with income. Marital status does not automatically increase the basic personal amount.</p>
-    </div>
-    
-    <div id="tax-calculation-process" class="section">
-        <h2>Tax Calculation Process</h2>
+
+    <div id="benefits-of-using-the-calculator"></div>
+    <div id="technical-implementation"></div>
+
+    <section id="supported-years" class="section">
+        <h2>Supported years</h2>
+        <p>The personal income tax calculator supports income years 2023, 2024, 2025 and 2026. The filing year is generally the following year: 2026 income is generally reported in 2027.</p>
+        <p>The federal budget simulator supports historical fiscal years 2021–22 through 2025–26. A fiscal year ends March 31 and is different from an income year.</p>
+        <p>Budget 2026 Annex 1 provides the published reference outlook through 2030–31. User changes form an illustrative plan rather than a new government forecast.</p>
+    </section>
+
+    <section id="calculator-methodology" class="section">
+        <h2>Personal income tax</h2>
+        <p>Select an income year (2023–2026), province or territory and salary frequency. The calculator annualizes employment income and uses supported annual income, deduction and credit rules. It estimates annual federal and regional income tax and mandatory contributions; it does not calculate actual payroll withholding or prepare a tax return.</p>
+        <p>The filing year is generally the following year: 2026 income is generally reported in 2027. The 2026 calculation uses published annual rules; final return worksheets require review. The modeled individual is a full-year resident with regular employment in the home jurisdiction.</p>
+    </section>
+
+    <section id="tax-calculation-process" class="section">
+        <h2>Tax calculation process</h2>
+        <p>Select the year you earned the income and where you lived for the full year. The 2026 estimate uses published annual rules; some return details are not yet final.</p>
         <ol>
-            <li><strong>Annualize employment pay.</strong> Enter salary for the selected pay period. Enter other income, RRSP deductions and eligible medical expenses as annual amounts.</li>
-            <li><strong>Determine contributions and taxable income.</strong> The estimate applies the year’s CPP or QPP rules (including the second additional tier where applicable), EI, and Québec parental insurance (QPIP). Applicable contribution deductions and the RRSP deduction reduce income used for tax.</li>
-            <li><strong>Calculate federal and regional tax.</strong> Apply annual rates and supported deductions, credits, reductions, surtaxes and premiums, including the Ontario Health Premium and Québec’s federal abatement where applicable.</li>
-            <li><strong>Estimate take-home cash.</strong> Subtract estimated tax and mandatory contributions from gross cash income. Dividend gross-ups and the taxable portion of capital gains affect the tax calculation, not the underlying cash amounts.</li>
+            <li>Annualize employment pay. Enter salary for the selected pay period. Enter other income, RRSP deductions and eligible medical expenses as annual amounts.</li>
+            <li>Determine contributions and taxable income. The estimate applies the year’s CPP or QPP rules, including the second additional tier where applicable, EI, and Québec parental insurance where applicable.</li>
+            <li>Calculate federal and regional tax. Apply annual rates and supported deductions, credits, reductions, surtaxes and premiums, including the Ontario Health Premium and Québec’s federal abatement where applicable.</li>
+            <li>Estimate take-home cash. Subtract estimated tax and mandatory contributions from gross cash income. Dividend gross-ups and the taxable portion of capital gains affect the tax calculation, not the underlying cash amounts.</li>
         </ol>
         <p>Amounts shown for shorter pay periods are annual estimates divided by the number of periods. They are not predictions of individual paycheques.</p>
-    </div>
-    
-    <div id="quebec-specific-features" class="section">
-        <h2>Québec-Specific Tax Features</h2>
+    </section>
+
+    <section id="income-types-and-deductions" class="section">
+        <h2>Income types and deductions</h2>
+        <ul>
+            <li>Employment income: enter gross pay for the selected frequency. The estimate assumes ordinary employment with one employer and standard contribution eligibility.</li>
+            <li>Self-employment: enter annual net business income after expenses. The calculator accounts for both shares of applicable CPP or QPP. It does not model voluntary self-employed EI.</li>
+            <li>Capital gains: enter annual realized gains before applying the inclusion rate. The calculator includes half of the entered gains for each supported year.</li>
+            <li>Dividends: enter annual cash amounts for eligible and other-than-eligible Canadian dividends. The calculator applies the applicable gross-ups and dividend credits.</li>
+            <li>RRSP: enter eligible RRSP deductions rather than assuming that the annual maximum equals personal contribution room.</li>
+            <li>Medical expenses: enter eligible unreimbursed expenses before subtracting any income threshold. The calculator applies the supported non-refundable credits. It does not calculate claims for dependants or refundable medical supplements.</li>
+        </ul>
+    </section>
+
+    <section id="quebec-specific-features" class="section">
+        <h2>Québec-specific tax features</h2>
         <p>Québec residents file a separate provincial return. The calculator uses Québec’s own brackets and basic personal amount, accounts for the worker deduction, and subtracts the abatement of 16.5% of basic federal tax for eligible residents.</p>
         <p>The estimate uses QPP rather than CPP, the Québec EI rate, and applicable QPIP premiums. It also estimates the individual Health Services Fund contribution for eligible non-employment income. It does not estimate the Québec public prescription drug insurance premium.</p>
-        <p>The <a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/350-to-398-1-non-refundable-tax-credits/line-381/">Québec medical expense credit (line 381)</a> uses combined net income when a spouse applies. Enter the spouse’s annual Québec net income (line 275), not their gross salary. Enter zero only if their net income was zero. If the required spouse information is missing, the calculator omits the Québec credit and explains why. This does not change the federal medical credit.</p>
-    </div>
-    
-    <div id="income-types-and-deductions" class="section">
-        <h2>Income Types and Deductions</h2>
+        <p>The Québec medical expense credit uses combined net income when a spouse applies. Enter the spouse’s annual Québec net income, not their gross salary. Enter zero only if their net income was zero. If the required spouse information is missing, the calculator omits the Québec credit and explains why. This does not change the federal medical credit.</p>
+        <p><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/line-by-line-help/350-to-398-1-non-refundable-tax-credits/line-381/">Revenu Québec medical expense credit guidance</a></p>
+    </section>
+
+    <section id="budget-simulator" class="section">
+        <h2>Federal budget simulation</h2>
+        <p>Select a historical fiscal year from 2021–22 through 2025–26. Published consolidated federal accrual accounts form the reference. Adjustable revenue and spending controls scale existing reference amounts; a revenue adjustment to 110% represents 10% more receipts, not a ten-percentage-point increase in the statutory tax rate.</p>
+        <p>Budgetary balance equals revenue less total expenses. Public debt charges and net actuarial amounts are included in total expenses. Some lines are fixed or unavailable for adjustment. Portfolio amounts are classified to avoid counting the same transfer or expense twice.</p>
+        <p>Automatic balancing adjusts available revenue settings toward the selected budget target and may fall short if the controls reach their limits. The published baseline values stay intact.</p>
+    </section>
+
+    <section id="debt-and-projections" class="section">
+        <h2>Debt and projections</h2>
+        <p>Federal debt here means the accumulated deficit, not gross liabilities or interest-bearing debt. The illustrative historical closing debt uses the published closing accumulated deficit, adjusted for the change in the signed balance.</p>
+        <p>Published historical debt-to-GDP ratios are shown separately; an exact simulated historical ratio is unavailable. The revised calendar-year GDP series is kept separate from those published fiscal ratios.</p>
+        <p>The model does not automatically estimate behavior, growth, inflation, distributional effects or the cost of implementing specific laws. Optional incremental-interest sensitivity is simplified, excludes same-year feedback and maturity structure, and is not a refinancing forecast.</p>
+    </section>
+
+    <section id="government-spending-visualization" class="section">
+        <h2>Where your taxes go</h2>
+        <p>The allocation charts illustrate spending shares using federal fiscal records. They do not trace a person’s particular tax payment or represent all levels of government.</p>
+        <p>The spending illustration applies federal spending shares to estimated federal income tax. The fiscal year in the spending chart is separate from the selected income year.</p>
+    </section>
+
+    <section id="limitations" class="section">
+        <h2>Assumptions and limitations</h2>
         <ul>
-            <li><strong>Employment income:</strong> Enter gross pay for the selected frequency. The estimate assumes ordinary employment with one employer and standard contribution eligibility.</li>
-            <li><strong>Self-employment:</strong> Enter annual net business income after expenses. The calculator accounts for both shares of applicable CPP or QPP. It does not model voluntary self-employed EI.</li>
-            <li><strong>Capital gains:</strong> Enter annual realized gains before applying the inclusion rate. The calculator includes half of the entered gains for each supported year. If you use both capital-gains boxes, their amounts are added and the same rate applies.</li>
-            <li><strong>Dividends:</strong> Enter annual cash amounts for eligible and other-than-eligible Canadian dividends. The calculator applies the applicable gross-ups and regional and federal dividend credits.</li>
-            <li><strong>RRSP:</strong> Enter the deduction you intend to claim within your available CRA deduction limit. The calculator does not determine your contribution room.</li>
-            <li><strong>Medical expenses:</strong> Enter your own eligible unreimbursed expenses before subtracting any income threshold. The calculator applies the supported non-refundable credits. It does not calculate claims for dependants or refundable medical supplements.</li>
+            <li>The tax estimate does not cover every personal circumstance, family benefit, refundable credit, multiple-employer reconciliation or optional contribution.</li>
+            <li>The calculator does not model part-year or multi-jurisdiction returns, age-related contribution exceptions, or the separate payroll taxes in the Northwest Territories and Nunavut.</li>
+            <li>Simulator scenarios are static arithmetic. They do not estimate how taxpayers, the economy or Parliament would respond to a change.</li>
+            <li>A smaller annual deficit does not by itself mean the accumulated deficit falls.</li>
+            <li>Missing values are identified as unavailable. A reported zero is distinct from an unavailable value.</li>
+            <li>Figures may be rounded for display. A displayed balanced result can mean the balance rounds to zero.</li>
         </ul>
-    </div>
-    
-    <div id="government-spending-visualization" class="section">
-        <h2>Government Spending Visualization</h2>
-        <p>The spending illustration applies federal spending shares to your estimated federal income tax. It uses separately labelled fiscal-year datasets, including historical Public Accounts and federal budget priorities. It is not a record of how your particular tax payment was spent. The fiscal year in the spending chart or PDF is separate from the selected income year.</p>
-    </div>
-    
-    <div id="benefits-of-using-the-calculator" class="section">
-        <h2>Benefits of Using the Calculator</h2>
-        <p>Compare estimated take-home cash across years, regions and income scenarios. Review tax and contribution amounts separately, switch between pay periods, or export the estimate as a PDF in English or French.</p>
-    </div>
-    
-    <div id="technical-implementation" class="section">
-        <h2>Technical Implementation</h2>
-        <p>The Canada Tax Calculator is built using modern web technologies:</p>
+    </section>
+
+    <section id="data-sources-and-accuracy" class="section">
+        <h2>Sources and verification</h2>
+        <p>The source register identifies the publication, table and vintage. Automated regression and reference tests check calculations and software behavior; selected published figures have also been checked directly. These checks are not comprehensive independent assurance of every figure.</p>
+        <p>Historical and electoral research datasets remain unpublished pending review. Do not treat a green software check as a substitute for direct source review.</p>
+        <h3>Verification scope</h3>
         <ul>
-            <li>Frontend Framework: Vue.js for reactive, component-based UI</li>
-            <li>State Management: Pinia for efficient state management</li>
-            <li>Visualization: Chart.js for interactive data visualization</li>
-            <li>Styling: CSS with responsive design principles</li>
-            <li>Validation: English and French monetary input; invalid amounts prevent results and PDF export until corrected</li>
-            <li>PDF Export: Capability to export results as PDF documents</li>
+            <li>Income years 2023–2026 use published annual tax and contribution rules. The 2026 estimate remains provisional until final return forms are reviewed.</li>
+            <li>Forty Fiscal Reference Tables cells for revenue, expenses, signed balance, closing accumulated deficit, debt charges, published debt-to-GDP, personal income tax and OAS benefits matched the stored 2021–22 through 2025–26 actuals on 2026-12-31.</li>
+            <li>Budget 2026 Annex 1 headline balances, closing debt, revenue, debt charges and ratios were inspected against the stored outlook. A full component and assumption audit is still pending.</li>
+            <li>These checks are educational quality controls. They are not external certification.</li>
         </ul>
-    </div>
-    
-    <div id="data-sources-and-accuracy" class="section">
-        <h2>Data Sources and Accuracy</h2>
-        <p>The estimate uses annual return forms, published parameters and guidance from:</p>
+            <article class="source-card">
+                <h3>CRA income tax rates and brackets</h3>
+                <p>Annual income-year rates. Rolling pages require a year check.</p>
+                <ul>
+                <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html">CRA rates for the previous year</a></li>
+                <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html">CRA rates for the current year</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>Revenu Québec income tax rates</h3>
+                <p>Regional income tax for Québec residents. Detailed D5 retrieval of the rates page was blocked; earlier repository review remains the documented source.</p>
+                <ul>
+                <li><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/">Revenu Québec income tax rates</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>CPP, EI and related contribution rates</h3>
+                <p>Contribution rules for income years 2023–2026. D5 did not reopen every annual form.</p>
+                <ul>
+                <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html">CRA CPP contribution rates</a></li>
+                <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html">CRA EI premium rates</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>Finance Canada Fiscal Reference Tables, November 2026</h3>
+                <p>Public Accounts accrual figures for fiscal years 2021–22 through 2025–26. D5 compared 40 headline cells for those five years.</p>
+                <ul>
+                <li><a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026.html">Fiscal Reference Tables, November 2026</a></li>
+                <li><a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-1.html">Fiscal Reference Tables, Part 1</a></li>
+                <li><a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2026/part-2.html">Fiscal Reference Tables, Part 2</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>Public Accounts of Canada 2026, Volume I, section 3</h3>
+                <p>Portfolio expenses and comparative columns. Earlier repository notes report selected row checks; the D5 expenses page retrieval failed, so no new independent row audit is claimed.</p>
+                <ul>
+                <li><a href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s3/index-eng.html">Public Accounts 2026, Volume I, section 3</a></li>
+                <li><a href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s3/charges-expenses-eng.html">Public Accounts 2026 expenses table</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>Budget 2026, Annex 1</h3>
+                <p>Published outlook for 2026–27 through 2030–31, November 2026. Headline inspection is not a full component audit.</p>
+                <ul>
+                <li><a href="https://www.budget.canada.ca/2026/report-rapport/anx1-en.html">Budget 2026 Annex 1</a></li>
+                </ul>
+            </article>
+            <article class="source-card">
+                <h3>Statistics Canada table 36-10-0699-01</h3>
+                <p>Annual nominal GDP, release 2026-11-30. Table identity was checked; individual vector values were not independently extracted in D5.</p>
+                <ul>
+                <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610069901">Statistics Canada nominal GDP table</a></li>
+                </ul>
+            </article>
+    </section>
+
+    <section id="revision-history" class="section">
+        <h2>Revision history</h2>
         <ul>
-            <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years.html">Canada Revenue Agency income tax packages</a> and provincial or territorial tax authorities</li>
-            <li><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/">Revenu Québec return guidance</a> for the provincial return</li>
-            <li><a href="https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/index-eng.html">Public Accounts of Canada</a> and <a href="https://budget.canada.ca/2025/home-accueil-en.html">federal budget documents</a> for the separate spending illustration</li>
+            <li>2026-12-31: Replaced the How It Works guide with this Data &amp; Methodology page. Revenue controls are described as scaled reference receipts. Simulated historical debt-to-GDP is identified as unavailable. Saving, export and share behaviour is described from the current browser storage model.</li>
+            <li>2026-12-31: Published the initial source register, supported years, verification scope and remaining review items.</li>
         </ul>
-        <p>The calculator does not estimate every deduction or credit. It excludes child and dependant credits, family benefits, age-related contribution exceptions, voluntary self-employed EI, and the separate payroll taxes in the Northwest Territories and Nunavut. It also does not model part-year or multi-jurisdiction returns. Some 2026 details remain provisional pending final return forms.</p>
-    </div>
-    
-    <div id="faq" class="section">
+    </section>
+
+    <section id="faq" class="section">
         <h2>FAQ</h2>
-        
         <h3>How accurate is the calculator?</h3>
-        <p>The calculator estimates your income tax using the information you provide and the rules for the selected income year. It does not account for every deduction, credit, or special situation.</p>
-        
+        <p>It estimates annual tax and contributions from your inputs and the rules for the selected income year. It does not prepare a tax return, calculate payroll withholding, or cover every tax situation.</p>
         <h3>Does the calculator store my data?</h3>
         <p>Your tax amounts are calculated in your browser and are not saved for your next visit. The browser remembers preferences such as your selected income year and language.</p>
-        
         <h3>Which income years does the calculator support?</h3>
         <p>Choose an income year from 2023 to 2026. Returns are generally filed the following year, so 2026 income is reported in 2027. The 2026 estimate uses published annual rules; some return details are not yet final.</p>
-        
         <h3>Can I use the calculator for business taxes?</h3>
         <p>It estimates personal income tax, including on net self-employment income. It does not calculate corporate taxes or prepare business filings.</p>
-        
         <h3>How are the government spending allocations determined?</h3>
         <p>The charts illustrate federal spending shares using separate fiscal-year data, including the Public Accounts and federal budget plans. They do not track where your individual tax payment went.</p>
-        
         <h3>Does the calculator account for all possible tax credits?</h3>
         <p>No. It applies supported credits such as basic personal amounts, dividend credits, and eligible medical expenses. It does not estimate child or dependant credits, family benefits, or refundable medical supplements.</p>
-    </div>
-    
+        <h3>How does the Budget Simulator work?</h3>
+        <p>It starts from published federal actuals for the selected fiscal year. Adjustable controls scale those reference amounts. Published historical debt-to-GDP ratios remain available; an exact simulated historical ratio is unavailable.</p>
+        <h3>What is the auto-balance feature?</h3>
+        <p>It adjusts available revenue settings to try to reach the selected budget target. It may fall short if the sliders reach their limits.</p>
+        <h3>Can I save my budget simulations?</h3>
+        <p>The simulator stores the current plan in this browser as you work, unless a preserved earlier save is waiting for replacement consent. You can also export a report and create a share link. A preserved earlier save stays in place until you confirm replacement.</p>
+        <h3>How accurate are the budget impact calculations?</h3>
+        <p>They are static estimates from published reference amounts. They do not capture every economic interaction, and they are not a government forecast.</p>
+        <h3>What do the tooltips show?</h3>
+        <p>They explain the simulator controls and give context about the categories they affect.</p>
+        <h3>How are tax rates and revenue calculated in the Budget Simulator?</h3>
+        <p>Revenue sliders multiply reported reference receipts. A setting of 110% means 10% more receipts than the selected year’s reference amount, not a change in the statutory tax rate. The simulator does not recalculate individual tax returns.</p>
+    </section>
+
     <div class="footer">
-        <p>This guide covers income years 2023–2026.</p>
+        <p>Methodology revised 31 December 2026.</p>
         <p>For questions or feedback, please contact: <a href="mailto:fiscal-insights@outlook.com">fiscal-insights@outlook.com</a></p>
         <a href="./#/calculator" class="back-link">← Back to Calculator</a>
+        <p><a href="./#/how-it-works">Open the bilingual Data &amp; Methodology page</a></p>
     </div>
-    
-    <!-- Clicky Analytics -->
+
     <script async data-id="101487719" src="//static.getclicky.com/js"></script>
 </body>
 </html>
