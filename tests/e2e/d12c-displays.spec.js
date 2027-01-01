@@ -14,8 +14,10 @@ const BEFORE_ONTARIO_80000 = {
 
 async function skipTourIfPresent(page) {
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-  await tour.getByRole('button', { name: 'Skip for now' }).click();
-  await expect(tour).toBeHidden();
+  if (await tour.isVisible().catch(() => false)) {
+    await tour.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(tour).toBeHidden();
+  }
 }
 
 async function fillOntario80000(page) {

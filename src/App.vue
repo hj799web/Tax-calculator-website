@@ -36,42 +36,7 @@
               >
               <span>{{ copy.brand }}</span>
             </router-link>
-            <nav
-              class="calculator-nav"
-              :aria-label="copy.nav.home"
-            >
-              <router-link
-                to="/welcome"
-                class="calculator-nav__link"
-              >
-                {{ copy.nav.home }}
-              </router-link>
-              <router-link
-                to="/calculator"
-                class="calculator-nav__link"
-              >
-                {{ copy.nav.tax }}
-              </router-link>
-              <router-link
-                to="/simulator"
-                class="calculator-nav__link"
-              >
-                {{ copy.nav.simulator }}
-              </router-link>
-              <router-link
-                to="/how-it-works"
-                class="calculator-nav__link"
-              >
-                {{ copy.nav.how }}
-              </router-link>
-              <router-link
-                v-if="evidenceAvailable || electoralAvailable"
-                :to="{ path: '/evidence', query: $route.query.preview ? { preview: $route.query.preview } : {} }"
-                class="calculator-nav__link"
-              >
-                {{ t('home.nav.evidence') }}
-              </router-link>
-            </nav>
+            <PublicNavigation variant="calculator" />
             <div
               class="language-switcher fi-lang"
               role="group"
@@ -93,61 +58,19 @@
         </header>
 
         <div class="main-container">
-          <h1 class="main-title main-title--highlight">
+          <h1
+            class="main-title main-title--highlight"
+            tabindex="-1"
+          >
             {{ t('home.header.title') }}
           </h1>
           <p class="subtitle subtitle--highlight">
             {{ t('home.header.subtitle') }}
           </p>
 
-          <section
-            class="calculator-config"
-            aria-labelledby="calculator-config-title"
-          >
-            <h2
-              id="calculator-config-title"
-              class="calculator-config__title fi-editorial"
-            >
-              {{ t('home.config.title') }}
-            </h2>
-            <section class="year-selector-section">
-              <div class="year-selector-container">
-                <h3 class="year-selector-title section-title">
-                  {{ t('home.year.title') }}
-                </h3>
-                <div class="year-selector">
-                  <button
-                    v-for="year in yearStore.taxYears"
-                    :key="year.id"
-                    type="button"
-                    :aria-pressed="yearStore.selectedTaxYear === year.id"
-                    :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
-                    @click="yearStore.setSelectedTaxYear(year.id)"
-                  >
-                    {{ t('taxYear.incomeAndFiling', year) }}
-                  </button>
-                </div>
-                <p class="year-selector-note">
-                  {{ yearSelectorNote }}
-                </p>
-              </div>
-            </section>
-            <div class="calculator-config__region">
-              <label for="calculator-region">
-                {{ t('home.config.jurisdiction') }}
-              </label>
-              <ErrorBoundary component-name="RegionSelector">
-                <RegionSelector />
-              </ErrorBoundary>
-            </div>
-            <ErrorBoundary component-name="SalaryRateSelector">
-              <SalaryRateSelector />
-            </ErrorBoundary>
-          </section>
-
           <Tabs
             v-model="activeTab"
-            class="calculator-tabs"
+            class="calculator-tabs calculator-tabs--secondary"
             variant="primary"
             :items="tabItems"
           >
@@ -162,9 +85,62 @@
                   class="calculator-wrapper"
                   tabindex="-1"
                 >
-                  <ErrorBoundary component-name="CalculatorView">
-                    <CalculatorView />
-                  </ErrorBoundary>
+                  <div class="calculator-inputs">
+                    <section
+                      id="calculator-income"
+                      class="calculator-config"
+                      aria-labelledby="calculator-config-title"
+                      tabindex="-1"
+                    >
+                      <h2
+                        id="calculator-config-title"
+                        class="calculator-config__title fi-editorial"
+                      >
+                        {{ t('home.config.title') }}
+                      </h2>
+                      <section class="year-selector-section">
+                        <div class="year-selector-container">
+                          <h3 class="year-selector-title section-title">
+                            {{ t('home.year.title') }}
+                          </h3>
+                          <div class="year-selector">
+                            <button
+                              v-for="year in yearStore.taxYears"
+                              :key="year.id"
+                              type="button"
+                              :aria-pressed="yearStore.selectedTaxYear === year.id"
+                              :class="['year-button', 'fi-button', { active: yearStore.selectedTaxYear === year.id, 'fi-button--outline': yearStore.selectedTaxYear !== year.id }]"
+                              @click="yearStore.setSelectedTaxYear(year.id)"
+                            >
+                              {{ t('taxYear.incomeAndFiling', year) }}
+                            </button>
+                          </div>
+                          <p class="year-selector-note">
+                            {{ yearSelectorNote }}
+                          </p>
+                        </div>
+                      </section>
+                      <div class="calculator-config__region">
+                        <label for="calculator-region">
+                          {{ t('home.config.jurisdiction') }}
+                        </label>
+                        <ErrorBoundary component-name="RegionSelector">
+                          <RegionSelector />
+                        </ErrorBoundary>
+                      </div>
+                      <div class="calculator-primary-income">
+                        <ErrorBoundary component-name="IncomeInput">
+                          <IncomeInput />
+                        </ErrorBoundary>
+                      </div>
+                      <ErrorBoundary component-name="SalaryRateSelector">
+                        <SalaryRateSelector />
+                      </ErrorBoundary>
+                    </section>
+                    <ErrorBoundary component-name="CalculatorView">
+                      <CalculatorView />
+                    </ErrorBoundary>
+                  </div>
                   <ErrorBoundary component-name="ResultView">
                     <ResultView />
                   </ErrorBoundary>
@@ -399,8 +375,10 @@ import { ref, computed, defineAsyncComponent, watch, onMounted, onBeforeUnmount 
 import { useYearStore } from '@/domains/calculator/store/year.js'
 import ErrorBoundary from '@/components/ErrorBoundary.vue'
 import Tabs from '@/components/Tabs.vue'
+import PublicNavigation from '@/components/PublicNavigation.vue'
+import IncomeInput from '@/domains/calculator/components/IncomeInput.vue'
 import { useI18n } from '@/i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { isEvidenceExplorerAvailable, rememberResearchPreview } from '@/domains/evidence/access.js'
 import { useElectoralEvidenceAccess } from '@/domains/electoral/composables/useElectoralEvidenceAccess.js'
 import { homepageCopy } from '@/domains/homepage/data/homepageCopy.js'
@@ -454,6 +432,8 @@ export default {
   name: 'App',
   components: {
     Tabs,
+    PublicNavigation,
+    IncomeInput,
     CalculatorView,
     ResultView,
     FederalBudgetView,
@@ -467,6 +447,8 @@ export default {
     const yearStore = useYearStore()
     const { t, locale } = useI18n()
     const route = useRoute()
+    const router = useRouter()
+    const supportedTabs = ['calculator', 'breakdown', 'categories', 'faqs', 'resources']
     const evidenceAvailable = computed(() => isEvidenceExplorerAvailable(route.query))
     const electoralAvailable = useElectoralEvidenceAccess()
     watch(() => route.query, query => rememberResearchPreview(query), { immediate: true })
@@ -499,6 +481,7 @@ export default {
     const showBudgetCategories = ref(false)
     const showFAQs = ref(false)
     const activeTab = ref('calculator')
+    const syncingTabFromRoute = ref(false)
     const tabItems = computed(() => [
       { id: 'calculator', label: t('home.tabs.calculator'), panelId: 'calculator-panel' },
       { id: 'breakdown', label: t('home.tabs.breakdown'), panelId: 'how-it-works' },
@@ -526,6 +509,19 @@ export default {
       })
     })
 
+    const applyTabFromRoute = (tab) => {
+      const nextTab = supportedTabs.includes(tab) ? tab : 'calculator'
+      if (activeTab.value === nextTab) return
+      syncingTabFromRoute.value = true
+      activeTab.value = nextTab
+      syncingTabFromRoute.value = false
+    }
+
+    watch(() => route.query.tab, (tab) => {
+      if (route.name !== 'home') return
+      applyTabFromRoute(typeof tab === 'string' ? tab : '')
+    }, { immediate: true })
+
     watch(activeTab, (value) => {
       if (value === 'categories' && !showBudgetCategories.value) {
         showBudgetCategories.value = true
@@ -533,6 +529,13 @@ export default {
       if (value === 'faqs' && !showFAQs.value) {
         showFAQs.value = true
       }
+      if (route.name !== 'home' || syncingTabFromRoute.value) return
+      const current = typeof route.query.tab === 'string' ? route.query.tab : 'calculator'
+      if (current === value || (value === 'calculator' && !route.query.tab)) return
+      const query = { ...route.query }
+      if (value === 'calculator') delete query.tab
+      else query.tab = value
+      router.push({ query }).catch(() => {})
     })
 
     const handleExternalTabNavigate = (event) => {
@@ -561,6 +564,7 @@ export default {
       showFAQs,
       activeTab,
       tabItems,
+      router,
       logoUrl,
       locales,
       currentLocale,

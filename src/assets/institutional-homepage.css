@@ -4,6 +4,7 @@
   min-height: 100vh;
   background: var(--fi-ivory);
   color: var(--fi-midnight);
+  scroll-padding-top: 16rem;
 }
 
 .homepage-skip {
@@ -106,13 +107,13 @@
 }
 
 .homepage-main {
-  padding-block: 32px 64px;
+  padding-block: 20px 64px;
 }
 
 .homepage-hero {
   display: grid;
-  gap: 32px;
-  padding-bottom: 48px;
+  gap: 20px;
+  padding-bottom: 28px;
 }
 
 .homepage h1 {
@@ -144,9 +145,28 @@
 }
 
 .homepage-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 12px;
+}
+
+.homepage-entry {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+
+.homepage-entry__title {
+  font-weight: 700;
+}
+
+.homepage-entry__detail {
+  font-weight: 400;
+}
+
+.homepage-button--primary .homepage-entry__detail {
+  color: var(--fi-ivory);
 }
 
 .homepage-button {
@@ -440,5 +460,13 @@
   .homepage h1 {
     max-width: none;
     font-size: var(--fi-text-2xl);
+  }
+
+  .homepage-hero__figure {
+    order: 2;
+  }
+
+  .homepage-lead {
+    margin-bottom: 16px;
   }
 }

@@ -3,11 +3,12 @@
 .calculator-page {
   background: var(--fi-ivory);
   color: var(--fi-midnight);
-  scroll-padding-top: 88px;
+  scroll-padding-top: 16rem;
 }
 
 .calculator-page .year-button,
 .calculator-page .salary-option,
+.calculator-page button,
 .calculator-page input,
 .calculator-page select,
 .calculator-page summary,
@@ -16,7 +17,7 @@
 .calculator-page .calculator-container,
 .calculator-page .income-section,
 .calculator-page .federal-budget-section {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 16rem;
 }
 
 .calculator-skip {
@@ -194,6 +195,31 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+  align-items: start;
+}
+
+.calculator-page .calculator-inputs {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.calculator-page .calculator-primary-income .input-label {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.calculator-page .calculator-primary-income .input-field {
+  min-height: 48px;
+  font-size: 1.125rem;
+}
+
+.calculator-page .calculator-tabs--secondary {
+  margin-top: 8px;
+}
+
+.calculator-page .calculator-tabs--secondary .tabs__list {
+  gap: 4px;
 }
 
 .calculator-page .calculator-container,
@@ -298,7 +324,7 @@
 }
 
 #calculator-workspace {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 16rem;
 }
 
 .calculator-disclosure .input-group {
@@ -309,12 +335,29 @@
 }
 
 .calculator-page .result-item {
+  flex-wrap: wrap;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.calculator-page .result-item dt,
 .calculator-page .result-item dd {
+  min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+}
+
+.calculator-page .result-item dd {
+  overflow-wrap: break-word;
+}
+
+.calculator-page .result-summary .result-item.net-income {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.calculator-page .result-summary .result-item.net-income dd {
+  white-space: nowrap;
+  text-align: left;
 }
 
 .calculator-page .pie-chart-container,
@@ -369,7 +412,7 @@
   }
 
   .calculator-config {
-    grid-template-columns: 1.7fr 0.9fr 1.4fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 }

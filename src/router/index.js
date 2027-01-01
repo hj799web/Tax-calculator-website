@@ -184,4 +184,21 @@ router.beforeEach((to, from, next) => {
   next();
 });
 
+// A hash change during the first navigation can be overwritten when that
+// navigation finishes. Keep shared budget links and other hash routes intact.
+if (typeof window !== 'undefined') {
+  let bootHash = window.location.hash;
+  let routerReady = false;
+  window.addEventListener('hashchange', () => {
+    if (!routerReady) bootHash = window.location.hash;
+  });
+  router.isReady().then(() => {
+    routerReady = true;
+    if (bootHash && bootHash !== window.location.hash) {
+      const target = bootHash.startsWith('#') ? bootHash.slice(1) : bootHash;
+      router.replace(target || '/').catch(() => {});
+    }
+  });
+}
+
 export default router

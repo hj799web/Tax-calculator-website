@@ -67,6 +67,7 @@ test.describe('D3 tax calculator workspace', () => {
     await page.locator('summary').filter({ hasText: 'Additional Income Sources' }).click();
     await page.locator('#selfEmploymentIncome').fill('5000');
     await page.locator('#selfEmploymentIncome').blur();
+    await dismissTaxPopup(page);
     await page.locator('summary').filter({ hasText: 'Deductions and Credits' }).click();
     await page.locator('#rrspDeduction').fill('2000');
     await page.locator('#rrspDeduction').blur();
@@ -92,7 +93,7 @@ test.describe('D3 tax calculator workspace', () => {
 
   test('explains illustrative spending and keeps income and fiscal years distinct', async ({ page }) => {
     await fillOntario(page);
-    await page.getByRole('button', { name: 'View illustrative public spending' }).click();
+    await page.getByRole('button', { name: 'Explore where my taxes go' }).click();
     await dismissTaxPopup(page);
     await expect(page.locator('.income-section')).toBeVisible();
     await expect(page.locator('.income-section')).toContainText('illustrative estimates');

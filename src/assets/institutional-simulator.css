@@ -3,7 +3,7 @@
 .finance-minister-simulator {
   background: var(--fi-ivory);
   color: var(--fi-midnight);
-  scroll-padding-top: 88px;
+  scroll-padding-top: 13rem;
   scroll-padding-bottom: 96px;
 }
 
@@ -20,6 +20,24 @@
 
 .simulator-skip:focus {
   top: 12px;
+}
+
+.simulator-action-groups {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.simulator-adjustments,
+.finance-minister-simulator .scenario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.simulator-adjustments .fi-button,
+.finance-minister-simulator .scenario-toolbar .fi-button {
+  min-height: 44px;
 }
 
 .simulator-header-bar {
@@ -114,12 +132,25 @@
   font-size: var(--fi-text-sm);
 }
 
-.finance-minister-simulator .main-navigation .nav-link:hover,
+.finance-minister-simulator .main-navigation .nav-link:hover {
+  background: var(--fi-stone);
+  color: var(--fi-midnight);
+  text-decoration: none;
+}
+
+.finance-minister-simulator .main-navigation .nav-link[aria-current='page'],
 .finance-minister-simulator .main-navigation .nav-link.router-link-active,
 .finance-minister-simulator .main-navigation .simulator-link {
-  background: transparent;
-  color: var(--fi-midnight);
-  text-decoration: underline;
+  background: var(--fi-midnight);
+  color: var(--fi-ivory);
+  text-decoration: none;
+}
+
+.finance-minister-simulator .main-navigation .nav-link[aria-current='page']:hover,
+.finance-minister-simulator .main-navigation .nav-link.router-link-active:hover,
+.finance-minister-simulator .main-navigation .simulator-link:hover {
+  background: var(--fi-hover-midnight);
+  color: var(--fi-ivory);
 }
 
 .scenario-toolbar {
@@ -396,7 +427,7 @@
 .overview-balance,
 .finance-minister-simulator .panel-banner,
 .finance-minister-simulator .panel-body {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 13rem;
   scroll-margin-bottom: 104px;
 }
 
@@ -557,8 +588,8 @@
   }
 
   .finance-minister-simulator .main-navigation .nav-link {
-    min-height: 40px;
-    padding: 6px 8px;
+    min-height: 44px;
+    padding: 8px;
     font-size: 0.8125rem;
   }
 }

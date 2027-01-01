@@ -11,6 +11,7 @@ import '@/assets/institutional-displays.css'
 import '@/assets/institutional-typography.css'
 import '@/assets/institutional-calculator.css'
 import '@/assets/institutional-simulator.css'
+import '@/assets/institutional-navigation.css'
 
 const pinia = createPinia()
 const app = createApp(App)

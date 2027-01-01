@@ -650,17 +650,7 @@ export default {
       `
       document.head.appendChild(style)
 
-      // Auto-prompt once per user
-      try {
-        const completed = localStorage.getItem(STORAGE_COMPLETED)
-        const prompted = localStorage.getItem(STORAGE_PROMPTED)
-        if (!completed && !prompted) {
-          setTimeout(() => {
-            showOptions.value = true
-            localStorage.setItem(STORAGE_PROMPTED, '1')
-          }, 800)
-        }
-      } catch (e) { void e }
+      // The tour stays available from its button. It no longer opens on its own.
     })
 
     onUnmounted(() => {

@@ -7,8 +7,10 @@ const BEFORE_ONTARIO_80000 = {
 
 async function skipTourIfPresent(page) {
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-  await tour.getByRole('button', { name: 'Skip for now' }).click();
-  await expect(tour).toBeHidden();
+  if (await tour.isVisible().catch(() => false)) {
+    await tour.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(tour).toBeHidden();
+  }
 }
 
 test.describe('D1.2B navigation, dialogs, tooltips, and interactive chrome', () => {
@@ -62,6 +64,8 @@ test.describe('D1.2B navigation, dialogs, tooltips, and interactive chrome', () 
   test('standardizes simulator navigation, language select, panel tabs, tour dialog, and share chrome', async ({ page }) => {
     await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
     const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
+    await expect(tour).toBeHidden();
+    await page.getByRole('button', { name: 'Show me how it works' }).click();
     await expect(tour).toBeVisible();
     await expect(tour).toHaveClass(/fi-dialog/);
     await skipTourIfPresent(page);
