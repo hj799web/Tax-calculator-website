@@ -85,8 +85,16 @@ try {
       el.dispatchEvent(new Event(${JSON.stringify(event)}, { bubbles: true }))
     })()`)
   }
-  const selectInput = async (selector) => {
+  const revealField = async (selector) => {
     await waitFor(selector)
+    await evaluate(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)})
+      const section = el?.closest('details')
+      if (section) section.open = true
+    })()`)
+  }
+  const selectInput = async (selector) => {
+    await revealField(selector)
     await evaluate(`(() => {
       const el = document.querySelector(${JSON.stringify(selector)})
       el.focus()

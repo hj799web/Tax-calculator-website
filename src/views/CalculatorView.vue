@@ -1,27 +1,5 @@
-/* eslint-disable */
 <template>
   <div class="calculator-container fi-panel">
-    <h2 class="title fi-editorial">
-      {{ t('calculator.title') }}
-    </h2>
-    <p class="description">
-      {{ t('calculator.description') }}
-    </p>
-
-    <div class="simulator-button-container">
-      <router-link
-        to="/simulator"
-        class="simulator-button fi-button"
-        :aria-label="t('calculator.simulator.aria')"
-      >
-        {{ t('calculator.simulator.cta') }}
-      </router-link>
-    </div>
-
-    <div class="calculator-primary-income">
-      <IncomeInput />
-    </div>
-
     <details
       ref="additionalSection"
       class="calculator-disclosure"
@@ -55,22 +33,39 @@
       </summary>
       <DeductionsAndCreditsInputs />
     </details>
+
+    <button
+      type="button"
+      class="calculator-view-results fi-button"
+      @click="viewResults"
+    >
+      {{ t('home.journey.viewResults') }}
+    </button>
+    <p
+      v-if="journeyMessage"
+      class="calculator-journey-message"
+      role="status"
+    >
+      {{ journeyMessage }}
+    </p>
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import IncomeInput from '@/domains/calculator/components/IncomeInput.vue'
 import AdditionalIncomeInputs from '@/domains/calculator/components/AdditionalIncomeInputs.vue'
 import DeductionsAndCreditsInputs from '@/domains/calculator/components/DeductionsAndCreditsInputs.vue'
 import { useCalculatorStore } from '@/domains/calculator/store/calculator.js'
+import { useCalculator } from '@/domains/calculator/composables/calculator.js'
 import { useI18n } from '@/i18n'
 
 const { t } = useI18n()
 const calculatorStore = useCalculatorStore()
+const { canCalculate, hasInvalidAmounts } = useCalculator()
 const monetaryDrafts = calculatorStore.monetaryDrafts
 const {
+  income,
   selfEmploymentIncome,
   capitalGainsBeforeJune25,
   capitalGainsAfterJune25,
@@ -85,12 +80,14 @@ const {
   numberOfDependents,
   numberOfChildrenUnder18,
   numberOfDependentsWithDisabilities,
+  selectedRegion,
 } = storeToRefs(calculatorStore)
 
 const additionalSection = ref(null)
 const deductionsSection = ref(null)
 const additionalOpen = ref(false)
 const deductionsOpen = ref(false)
+const journeyMessage = ref('')
 
 const additionalFields = [
   ['selfEmploymentIncome', selfEmploymentIncome],
@@ -130,6 +127,11 @@ const deductionsActive = computed(() =>
   || countActive(numberOfDependentsWithDisabilities.value)
 )
 
+const incomeEntered = computed(() =>
+  income.value !== undefined
+  || additionalFields.some(([, value]) => value.value !== undefined)
+)
+
 async function revealIfNeeded() {
   await nextTick()
   if (additionalActive.value || additionalSection.value?.querySelector('.input-error, .input-error-field')) {
@@ -152,6 +154,45 @@ watch(
   revealIfNeeded,
   { immediate: true, deep: true }
 )
+
+function focusField(selector) {
+  const field = document.querySelector(selector)
+  if (!field) return
+  field.focus({ preventScroll: true })
+  field.scrollIntoView({ block: 'center' })
+}
+
+async function viewResults() {
+  journeyMessage.value = ''
+  await revealIfNeeded()
+  await nextTick()
+
+  if (!selectedRegion.value) {
+    journeyMessage.value = t('home.journey.missingRegion')
+    focusField('#calculator-region')
+    return
+  }
+
+  if (hasInvalidAmounts.value || !canCalculate.value) {
+    const invalid = document.querySelector('.input-error-field, [aria-invalid="true"]')
+    if (invalid) {
+      invalid.focus({ preventScroll: true })
+      invalid.scrollIntoView({ block: 'center' })
+    }
+    return
+  }
+
+  if (!incomeEntered.value) {
+    journeyMessage.value = t('home.journey.missingIncome')
+    focusField('#employmentIncome')
+    return
+  }
+
+  const heading = document.getElementById('calculator-results-title')
+  if (!heading) return
+  heading.focus({ preventScroll: true })
+  heading.scrollIntoView({ block: 'start' })
+}
 </script>
 
 <style scoped>
@@ -168,26 +209,6 @@ watch(
   transform: none;
 }
 
-.title {
-  font-size: var(--fi-text-2xl);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  color: var(--fi-midnight);
-  margin-bottom: 0.5rem;
-  text-align: left;
-  background: none;
-  font-family: var(--fi-font-editorial);
-}
-
-.description {
-  font-size: 1rem;
-  color: #4a5568;
-  margin-bottom: 0.75rem;
-  text-align: left;
-  line-height: 1.5;
-}
-
 .section-title {
   font-family: var(--fi-font-editorial);
   font-size: var(--fi-text-2xl);
@@ -200,17 +221,18 @@ watch(
   padding-left: 0;
 }
 
-.simulator-button-container {
-  margin: 0.75rem 0;
+.calculator-view-results {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1rem;
 }
 
-.simulator-button {
-  text-decoration: none;
+.calculator-journey-message {
+  margin: 0.75rem 0 0;
 }
 
 @media (max-width: 768px) {
   .calculator-container { padding: 1rem; }
-  .title { font-size: var(--fi-text-xl); }
   .section-title { font-size: var(--fi-text-xl); }
 }
 </style>

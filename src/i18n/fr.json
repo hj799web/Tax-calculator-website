@@ -1,4 +1,13 @@
 {
+  "publicNav": {
+    "label": "Navigation principale",
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "home": "Accueil",
+    "calculator": "Calculateur d’impôt",
+    "simulator": "Simulateur budgétaire",
+    "how": "Comment ça fonctionne"
+  },
   "socialShare": {
     "title": "Partager votre budget",
     "previewTitle": "Résumé du budget",
@@ -109,8 +118,15 @@
       "subtitle": "Estimez l’impôt fédéral et provincial, puis consultez des parts illustratives des dépenses publiques. L’année d’imposition et l’exercice financier sont indiqués séparément."
     },
     "config": {
-      "title": "Année d’imposition, juridiction et fréquence du salaire",
+      "title": "Saisissez votre revenu",
       "jurisdiction": "Province ou territoire"
+    },
+    "journey": {
+      "viewResults": "Voir mes résultats",
+      "editIncome": "Modifier mon revenu",
+      "missingIncome": "Saisissez votre revenu pour voir votre estimation.",
+      "missingRegion": "Choisissez votre province ou territoire pour voir votre estimation.",
+      "more": "En savoir plus sur ce calculateur"
     },
     "year": {
       "title": "Choisissez l’année d’imposition",
@@ -120,7 +136,7 @@
     },
     "tabs": {
       "calculator": "Calculateur",
-      "breakdown": "Répartition du budget",
+      "breakdown": "Où vont vos impôts",
       "categories": "Catégories",
       "faqs": "FAQ",
       "resources": "Ressources"
@@ -876,7 +892,7 @@
   },
   "tour": {
     "buttons": {
-      "open": "Visite interactive",
+      "open": "Montrez-moi comment ça fonctionne",
       "resetTooltip": "Réinitialiser et relancer la visite"
     },
     "options": {
@@ -1015,14 +1031,14 @@
     },
     "description": {
       "mobileBase": "Ouvrez les onglets au-dessus du calculateur pour voir la réaction de chaque section.",
-      "desktopBase": "Ouvrez les onglets Répartition, Catégories et Ressources pour voir comment vos dollars traversent les programmes fédéraux.",
-      "mobileWithAmount": "Répartition, Catégories, FAQ et Ressources reflètent désormais la répartition de {amount} $.",
-      "desktopWithAmount": "{amount} $ d’impôt fédéral se déploient partout au pays. Parcourez Répartition, Catégories, FAQ et Ressources pour toute l’histoire."
+      "desktopBase": "Ouvrez les onglets Où vont vos impôts, Catégories et Ressources pour voir comment vos dollars traversent les programmes fédéraux.",
+      "mobileWithAmount": "Où vont vos impôts, Catégories, FAQ et Ressources reflètent désormais la répartition de {amount} $.",
+      "desktopWithAmount": "{amount} $ d’impôt fédéral se déploient partout au pays. Parcourez Où vont vos impôts, Catégories, FAQ et Ressources pour toute l’histoire."
     },
     "tabs": {
       "aria": "Onglets du calculateur",
       "breakdown": {
-        "label": "Répartition budgétaire",
+        "label": "Où vont vos impôts",
         "teaser": "Suivez chaque dollar fédéral débloqué par votre impôt."
       },
       "categories": {
@@ -1039,7 +1055,7 @@
       }
     },
     "actions": {
-      "openBreakdown": "Ouvrir la répartition budgétaire",
+      "openBreakdown": "Voir où vont vos impôts",
       "maybeLater": "Plus tard"
     },
     "preferences": {
@@ -1408,6 +1424,13 @@
   },
   "result": {
     "title": "Impôt sur le revenu et cotisations",
+    "annualTakeHome": "Revenu disponible annuel estimé",
+    "monthlyTakeHome": "Revenu disponible mensuel équivalent",
+    "annualGross": "Revenu brut",
+    "annualDeductions": "Total de l’impôt et des cotisations obligatoires",
+    "details": "Ventilation détaillée de l’impôt et des cotisations",
+    "payPeriodFigures": "Montants selon la fréquence de paie",
+    "exploreTaxes": "Voir où vont mes impôts",
     "grossCash": "Revenu brut en espèces",
     "federalTax": "Impôt fédéral sur le revenu",
     "provincialTax": "Impôt provincial ou territorial sur le revenu",
@@ -1649,6 +1672,12 @@
   },
   "simulator": {
     "skip": "Aller au contenu du simulateur",
+    "ux1": {
+      "adjustments": "Ajustements budgétaires",
+      "adjustRevenue": "Ajuster les recettes",
+      "adjustSpending": "Ajuster les dépenses",
+      "reviewResults": "Examiner les résultats"
+    },
     "scenarioToolbar": {
       "label": "Actions du scénario",
       "reset": "Réinitialiser le scénario",

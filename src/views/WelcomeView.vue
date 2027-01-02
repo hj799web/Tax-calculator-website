@@ -23,35 +23,7 @@
           <span>{{ copy.brand }}</span>
         </router-link>
 
-        <nav
-          class="homepage-nav"
-          :aria-label="copy.nav.home"
-        >
-          <router-link
-            to="/welcome"
-            class="homepage-nav__link"
-          >
-            {{ copy.nav.home }}
-          </router-link>
-          <router-link
-            to="/calculator"
-            class="homepage-nav__link"
-          >
-            {{ copy.nav.tax }}
-          </router-link>
-          <router-link
-            to="/simulator"
-            class="homepage-nav__link"
-          >
-            {{ copy.nav.simulator }}
-          </router-link>
-          <router-link
-            to="/how-it-works"
-            class="homepage-nav__link"
-          >
-            {{ copy.nav.how }}
-          </router-link>
-        </nav>
+        <PublicNavigation variant="site" />
 
         <div
           class="language-switcher fi-lang homepage-lang"
@@ -84,27 +56,42 @@
         aria-labelledby="homepage-hero-title"
       >
         <div class="homepage-hero__copy">
-          <h1 id="homepage-hero-title">
+          <h1
+            id="homepage-hero-title"
+            tabindex="-1"
+          >
             {{ copy.hero.lead }}
             <em class="homepage-accent">{{ copy.hero.accent }}</em>
           </h1>
           <p class="homepage-lead">
             {{ copy.hero.support }}
           </p>
-          <div class="homepage-actions">
+          <nav
+            class="homepage-actions"
+            :aria-label="copy.hero.actionsLabel"
+          >
             <router-link
               to="/calculator"
-              class="homepage-button homepage-button--primary"
+              class="homepage-button homepage-button--primary homepage-entry"
             >
-              {{ copy.hero.primary }}
+              <span class="homepage-entry__title">{{ copy.hero.primary }}</span>
+              <span class="homepage-entry__detail">{{ copy.hero.primaryDetail }}</span>
+            </router-link>
+            <router-link
+              :to="{ path: '/calculator', query: { tab: 'breakdown' } }"
+              class="homepage-button homepage-button--secondary homepage-entry"
+            >
+              <span class="homepage-entry__title">{{ copy.hero.spending }}</span>
+              <span class="homepage-entry__detail">{{ copy.hero.spendingDetail }}</span>
             </router-link>
             <router-link
               to="/simulator"
-              class="homepage-button homepage-button--secondary"
+              class="homepage-button homepage-button--secondary homepage-entry"
             >
-              {{ copy.hero.secondary }}
+              <span class="homepage-entry__title">{{ copy.hero.secondary }}</span>
+              <span class="homepage-entry__detail">{{ copy.hero.secondaryDetail }}</span>
             </router-link>
-          </div>
+          </nav>
         </div>
         <figure class="homepage-hero__figure">
           <img
@@ -408,6 +395,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watchEffect } from 'vu
 import { useI18n } from '@/i18n'
 import FiIcon from '@/design-system/components/FiIcon.vue'
 import { homepageCopy } from '@/domains/homepage/data/homepageCopy.js'
+import PublicNavigation from '@/components/PublicNavigation.vue'
 import { EDUCATIONAL_PROFILES, educationalProfile } from '@/domains/homepage/data/educationalProfiles.js'
 import '@/assets/institutional-homepage.css'
 

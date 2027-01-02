@@ -225,47 +225,73 @@
         @year-selected="selectYear" 
       />
 
-      <div
-        class="scenario-toolbar"
-        role="toolbar"
-        :aria-label="t('simulator.scenarioToolbar.label', 'Scenario actions')"
-      >
-        <button
-          type="button"
-          class="fi-button fi-button--outline"
-          @click="resetBudget"
+      <div class="simulator-action-groups">
+        <div
+          class="simulator-adjustments"
+          role="group"
+          :aria-label="t('simulator.ux1.adjustments', 'Budget adjustments')"
         >
-          {{ t('simulator.scenarioToolbar.reset', 'Reset scenario') }}
-        </button>
-        <button
-          type="button"
-          class="fi-button fi-button--outline"
-          @click="saveBudget"
+          <router-link
+            class="fi-button"
+            :to="panelLink('revenue')"
+          >
+            {{ t('simulator.ux1.adjustRevenue', 'Adjust revenue') }}
+          </router-link>
+          <router-link
+            class="fi-button"
+            :to="panelLink('spending')"
+          >
+            {{ t('simulator.ux1.adjustSpending', 'Adjust spending') }}
+          </router-link>
+          <router-link
+            class="fi-button fi-button--outline"
+            :to="panelLink('results')"
+          >
+            {{ t('simulator.ux1.reviewResults', 'Review results') }}
+          </router-link>
+        </div>
+        <div
+          class="scenario-toolbar"
+          role="toolbar"
+          :aria-label="t('simulator.scenarioToolbar.label', 'Scenario actions')"
         >
-          {{ t('simulator.scenarioToolbar.save', 'Save scenario') }}
-        </button>
-        <button
-          type="button"
-          class="fi-button fi-button--outline"
-          @click="openSocialShareModal"
-        >
-          {{ t('simulator.scenarioToolbar.share', 'Share scenario') }}
-        </button>
-        <button
-          type="button"
-          class="fi-button fi-button--outline"
-          :aria-pressed="budgetStore.simpleAutoBalanceActive ? 'true' : 'false'"
-          @click="toggleSimpleAutoBalance(!budgetStore.simpleAutoBalanceActive)"
-        >
-          {{ t('simulator.scenarioToolbar.autoBalance', 'Auto-balance scenario') }}
-        </button>
-        <button
-          type="button"
-          class="fi-button fi-button--outline"
-          @click="openGoalsPanel"
-        >
-          {{ t('simulator.scenarioToolbar.goals', 'Open goals') }}
-        </button>
+          <button
+            type="button"
+            class="fi-button fi-button--outline"
+            @click="resetBudget"
+          >
+            {{ t('simulator.scenarioToolbar.reset', 'Reset scenario') }}
+          </button>
+          <button
+            type="button"
+            class="fi-button fi-button--outline"
+            @click="saveBudget"
+          >
+            {{ t('simulator.scenarioToolbar.save', 'Save scenario') }}
+          </button>
+          <button
+            type="button"
+            class="fi-button fi-button--outline"
+            @click="openSocialShareModal"
+          >
+            {{ t('simulator.scenarioToolbar.share', 'Share scenario') }}
+          </button>
+          <button
+            type="button"
+            class="fi-button fi-button--outline"
+            :aria-pressed="budgetStore.simpleAutoBalanceActive ? 'true' : 'false'"
+            @click="toggleSimpleAutoBalance(!budgetStore.simpleAutoBalanceActive)"
+          >
+            {{ t('simulator.scenarioToolbar.autoBalance', 'Auto-balance scenario') }}
+          </button>
+          <button
+            type="button"
+            class="fi-button fi-button--outline"
+            @click="openGoalsPanel"
+          >
+            {{ t('simulator.scenarioToolbar.goals', 'Open goals') }}
+          </button>
+        </div>
       </div>
 
       <p
@@ -1576,6 +1602,10 @@ function skipToSimulator(event) {
 
 function openGoalsPanel() {
   router.replace({ query: { ...router.currentRoute.value.query, panel: 'goals' } }).catch(() => {})
+}
+
+function panelLink(panel) {
+  return { path: route.path, query: { ...route.query, panel } }
 }
 
 </script>

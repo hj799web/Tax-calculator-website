@@ -78,12 +78,12 @@ test.describe('D2 institutional homepage', () => {
 
   test('links the available tools from the homepage', async ({ page }) => {
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('link', { name: 'Explore your taxes' }).click();
+    await page.getByRole('link', { name: 'Calculate my taxes' }).click();
     await expect(page).toHaveURL(/#\/calculator$/);
     await expect(page.locator('#employmentIncome')).toBeVisible();
 
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('link', { name: 'Build a federal budget' }).click();
+    await page.getByRole('link', { name: 'Simulate a federal budget' }).click();
     await expect(page).toHaveURL(/#\/simulator/);
   });
 
@@ -112,7 +112,7 @@ test.describe('D2 institutional homepage', () => {
     await expect(page.locator('#employmentIncome')).toBeVisible();
 
     await page.goto('/#/welcome', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('link', { name: 'Explore your taxes' }).click();
+    await page.getByRole('link', { name: 'Calculate my taxes' }).click();
     await expect(page.locator('#employmentIncome')).toBeVisible();
     await page.goBack();
     await expect(page.locator('.homepage-hero__photo')).toBeVisible();
