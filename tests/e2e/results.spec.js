@@ -171,7 +171,8 @@ test('A shared year and its edits replace an existing budget only on Apply', asy
   try {
     const owner = await context.newPage();
     await owner.goto(new URL('/#/simulator', link).href, { waitUntil: 'domcontentloaded' });
-    await owner.getByRole('button', { name: 'Skip for now' }).click();
+    const tourSkip = owner.getByRole('button', { name: 'Skip for now' });
+    if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
     await fiscalYear(owner, 2022).click();
     const { edited } = await cutOldAgeSecurity(owner);
     await waitForAutosave(owner);

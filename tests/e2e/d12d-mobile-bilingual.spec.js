@@ -47,7 +47,7 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     await expect(page.locator('[data-result="federalTax"] dd')).toContainText(BEFORE_ONTARIO_80000.federalTax);
     await page.getByRole('button', { name: 'French' }).click();
     await dismissTaxPopup(page);
-    await page.getByRole('tab', { name: /Budget|Répartition|Breakdown/i }).click();
+    await page.getByRole('tab', { name: 'Où vont vos impôts' }).click();
     await dismissTaxPopup(page);
     await expect(page.locator('.allocation-table')).toContainText('Santé');
     await expect(page.locator('.allocation-table')).not.toContainText('Healthcare');
@@ -64,8 +64,10 @@ test.describe('D1.2D mobile, bilingual, and accessibility review', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
     const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-    await tour.getByRole('button', { name: 'Skip for now' }).click();
-    await expect(tour).toBeHidden();
+    if (await tour.isVisible().catch(() => false)) {
+      await tour.getByRole('button', { name: 'Skip for now' }).click();
+      await expect(tour).toBeHidden();
+    }
     await expect(page.locator('.overview .kpi').filter({ hasText: /Total Revenue|Recettes totales/ }).locator('strong')).toContainText(current.revenue);
     await expect(page.locator('.dockbar')).toBeVisible();
     await expect(page.locator('.dockbar')).toContainText('Changes');

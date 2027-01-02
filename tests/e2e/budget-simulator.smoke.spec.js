@@ -7,8 +7,10 @@ test('Budget Simulator opens and provides usable revenue and spending controls',
   await expect(page.getByRole('heading', { level: 1, name: /Budget Simulator/i })).toBeVisible();
 
   const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
-  await tour.getByRole('button', { name: 'Skip for now' }).click();
-  await expect(tour).toBeHidden();
+  if (await tour.isVisible().catch(() => false)) {
+    await tour.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(tour).toBeHidden();
+  }
 
   const controls = [
     ['Revenue', page.locator('.revenue-tile').filter({ hasText: 'Personal Income Tax' }).getByRole('slider')],

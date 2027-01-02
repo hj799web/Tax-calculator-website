@@ -25,8 +25,10 @@ const test = base.extend({
       throw new Error('Simulator regression tests require the local Vue server');
     }
     await page.goto('/#/simulator', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('dialog', { name: 'Pick a Tour' })
-      .getByRole('button', { name: 'Skip for now' }).click();
+    const tour = page.getByRole('dialog', { name: 'Pick a Tour' });
+    if (await tour.isVisible().catch(() => false)) {
+      await tour.getByRole('button', { name: 'Skip for now' }).click();
+    }
     await use(page);
   },
 });

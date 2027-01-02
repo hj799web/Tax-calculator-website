@@ -1,4 +1,13 @@
 {
+  "publicNav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "close": "Close menu",
+    "home": "Home",
+    "calculator": "Tax Calculator",
+    "simulator": "Budget Simulator",
+    "how": "How It Works"
+  },
   "panelBanner": {
     "sections": "Sections",
     "more": "More",
@@ -136,8 +145,15 @@
       "subtitle": "Estimate federal and provincial tax, then review illustrative public-spending shares. Income years and fiscal years are shown separately."
     },
     "config": {
-      "title": "Income year, jurisdiction, and salary frequency",
+      "title": "Enter your income",
       "jurisdiction": "Province or territory"
+    },
+    "journey": {
+      "viewResults": "View my results",
+      "editIncome": "Edit my income",
+      "missingIncome": "Enter your income to see your estimate.",
+      "missingRegion": "Select your province or territory to see your estimate.",
+      "more": "More about this calculator"
     },
     "year": {
       "title": "Select Income Year",
@@ -147,7 +163,7 @@
     },
     "tabs": {
       "calculator": "Calculator",
-      "breakdown": "Budget Breakdown",
+      "breakdown": "Where your taxes go",
       "categories": "Categories",
       "faqs": "FAQs",
       "resources": "Resources"
@@ -478,6 +494,12 @@
   "simulator": {
     "skip": "Skip to simulator content",
     "evidenceLink": "View historical federal finances",
+    "ux1": {
+      "adjustments": "Budget adjustments",
+      "adjustRevenue": "Adjust revenue",
+      "adjustSpending": "Adjust spending",
+      "reviewResults": "Review results"
+    },
     "scenarioToolbar": {
       "label": "Scenario actions",
       "reset": "Reset scenario",
@@ -1612,14 +1634,14 @@
     },
     "description": {
       "mobileBase": "Open the tabs above the calculator to see how each section responds to your inputs.",
-      "desktopBase": "Open the tabs above the calculator - Budget Breakdown, Categories, and Resources - to watch your dollars ripple through federal programs.",
-      "mobileWithAmount": "Budget Breakdown, Categories, FAQs, and Resources now reflect how {amount} in federal tax is allocated.",
-      "desktopWithAmount": "{amount} in federal tax now fans out across Canada. Explore Budget Breakdown, Categories, FAQs, and Resources for the full story."
+      "desktopBase": "Open the tabs above the calculator - Where your taxes go, Categories, and Resources - to watch your dollars ripple through federal programs.",
+      "mobileWithAmount": "Where your taxes go, Categories, FAQs, and Resources now reflect how {amount} in federal tax is allocated.",
+      "desktopWithAmount": "{amount} in federal tax now fans out across Canada. Explore Where your taxes go, Categories, FAQs, and Resources for the full story."
     },
     "tabs": {
       "aria": "Calculator tabs",
       "breakdown": {
-        "label": "Budget Breakdown",
+        "label": "Where your taxes go",
         "teaser": "Follow every federal dollar your tax unlocks."
       },
       "categories": {
@@ -1636,7 +1658,7 @@
       }
     },
     "actions": {
-      "openBreakdown": "Open Budget Breakdown",
+      "openBreakdown": "See where your taxes go",
       "maybeLater": "Maybe later"
     },
     "preferences": {
@@ -1880,7 +1902,7 @@
   },
   "tour": {
     "buttons": {
-      "open": "Interactive Tour",
+      "open": "Show me how it works",
       "resetTooltip": "Reset and replay the tour"
     },
     "options": {
@@ -2380,6 +2402,13 @@
   },
   "result": {
     "title": "Income tax and contributions",
+    "annualTakeHome": "Estimated annual take-home pay",
+    "monthlyTakeHome": "Equivalent monthly take-home pay",
+    "annualGross": "Gross income",
+    "annualDeductions": "Total taxes and mandatory contributions",
+    "details": "Detailed tax and contribution breakdown",
+    "payPeriodFigures": "Pay-period figures",
+    "exploreTaxes": "Explore where my taxes go",
     "grossCash": "Gross cash income",
     "federalTax": "Federal income tax",
     "provincialTax": "Provincial or territorial income tax",

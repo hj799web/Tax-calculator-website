@@ -259,7 +259,7 @@ test.describe('D1.2D.1 institutional typography', () => {
     const yearTitle = await headingSample('.year-selector-title');
     const salaryTitle = await headingSample('.salary-selector-section .section-title');
     const additionalTitle = await headingSample('.calculator-container .section-title');
-    const calculatorTitle = await headingSample('.calculator-container .title');
+    const calculatorTitle = await headingSample('#calculator-config-title');
     const resultTitle = await headingSample('.result-title');
     expect(yearTitle.family).toMatch(/Libre Baskerville/i);
     expect(salaryTitle.family).toMatch(/Libre Baskerville/i);
@@ -273,7 +273,7 @@ test.describe('D1.2D.1 institutional typography', () => {
     expect(calculatorTitle.size).toBe(yearTitle.size);
     expect(calculatorTitle.weight).toBe('400');
 
-    await page.getByRole('tab', { name: 'Budget Breakdown', exact: true }).click();
+    await page.getByRole('tab', { name: 'Where your taxes go', exact: true }).click();
     const breakdownLater = page.getByRole('button', { name: /Maybe later|Plus tard/i });
     await breakdownLater.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
     if (await breakdownLater.isVisible().catch(() => false)) {

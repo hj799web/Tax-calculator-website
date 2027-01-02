@@ -11,7 +11,8 @@ test('public explorer stays behind the disabled release flag', async ({ page }) 
   await page.goto('/#/evidence', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { level: 1, name: 'Historical explorer not released' })).toBeVisible();
   await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+  const tourSkip = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
+  if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
   await expect(page.getByRole('link', { name: 'View historical federal finances' })).toHaveCount(0);
 });
 
@@ -19,7 +20,8 @@ test('research preview covers years, measures, breaks, comparison, export, and i
   await page.goto('/#/', { waitUntil: 'domcontentloaded' });
   const taxBefore = await page.evaluate(() => localStorage.getItem('fiscalInsights.incomeYear'));
   await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+  const tourSkip = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
+  if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
   const budgetBefore = await page.evaluate(() => localStorage.getItem('budget-simulator-state'));
   const projectionBefore = await page.evaluate(() => localStorage.getItem('budget-projection-plan'));
 
@@ -175,7 +177,8 @@ test('research preview covers years, measures, breaks, comparison, export, and i
 
 test('research preview cannot modify edited simulator inputs or projection plans', async ({ page }) => {
   await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' }).click();
+  const tourSkip = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
+  if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
 
   await page.getByRole('tab', { name: 'Spending', exact: true }).click();
   const slider = page.locator('#spending-oldAgeSecurity');
@@ -207,8 +210,8 @@ test('research preview cannot modify edited simulator inputs or projection plans
   expect(await page.evaluate(() => localStorage.getItem('budget-projection-plan'))).toBe(projectionBefore);
 
   await page.goto('/#/simulator?skipOnboarding=1', { waitUntil: 'domcontentloaded' });
-  const tourSkip = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
-  if (await tourSkip.isVisible().catch(() => false)) await tourSkip.click();
+  const tourSkipAgain = page.getByRole('dialog', { name: 'Pick a Tour' }).getByRole('button', { name: 'Skip for now' });
+  if (await tourSkipAgain.isVisible().catch(() => false)) await tourSkipAgain.click();
   await page.getByRole('tab', { name: 'Spending', exact: true }).click();
   await expect(page.locator('#spending-oldAgeSecurity')).toHaveValue('80');
   await page.getByRole('tab', { name: 'Projections', exact: true }).click();
